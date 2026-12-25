@@ -243,23 +243,26 @@
         <div id="accountsList" style="margin-top:10px;"></div>
       </div>
 
-      <div class="card admin-only hidden" id="cloudSyncCard">
+      <div class="card" id="cloudSyncCard">
         <h3 id="cloudTitle" style="margin:0 0 8px;">المزامنة السحابية</h3>
-        <div id="cloudSyncStatus" style="font-size:12.5px; font-weight:700; margin-bottom:8px; color:var(--primary);">السحابة: غير مفعلة (محلي فقط)</div>
-        <label style="display:flex; align-items:center; gap:8px; margin-bottom:10px; font-size:13px; cursor:pointer;">
-          <input type="checkbox" id="cloudEnabled">
-          <span id="cloudSyncToggleLbl">تفعيل المزامنة بين جوالات المدرسين والمدير</span>
-        </label>
-        <div style="display:grid; gap:8px;">
-          <input type="url" id="cloudDbUrl" dir="ltr" autocomplete="off" placeholder="https://PROJECT-default-rtdb.firebaseio.com">
-          <input type="text" id="cloudRoom" dir="ltr" autocomplete="off" placeholder="alkabeer-mosque">
-          <input type="password" id="cloudSecret" autocomplete="off" placeholder="مفتاح/رمز اختياري (اتركه فارغاً)">
-          <div class="row">
+        <div id="cloudSyncStatus" style="font-size:12.5px; font-weight:700; margin-bottom:8px; color:var(--primary);">السحابة: جاري التحقق من الاتصال...</div>
+        <div class="admin-only hidden">
+          <label style="display:flex; align-items:center; gap:8px; margin-bottom:10px; font-size:13px; cursor:pointer;">
+            <input type="checkbox" id="cloudEnabled">
+            <span id="cloudSyncToggleLbl">تفعيل المزامنة بين جوالات المدرسين والمدير</span>
+          </label>
+          <div style="display:grid; gap:8px;">
+            <input type="url" id="cloudDbUrl" dir="ltr" autocomplete="off" placeholder="https://PROJECT-default-rtdb.firebaseio.com">
+            <input type="text" id="cloudRoom" dir="ltr" autocomplete="off" placeholder="alkabeer-mosque">
+            <input type="password" id="cloudSecret" autocomplete="off" placeholder="مفتاح/رمز اختياري (اتركه فارغاً)">
             <button type="button" class="btn-sm btn-primary" id="cloudSaveBtn">حفظ الإعدادات</button>
-            <button type="button" class="btn-sm btn-soft" id="cloudPushBtn">رفع الآن</button>
-            <button type="button" class="btn-sm" id="cloudPullBtn">جلب الآن</button>
           </div>
         </div>
+        <div class="row" style="display:flex; gap:8px; margin-top:8px;">
+          <button type="button" class="btn-sm" id="cloudPullBtn" style="flex:1; min-width:0;">جلب الآن</button>
+          <button type="button" class="btn-sm btn-soft" id="cloudPushBtn" style="flex:1; min-width:0;">رفع الآن</button>
+        </div>
+        <div style="font-size:11.5px;color:var(--muted);margin-top:6px;">يمكن للمدرس رفع البيانات، بينما تبقى إعدادات الربط متاحة للمدير فقط.</div>
       </div>
 
       <div class="card admin-only hidden">
@@ -776,6 +779,7 @@
     document.getElementById('appView').classList.remove('hidden');
     document.getElementById('dateInput').value = state.date;
     renderAll();
+    if (isAdmin()) setTimeout(() => { runWeeklyBackupOnAdminLogin(); }, 2500);
   }
 
   function renderAll() {
@@ -1745,12 +1749,16 @@
   function loadCloudCfg() {
     try {
       const raw = readStore(CLOUD_CFG_KEY);
-      if (!raw) return { enabled: false, dbUrl: '', room: 'alkabeer-mosque', secret: '' };
+      const defaults = { enabled: true, dbUrl: 'https://alkabeer-mosque-77749-default-rtdb.firebaseio.com', room: 'alkabeer-mosque-9xK2mP7qL4', secret: '' };
+      if (!raw) return defaults;
       const p = JSON.parse(raw);
+      const savedUrl = cleanDbUrl(p.dbUrl);
+      // Upgrade older teacher devices that have no saved cloud endpoint.
+      if (!savedUrl) return defaults;
       return {
-        enabled: !!p.enabled,
-        dbUrl: cleanDbUrl(p.dbUrl),
-        room: String(p.room || 'alkabeer-mosque').trim() || 'alkabeer-mosque',
+        enabled: p.enabled !== false,
+        dbUrl: savedUrl,
+        room: String(p.room || defaults.room).trim() || defaults.room,
         secret: String(p.secret || '').trim()
       };
     } catch (_) {
@@ -1767,6 +1775,30 @@
     const safeRoom = encodeURIComponent(cfg.room || 'alkabeer-mosque');
     const authParam = cfg.secret ? ('?auth=' + encodeURIComponent(cfg.secret)) : '';
     return cfg.dbUrl + '/rooms/' + safeRoom + '/db.json' + authParam;
+  }
+
+  function cloudConfigEndpoint(cfg) {
+    if (!cfg.dbUrl || !/^https:\/\//i.test(cfg.dbUrl)) return '';
+    const safeRoom = encodeURIComponent(cfg.room || 'alkabeer-mosque');
+    return cfg.dbUrl + '/rooms/' + safeRoom + '/config.json' + (cfg.secret ? ('?auth=' + encodeURIComponent(cfg.secret)) : '');
+  }
+
+  async function saveCloudConfigToDatabase(cfg) {
+    const endpoint = cloudConfigEndpoint(cfg);
+    if (!endpoint) throw new Error('رابط قاعدة البيانات غير صالح');
+    const publicConfig = {
+      enabled: !!cfg.enabled,
+      dbUrl: cleanDbUrl(cfg.dbUrl),
+      room: String(cfg.room || '').trim(),
+      updatedAt: Date.now()
+    };
+    const res = await fetch(endpoint, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(publicConfig)
+    });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    return true;
   }
 
   function setCloudStatus(text, isErr) {
@@ -1898,6 +1930,91 @@
     }
   }
 
+  const WEEKLY_BACKUP_LOCAL_KEY = 'mosque_weekly_backup_last_v1';
+  const WEEKLY_BACKUP_FILE_KEY = 'mosque_weekly_backup_file_v1';
+  const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
+
+  function weeklyBackupBase(cfg) {
+    if (!cfg.dbUrl || !/^https:\/\//i.test(cfg.dbUrl)) return '';
+    return cfg.dbUrl + '/rooms/' + encodeURIComponent(cfg.room || 'alkabeer-mosque') + '/backups';
+  }
+
+  function downloadWeeklyBackupFile(payload) {
+    try {
+      const json = JSON.stringify(payload, null, 2);
+      writeStore(WEEKLY_BACKUP_FILE_KEY, json);
+      const blobUrl = URL.createObjectURL(new Blob([json], { type: 'application/json' }));
+      const a = document.createElement('a');
+      a.href = blobUrl;
+      a.download = 'mosque_weekly_backup_' + new Date(payload.createdAt).toISOString().slice(0, 10) + '.json';
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(blobUrl), 30000);
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  async function runWeeklyBackupOnAdminLogin() {
+    if (!isAdmin()) return;
+    const cfg = loadCloudCfg();
+    const base = weeklyBackupBase(cfg);
+    if (!cfg.enabled || !base) {
+      setCloudStatus('النسخ الاحتياطي: تعذر التنفيذ لأن المزامنة السحابية غير مفعلة', true);
+      return;
+    }
+    try {
+      const metaUrl = base + '/meta.json' + (cfg.secret ? '?auth=' + encodeURIComponent(cfg.secret) : '');
+      const metaRes = await fetch(metaUrl, { cache: 'no-store' });
+      if (!metaRes.ok) throw new Error('HTTP ' + metaRes.status);
+      const meta = await metaRes.json();
+      const lastAt = Number((meta && meta.lastBackupAt) || readStore(WEEKLY_BACKUP_LOCAL_KEY) || 0);
+      if (lastAt && Date.now() - lastAt < WEEK_MS) {
+        const d = new Date(lastAt).toLocaleDateString('ar-SY');
+        setCloudStatus('السحابة متصلة • آخر نسخة احتياطية: ' + d, false);
+        return;
+      }
+
+      // Refresh from the shared database before taking the snapshot.
+      if (!syncInFlight && !hasPendingLocal) await cloudPull(false);
+      const createdAt = Date.now();
+      const payload = {
+        app: 'mosque-attendance',
+        version: 'v61',
+        createdAt,
+        createdBy: session.username,
+        db: db
+      };
+      const dateKey = new Date(createdAt).toISOString().slice(0, 10);
+      const auth = cfg.secret ? '?auth=' + encodeURIComponent(cfg.secret) : '';
+      const backupUrl = base + '/' + dateKey + '.json' + auth;
+      const backupRes = await fetch(backupUrl, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      if (!backupRes.ok) throw new Error('HTTP ' + backupRes.status);
+
+      const metaWrite = await fetch(metaUrl, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ lastBackupAt: createdAt, file: dateKey + '.json', createdBy: session.username })
+      });
+      if (!metaWrite.ok) throw new Error('HTTP ' + metaWrite.status);
+
+      writeStore(WEEKLY_BACKUP_LOCAL_KEY, String(createdAt));
+      downloadWeeklyBackupFile(payload);
+      setCloudStatus('السحابة متصلة • تم إنشاء نسخة أسبوعية بتاريخ ' + new Date(createdAt).toLocaleDateString('ar-SY'), false);
+      toast('تم إنشاء النسخة الاحتياطية الأسبوعية');
+    } catch (err) {
+      setCloudStatus('تعذر إنشاء النسخة الاحتياطية (' + formatCloudErr(err) + ')', true);
+      toast('تعذر إنشاء النسخة الأسبوعية؛ تحقق من صلاحيات Firebase Rules');
+    }
+  }
+
   function scheduleCloudPush() {
     if (applyingRemote) return;
     const cfg = loadCloudCfg();
@@ -1907,7 +2024,7 @@
     pushTimer = setTimeout(() => { cloudPush(false); }, 600);
   }
 
-  function initCloudSync() {
+  async function initCloudSync() {
     const enabledEl = document.getElementById('cloudEnabled');
     const urlEl = document.getElementById('cloudDbUrl');
     const roomEl = document.getElementById('cloudRoom');
@@ -1917,6 +2034,23 @@
     const pullBtn = document.getElementById('cloudPullBtn');
     if (!saveBtn) return;
 
+    // First-run devices load the shared, version-controlled config file.
+    if (!readStore(CLOUD_CFG_KEY)) {
+      try {
+        const cfgResponse = await fetch('./cloud-config.json', { cache: 'no-store' });
+        if (cfgResponse.ok) {
+          const fileCfg = await cfgResponse.json();
+          if (fileCfg && fileCfg.dbUrl && fileCfg.room) {
+            saveCloudCfg({
+              enabled: fileCfg.enabled !== false,
+              dbUrl: cleanDbUrl(fileCfg.dbUrl),
+              room: String(fileCfg.room),
+              secret: ''
+            });
+          }
+        }
+      } catch (_) {}
+    }
     const initialCfg = loadCloudCfg();
     enabledEl.checked = initialCfg.enabled;
     urlEl.value = initialCfg.dbUrl;
@@ -1948,6 +2082,12 @@
 
       saveCloudCfg(next);
       if (next.enabled && cloudEndpoint(next)) {
+        try {
+          await saveCloudConfigToDatabase(next);
+        } catch (configErr) {
+          setCloudStatus('السحابة متصلة، لكن تعذر حفظ نسخة إعدادات الربط في قاعدة البيانات', true);
+          toast('تعذر حفظ نسخة إعدادات الربط في قاعدة البيانات');
+        }
         toast('تم حفظ إعدادات السحابة');
         const hasRemote = await cloudPull(false);
         if (hasRemote === false) await cloudPush(false);
@@ -1960,7 +2100,7 @@
       }
     });
 
-    pushBtn.addEventListener('click', () => { if (!isAdmin()) return toast('هذه الصلاحية للمدير فقط'); cloudPush(true); });
+    pushBtn.addEventListener('click', () => { if (!session) return toast('سجّل الدخول أولاً'); cloudPush(true); });
     pullBtn.addEventListener('click', () => { if (!isAdmin()) return toast('هذه الصلاحية للمدير فقط'); cloudPull(true); });
 
     window.addEventListener('online', () => {
