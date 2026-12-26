@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mosque-attendance-v63';
+const CACHE_NAME = 'mosque-attendance-v65';
 const ASSETS = [
   './',
   './index.html',
@@ -27,7 +27,9 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('message', (event) => {
   const data = event.data || {};
-  if (data.type === 'CHECK_UPDATE') {
+  if (data.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+  } else if (data.type === 'CHECK_UPDATE') {
     event.waitUntil(checkForUpdate());
   } else if (data.type === 'APPLY_UPDATE') {
     event.waitUntil(applyPendingUpdate());
