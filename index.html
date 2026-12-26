@@ -27,6 +27,9 @@
   .student-card.is-unlocked-att .att-controls { display: block !important; }
 </style>
 
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 </head>
 <body>
 
@@ -35,11 +38,11 @@
   <div class="login-card">
     <div class="brand-badge" style="margin:0 auto 10px;">🕌</div>
     <h2 id="loginTitle" class="login-title">نظام حضور ونقاط طلاب المسجد</h2>
-    <p class="login-sub">سجّل الدخول بحسابك</p>
+    <p class="login-sub">سجّل الدخول بالإيميل (Firebase) أو اسم المستخدم المحلي</p>
     <div id="loginError" class="err-box hidden"></div>
     <div class="field">
-      <label id="loginUserLbl" for="loginUser">اسم المستخدم</label>
-      <input id="loginUser" type="text" autocomplete="off" autocapitalize="none" spellcheck="false">
+      <label id="loginUserLbl" for="loginUser">البريد الإلكتروني أو اسم المستخدم</label>
+      <input id="loginUser" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" inputmode="email">
     </div>
     <div class="field">
       <label id="loginPassLbl" for="loginPass">كلمة المرور</label>
@@ -472,6 +475,50 @@
   const STORAGE_KEYS = ['mosque_halaqa_db_v10', 'mosque_halaqa_db_v11'];
   const PRIMARY_KEY = 'mosque_halaqa_db_v10';
   const SESSION_KEY = 'mosque_halaqa_session_v10';
+
+  // Firebase Auth (client config is public; security is enforced by Auth + later Rules)
+  const FIREBASE_CONFIG = {
+    apiKey: "AIzaSyDtd6-plfRVKV_LNB6Blc2JRBhgUUdE8BE",
+    authDomain: "alkabeer-mosque-77749.firebaseapp.com",
+    databaseURL: "https://alkabeer-mosque-77749-default-rtdb.firebaseio.com",
+    projectId: "alkabeer-mosque-77749",
+    storageBucket: "alkabeer-mosque-77749.firebasestorage.app",
+    messagingSenderId: "350720582259",
+    appId: "1:350720582259:web:b038e888c4b85d4a3bc006"
+  };
+  let fbAuth = null;
+  try {
+    if (typeof firebase !== 'undefined') {
+      if (!firebase.apps || !firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
+      fbAuth = firebase.auth();
+    }
+  } catch (e) { console.warn('Firebase Auth init failed', e); }
+
+  function resolveLocalUserFromFirebase(fbUser) {
+    const email = String((fbUser && fbUser.email) || '').trim().toLowerCase();
+    if (!email) return null;
+    let found = db.users.find(x => String(x.email || '').trim().toLowerCase() === email);
+    if (found) return found;
+    const localPart = email.split('@')[0];
+    found = db.users.find(x => String(x.username || '').toLowerCase() === localPart.toLowerCase());
+    if (found) return found;
+    // Migration: first secure login maps to existing admin until emails are linked
+    found = db.users.find(x => x.username === 'admin' || getUserRole(x) === 'admin');
+    return found || null;
+  }
+
+  function startLocalSession(found, extra) {
+    session = {
+      username: found.username,
+      halaqaId: validHalaqaId(found.halaqaId),
+      role: getUserRole(found),
+      auth: (extra && extra.auth) || 'local',
+      email: (extra && extra.email) || found.email || ''
+    };
+    writeStore(SESSION_KEY, JSON.stringify(session));
+    enterApp();
+  }
+
   const PAGE_SIZE = 25;
 
   // فهرس صفحات القرآن الكريم (مصحف المدينة المنورة - 604 صفحة)
@@ -688,6 +735,7 @@
   }
 
   function forceLogout(msg) {
+    try { if (fbAuth) fbAuth.signOut(); } catch (_) {}
     session = null;
     removeStore(SESSION_KEY);
     state.tab = 'teacher';
@@ -1113,24 +1161,66 @@
   }
 
   // Login
-  document.getElementById('loginBtn').addEventListener('click', () => {
+  document.getElementById('loginBtn').addEventListener('click', async () => {
     const u = document.getElementById('loginUser').value.trim();
     const p = document.getElementById('loginPass').value;
-    const found = db.users.find(x => x.username === u && x.password === p);
     const err = document.getElementById('loginError');
-    if (!found) {
-      err.textContent = 'بيانات الدخول غير صحيحة.';
+    const btn = document.getElementById('loginBtn');
+    if (!u || !p) {
+      err.textContent = 'أدخل البريد/اسم المستخدم وكلمة المرور.';
       err.classList.remove('hidden');
       return;
     }
     err.classList.add('hidden');
-    session = {
-      username: found.username,
-      halaqaId: validHalaqaId(found.halaqaId),
-      role: getUserRole(found)
-    };
-    writeStore(SESSION_KEY, JSON.stringify(session));
-    enterApp();
+    const looksEmail = u.includes('@');
+    btn.disabled = true;
+    const prevTxt = btn.textContent;
+    btn.textContent = '...';
+    try {
+      // 1) Firebase Auth when input is an email (or always try if Auth is ready and looks like email)
+      if (looksEmail && fbAuth) {
+        try {
+          const cred = await fbAuth.signInWithEmailAndPassword(u, p);
+          const found = resolveLocalUserFromFirebase(cred.user);
+          if (!found) {
+            try { await fbAuth.signOut(); } catch (_) {}
+            err.textContent = 'تم التحقق من Firebase، لكن لا يوجد حساب محلي مرتبط. أضف email للحساب في الإعدادات أو استخدم admin.';
+            err.classList.remove('hidden');
+            return;
+          }
+          // Link email on admin/local user for next time (local only; does not push secrets)
+          if (!found.email) {
+            found.email = String(cred.user.email || u).toLowerCase();
+            try { saveNow(); } catch (_) {}
+          }
+          startLocalSession(found, { auth: 'firebase', email: found.email });
+          return;
+        } catch (fe) {
+          const code = (fe && fe.code) || '';
+          if (code === 'auth/invalid-credential' || code === 'auth/user-not-found' || code === 'auth/wrong-password' || code === 'auth/invalid-email') {
+            err.textContent = 'بيانات Firebase غير صحيحة.';
+            err.classList.remove('hidden');
+            return;
+          }
+          // Network / other: fall through to local as temporary safety net
+          console.warn('Firebase login error', fe);
+        }
+      }
+
+      // 2) Local username/password (temporary migration path for existing teachers)
+      const found = db.users.find(x => x.username === u && x.password === p);
+      if (!found) {
+        err.textContent = looksEmail
+          ? 'تعذر الدخول. تحقق من الإيميل/كلمة المرور أو جرّب لاحقاً.'
+          : 'بيانات الدخول غير صحيحة.';
+        err.classList.remove('hidden');
+        return;
+      }
+      startLocalSession(found, { auth: 'local' });
+    } finally {
+      btn.disabled = false;
+      btn.textContent = prevTxt;
+    }
   });
 
   document.getElementById('logoutBtn').addEventListener('click', () => {
