@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mosque-attendance-v72';
+const CACHE_NAME = 'mosque-attendance-v78';
 const ASSETS = [
   './',
   './index.html',
@@ -18,7 +18,7 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
       .then((keys) => Promise.all(
-        keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))
+        keys.filter((k) => k !== CACHE_NAME && !String(k).endsWith('-pending')).map((k) => caches.delete(k))
       ))
       .then(() => self.clients.claim())
   );
@@ -35,12 +35,12 @@ self.addEventListener('message', (event) => {
   }
 });
 
-async function fetchFreshText(url) {
+async function fetchFresh(url) {
   const sep = url.includes('?') ? '&' : '?';
   const res = await fetch(`${url}${sep}_u=${Date.now()}`, { cache: 'no-store' });
   if (!res || !res.ok) return null;
-  const text = await res.clone().text();
-  return { res, text };
+  const buf = await res.clone().arrayBuffer();
+  return { res, buf, text: new TextDecoder().decode(buf) };
 }
 
 async function checkForUpdate() {
@@ -48,25 +48,51 @@ async function checkForUpdate() {
     const cache = await caches.open(CACHE_NAME);
     const pending = await caches.open(CACHE_NAME + '-pending');
     let hasUpdate = false;
+    let totalBytes = 0;
+    let fileCount = 0;
 
     for (const url of ASSETS) {
       try {
-        const fetched = await fetchFreshText(url);
+        const fetched = await fetchFresh(url);
         if (!fetched) continue;
         const cached = (await pending.match(url)) || (await cache.match(url));
         const prevText = cached ? await cached.clone().text() : '';
         if (prevText && fetched.text !== prevText) {
           await pending.put(url, fetched.res.clone());
           hasUpdate = true;
+          totalBytes += fetched.buf.byteLength;
+          fileCount += 1;
         } else if (!prevText) {
           await cache.put(url, fetched.res.clone());
+        } else if (await pending.match(url)) {
+          // already staged
+          hasUpdate = true;
+          totalBytes += fetched.buf.byteLength;
+          fileCount += 1;
         }
       } catch (_) {}
     }
 
+    // Deduplicate size from pending keys if needed
+    if (hasUpdate && totalBytes === 0) {
+      const keys = await pending.keys();
+      for (const req of keys) {
+        const r = await pending.match(req);
+        if (r) {
+          const b = await r.clone().arrayBuffer();
+          totalBytes += b.byteLength;
+          fileCount += 1;
+        }
+      }
+    }
+
     if (hasUpdate) {
       const clients = await self.clients.matchAll({ type: 'window' });
-      clients.forEach((c) => c.postMessage({ type: 'UPDATE_AVAILABLE' }));
+      clients.forEach((c) => c.postMessage({
+        type: 'UPDATE_AVAILABLE',
+        bytes: totalBytes,
+        files: fileCount
+      }));
     }
   } catch (_) {}
 }
