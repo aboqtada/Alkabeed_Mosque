@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mosque-attendance-v65';
+const CACHE_NAME = 'mosque-attendance-v67';
 const ASSETS = [
   './',
   './index.html',
