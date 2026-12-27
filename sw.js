@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mosque-attendance-v82';
+const CACHE_NAME = 'mosque-attendance-v83';
 const PENDING_CACHE = CACHE_NAME + '-pending';
 const ASSETS = [
   './',

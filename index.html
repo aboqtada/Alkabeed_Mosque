@@ -81,6 +81,41 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
 .update-lock-card h3{margin:0 0 8px;font-size:18px;color:#0f241c;}
 .update-lock-card p{margin:0 0 16px;color:#52685f;font-size:14px;line-height:1.5;}
 .update-lock-card button{width:100%;}
+
+.bulk-actions{display:flex;flex-direction:column;gap:8px;margin-top:10px;}
+.bulk-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.bulk-row:not(:has(#backupJsonBtn:not(.hidden))){grid-template-columns:1fr;}
+.bulk-action{
+  width:100%;
+  min-height:46px;
+  margin:0;
+  box-sizing:border-box;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  font-size:14px;
+  font-weight:800;
+  line-height:1.25;
+  border-radius:12px;
+  padding:10px 12px;
+  border:1px solid var(--border);
+  background:var(--card);
+  color:var(--text);
+  cursor:pointer;
+}
+.bulk-action.btn-primary{
+  background:linear-gradient(135deg,#0b6e64 0%,#138a7e 100%);
+  color:#fff;
+  border-color:#09544d;
+}
+.bulk-action.btn-soft{
+  background:var(--primary-soft);
+  color:var(--primary-dark);
+  border-color:#b7dfd7;
+}
+html[data-theme="dark"] .bulk-action.btn-soft{border-color:#24584f;}
+
 </style>
 
 <style id="v51-perf-css"> .student-card,.card,.report-row{contain:layout style;}*{scroll-behavior:auto;}</style>
@@ -101,6 +136,342 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
 
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+
+<style id="v83-ios-polish">
+:root{
+  --radius:18px;
+  --radius-sm:12px;
+  --radius-pill:999px;
+  --shadow:0 4px 18px rgba(9,84,77,0.07);
+  --shadow-soft:0 1px 3px rgba(9,84,77,0.05);
+  --hairline:rgba(15,36,28,0.08);
+}
+html,body{
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",system-ui,"Segoe UI",Tahoma,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  letter-spacing:-0.01em;
+}
+body{
+  background:var(--bg-grad);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+/* Cards — iOS grouped style */
+.card,.student-card,.attlog-card,.login-card,.modal-card,.podium-item,.stat{
+  border-radius:var(--radius);
+  border:1px solid var(--hairline);
+  box-shadow:var(--shadow-soft);
+  background:var(--card);
+}
+.card{padding:16px;margin-bottom:12px;}
+.student-card{padding:16px;margin-bottom:12px;}
+.stat{
+  padding:14px 10px;
+  border-radius:16px;
+}
+.stat b{font-size:22px;font-weight:800;letter-spacing:-0.02em;}
+.stat span{font-size:12px;font-weight:600;opacity:.9;}
+/* Top bar — frosted */
+.topbar{
+  background:rgba(255,255,255,0.82);
+  -webkit-backdrop-filter:saturate(180%) blur(20px);
+  backdrop-filter:saturate(180%) blur(20px);
+  border-bottom:0.5px solid var(--hairline);
+  box-shadow:none;
+  padding:10px 14px calc(10px + env(safe-area-inset-top,0px) * 0);
+  padding-top:max(10px, env(safe-area-inset-top, 0px));
+}
+.brand h1{font-size:17px;font-weight:800;letter-spacing:-0.02em;}
+.brand small{font-size:12px;opacity:.85;}
+.brand-badge{
+  width:40px;height:40px;border-radius:12px;
+  box-shadow:0 2px 8px rgba(9,84,77,0.18);
+}
+/* Bottom nav — frosted tab bar */
+.bottom-nav{
+  background:rgba(255,255,255,0.88);
+  -webkit-backdrop-filter:saturate(180%) blur(22px);
+  backdrop-filter:saturate(180%) blur(22px);
+  border-top:0.5px solid var(--hairline);
+  box-shadow:0 -8px 24px rgba(9,84,77,0.06);
+  padding:6px 8px calc(8px + env(safe-area-inset-bottom,0px));
+}
+.bottom-nav button{
+  border-radius:14px;
+  min-height:56px;
+  gap:2px;
+  font-size:11px;
+  font-weight:600;
+  color:var(--muted);
+  transition:color .15s ease, transform .08s ease;
+}
+.bottom-nav button.active{
+  color:var(--primary-dark);
+  font-weight:700;
+}
+.bottom-nav button.active .nav-icon-wrap{
+  background:var(--primary-soft);
+  border-radius:999px;
+}
+.bottom-nav .nav-icon-wrap{
+  width:48px;height:30px;border-radius:999px;
+  transition:background .15s ease;
+}
+.bottom-nav button:active{transform:scale(0.94);}
+/* Buttons */
+button{
+  border-radius:var(--radius-sm);
+  font-weight:700;
+  letter-spacing:-0.01em;
+  transition:transform .08s ease, opacity .12s ease, background .12s ease;
+  border:1px solid var(--hairline);
+}
+button:active{transform:scale(0.97);opacity:.92;}
+.btn-primary{
+  background:linear-gradient(180deg,#128a7f 0%,#0d7369 100%);
+  border:none;
+  box-shadow:0 2px 8px rgba(13,115,105,0.28);
+  color:#fff;
+}
+.btn-soft{
+  border-color:transparent;
+  background:var(--primary-soft);
+}
+.btn-sm{border-radius:10px;padding:7px 12px;font-size:13px;}
+.btn-wa-solid{
+  border:none;
+  box-shadow:0 2px 8px rgba(22,163,74,0.25);
+}
+/* Inputs */
+input[type="text"],input[type="url"],input[type="tel"],input[type="password"],
+input[type="date"],input[type="number"],input[type="email"],select,textarea{
+  border-radius:14px;
+  border:1px solid var(--hairline);
+  background:#f7faf9;
+  padding:12px 14px;
+  min-height:48px;
+  transition:border-color .15s ease, background .15s ease, box-shadow .15s ease;
+}
+input:focus,select:focus,textarea:focus{
+  border-color:var(--primary);
+  background:#fff;
+  box-shadow:0 0 0 3px rgba(13,115,105,0.12);
+  outline:none;
+}
+textarea{min-height:100px;}
+/* Login */
+.login-wrap{
+  background:var(--bg-grad);
+  padding:max(20px, env(safe-area-inset-top)) 18px max(20px, env(safe-area-inset-bottom));
+}
+.login-card{
+  border-radius:22px;
+  padding:26px 22px;
+  box-shadow:0 12px 40px rgba(9,84,77,0.1);
+  border:1px solid var(--hairline);
+}
+.login-title{font-size:22px;letter-spacing:-0.03em;font-weight:800;}
+.login-sub{font-size:14px;color:var(--muted);}
+.login-card input[type="email"],
+.login-card input[type="text"],
+.login-card input[type="password"]{
+  min-height:50px;border-radius:14px;background:#f7faf9;
+}
+#loginBtn{min-height:50px;border-radius:14px;font-size:16px;font-weight:800;}
+/* Attendance row — segmented control feel */
+.att-row{
+  background:#eef4f1;
+  border-radius:12px;
+  padding:3px;
+  gap:3px;
+  margin-bottom:10px;
+}
+.att-btn{
+  border:none !important;
+  background:transparent !important;
+  border-radius:10px !important;
+  padding:9px 4px !important;
+  font-size:12.5px !important;
+  font-weight:700;
+  color:var(--muted);
+  box-shadow:none !important;
+}
+.att-btn.active-present{
+  background:#fff !important;
+  color:var(--ok) !important;
+  box-shadow:0 1px 4px rgba(0,0,0,0.08) !important;
+}
+.att-btn.active-absent{
+  background:#fff !important;
+  color:var(--danger) !important;
+  box-shadow:0 1px 4px rgba(0,0,0,0.08) !important;
+}
+.att-btn.active-late{
+  background:#fff !important;
+  color:var(--gold) !important;
+  box-shadow:0 1px 4px rgba(0,0,0,0.08) !important;
+}
+.att-btn.active-excused{
+  background:#fff !important;
+  color:var(--sky) !important;
+  box-shadow:0 1px 4px rgba(0,0,0,0.08) !important;
+}
+/* Student card refinements */
+.student-name{font-size:17px;font-weight:800;letter-spacing:-0.02em;}
+.score-badge{
+  border-radius:var(--radius-pill);
+  padding:5px 14px;
+  font-size:14px;
+  box-shadow:0 1px 4px rgba(168,91,8,0.12);
+}
+.page-box{
+  border-radius:14px;
+  background:#f7faf9;
+  border:1px solid var(--hairline);
+  padding:10px;
+}
+.quiet-btn,.crit-btn{
+  border-radius:12px;
+  min-height:42px;
+  border:1px solid var(--hairline);
+}
+.quiet-btn.on,.crit-btn.on-mushaf,.crit-btn.on-seat{
+  border-color:transparent;
+}
+.recite-picker-btn{
+  border-radius:10px;
+  background:#fff;
+  border:1px solid var(--hairline);
+}
+.note-box input{background:#f7faf9;border-radius:12px;}
+.student-foot{
+  border-top:0.5px solid var(--hairline);
+  padding-top:10px;
+  margin-top:4px;
+}
+/* Modal — sheet style */
+.modal-backdrop{
+  background:rgba(15,36,28,0.42);
+  -webkit-backdrop-filter:blur(6px);
+  backdrop-filter:blur(6px);
+  padding:16px;
+}
+.modal-card{
+  border-radius:20px;
+  padding:20px;
+  box-shadow:0 20px 50px rgba(0,0,0,0.18);
+  border:1px solid var(--hairline);
+  max-width:420px;
+}
+/* Toast */
+.toast{
+  border-radius:var(--radius-pill);
+  padding:11px 18px;
+  font-weight:600;
+  box-shadow:0 8px 28px rgba(0,0,0,0.22);
+  background:rgba(18,33,26,0.92);
+  -webkit-backdrop-filter:blur(12px);
+  backdrop-filter:blur(12px);
+}
+/* FAB */
+.fab-add{
+  border-radius:var(--radius-pill);
+  padding:12px 18px;
+  box-shadow:0 8px 24px rgba(9,84,77,0.32);
+  border:none;
+  font-weight:800;
+}
+/* Honor table */
+table{border-collapse:separate;border-spacing:0;}
+th{
+  background:#e8f3ef;
+  font-size:12.5px;
+  padding:10px 8px;
+}
+th:first-child{border-radius:0 12px 0 0;}
+th:last-child{border-radius:12px 0 0 0;}
+td{padding:10px 8px;font-size:13.5px;}
+.podium-item{padding:16px;border-radius:18px;}
+.podium-item.first{
+  box-shadow:0 6px 20px rgba(245,158,11,0.15);
+}
+/* Bulk actions already styled */
+.bulk-action{border-radius:14px;min-height:48px;font-size:14.5px;}
+.bulk-action.btn-primary{box-shadow:0 2px 8px rgba(13,115,105,0.28);border:none;}
+/* Container spacing */
+.container{padding:14px 14px calc(140px + env(safe-area-inset-bottom,0px));}
+/* Select in header */
+#halaqaSelect{
+  border-radius:12px;
+  background:#f7faf9;
+  border:1px solid var(--hairline);
+  min-height:40px;
+  font-weight:700;
+  padding:8px 12px;
+}
+/* Role badges */
+.role-badge{border-radius:var(--radius-pill);padding:2px 10px;font-size:11px;}
+/* Dark theme frosted bars */
+html[data-theme="dark"] .topbar,
+html[data-theme="dark"] .bottom-nav{
+  background:rgba(18,30,27,0.88);
+  border-color:rgba(255,255,255,0.06);
+}
+html[data-theme="dark"] .att-row{background:#1a2824;}
+html[data-theme="dark"] .att-btn.active-present,
+html[data-theme="dark"] .att-btn.active-absent,
+html[data-theme="dark"] .att-btn.active-late,
+html[data-theme="dark"] .att-btn.active-excused{
+  background:#15221e !important;
+  box-shadow:0 1px 4px rgba(0,0,0,0.35) !important;
+}
+html[data-theme="dark"] input[type="text"],
+html[data-theme="dark"] input[type="url"],
+html[data-theme="dark"] input[type="tel"],
+html[data-theme="dark"] input[type="password"],
+html[data-theme="dark"] input[type="date"],
+html[data-theme="dark"] input[type="number"],
+html[data-theme="dark"] input[type="email"],
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] #halaqaSelect,
+html[data-theme="dark"] .page-box,
+html[data-theme="dark"] .note-box input{
+  background:#121b18;
+  border-color:rgba(255,255,255,0.08);
+}
+html[data-theme="dark"] input:focus,
+html[data-theme="dark"] select:focus,
+html[data-theme="dark"] textarea:focus{
+  background:#15221e;
+  box-shadow:0 0 0 3px rgba(28,168,152,0.2);
+}
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .student-card,
+html[data-theme="dark"] .attlog-card,
+html[data-theme="dark"] .login-card,
+html[data-theme="dark"] .modal-card,
+html[data-theme="dark"] .stat{
+  border-color:rgba(255,255,255,0.06);
+}
+html[data-theme="dark"] th{background:#182d27;}
+html[data-theme="dark"] .btn-primary{
+  background:linear-gradient(180deg,#1ca898 0%,#0d7369 100%);
+  box-shadow:0 2px 10px rgba(28,168,152,0.25);
+}
+/* Att log polish */
+.attlog-badge{border-radius:12px;padding:8px 4px;}
+.attlog-details{border-radius:14px;border-color:var(--hairline);}
+.attlog-date-item{border-radius:10px;}
+/* Update banner */
+.update-banner{border-radius:16px;box-shadow:0 12px 32px rgba(9,84,77,0.3);}
+.update-lock-card{border-radius:22px;}
+/* Summary foot */
+.summary-foot{font-size:12.5px;color:var(--muted);opacity:.9;}
+/* Smooth list contain */
+.student-card,.card{contain:layout style paint;}
+</style>
+
 </head>
 <body>
 
@@ -208,14 +579,16 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
       <div class="card">
         <h3 id="bulkTitle" style="margin:0 0 8px;">إضافة جماعية أو استيراد CSV للحلقة الحالية</h3>
         <textarea id="bulkNamesInput" placeholder="اكتب اسم كل طالب في سطر..."></textarea>
-        <div class="row" style="margin-top:8px;">
-          <button id="bulkAddBtn" type="button" class="btn-primary">إضافة القائمة</button>
-          <label class="btn-sm btn-soft" style="cursor:pointer;">
-            استيراد CSV
-            <input id="csvFileInput" type="file" accept=".csv,.txt" class="hidden">
-          </label>
-          <button id="backupJsonBtn" type="button" class="btn-sm admin-only hidden">نسخة JSON</button>
-          <label id="restoreJsonLabel" class="btn-sm admin-only hidden" style="cursor:pointer;">
+        <div class="bulk-actions">
+          <button id="bulkAddBtn" type="button" class="bulk-action btn-primary">إضافة القائمة</button>
+          <div class="bulk-row">
+            <label class="bulk-action btn-soft">
+              <span id="importCsvTxt">استيراد CSV</span>
+              <input id="csvFileInput" type="file" accept=".csv,.txt" class="hidden">
+            </label>
+            <button id="backupJsonBtn" type="button" class="bulk-action admin-only hidden">نسخة JSON</button>
+          </div>
+          <label id="restoreJsonLabel" class="bulk-action admin-only hidden">
             <span id="restoreJsonTxt">استعادة JSON</span>
             <input id="restoreJsonInput" type="file" accept=".json" class="hidden">
           </label>
@@ -340,11 +713,11 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
           </div>
         </div>
         <div class="row" style="display:flex; gap:8px; margin-top:8px;">
-          <button type="button" class="btn-sm admin-only hidden" id="cloudPullBtn" style="flex:1; min-width:0;">جلب الآن</button>
+          <button type="button" class="btn-sm btn-soft admin-only hidden" id="cloudPullBtn" style="flex:1; min-width:0;">جلب الآن</button>
           <button type="button" class="btn-sm btn-soft" id="cloudPushBtn" style="flex:1; min-width:0;">رفع الآن</button>
         </div>
         <div class="row admin-only hidden" id="exportStudentsRow" style="gap:8px; margin-top:8px;">
-          <button type="button" class="btn-sm btn-soft" id="exportStudentsCsvBtn" style="flex:1; min-width:0;">تحميل Excel (CSV)</button>
+          <button type="button" class="btn-sm" id="exportStudentsCsvBtn" style="flex:1; min-width:0;">تحميل Excel (CSV)</button>
           <button type="button" class="btn-sm" id="exportStudentsJsonBtn" style="flex:1; min-width:0;">تحميل JSON</button>
         </div>
         <div style="font-size:11.5px;color:var(--muted);margin-top:6px;" id="cloudHelpNote">المدرس: رفع فقط • المدير/مشرف: رفع وجلب + تصدير • إعدادات الربط للمالك فقط</div>
@@ -574,7 +947,7 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
     messagingSenderId: "350720582259",
     appId: "1:350720582259:web:b038e888c4b85d4a3bc006"
   };
-  const APP_VERSION = 'v82';
+  const APP_VERSION = 'v83';
   const DEFAULT_CLOUD_DB_URL = 'https://alkabeer-mosque-77749-default-rtdb.firebaseio.com';
   const DEFAULT_CLOUD_ROOM = 'alkabeer-mosque-9xK2mP7qL4';
   const ADMIN_EMAIL = 'mohammed.saarabia@gmail.com';
@@ -3806,6 +4179,7 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
     setTxt('openWaReportBtn', t('waBtn'));
     setTxt('studentsTabAddBtn', t('addStudent'));
     setTxt('bulkAddBtn', t('bulkAddBtn'));
+    setTxt('importCsvTxt', t('importCsv'));
     setTxt('backupJsonBtn', t('backupJson'));
     setTxt('exportCsvBtn', t('exportCsv'));
     setTxt('printBtn', t('printBtn'));
