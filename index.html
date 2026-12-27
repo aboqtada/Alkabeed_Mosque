@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#0d7369">
-<meta name="app-version" content="v97">
+<meta name="app-version" content="v101">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="نظام إدارة المسجد">
@@ -1406,7 +1406,7 @@ html[data-theme="dark"] .modal-card{
 }
 </style>
 
-<style id="v97-updater">
+<style id="v101-updater">
 .update-progress{width:100%;height:7px;border-radius:999px;background:rgba(13,115,105,0.14);overflow:hidden;margin:0 0 12px;}
 .update-progress > span{display:block;height:100%;width:0%;background:linear-gradient(90deg,#0d7369,#1ca898);transition:width .25s ease;}
 .update-notes{margin:0 0 12px;padding:10px 12px;border-radius:12px;background:#f4f9f7;border:1px solid #d5e6df;color:#1d3b31;font-size:12.5px;line-height:1.55;text-align:start;max-height:140px;overflow:auto;}
@@ -1456,6 +1456,7 @@ html[data-theme="dark"] .update-progress{background:rgba(255,255,255,0.12);}
         </div>
       </div>
       <div class="row no-print">
+        <button type="button" id="syncChip" class="hidden" style="font:inherit; font-size:11px; border:0; border-radius:999px; padding:4px 10px; background:rgba(127,127,127,.2); color:inherit; white-space:nowrap;"></button>
         <button type="button" id="halaqaSelectBtn" class="halaqa-select-btn" aria-haspopup="listbox" aria-expanded="false">
           <span id="halaqaSelectLabel">—</span>
           <svg class="halaqa-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
@@ -1476,6 +1477,14 @@ html[data-theme="dark"] .update-progress{background:rgba(255,255,255,0.12);}
           </button>
           <input type="hidden" id="dateInput" value="">
           <button id="openWaReportBtn" type="button" class="btn-wa-solid" style="flex:1 1 180px;">إرسال تقرير واتساب</button>
+        </div>
+      </div>
+
+      <div class="card no-print">
+        <div class="row" style="gap:8px; flex-wrap:wrap;">
+          <input type="search" id="searchInput" placeholder="بحث بالاسم أو الرقم" style="flex:1 1 150px; min-width:0;">
+          <select id="statusFilter" style="flex:0 1 120px;"><option value="all">الكل</option><option value="none">لم يُسجَّل</option><option value="present">حاضر</option><option value="absent">غائب</option><option value="late">متأخر</option><option value="excused">بعذر</option></select>
+          <button type="button" class="btn-sm btn-soft" id="markAllPresentBtn" style="flex:1 1 100%;">تحضير الباقين</button>
         </div>
       </div>
 
@@ -1599,6 +1608,7 @@ html[data-theme="dark"] .update-progress{background:rgba(255,255,255,0.12);}
             </select>
           </div>
         </div>
+        <button type="button" class="btn-sm btn-soft" id="teacherPullBtn" style="width:100%; margin-top:8px;">جلب الآن</button>
       </div>
 
       <div class="card admin-only hidden">
@@ -1667,6 +1677,10 @@ html[data-theme="dark"] .update-progress{background:rgba(255,255,255,0.12);}
             <button type="button" class="btn-sm btn-primary" id="cloudSaveBtn">حفظ الإعدادات</button>
           </div>
         </div>
+        <label style="display:flex; align-items:center; gap:8px; margin-bottom:10px; font-size:13px; cursor:pointer;">
+          <input type="checkbox" id="autoSyncToggle" checked>
+          <span id="autoSyncLbl">المزامنة التلقائية (كل دقيقة)</span>
+        </label>
         <div class="row" style="display:flex; gap:8px; margin-top:8px;">
           <button type="button" class="btn-sm btn-soft admin-only hidden" id="cloudPullBtn" style="flex:1; min-width:0;">جلب الآن</button>
           <button type="button" class="btn-sm btn-soft" id="cloudPushBtn" style="flex:1; min-width:0;">رفع الآن</button>
@@ -1675,7 +1689,7 @@ html[data-theme="dark"] .update-progress{background:rgba(255,255,255,0.12);}
           <button type="button" class="btn-sm" id="exportStudentsCsvBtn" style="flex:1; min-width:0;">تحميل Excel (CSV)</button>
           <button type="button" class="btn-sm" id="exportStudentsJsonBtn" style="flex:1; min-width:0;">تحميل JSON</button>
         </div>
-        <div style="font-size:11.5px;color:var(--muted);margin-top:6px;" id="cloudHelpNote">المدرس: رفع فقط • المدير/مشرف: رفع وجلب + تصدير • إعدادات الربط للمالك فقط</div>
+        <div style="font-size:11.5px;color:var(--muted);margin-top:6px;" id="cloudHelpNote">المدرس: رفع وجلب • المدير/مشرف: رفع وجلب + تصدير • إعدادات الربط للمالك فقط</div>
       </div>
 
       <div class="card admin-only hidden">
@@ -1699,7 +1713,7 @@ html[data-theme="dark"] .update-progress{background:rgba(255,255,255,0.12);}
       </div>
       <div class="card">
         <h3 id="updateCenterTitle" style="margin:0 0 8px;">تحديثات التطبيق</h3>
-        <div id="updateStatusLine" style="font-size:13px;color:var(--muted);margin-bottom:10px;">الإصدار الحالي: <b dir="ltr">v97</b></div>
+        <div id="updateStatusLine" style="font-size:13px;color:var(--muted);margin-bottom:10px;">الإصدار الحالي: <b dir="ltr">v101</b></div>
         <button id="manualCheckUpdateBtn" type="button" class="btn-soft" style="width:100%;">التحقق من التحديثات</button>
       </div>
       <div class="card">
@@ -1997,9 +2011,9 @@ html[data-theme="dark"] .update-progress{background:rgba(255,255,255,0.12);}
     messagingSenderId: "350720582259",
     appId: "1:350720582259:web:b038e888c4b85d4a3bc006"
   };
-  const APP_VERSION = 'v97';
-  const APP_VERSION_CODE = 97;
-  const APP_BUILD_ID = '20261228-v97';
+  const APP_VERSION = 'v101';
+  const APP_VERSION_CODE = 101;
+  const APP_BUILD_ID = '20261228-v101';
   const PENDING_CLOUD_SYNC_KEY = 'mosque_pending_cloud_sync_v1';
   const DEFAULT_CLOUD_DB_URL = 'https://alkabeer-mosque-77749-default-rtdb.firebaseio.com';
   const DEFAULT_CLOUD_ROOM = 'alkabeer-mosque-9xK2mP7qL4';
@@ -3377,10 +3391,27 @@ html[data-theme="dark"] .update-progress{background:rgba(255,255,255,0.12);}
     }
   });
 
+  // يسجّل من لم يُسجَّل فقط، فلا يمحو الغياب أو التأخر
   document.getElementById('markAllPresentBtn')?.addEventListener('click', () => {
-    db.students.filter(s => s.halaqaId === state.activeHalaqa).forEach(s => { getRec(state.date, s.id).status = 'present'; });
-    saveNow(); renderTeacher(); toast('تم تحضير الجميع');
+    const rest = db.students.filter(s => s.halaqaId === state.activeHalaqa && !['present', 'absent', 'late', 'excused'].includes((db.records[recKey(state.date, s.id)] || {}).status));
+    if (!rest.length) return toast('لا يوجد طلاب دون تسجيل');
+    if (!confirm('تسجيل ' + rest.length + ' طالباً «حاضر» بتاريخ ' + state.date + '؟')) return;
+    rest.forEach(s => {
+      const r = getRec(state.date, s.id);
+      clearDeleted('records', recKey(state.date, s.id));
+      r.status = 'present';
+      r.updatedAt = Date.now();
+    });
+    saveNow(); renderTeacher(); toast('تم تحضير ' + rest.length);
   });
+  function applyExtraLabels() {
+    const en = document.documentElement.lang === 'en';
+    const L = en ? ['Search by name or code', 'All', 'Unmarked', 'Present', 'Absent', 'Late', 'Excused', 'Mark the rest present']
+      : ['بحث بالاسم أو الرقم', 'الكل', 'لم يُسجَّل', 'حاضر', 'غائب', 'متأخر', 'بعذر', 'تحضير الباقين'];
+    document.getElementById('searchInput').placeholder = L[0];
+    Array.from(document.getElementById('statusFilter').options).forEach((o, i) => { o.textContent = L[i + 1]; });
+    document.getElementById('markAllPresentBtn').textContent = L[7];
+  }
   document.getElementById('clearDayBtn')?.addEventListener('click', () => {
     db.students.filter(s => s.halaqaId === state.activeHalaqa).forEach(s => {
       const rk = recKey(state.date, s.id);
@@ -4127,7 +4158,19 @@ html[data-theme="dark"] .update-progress{background:rgba(255,255,255,0.12);}
     return true;
   }
 
+  function updateSyncChip(isErr) {
+    const el = document.getElementById('syncChip');
+    if (!el) return;
+    const pending = hasPendingLocal || readStore(PENDING_CLOUD_SYNC_KEY) === '1';
+    const i = !navigator.onLine ? 0 : isErr ? 1 : pending ? 2 : 3;
+    el.textContent = (document.documentElement.lang === 'en'
+      ? ['📴 Offline', '⚠️ Sync failed', '⏳ Pending', '✅ Saved']
+      : ['📴 دون إنترنت', '⚠️ تعذرت المزامنة', '⏳ بانتظار الرفع', '✅ محفوظ'])[i];
+    el.classList.toggle('hidden', !loadCloudCfg().enabled);
+  }
+
   function setCloudStatus(text, isErr) {
+    updateSyncChip(isErr);
     const el = document.getElementById(CLOUD_STATUS_ID);
     if (!el) return;
     el.textContent = text;
@@ -4147,6 +4190,82 @@ html[data-theme="dark"] .update-progress{background:rgba(255,255,255,0.12);}
       return msg + ' - تحقق من صلاحيات Rules';
     }
     return msg;
+  }
+
+  // --- مزامنة موفّرة: فحص رقم النسخة أولاً، ورفع السجلات المتغيرة فقط ---
+  const SYNC_BASE_KEY = 'mosque_sync_base_v1';
+  let pushRetries = 0;
+  const AUTO_SYNC_KEY = 'mosque_auto_sync_v1';
+
+  function stableStr(v) {
+    if (v === null || v === undefined) return '';
+    if (typeof v !== 'object') return JSON.stringify(v);
+    const parts = Object.keys(v).sort().map(k => { const x = stableStr(v[k]); return x && x !== '{}' ? JSON.stringify(k) + ':' + x : ''; });
+    return '{' + parts.filter(Boolean).join(',') + '}';
+  }
+  function hashStr(str) {
+    let h = 2166136261;
+    for (let n = 0; n < str.length; n++) { h ^= str.charCodeAt(n); h = Math.imul(h, 16777619); }
+    return (h >>> 0).toString(36) + '.' + str.length.toString(36);
+  }
+  function syncSig(data) {
+    const c = stripSecrets(data);
+    const rec = {};
+    Object.keys(c.records || {}).forEach(k => { rec[k] = hashStr(stableStr(c.records[k])); });
+    delete c.records;
+    if (c._deleted) delete c._deleted.records;
+    return { rec, rest: hashStr(stableStr(c)) };
+  }
+  function loadSyncBase(url) {
+    try { const b = JSON.parse(readStore(SYNC_BASE_KEY) || 'null'); return b && b.url === url ? b : null; } catch (_) { return null; }
+  }
+  function saveSyncBase(url, sig) { writeStore(SYNC_BASE_KEY, JSON.stringify({ url, rec: sig.rec, rest: sig.rest })); }
+
+  async function syncRequest(url, cfg, options) {
+    const ctrl = new AbortController();
+    const tid = setTimeout(() => ctrl.abort(), 15000);
+    try {
+      const res = await cloudFetch(url, cfg, Object.assign({ cache: 'no-store', signal: ctrl.signal }, options || {}));
+      if (!res.ok && res.status !== 412) throw new Error('HTTP ' + res.status);
+      const body = res.status === 412 ? null : await res.json();
+      return { status: res.status, etag: res.headers.get('ETag'), body };
+    } finally { clearTimeout(tid); }
+  }
+  // كل رقم يُقرأ وحده: shallow=true يعيد true بدل القيمة
+  async function fetchRemoteMeta(url, cfg, last) {
+    const num = async field => Number((await syncRequest(url.replace(/\.json$/, '/' + field + '.json'), cfg)).body || 0);
+    const updatedAt = await num('updatedAt');
+    if (!updatedAt || updatedAt === last) return { updatedAt };
+    const [logAt, fullAt] = await Promise.all([num('logAt'), num('fullAt')]);
+    return { updatedAt, logAt, fullAt };
+  }
+  // يجلب السجلات التي تغيّرت فقط منذ آخر مزامنة (مع هامش دقيقتين)
+  async function pullChanges(url, cfg, last, rev) {
+    const q = url.replace(/\.json$/, '/log.json') + '?orderBy=%22%24key%22&startAt=%22' + (last - 120000) + '%22';
+    const log = (await syncRequest(q, cfg)).body || {};
+    const base = loadSyncBase(url);
+    if (!base || !log[rev]) return false;
+    if (!db._deleted) db._deleted = emptyDeletedMap();
+    Object.keys(log).sort().forEach(key => {
+      const e = log[key] || {};
+      Object.keys(e.r || {}).forEach(k => {
+        const v = e.r[k], cur = db.records[k];
+        if (cur && Number(cur.updatedAt || 0) > Number(v.updatedAt || 0)) return;
+        db.records[k] = v;
+        base.rec[k] = hashStr(stableStr(v));
+      });
+      Object.keys(e.d || {}).forEach(k => {
+        const cur = db.records[k];
+        if (cur && Number(cur.updatedAt || 0) > Number(e.d[k])) return;
+        delete db.records[k];
+        delete base.rec[k];
+        db._deleted.records[k] = e.d[k];
+      });
+    });
+    writeStore(PRIMARY_KEY, JSON.stringify(db));
+    saveSyncBase(url, base);
+    writeStore(CLOUD_REV_KEY, String(rev));
+    return true;
   }
 
   async function cloudPull(manual) {
@@ -4175,11 +4294,18 @@ html[data-theme="dark"] .update-progress{background:rgba(255,255,255,0.12);}
     syncInFlight = true;
     try {
       setCloudStatus('السحابة: جاري الجلب...', false);
-      const ctrl = new AbortController();
-      const tid = setTimeout(() => ctrl.abort(), 8000);
-      const res = await cloudFetch(url, cfg, { cache: 'no-store', signal: ctrl.signal }).finally(() => clearTimeout(tid));
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      const payload = await res.json();
+      if (!manual) {
+        const last = Number(readStore(CLOUD_REV_KEY) || 0);
+        const meta = await fetchRemoteMeta(url, cfg, last);
+        const rev = meta.updatedAt;
+        const same = rev && rev === last;
+        if (same || (rev && last && meta.logAt === rev && meta.fullAt && meta.fullAt <= last && await pullChanges(url, cfg, last, rev))) {
+          if (!same && session && syncSessionWithDb()) { applyingRemote = true; renderAll(); applyingRemote = false; }
+          setCloudStatus('السحابة: متصلة ومحدثة', false);
+          return true;
+        }
+      }
+      const payload = (await syncRequest(url, cfg)).body;
       if (!payload || !payload.db) {
         setCloudStatus('السحابة: متصلة (لا توجد بيانات بعد)', false);
         if (manual) toast('لا توجد بيانات مرفوعة على السحابة بعد');
@@ -4187,7 +4313,9 @@ html[data-theme="dark"] .update-progress{background:rgba(255,255,255,0.12);}
       }
       const remoteRev = Number(payload.updatedAt || 0);
       const localRev = Number(readStore(CLOUD_REV_KEY) || 0);
-      if (remoteRev > localRev || localRev === 0 || manual) {
+      if (remoteRev !== localRev || manual) {
+        const hadPending = hasPendingLocal || saveTimer !== null || readStore(PENDING_CLOUD_SYNC_KEY) === '1';
+        const remoteSig = syncSig(normalizeDb(JSON.parse(JSON.stringify(payload.db))));
         applyingRemote = true;
         clearTimeout(pushTimer);
         pushTimer = null;
@@ -4200,6 +4328,8 @@ html[data-theme="dark"] .update-progress{background:rgba(255,255,255,0.12);}
         hasPendingLocal = false;
         if (session && syncSessionWithDb()) renderAll();
         applyingRemote = false;
+        saveSyncBase(url, remoteSig);
+        if (hadPending) scheduleCloudPush();
         if (manual) toast('تمت المزامنة من السحابة');
       }
       setCloudStatus('السحابة: متصلة ومحدثة', false);
@@ -4235,36 +4365,56 @@ html[data-theme="dark"] .update-progress{background:rgba(255,255,255,0.12);}
     clearTimeout(pushTimer);
     pushTimer = null;
     syncInFlight = true;
-    const rev = Date.now();
-    let merged = db;
-    try {
-      const peek = await cloudFetch(url, cfg, { cache: 'no-store' });
-      if (peek.ok) {
-        const remotePayload = await peek.json();
-        if (remotePayload && remotePayload.db) merged = normalizeDb(mergeDbs(db, remotePayload.db));
-      }
-    } catch (_) {}
-    db = merged;
-    writeStore(PRIMARY_KEY, JSON.stringify(db));
-    const payload = {
-      updatedAt: rev,
-      stamp: computeDbStamp(db),
-      by: (session && (session.email || session.username)) || 'unknown',
-      db: stripSecrets(db)
-    };
+    let rev = Date.now();
+    const by = (session && (session.email || session.username)) || 'unknown';
+    const json = { 'Content-Type': 'application/json' };
     try {
       setCloudStatus('السحابة: جاري الرفع...', false);
-      const ctrl = new AbortController();
-      const tid = setTimeout(() => ctrl.abort(), 12000);
-      const res = await cloudFetch(url, cfg, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-        signal: ctrl.signal
-      }).finally(() => clearTimeout(tid));
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      writeStore(CLOUD_REV_KEY, String(rev));
-      hasPendingLocal = false;
+      // فشل الفحص يوقف الرفع، حتى لا تُكتب البيانات المحلية فوق بيانات الآخرين
+      const meta = await fetchRemoteMeta(url, cfg);
+      const remoteRev = Number(meta.updatedAt || 0);
+      rev = Math.max(Date.now(), remoteRev + 1);
+      const base = loadSyncBase(url);
+      const sig = syncSig(db);
+      if (base && remoteRev && sig.rest === base.rest && Date.now() - Number(meta.fullAt || 0) < 86400000) {
+        const dead = (db._deleted && db._deleted.records) || {};
+        const changed = Object.keys(sig.rec).filter(k => sig.rec[k] !== base.rec[k] && db.records[k].updatedAt);
+        const removed = Object.keys(base.rec).filter(k => !(k in sig.rec) && dead[k]);
+        if (changed.length || removed.length) {
+          const entry = { r: {}, d: {} };
+          const patch = { updatedAt: rev, logAt: rev, by, ['log/' + rev]: entry };
+          changed.forEach(k => { patch['db/records/' + k] = entry.r[k] = db.records[k]; });
+          removed.forEach(k => {
+            patch['db/records/' + k] = null;
+            patch['db/_deleted/records/' + k] = entry.d[k] = dead[k];
+          });
+          await syncRequest(url, cfg, { method: 'PATCH', headers: json, body: JSON.stringify(patch) });
+          saveSyncBase(url, sig);
+          // إن كان غيرنا قد عدّل، نُبقي الرقم القديم ليجلب الفحص التالي تعديلاته
+          if (remoteRev === Number(readStore(CLOUD_REV_KEY) || 0)) writeStore(CLOUD_REV_KEY, String(rev));
+        }
+      } else {
+        let done = false;
+        for (let n = 0; n < 3 && !done; n++) {
+          const got = await syncRequest(url, cfg, { headers: { 'X-Firebase-ETag': 'true' } });
+          if (got.body && got.body.db) db = normalizeDb(mergeDbs(db, got.body.db));
+          writeStore(PRIMARY_KEY, JSON.stringify(db));
+          const sent = stripSecrets(db);
+          const headers = got.etag ? Object.assign({ 'if-match': got.etag }, json) : json;
+          const res = await syncRequest(url, cfg, { method: 'PUT', headers, body: JSON.stringify({ updatedAt: rev, fullAt: rev, logAt: rev, stamp: computeDbStamp(sent), by, db: sent }) });
+          if (res.status !== 412) {
+            done = true;
+            saveSyncBase(url, syncSig(sent));
+            writeStore(CLOUD_REV_KEY, String(rev));
+          }
+        }
+        if (!done) throw new Error('تعارض مع جهاز آخر');
+        const ae = document.activeElement;
+        if (session && syncSessionWithDb() && !(ae && ae.classList && ae.classList.contains('student-note'))) renderAll();
+      }
+      pushRetries = 0;
+      hasPendingLocal = pushTimer !== null || saveTimer !== null;
+      if (!hasPendingLocal) writeStore(PENDING_CLOUD_SYNC_KEY, '0');
       const t = new Date(rev).toLocaleTimeString('ar-SY', { hour: '2-digit', minute: '2-digit' });
       setCloudStatus('السحابة: تم الحفظ (' + t + ')', false);
       if (manual) toast('تم رفع البيانات إلى السحابة');
@@ -4273,6 +4423,8 @@ html[data-theme="dark"] .update-progress{background:rgba(255,255,255,0.12);}
       hasPendingLocal = true;
       setCloudStatus('السحابة: فشل الرفع (' + formatCloudErr(err) + ')', true);
       if (manual) toast('فشل الرفع - البيانات محفوظة محلياً');
+      clearTimeout(pushTimer);
+      pushTimer = setTimeout(() => { cloudPush(false); }, Math.min(300000, 5000 * Math.pow(2, pushRetries++)));
       return false;
     } finally {
       syncInFlight = false;
@@ -4373,8 +4525,11 @@ html[data-theme="dark"] .update-progress{background:rgba(255,255,255,0.12);}
     const cfg = loadCloudCfg();
     if (!cfg.enabled || !cloudEndpoint(cfg)) return;
     hasPendingLocal = true;
+    writeStore(PENDING_CLOUD_SYNC_KEY, '1');
+    updateSyncChip();
     clearTimeout(pushTimer);
-    pushTimer = setTimeout(() => { cloudPush(false); }, 600);
+    // تجميع التعديلات المتتالية (تسجيل الحضور) في رفعة واحدة
+    pushTimer = setTimeout(() => { cloudPush(false); }, 3000);
   }
 
   async function initCloudSync() {
@@ -4457,6 +4612,12 @@ html[data-theme="dark"] .update-progress{background:rgba(255,255,255,0.12);}
     pushBtn.addEventListener('click', () => { if (!session) return toast('سجّل الدخول أولاً'); cloudPush(true); });
     pullBtn.addEventListener('click', () => { if (!isAdmin()) return toast('هذه الصلاحية للمدير فقط'); cloudPull(true); });
 
+    const teacherPullBtn = document.getElementById('teacherPullBtn');
+    if (teacherPullBtn) teacherPullBtn.addEventListener('click', () => { if (!session) return toast('سجّل الدخول أولاً'); cloudPull(true); });
+
+    window.addEventListener('offline', () => updateSyncChip());
+    document.getElementById('syncChip')?.addEventListener('click', () => { if (hasPendingLocal) cloudPush(true); else cloudPull(false); });
+
     window.addEventListener('online', () => {
       const cfg = loadCloudCfg();
       if (!cfg.enabled || !cloudEndpoint(cfg)) return;
@@ -4493,9 +4654,27 @@ html[data-theme="dark"] .update-progress{background:rgba(255,255,255,0.12);}
       });
     }
 
+    document.addEventListener('visibilitychange', () => {
+      if (!session) return;
+      if (document.hidden) { if (hasPendingLocal) setTimeout(() => cloudPush(false), 250); }
+      else if (hasPendingLocal) cloudPush(false);
+      else if (readStore(AUTO_SYNC_KEY) !== '0') cloudPull(false);
+    });
+
+    const autoEl = document.getElementById('autoSyncToggle');
+    if (autoEl) {
+      autoEl.checked = readStore(AUTO_SYNC_KEY) !== '0';
+      autoEl.addEventListener('change', () => {
+        writeStore(AUTO_SYNC_KEY, autoEl.checked ? '1' : '0');
+        if (autoEl.checked && session) { if (hasPendingLocal) cloudPush(false); else cloudPull(false); }
+      });
+    }
+
     setInterval(() => {
       const cfg = loadCloudCfg();
       if (!cfg.enabled || !cloudEndpoint(cfg) || !hasCloudAuthReady(cfg)) return;
+      if (!session || readStore(AUTO_SYNC_KEY) === '0') return;
+      if (!document.hidden && hasPendingLocal && pushTimer === null && !syncInFlight) cloudPush(false);
       const ae = document.activeElement;
       const editingNote = ae && ae.classList && ae.classList.contains('student-note');
       const anyModalOpen = ['waModal', 'studentModal', 'quranModal', 'logoutModal', 'editAccountModal'].some(id => {
@@ -5344,6 +5523,7 @@ html[data-theme="dark"] .update-progress{background:rgba(255,255,255,0.12);}
       cloudSecretPh: 'Optional key/token (leave empty)',
       cloudPushBtn: 'Push Now',
       cloudPullBtn: 'Pull Now',
+      autoSyncLbl: 'Auto sync (every minute)',
       exportStudentsCsv: 'Download Excel (CSV)',
       exportStudentsJson: 'Download JSON',
       cfgCapacityLbl: 'Max Capacity',
@@ -5499,6 +5679,7 @@ html[data-theme="dark"] .update-progress{background:rgba(255,255,255,0.12);}
       cloudSecretPh: 'مفتاح/رمز اختياري (اتركه فارغاً)',
       cloudPushBtn: 'رفع الآن',
       cloudPullBtn: 'جلب الآن',
+      autoSyncLbl: 'المزامنة التلقائية (كل دقيقة)',
       exportStudentsCsv: 'تحميل Excel (CSV)',
       exportStudentsJson: 'تحميل JSON',
       cfgCapacityLbl: 'السعة القصوى',
@@ -5653,6 +5834,9 @@ html[data-theme="dark"] .update-progress{background:rgba(255,255,255,0.12);}
     setTxt('cloudSyncToggleLbl', t('cloudSyncToggle'));
     setTxt('cloudPushBtn', t('cloudPushBtn'));
     setTxt('cloudPullBtn', t('cloudPullBtn'));
+    setTxt('autoSyncLbl', t('autoSyncLbl'));
+    setTimeout(applyExtraLabels, 0);
+    setTxt('teacherPullBtn', t('cloudPullBtn'));
     setTxt('exportStudentsCsvBtn', t('exportStudentsCsv'));
     setTxt('exportStudentsJsonBtn', t('exportStudentsJson'));
     setTxt('cfgCapacityLbl', t('cfgCapacityLbl'));
@@ -5885,9 +6069,9 @@ html[data-theme="dark"] .update-progress{background:rgba(255,255,255,0.12);}
 </script>
 <script>
 (function () {
-  const CURRENT_VERSION = 'v97';
-  const CURRENT_VERSION_CODE = 97;
-  const CURRENT_BUILD_ID = '20261228-v97';
+  const CURRENT_VERSION = 'v101';
+  const CURRENT_VERSION_CODE = 101;
+  const CURRENT_BUILD_ID = '20261228-v101';
 
   const ATTEMPT_KEY = 'mosque_upd_attempt_v1';
   const DISMISSED_KEY = 'mosque_upd_dismissed_v1';

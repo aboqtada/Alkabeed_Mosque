@@ -1,26 +1,26 @@
 {
   "schemaVersion": 1,
   "app": "mosque-attendance",
-  "version": "v97",
-  "versionCode": 97,
-  "minVersionCode": 97,
-  "buildId": "20261228-v97",
-  "releasedAt": "2026-12-27T22:27:59.766090+00:00",
+  "version": "v101",
+  "versionCode": 101,
+  "minVersionCode": 101,
+  "buildId": "20261228-v101",
+  "releasedAt": "2026-12-27T23:01:08.452443+00:00",
   "mandatory": true,
-  "notesAr": "ترقية منظومة التحديث إلى v97: إصلاح أولوية تطبيق التحديثات المرحّلة (staged-cache) قبل تفعيل الـ Service Worker لمنع التعارض أو إعادة التحميل المزدوج، مع تحديث بصمات SHA-256.",
-  "notesEn": "Upgraded updater to v97: fixed applyUpdate priority for staged-cache over waiting SW to prevent double reloads and race conditions, with refreshed SHA-256 hashes.",
+  "notesAr": "بحث عن الطالب، وفلتر حسب الحالة، وزر تحضير الباقين، ومؤشر مزامنة أعلى الشاشة.",
+  "notesEn": "Student search, status filter, mark-the-rest-present, sync indicator.",
   "assets": {
     "index.html": {
-      "sha256": "1d247db48875164b015912bcaeb54279649be1f1348e4635489c7785448f1305",
-      "size": 284984
+      "sha256": "dc183228d9cb225f0c7ff64c73143474fb9df984f5d61351baf9acea847a6534",
+      "size": 296126
     },
     "manifest.json": {
       "sha256": "17663a79018cd1631ea42e488810a7a06a29343e7a73f49ee4fce8cf385b1eb8",
       "size": 997
     },
     "cloud-config.json": {
-      "sha256": "40fb2717624ef9d8ab0b0b4670aa551d2aa11084200899128795ed0ca1dd9ab0",
-      "size": 309
+      "sha256": "015ec7f67e4af8eb90c57c69e60334bc9fd742fbe8d7f97a20db231d8e8d98d7",
+      "size": 312
     },
     "icon-192.png": {
       "sha256": "4e43b9fab6ccdfa1ead1ad24009a2f5723624d8223d181db47db21f42ab55cf4",
@@ -31,5 +31,5 @@
       "size": 373880
     }
   },
-  "totalSize": 719974
+  "totalSize": 731119
 }
