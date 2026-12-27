@@ -1,4 +1,5 @@
-const CACHE_NAME = 'mosque-attendance-v80';
+const CACHE_NAME = 'mosque-attendance-v81';
+const PENDING_CACHE = CACHE_NAME + '-pending';
 const ASSETS = [
   './',
   './index.html',
@@ -6,8 +7,8 @@ const ASSETS = [
   './icon-192.png',
   './icon-512.png'
 ];
-// Compare only text assets for forced update (binary icons cause false positives via TextDecoder)
-const TEXT_ASSETS = ['./', './index.html', './manifest.json'];
+// Track canonical text files once (prevents double-counting './' and './index.html')
+const TEXT_ASSETS = ['./index.html', './manifest.json'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -19,7 +20,9 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
       .then((keys) => Promise.all(
-        keys.filter((k) => k !== CACHE_NAME && !String(k).endsWith('-pending')).map((k) => caches.delete(k))
+        keys
+          .filter((k) => k !== CACHE_NAME && k !== PENDING_CACHE)
+          .map((k) => caches.delete(k))
       ))
       .then(() => self.clients.claim())
   );
@@ -43,7 +46,7 @@ async function fetchFresh(url) {
   const buf = await res.clone().arrayBuffer();
   const ct = (res.headers.get('content-type') || '').toLowerCase();
   let text = '';
-  if (ct.includes('text') || ct.includes('json') || ct.includes('javascript') || url.endsWith('.html') || url.endsWith('/') || url.endsWith('manifest.json')) {
+  if (ct.includes('text') || ct.includes('json') || ct.includes('javascript') || url.endsWith('.html') || url.endsWith('manifest.json')) {
     text = new TextDecoder().decode(buf);
   }
   return { res, buf, text, isText: !!text };
@@ -52,7 +55,7 @@ async function fetchFresh(url) {
 async function checkForUpdate() {
   try {
     const cache = await caches.open(CACHE_NAME);
-    const pending = await caches.open(CACHE_NAME + '-pending');
+    const pending = await caches.open(PENDING_CACHE);
     let hasUpdate = false;
     let totalBytes = 0;
     let fileCount = 0;
@@ -79,24 +82,11 @@ async function checkForUpdate() {
     }
 
     // Refresh icons quietly without forced update lock
-    for (const url of ASSETS) {
-      if (TEXT_ASSETS.includes(url)) continue;
+    for (const url of ['./icon-192.png', './icon-512.png']) {
       try {
         const fetched = await fetchFresh(url);
         if (fetched) await cache.put(url, fetched.res.clone());
       } catch (_) {}
-    }
-
-    if (hasUpdate && totalBytes === 0) {
-      const keys = await pending.keys();
-      for (const req of keys) {
-        const r = await pending.match(req);
-        if (r) {
-          const b = await r.clone().arrayBuffer();
-          totalBytes += b.byteLength;
-          fileCount += 1;
-        }
-      }
     }
 
     if (hasUpdate) {
@@ -109,12 +99,15 @@ async function checkForUpdate() {
 async function applyPendingUpdate() {
   try {
     const cache = await caches.open(CACHE_NAME);
-    const pending = await caches.open(CACHE_NAME + '-pending');
+    const pending = await caches.open(PENDING_CACHE);
     const keys = await pending.keys();
     for (const req of keys) {
       const res = await pending.match(req);
       if (res) {
         await cache.put(req, res.clone());
+        if (new URL(req.url).pathname.endsWith('/index.html')) {
+          await cache.put('./', res.clone());
+        }
         await pending.delete(req);
       }
     }
@@ -127,6 +120,14 @@ self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const reqUrl = new URL(event.request.url);
   if (reqUrl.origin !== self.location.origin) return;
+
+  // Network-first for cloud-config.json so endpoint changes take effect immediately
+  if (reqUrl.pathname.endsWith('/cloud-config.json')) {
+    event.respondWith(
+      fetch(event.request, { cache: 'no-store' }).catch(() => caches.match(event.request))
+    );
+    return;
+  }
 
   const isDoc = event.request.mode === 'navigate' || reqUrl.pathname.endsWith('/') || reqUrl.pathname.endsWith('/index.html');
   const cacheKey = isDoc ? './index.html' : event.request;

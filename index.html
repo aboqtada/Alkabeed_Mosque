@@ -334,7 +334,7 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
           </label>
           <div style="display:grid; gap:8px;">
             <input type="url" id="cloudDbUrl" dir="ltr" autocomplete="off" placeholder="https://PROJECT-default-rtdb.firebaseio.com">
-            <input type="text" id="cloudRoom" dir="ltr" autocomplete="off" placeholder="alkabeer-mosque">
+            <input type="text" id="cloudRoom" dir="ltr" autocomplete="off" placeholder="alkabeer-mosque-9xK2mP7qL4">
             <input type="password" id="cloudSecret" autocomplete="off" placeholder="مفتاح/رمز اختياري (اتركه فارغاً)">
             <button type="button" class="btn-sm btn-primary" id="cloudSaveBtn">حفظ الإعدادات</button>
           </div>
@@ -574,6 +574,9 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
     messagingSenderId: "350720582259",
     appId: "1:350720582259:web:b038e888c4b85d4a3bc006"
   };
+  const APP_VERSION = 'v81';
+  const DEFAULT_CLOUD_DB_URL = 'https://alkabeer-mosque-77749-default-rtdb.firebaseio.com';
+  const DEFAULT_CLOUD_ROOM = 'alkabeer-mosque-9xK2mP7qL4';
   const ADMIN_EMAIL = 'mohammed.saarabia@gmail.com';
   let fbAuth = null;
   try {
@@ -608,9 +611,8 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
       }
       return found || null;
     }
-    const localPart = email.split('@')[0];
-    found = db.users.find(x => String(x.username || '').toLowerCase() === localPart.toLowerCase());
-    return found || null;
+    // Match strictly by exact email (never by local-part) to prevent account takeover via external domains.
+    return null;
   }
 
 
@@ -681,22 +683,22 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   }
 
+  function emptyDeletedMap() {
+    return { students: {}, halaqas: {}, users: {}, records: {} };
+  }
+
   function defaultDB() {
     return {
       config: { capacity: 500, quietPts: 5, recitePts: 10, readPts: 5, mushafPts: 2, seatPts: 2 },
       halaqas: [
-        { id: 'h1', name: 'حلقة الفجر' },
-        { id: 'h2', name: 'حلقة العصر' }
+        { id: 'h1', name: 'الحلقة الأولى' }
       ],
       users: [
-        { username: 'admin', password: '', halaqaId: 'h1', role: 'admin', email: 'mohammed.saarabia@gmail.com' }
+        { username: 'admin', password: '', halaqaId: 'h1', role: 'admin', email: ADMIN_EMAIL }
       ],
-      students: [
-        { id: 's1', name: 'عبد الله أحمد', code: '001', halaqaId: 'h1' },
-        { id: 's2', name: 'محمد خالد', code: '002', halaqaId: 'h1' },
-        { id: 's3', name: 'عمر حسن', code: '003', halaqaId: 'h2' }
-      ],
-      records: {}
+      students: [],
+      records: {},
+      _deleted: emptyDeletedMap()
     };
   }
 
@@ -840,6 +842,47 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
     return session.username || '';
   }
 
+  let _idSeq = 0;
+  function makeUniqueId(prefix) {
+    _idSeq = (_idSeq + 1) % 100000;
+    return `${prefix}_${Date.now()}_${_idSeq}_${Math.random().toString(36).slice(2, 6)}`;
+  }
+
+  const TOMBSTONE_TTL_MS = 45 * 24 * 60 * 60 * 1000;
+  function normalizeDeletedMap(rawDel) {
+    const out = emptyDeletedMap();
+    const src = (rawDel && typeof rawDel === 'object' && !Array.isArray(rawDel)) ? rawDel : {};
+    const cutoff = Date.now() - TOMBSTONE_TTL_MS;
+    ['students', 'halaqas', 'users', 'records'].forEach(bucket => {
+      const b = src[bucket];
+      if (!b || typeof b !== 'object' || Array.isArray(b)) return;
+      Object.keys(b).forEach(k => {
+        const ts = Number(b[k] || 0);
+        if (ts && ts >= cutoff) out[bucket][k] = ts;
+      });
+    });
+    return out;
+  }
+
+  function markDeleted(bucket, key) {
+    if (!key) return;
+    if (!db._deleted || typeof db._deleted !== 'object') db._deleted = emptyDeletedMap();
+    if (!db._deleted[bucket] || typeof db._deleted[bucket] !== 'object') db._deleted[bucket] = {};
+    db._deleted[bucket][String(key)] = Date.now();
+  }
+
+  function clearDeleted(bucket, key) {
+    if (!key || !db._deleted || !db._deleted[bucket]) return;
+    delete db._deleted[bucket][String(key)];
+  }
+
+  function csvSafeCell(v) {
+    let s = String(v == null ? '' : v);
+    if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+    const escaped = s.replace(/"/g, '""');
+    return /[",\n\r]/.test(escaped) ? '"' + escaped + '"' : escaped;
+  }
+
   function validHalaqaId(hid, halaqas) {
     const list = halaqas || db.halaqas;
     return list.some(h => h.id === hid) ? hid : list[0].id;
@@ -850,23 +893,39 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
     if (!list.some(u => u.username === 'admin')) {
       list.unshift({ username: 'admin', password: '', halaqaId: halaqas[0].id, role: 'admin', email: (typeof ADMIN_EMAIL !== 'undefined' ? ADMIN_EMAIL : '') });
     }
-    return list.map(u => ({
-      username: String(u.username || '').trim(),
-      password: String(u.password || ''),
-      halaqaId: validHalaqaId(u.halaqaId, halaqas),
-      role: getUserRole(u),
-      email: String(u.email || '').trim().toLowerCase()
-    })).filter(u => u.username);
+    return list.map(u => {
+      const row = {
+        username: String(u.username || '').trim(),
+        password: '', // Passwords are managed exclusively by Firebase Authentication
+        halaqaId: validHalaqaId(u.halaqaId, halaqas),
+        role: getUserRole(u),
+        email: String(u.email || '').trim().toLowerCase()
+      };
+      if (u.updatedAt) row.updatedAt = Number(u.updatedAt) || 0;
+      return row;
+    }).filter(u => u.username);
   }
 
   function normalizeDb(rawDb) {
     const base = defaultDB();
-    const p = Object.assign({}, base, rawDb || {});
-    p.config = Object.assign({}, base.config, p.config || {});
-    p.halaqas = Array.isArray(p.halaqas) && p.halaqas.length ? p.halaqas : base.halaqas;
-    p.users = normalizeUsersList(p.users, p.halaqas, base.users);
-    p.students = Array.isArray(p.students) ? p.students : [];
-    p.records = (p.records && typeof p.records === 'object') ? p.records : {};
+    const src = (rawDb && typeof rawDb === 'object' && !Array.isArray(rawDb)) ? rawDb : {};
+    const p = Object.assign({}, base, src);
+    p.config = Object.assign({}, base.config, (src.config && typeof src.config === 'object' && !Array.isArray(src.config)) ? src.config : {});
+    p.halaqas = Array.isArray(src.halaqas) && src.halaqas.length
+      ? src.halaqas.filter(h => h && h.id && h.name).map(h => Object.assign({}, h, { id: String(h.id), name: String(h.name) }))
+      : base.halaqas;
+    if (!p.halaqas.length) p.halaqas = base.halaqas;
+    p.users = normalizeUsersList(src.users, p.halaqas, base.users);
+    p.students = Array.isArray(src.students)
+      ? src.students.filter(s => s && s.id && s.name).map(s => Object.assign({}, s, {
+          id: String(s.id),
+          name: String(s.name),
+          code: String(s.code || ''),
+          halaqaId: validHalaqaId(s.halaqaId, p.halaqas)
+        }))
+      : [];
+    p.records = (src.records && typeof src.records === 'object' && !Array.isArray(src.records)) ? src.records : {};
+    p._deleted = normalizeDeletedMap(src._deleted);
     return p;
   }
 
@@ -906,6 +965,15 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
   }
 
   function forceLogout(msg) {
+    if (saveTimer) {
+      clearTimeout(saveTimer);
+      saveTimer = null;
+      try { flushLocalDb(); } catch (_) {}
+    }
+    if (typeof pushTimer !== 'undefined' && pushTimer) {
+      clearTimeout(pushTimer);
+      pushTimer = null;
+    }
     try { if (fbAuth) fbAuth.signOut(); } catch (_) {}
     session = null;
     removeStore(SESSION_KEY);
@@ -988,7 +1056,7 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
     return db.records[k];
   }
   function calcPoints(r) {
-    if (!r || r.status === 'absent' || r.status === 'excused') return 0;
+    if (isAttLocked(r)) return 0;
     const c = db.config;
     const pts = (r.quiet ? Number(c.quietPts || 0) : 0)
       + Number(r.recite || 0) * Number(c.recitePts || 0)
@@ -1010,7 +1078,7 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
     document.getElementById('appView').classList.remove('hidden');
     document.getElementById('dateInput').value = state.date;
     renderAll();
-    if (isAdmin()) setTimeout(() => { runWeeklyBackupOnAdminLogin(); }, 2500);
+    if (isOwner() && fbAuth && fbAuth.currentUser) setTimeout(() => { runWeeklyBackupOnAdminLogin(); }, 2500);
   }
 
   function renderAll() {
@@ -1023,11 +1091,11 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
       : ('T:' + state.activeHalaqa + ':' + ((db.halaqas.find(h => h.id === state.activeHalaqa) || db.halaqas[0]).name));
     if (hSel.dataset.sig !== hSig) {
       if (admin) {
-        hSel.innerHTML = db.halaqas.map(h => `<option value="${h.id}">${esc(h.name)}</option>`).join('');
+        hSel.innerHTML = db.halaqas.map(h => `<option value="${esc(h.id)}">${esc(h.name)}</option>`).join('');
         hSel.disabled = false;
       } else {
         const assignedH = db.halaqas.find(h => h.id === state.activeHalaqa) || db.halaqas[0];
-        hSel.innerHTML = `<option value="${assignedH.id}">${esc(assignedH.name)}</option>`;
+        hSel.innerHTML = `<option value="${esc(assignedH.id)}">${esc(assignedH.name)}</option>`;
         hSel.disabled = true;
       }
       hSel.dataset.sig = hSig;
@@ -1112,7 +1180,7 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
         ? 'الطالب غائب — تم إغلاق خانات النقاط لتجنب الإضافة بالخطأ'
         : 'اختر حالة الطالب أولاً (حاضر أو متأخر) لفتح خانات النقاط');
     return `
-      <div class="student-card ${locked ? 'is-locked-att' : ''} ${unlocked ? 'is-unlocked-att' : ''}" data-sid="${s.id}">
+      <div class="student-card ${locked ? 'is-locked-att' : ''} ${unlocked ? 'is-unlocked-att' : ''}" data-sid="${esc(s.id)}">
         <div class="student-head">
           <div>
             <div class="student-name">${esc(s.name)}</div>
@@ -1199,7 +1267,7 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
       if (canPick) qPick.removeAttribute('aria-disabled');
       else qPick.setAttribute('aria-disabled', 'true');
       const sp = qPick.querySelector('span');
-      if (sp) sp.textContent = canPick ? (r.recitePage || '-- اختر الصفحة أو السورة --') : 'حدد عدد الصفحات أولاً';
+      if (sp) sp.textContent = canPick ? (r.recitePage || t('pickPage')) : t('setPagesFirst');
     }
     const mBtn = card.querySelector('.crit-btn[data-field="mushaf"]');
     if (mBtn) {
@@ -1231,11 +1299,18 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
       : '';
   }
 
+  function isoToUtcDayMs(dateStr) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(dateStr || ''));
+    if (!m) return NaN;
+    return Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  }
+
   function inRange(dateStr, range) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(dateStr || ''))) return false;
     if (range === 'all') return true;
     if (range === 'day') return dateStr === state.date;
     const days = range === 'week' ? 7 : 30;
-    const diff = (new Date(state.date + 'T00:00:00') - new Date(dateStr + 'T00:00:00')) / 86400000;
+    const diff = (isoToUtcDayMs(state.date) - isoToUtcDayMs(dateStr)) / 86400000;
     return diff >= 0 && diff < days;
   }
 
@@ -1251,25 +1326,29 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
     }
     const c = db.config;
     const qPts = Number(c.quietPts || 0), rPts = Number(c.recitePts || 0), rdPts = Number(c.readPts || 0), mPts = Number(c.mushafPts || 0), sPts = Number(c.seatPts || 0);
-    for (const k of Object.keys(db.records)) {
-      const sep = k.indexOf('__');
-      if (sep !== 10) continue;
-      const d = k.slice(0, sep);
-      const sid = k.slice(sep + 2);
-      const acc = accMap[sid];
-      if (!acc || !inRange(d, state.honorRange)) continue;
+    for (const k of Object.keys(db.records || {})) {
+      const parsed = parseRecKey(k);
+      if (!parsed) continue;
+      const acc = accMap[parsed.sid];
+      if (!acc || !inRange(parsed.date, state.honorRange)) continue;
       const r = db.records[k];
-      if (r.status === 'present' || r.status === 'late') acc.days++;
+      if (isAttLocked(r)) continue;
+      acc.days++;
       if (r.quiet) acc.quiet++;
-      const recN = Number(r.recite || 0);
-      const readN = Number(r.read || 0);
+      const recN = Math.max(0, Number(r.recite || 0) || 0);
+      const readN = Math.max(0, Number(r.read || 0) || 0);
       acc.recite += recN;
       acc.read += readN;
       if (r.mushaf) acc.mushaf++;
       if (r.seat) acc.seat++;
       acc.total += (r.quiet ? qPts : 0) + recN * rPts + readN * rdPts + (r.mushaf ? mPts : 0) + (r.seat ? sPts : 0);
     }
-    const rows = Object.values(accMap).map(x => { x.total = Math.round(x.total * 10) / 10; return x; }).sort((a, b) => b.total - a.total);
+    const rows = Object.values(accMap).map(x => {
+      x.recite = Math.round(x.recite * 10) / 10;
+      x.read = Math.round(x.read * 10) / 10;
+      x.total = Math.round(x.total * 10) / 10;
+      return x;
+    }).sort((a, b) => (b.total - a.total) || (b.days - a.days) || String(a.s.name || '').localeCompare(String(b.s.name || ''), 'ar'));
 
     const top = rows.length ? rows[0].total : 0;
     const avg = rows.length ? Math.round((rows.reduce((a, x) => a + x.total, 0) / rows.length) * 10) / 10 : 0;
@@ -1299,17 +1378,18 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
       const cnt = db.students.filter(s => s.halaqaId === h.id).length;
       return `<div class="row" style="justify-content:space-between; padding:7px 0; border-bottom:1px solid var(--border);">
         <span><b>${esc(h.name)}</b> (${cnt} طالب)</span>
-        ${db.halaqas.length > 1 ? `<button type="button" class="btn-sm btn-danger" data-del-h="${h.id}">${esc(t('deleteBtn'))}</button>` : ''}
+        ${db.halaqas.length > 1 ? `<button type="button" class="btn-sm btn-danger" data-del-h="${esc(h.id)}">${esc(t('deleteBtn'))}</button>` : ''}
       </div>`;
     }).join('');
     try { const p=document.getElementById('newAccPass'); if (p && !p.value) refreshGeneratedAccPass(); } catch(_){}
-    document.getElementById('newAccHalaqa').innerHTML = db.halaqas.map(h => `<option value="${h.id}">${esc(h.name)}</option>`).join('');
+    document.getElementById('newAccHalaqa').innerHTML = db.halaqas.map(h => `<option value="${esc(h.id)}">${esc(h.name)}</option>`).join('');
     document.getElementById('accountsList').innerHTML = db.users.map(u => {
       const r = getUserRole(u);
       const badge = `<span class="role-badge ${r === 'admin' ? 'role-admin' : (r === 'supervisor' ? 'role-supervisor' : 'role-teacher')}">${roleLabel(r)}</span>`;
       const hName = (db.halaqas.find(h => h.id === u.halaqaId) || {}).name || '';
       const scopeTxt = (r === 'admin' || r === 'supervisor') ? `${esc(t('allHalaqasDefault'))}${esc(hName)}` : esc(hName);
-      const canDel = u.username !== 'admin' && (!session || u.username !== session.username);
+      const isOwnerUser = String(u.email || '').trim().toLowerCase() === ADMIN_EMAIL;
+      const canDel = u.username !== 'admin' && !isOwnerUser && (!session || u.username !== session.username);
       return `<div class="row" style="justify-content:space-between; padding:7px 0; border-bottom:1px solid var(--border);">
         <span><b>${esc(displayUserName(u))}</b> ${badge} <span style="color:var(--muted); font-size:12.5px;">(${scopeTxt})</span></span>
         ${canDel ? `<button type="button" class="btn-sm btn-danger" data-del-u="${esc(u.username)}">${esc(t('deleteBtn'))}</button>` : ''}
@@ -1336,6 +1416,7 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
       <div><b>${esc(t('userLbl'))}:</b> <span dir="ltr" style="unicode-bidi:isolate;">${esc(shown)}</span></div>
       <div><b>${esc(t('roleLbl'))}:</b> ${esc(roleTxt)}</div>
       <div><b>${esc(t('curHalaqaLbl'))}:</b> ${esc(curH ? curH.name : '-')}</div>
+      <div><b>الإصدار:</b> <span dir="ltr">${esc(APP_VERSION)}</span></div>
     `;
   }
 
@@ -1367,8 +1448,8 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
       err.classList.remove('hidden');
       return;
     }
-    // منع الدخول القديم admin / admin
-    if (u.toLowerCase() === 'admin' || (u.toLowerCase() === 'admin' && p === 'admin')) {
+    // منع الدخول القديم admin
+    if (u.toLowerCase() === 'admin') {
       err.textContent = 'الحساب الافتراضي معطّل. سجّل الدخول بإيميل المالك.';
       err.classList.remove('hidden');
       return;
@@ -1493,13 +1574,13 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
       return;
     }
     if (act === 'del') {
-      db.students = db.students.filter(x => x.id !== sid);
-      saveNow();
-      renderAll();
-      toast('تم حذف الطالب');
+      if (!confirm('حذف الطالب «' + (targetStudent.name || '') + '» وسجلاته؟')) return;
+      deleteStudentById(sid);
       return;
     }
     const r = getRec(state.date, sid);
+    clearDeleted('records', recKey(state.date, sid));
+    r.updatedAt = Date.now();
     if (act === 'att') {
       r.status = r.status === btn.dataset.val ? 'none' : btn.dataset.val;
       const locked = isAttLocked(r);
@@ -1601,11 +1682,13 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
 
   function applyQuranSelection(sid, pagesList) {
     const rec = getRec(state.date, sid);
+    clearDeleted('records', recKey(state.date, sid));
     const clean = (pagesList || []).filter(Boolean);
     rec.recitePages = clean;
     rec.recitePage = clean.length ? formatSelectedQuranLabel(Object.assign({}, rec, { recitePages: clean })) : '';
+    rec.updatedAt = Date.now();
     scheduleSave();
-    const card = document.querySelector(`.student-card[data-sid="${sid}"]`);
+    const card = Array.from(document.querySelectorAll('.student-card')).find(el => el.dataset.sid === sid);
     const s = db.students.find(x => x.id === sid);
     if (card && s) patchStudentCardDOM(card, s, rec);
   }
@@ -1780,13 +1863,19 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
     if (!inp || !card) return;
     const s = db.students.find(x => x.id === card.dataset.sid);
     if (!s || (!isAdmin() && s.halaqaId !== state.activeHalaqa)) return;
-    getRec(state.date, s.id).note = inp.value;
+    const rec = getRec(state.date, s.id);
+    clearDeleted('records', recKey(state.date, s.id));
+    rec.note = inp.value;
+    rec.updatedAt = Date.now();
     scheduleSave();
   });
 
   document.getElementById('paginationBar').addEventListener('click', e => {
     if (e.target.id === 'prevPage' && state.page > 1) { state.page--; renderTeacher(); }
-    if (e.target.id === 'nextPage') { state.page++; renderTeacher(); }
+    if (e.target.id === 'nextPage') {
+      const maxP = Math.max(1, Math.ceil(filteredStudents().length / PAGE_SIZE));
+      if (state.page < maxP) { state.page++; renderTeacher(); }
+    }
   });
 
   document.getElementById('markAllPresentBtn')?.addEventListener('click', () => {
@@ -1794,7 +1883,10 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
     saveNow(); renderTeacher(); toast('تم تحضير الجميع');
   });
   document.getElementById('clearDayBtn')?.addEventListener('click', () => {
-    db.students.filter(s => s.halaqaId === state.activeHalaqa).forEach(s => { delete db.records[recKey(state.date, s.id)]; });
+    db.students.filter(s => s.halaqaId === state.activeHalaqa).forEach(s => {
+      const rk = recKey(state.date, s.id);
+      if (db.records[rk]) { delete db.records[rk]; markDeleted('records', rk); }
+    });
     saveNow(); renderTeacher(); toast('تم مسح اليوم');
   });
 
@@ -1803,11 +1895,11 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
     if (s && !admin && s.halaqaId !== state.activeHalaqa) return;
     const sel = document.getElementById('stHalaqa');
     if (admin) {
-      sel.innerHTML = db.halaqas.map(h => `<option value="${h.id}">${esc(h.name)}</option>`).join('');
+      sel.innerHTML = db.halaqas.map(h => `<option value="${esc(h.id)}">${esc(h.name)}</option>`).join('');
       sel.disabled = false;
     } else {
       const assignedH = db.halaqas.find(h => h.id === state.activeHalaqa) || db.halaqas[0];
-      sel.innerHTML = `<option value="${assignedH.id}">${esc(assignedH.name)}</option>`;
+      sel.innerHTML = `<option value="${esc(assignedH.id)}">${esc(assignedH.name)}</option>`;
       sel.disabled = true;
     }
     if (s) {
@@ -1843,11 +1935,27 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
           <div class="student-meta">${esc(curH ? curH.name : '')} • ${esc(t('codeLbl'))}: ${esc(s.code || '-')}</div>
         </div>
         <div class="row no-print">
-          <button type="button" class="btn-sm" data-manage-act="edit" data-sid="${s.id}">${esc(t('editBtn'))}</button>
-          <button type="button" class="btn-sm btn-danger" data-manage-act="del" data-sid="${s.id}">${esc(t('deleteBtn'))}</button>
+          <button type="button" class="btn-sm" data-manage-act="edit" data-sid="${esc(s.id)}">${esc(t('editBtn'))}</button>
+          <button type="button" class="btn-sm btn-danger" data-manage-act="del" data-sid="${esc(s.id)}">${esc(t('deleteBtn'))}</button>
         </div>
       </div>
     `).join('');
+  }
+
+  function deleteStudentById(sid) {
+    db.students = db.students.filter(x => x.id !== sid);
+    markDeleted('students', sid);
+    const rec = db.records || {};
+    Object.keys(rec).forEach(k => {
+      const parsed = parseRecKey(k);
+      if ((parsed && parsed.sid === sid) || k.endsWith('__' + sid)) {
+        delete rec[k];
+        markDeleted('records', k);
+      }
+    });
+    saveNow();
+    renderAll();
+    toast('تم حذف الطالب');
   }
 
   document.getElementById('studentsTabAddBtn').addEventListener('click', () => openModal(null));
@@ -1863,12 +1971,7 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
     }
     if (btn.dataset.manageAct === 'del') {
       if (!confirm('حذف الطالب «' + (targetStudent.name || '') + '» وسجلاته؟')) return;
-      db.students = db.students.filter(x => x.id !== sid);
-      const rec = db.records || {};
-      Object.keys(rec).forEach(k => { if (k.endsWith('__' + sid)) delete rec[k]; });
-      saveNow();
-      renderAll();
-      toast('تم حذف الطالب');
+      deleteStudentById(sid);
     }
   });
 
@@ -1884,9 +1987,12 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
     if (id) {
       const s = db.students.find(x => x.id === id);
       if (!s || (!isAdmin() && s.halaqaId !== state.activeHalaqa)) return;
-      s.name = name; s.code = code; s.halaqaId = halaqaId;
+      s.name = name; s.code = code; s.halaqaId = halaqaId; s.updatedAt = Date.now();
+      clearDeleted('students', id);
     } else {
-      db.students.push({ id: 's_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), name, code, halaqaId });
+      const newId = makeUniqueId('s');
+      db.students.push({ id: newId, name, code, halaqaId, updatedAt: Date.now() });
+      clearDeleted('students', newId);
     }
     saveNow();
     document.getElementById('studentModal').classList.add('hidden');
@@ -1894,15 +2000,34 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
     toast('تم الحفظ');
   });
 
+  function parseCsvFirstColumn(line) {
+    const s = String(line || '').trim();
+    if (!s) return '';
+    if (s[0] === '"') {
+      let out = '';
+      for (let i = 1; i < s.length; i++) {
+        if (s[i] === '"' && s[i + 1] === '"') { out += '"'; i++; }
+        else if (s[i] === '"') break;
+        else out += s[i];
+      }
+      return out.trim();
+    }
+    return s.split(',')[0].trim();
+  }
+
   document.getElementById('bulkAddBtn').addEventListener('click', () => {
     const lines = document.getElementById('bulkNamesInput').value.split(/\r?\n/).map(x => x.trim()).filter(Boolean);
-    let added = 0;
+    let added = 0, skippedCap = 0;
     for (const name of lines) {
-      if (db.students.length >= db.config.capacity) break;
-      db.students.push({ id: 's_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7), name, code: nextStudentCode(), halaqaId: state.activeHalaqa });
+      if (db.students.length >= db.config.capacity) { skippedCap++; continue; }
+      const newId = makeUniqueId('s');
+      db.students.push({ id: newId, name, code: nextStudentCode(), halaqaId: state.activeHalaqa, updatedAt: Date.now() });
       added++;
     }
-    saveNow(); document.getElementById('bulkNamesInput').value = ''; renderAll(); toast(`تمت إضافة ${added} طالب`);
+    if (added > 0) saveNow();
+    document.getElementById('bulkNamesInput').value = '';
+    renderAll();
+    toast(skippedCap ? `تمت إضافة ${added} طالب (تجاوز السعة: ${skippedCap})` : `تمت إضافة ${added} طالب`);
   });
 
   document.getElementById('csvFileInput').addEventListener('change', e => {
@@ -1910,14 +2035,21 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
     if (!f) return;
     const r = new FileReader();
     r.onload = () => {
-      const lines = String(r.result || '').split(/\r?\n/).map(l => l.split(',')[0].replace(/^"|"$/g, '').trim()).filter(Boolean);
-      let added = 0;
-      for (const name of lines) {
-        if (name === 'الاسم' || name === 'name' || db.students.length >= db.config.capacity) continue;
-        db.students.push({ id: 's_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7), name, code: nextStudentCode(), halaqaId: state.activeHalaqa });
+      const raw = String(r.result || '').replace(/^\uFEFF/, '');
+      const names = raw.split(/\r?\n/).map(parseCsvFirstColumn).filter(Boolean);
+      const headerSet = new Set(['الاسم', 'اسم الطالب', 'name', 'student', 'student name']);
+      let added = 0, skippedCap = 0;
+      for (const name of names) {
+        if (headerSet.has(name.toLowerCase())) continue;
+        if (db.students.length >= db.config.capacity) { skippedCap++; continue; }
+        const newId = makeUniqueId('s');
+        db.students.push({ id: newId, name, code: nextStudentCode(), halaqaId: state.activeHalaqa, updatedAt: Date.now() });
         added++;
       }
-      saveNow(); renderAll(); toast(`تم استيراد ${added} طالب`);
+      if (added > 0) saveNow();
+      renderAll();
+      toast(skippedCap ? `تم استيراد ${added} طالب (تجاوز السعة: ${skippedCap})` : `تم استيراد ${added} طالب`);
+      e.target.value = '';
     };
     r.readAsText(f);
   });
@@ -1949,11 +2081,7 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
     const rows = buildStudentsExportRows();
     const lines = [['الاسم', 'الرقم', 'الحلقة'].join(',')];
     rows.forEach(r => {
-      const cells = [r.name, r.code, r.halaqa].map(v => {
-        const s = String(v == null ? '' : v).replace(/"/g, '""');
-        return /[",\n]/.test(s) ? '"' + s + '"' : s;
-      });
-      lines.push(cells.join(','));
+      lines.push([r.name, r.code, r.halaqa].map(csvSafeCell).join(','));
     });
     downloadBlob('students_' + todayStr() + '.csv', new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8' }));
     toast('تم تحميل Excel (CSV) — ' + rows.length + ' طالب');
@@ -1976,10 +2104,9 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
 
   document.getElementById('backupJsonBtn').addEventListener('click', () => {
     if (!isAdmin()) return toast('هذه الصلاحية للمدير فقط');
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' }));
-    a.download = `mosque_backup_${todayStr()}.json`;
-    a.click();
+    const safeDb = stripSecrets(db);
+    downloadBlob(`mosque_backup_${todayStr()}.json`, new Blob([JSON.stringify(safeDb, null, 2)], { type: 'application/json' }));
+    toast('تم تنزيل النسخة الاحتياطية');
   });
 
   document.getElementById('restoreJsonInput').addEventListener('change', e => {
@@ -1990,14 +2117,17 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
     r.onload = () => {
       try {
         const p = JSON.parse(r.result);
-        if (p && Array.isArray(p.students)) {
-          db = normalizeDb(p);
+        const candidate = (p && p.db && Array.isArray(p.db.students)) ? p.db : p;
+        if (candidate && Array.isArray(candidate.students)) {
+          db = normalizeDb(candidate);
           if (syncSessionWithDb()) {
             state.activeHalaqa = validHalaqaId(state.activeHalaqa);
             saveNow();
             renderAll();
             toast('تمت الاستعادة');
           }
+        } else {
+          toast('بنية الملف غير صالحة');
         }
       } catch (_) { toast('ملف غير صالح'); }
       e.target.value = '';
@@ -2008,20 +2138,22 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
   document.getElementById('honorRange').addEventListener('change', e => { state.honorRange = e.target.value; renderHonor(); });
   document.getElementById('exportCsvBtn').addEventListener('click', () => {
     const curH = currentHalaqa();
-    const rows = [['الاسم', 'الرقم', 'المجموع']];
-    db.students.filter(s => s.halaqaId === state.activeHalaqa).forEach(s => {
-      let total = 0;
-      for (const k of Object.keys(db.records)) {
-        const [d, sid] = k.split('__');
-        if (sid === s.id && inRange(d, state.honorRange)) total += calcPoints(db.records[k]);
-      }
-      rows.push([s.name, s.code || '', total]);
-    });
-    const csv = '\uFEFF' + rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
-    a.download = `honor_${curH ? curH.name : 'halaqa'}_${todayStr()}.csv`;
-    a.click();
+    const students = db.students.filter(s => s.halaqaId === state.activeHalaqa);
+    const totals = {};
+    students.forEach(s => { totals[s.id] = 0; });
+    for (const k of Object.keys(db.records || {})) {
+      const parsed = parseRecKey(k);
+      if (!parsed || !(parsed.sid in totals) || !inRange(parsed.date, state.honorRange)) continue;
+      totals[parsed.sid] += calcPoints(db.records[k]);
+    }
+    const sorted = students.map(s => ({
+      name: s.name,
+      code: s.code || '',
+      total: Math.round((totals[s.id] || 0) * 10) / 10
+    })).sort((a, b) => (b.total - a.total) || String(a.name || '').localeCompare(String(b.name || ''), 'ar'));
+    const rows = [['الاسم', 'الرقم', 'المجموع'], ...sorted.map(x => [x.name, x.code, x.total])];
+    const csv = '\uFEFF' + rows.map(r => r.map(csvSafeCell).join(',')).join('\n');
+    downloadBlob(`honor_${curH ? curH.name : 'halaqa'}_${todayStr()}.csv`, new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
   });
   document.getElementById('printBtn').addEventListener('click', () => window.print());
 
@@ -2029,20 +2161,25 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
     if (!isAdmin()) return toast('هذه الصلاحية للمدير فقط');
     const name = document.getElementById('newHalaqaName').value.trim();
     if (!name) return;
-    db.halaqas.push({ id: 'h_' + Date.now(), name });
+    const newHid = makeUniqueId('h');
+    db.halaqas.push({ id: newHid, name, updatedAt: Date.now() });
+    clearDeleted('halaqas', newHid);
     document.getElementById('newHalaqaName').value = '';
     saveNow(); renderAll(); toast('تمت إضافة الحلقة');
   });
   document.getElementById('halaqasList').addEventListener('click', e => {
     if (!isAdmin()) return toast('هذه الصلاحية للمدير فقط');
-    const id = e.target.dataset.delH;
+    const btn = e.target.closest('button[data-del-h]');
+    if (!btn) return;
+    const id = btn.dataset.delH;
     if (!id || db.halaqas.length <= 1) return;
     const hName = (db.halaqas.find(h => h.id === id) || {}).name || '';
     if (!confirm('حذف الحلقة «' + hName + '»؟ سيُنقل طلابها وحساباتها إلى أول حلقة.')) return;
     db.halaqas = db.halaqas.filter(h => h.id !== id);
+    markDeleted('halaqas', id);
     const fallbackH = db.halaqas[0].id;
-    db.users.forEach(u => { if (u.halaqaId === id) u.halaqaId = fallbackH; });
-    db.students.forEach(s => { if (s.halaqaId === id) s.halaqaId = fallbackH; });
+    db.users.forEach(u => { if (u.halaqaId === id) { u.halaqaId = fallbackH; u.updatedAt = Date.now(); } });
+    db.students.forEach(s => { if (s.halaqaId === id) { s.halaqaId = fallbackH; s.updatedAt = Date.now(); } });
     if (session && session.halaqaId === id) {
       session.halaqaId = fallbackH;
       writeStore(SESSION_KEY, JSON.stringify(session));
@@ -2057,21 +2194,22 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
     const digits = '23456789';
     const symbols = '!@#$%&*_+-=?';
     const all = upper + lower + digits + symbols;
-    const pick = (set) => {
-      const a = new Uint32Array(1);
-      if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(a);
-      else a[0] = Math.floor(Math.random() * 1e9);
-      return set[a[0] % set.length];
+    const randInt = (max) => {
+      if (window.crypto && window.crypto.getRandomValues) {
+        const limit = Math.floor(0x100000000 / max) * max;
+        const a = new Uint32Array(1);
+        do { window.crypto.getRandomValues(a); } while (a[0] >= limit);
+        return a[0] % max;
+      }
+      return Math.floor(Math.random() * max);
     };
+    const pick = (set) => set[randInt(set.length)];
     // Ensure at least one of each type
     let chars = [pick(upper), pick(lower), pick(digits), pick(symbols)];
     while (chars.length < 16) chars.push(pick(all));
-    // Shuffle
+    // Fisher-Yates shuffle without modulo bias
     for (let i = chars.length - 1; i > 0; i--) {
-      const a = new Uint32Array(1);
-      if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(a);
-      else a[0] = Math.floor(Math.random() * 1e9);
-      const j = a[0] % (i + 1);
+      const j = randInt(i + 1);
       const tmp = chars[i]; chars[i] = chars[j]; chars[j] = tmp;
     }
     return chars.join('');
@@ -2112,7 +2250,7 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
     const role = roleRaw === 'admin' ? 'admin' : (roleRaw === 'supervisor' ? 'supervisor' : 'teacher');
     if (!email || !email.includes('@')) return toast('أدخل بريداً إلكترونياً صالحاً');
     if (!username) username = email.split('@')[0];
-    if (db.users.some(u => u.username === username)) return toast('اسم المستخدم موجود');
+    if (db.users.some(u => String(u.username || '').toLowerCase() === username.toLowerCase())) return toast('اسم المستخدم موجود');
     if (db.users.some(u => String(u.email || '').toLowerCase() === email)) return toast('هذا البريد مرتبط بحساب آخر');
 
     const btn = document.getElementById('addAccBtn');
@@ -2137,7 +2275,8 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
         }
       }
 
-      db.users.push({ username, password: '', halaqaId, role, email }); // كلمة المرور على Firebase فقط
+      clearDeleted('users', username);
+      db.users.push({ username, password: '', halaqaId, role, email, updatedAt: Date.now() }); // كلمة المرور على Firebase فقط
       if (document.getElementById('newAccEmail')) document.getElementById('newAccEmail').value = '';
       document.getElementById('newAccUser').value = '';
       refreshGeneratedAccPass();
@@ -2156,11 +2295,17 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
     }
   });
   document.getElementById('accountsList').addEventListener('click', e => {
-    if (!isAdmin()) return toast('هذه الصلاحية للمدير فقط');
-    const u = e.target.dataset.delU;
+    if (!canManageAccounts()) return toast('حذف الحسابات للمالك والمدير فقط');
+    const btn = e.target.closest('button[data-del-u]');
+    if (!btn) return;
+    const u = btn.dataset.delU;
     if (!u || u === 'admin' || (session && u === session.username)) return;
+    const target = db.users.find(x => x.username === u);
+    if (!target) return;
+    if (String(target.email || '').trim().toLowerCase() === ADMIN_EMAIL) return toast('لا يمكن حذف حساب المالك');
     if (!confirm('حذف الحساب «' + u + '» من التطبيق؟ حساب Firebase يبقى حتى يُعطّل من لوحة Authentication.')) return;
     db.users = db.users.filter(x => x.username !== u);
+    markDeleted('users', u);
     saveNow(); renderSettings();
   });
 
@@ -2187,23 +2332,30 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
     return String(raw || '').trim().replace(/\/+$/, '').replace(/\/\.json$/i, '').replace(/\/+$/, '');
   }
 
+  function sanitizeRoom(rawRoom) {
+    const cleaned = String(rawRoom || '').trim().replace(/[.#$[\]/]/g, '');
+    return cleaned || DEFAULT_CLOUD_ROOM;
+  }
+
   function loadCloudCfg() {
+    const defaults = { enabled: true, dbUrl: DEFAULT_CLOUD_DB_URL, room: DEFAULT_CLOUD_ROOM, secret: '' };
     try {
       const raw = readStore(CLOUD_CFG_KEY);
-      const defaults = { enabled: true, dbUrl: 'https://alkabeer-mosque-77749-default-rtdb.firebaseio.com', room: 'alkabeer-mosque-9xK2mP7qL4', secret: '' };
       if (!raw) return defaults;
       const p = JSON.parse(raw);
       const savedUrl = cleanDbUrl(p.dbUrl);
-      // Upgrade older teacher devices that have no saved cloud endpoint.
       if (!savedUrl) return defaults;
+      let room = sanitizeRoom(p.room || defaults.room);
+      // Auto-migrate legacy insecure room name on the default project database.
+      if (savedUrl === DEFAULT_CLOUD_DB_URL && room === 'alkabeer-mosque') room = DEFAULT_CLOUD_ROOM;
       return {
         enabled: p.enabled !== false,
         dbUrl: savedUrl,
-        room: String(p.room || defaults.room).trim() || defaults.room,
+        room,
         secret: String(p.secret || '').trim()
       };
     } catch (_) {
-      return { enabled: false, dbUrl: '', room: 'alkabeer-mosque', secret: '' };
+      return defaults;
     }
   }
 
@@ -2211,18 +2363,25 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
     writeStore(CLOUD_CFG_KEY, JSON.stringify(cfg));
   }
 
+  function hasCloudAuthReady(cfg) {
+    return !!(
+      (typeof fbAuth !== 'undefined' && fbAuth && fbAuth.currentUser) ||
+      (cfg && cfg.secret)
+    );
+  }
+
   function cloudEndpoint(cfg) {
     if (!cfg.dbUrl || !/^https:\/\//i.test(cfg.dbUrl)) return '';
-    const safeRoom = encodeURIComponent(cfg.room || 'alkabeer-mosque');
+    const safeRoom = encodeURIComponent(sanitizeRoom(cfg.room));
     return cfg.dbUrl + '/rooms/' + safeRoom + '/db.json';
   }
 
-  async function withCloudAuth(url, cfg) {
+  async function withCloudAuth(url, cfg, forceRefresh) {
     if (!url) return '';
     let token = '';
     try {
       if (typeof fbAuth !== 'undefined' && fbAuth && fbAuth.currentUser) {
-        token = await fbAuth.currentUser.getIdToken();
+        token = await fbAuth.currentUser.getIdToken(!!forceRefresh);
       }
     } catch (_) {}
     const q = [];
@@ -2232,52 +2391,111 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
     return url + (url.indexOf('?') >= 0 ? '&' : '?') + q.join('&');
   }
 
+  async function cloudFetch(url, cfg, options) {
+    const authedUrl = await withCloudAuth(url, cfg, false);
+    let res = await fetch(authedUrl, options);
+    if (res.status === 401 && typeof fbAuth !== 'undefined' && fbAuth && fbAuth.currentUser) {
+      const refreshedUrl = await withCloudAuth(url, cfg, true);
+      res = await fetch(refreshedUrl, options);
+    }
+    return res;
+  }
+
   function stripSecrets(src) {
-    const copy = JSON.parse(JSON.stringify(src));
-    (copy.users || []).forEach(u => { delete u.password; });
+    const copy = JSON.parse(JSON.stringify(src || {}));
+    (copy.users || []).forEach(u => { if (u) delete u.password; });
     return copy;
   }
 
-  function mergeById(localArr, remoteArr, key) {
+  function mergeDeletedMaps(localDel, remoteDel) {
+    const a = normalizeDeletedMap(localDel);
+    const b = normalizeDeletedMap(remoteDel);
+    const out = emptyDeletedMap();
+    ['students', 'halaqas', 'users', 'records'].forEach(bucket => {
+      Object.keys(a[bucket]).forEach(k => { out[bucket][k] = a[bucket][k]; });
+      Object.keys(b[bucket]).forEach(k => {
+        out[bucket][k] = Math.max(out[bucket][k] || 0, b[bucket][k] || 0);
+      });
+    });
+    return out;
+  }
+
+  function mergeById(localArr, remoteArr, key, deletedMap, protectedFn) {
+    const del = deletedMap || {};
     const map = new Map();
-    (remoteArr || []).forEach(x => { if (x && x[key] != null) map.set(x[key], Object.assign({}, x)); });
-    (localArr || []).forEach(x => {
-      if (!x || x[key] == null) return;
-      if (!map.has(x[key]) || hasPendingLocal) map.set(x[key], Object.assign({}, map.get(x[key]) || {}, x));
+    const putItem = (item, preferIfTie) => {
+      if (!item || item[key] == null) return;
+      const k = String(item[key]);
+      const existing = map.get(k);
+      if (!existing) {
+        map.set(k, Object.assign({}, item));
+      } else {
+        const exTs = Number(existing.updatedAt || 0);
+        const itTs = Number(item.updatedAt || 0);
+        if (itTs > exTs || (itTs === exTs && preferIfTie)) {
+          map.set(k, Object.assign({}, existing, item));
+        }
+      }
+    };
+    (remoteArr || []).forEach(x => putItem(x, false));
+    (localArr || []).forEach(x => putItem(x, hasPendingLocal));
+    map.forEach((val, k) => {
+      if (protectedFn && protectedFn(val, k)) return;
+      const delTs = Number(del[k] || 0);
+      if (delTs && delTs >= Number(val.updatedAt || 0)) {
+        map.delete(k);
+      }
     });
     return Array.from(map.values());
   }
 
-  function mergeRecords(localRec, remoteRec) {
-    const out = Object.assign({}, remoteRec || {});
-    const loc = localRec || {};
+  function mergeRecords(localRec, remoteRec, deletedMap) {
+    const del = deletedMap || {};
+    const out = {};
+    const rem = (remoteRec && typeof remoteRec === 'object' && !Array.isArray(remoteRec)) ? remoteRec : {};
+    const loc = (localRec && typeof localRec === 'object' && !Array.isArray(localRec)) ? localRec : {};
+    Object.keys(rem).forEach(k => { out[k] = rem[k]; });
     Object.keys(loc).forEach(k => {
-      if (hasPendingLocal || !(k in out)) out[k] = loc[k];
+      if (!(k in out)) {
+        out[k] = loc[k];
+      } else {
+        const rTs = Number((out[k] && out[k].updatedAt) || 0);
+        const lTs = Number((loc[k] && loc[k].updatedAt) || 0);
+        if (lTs > rTs || (lTs === rTs && hasPendingLocal)) {
+          out[k] = loc[k];
+        }
+      }
+    });
+    Object.keys(out).forEach(k => {
+      const delTs = Number(del[k] || 0);
+      const itemTs = Number((out[k] && out[k].updatedAt) || 0);
+      if (delTs && delTs >= itemTs) delete out[k];
     });
     return out;
   }
 
   function mergeDbs(localDb, remoteDb) {
     const remote = remoteDb || {};
-    const users = mergeById(localDb.users, remote.users, 'username');
-    const passMap = {};
-    (localDb.users || []).forEach(u => { if (u && u.password) passMap[u.username] = u.password; });
-    users.forEach(u => {
-      if (!u.password && passMap[u.username]) u.password = passMap[u.username];
-    });
+    const mergedDel = mergeDeletedMaps(localDb._deleted, remote._deleted);
+    const mergedHalaqas = mergeById(localDb.halaqas, remote.halaqas, 'id', mergedDel.halaqas, null);
+    const halaqas = mergedHalaqas.length ? mergedHalaqas : (remote.halaqas && remote.halaqas.length ? remote.halaqas : localDb.halaqas);
+    const users = mergeById(localDb.users, remote.users, 'username', mergedDel.users, (u, k) => {
+      return k === 'admin' || String((u && u.email) || '').trim().toLowerCase() === ADMIN_EMAIL;
+    }).map(u => Object.assign({}, u, { password: '' }));
     return {
       config: Object.assign({}, remote.config || {}, hasPendingLocal ? (localDb.config || {}) : {}),
-      halaqas: mergeById(localDb.halaqas, remote.halaqas, 'id'),
+      halaqas: halaqas,
       users: users,
-      students: mergeById(localDb.students, remote.students, 'id'),
-      records: mergeRecords(localDb.records, remote.records)
+      students: mergeById(localDb.students, remote.students, 'id', mergedDel.students, null),
+      records: mergeRecords(localDb.records, remote.records, mergedDel.records),
+      _deleted: mergedDel
     };
   }
 
   function cloudConfigEndpoint(cfg) {
     if (!cfg.dbUrl || !/^https:\/\//i.test(cfg.dbUrl)) return '';
-    const safeRoom = encodeURIComponent(cfg.room || 'alkabeer-mosque');
-    return cfg.dbUrl + '/rooms/' + safeRoom + '/config.json' + (cfg.secret ? ('?auth=' + encodeURIComponent(cfg.secret)) : '');
+    const safeRoom = encodeURIComponent(sanitizeRoom(cfg.room));
+    return cfg.dbUrl + '/rooms/' + safeRoom + '/config.json';
   }
 
   async function saveCloudConfigToDatabase(cfg) {
@@ -2285,11 +2503,12 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
     if (!endpoint) throw new Error('رابط قاعدة البيانات غير صالح');
     const publicConfig = {
       enabled: !!cfg.enabled,
+      appVersion: APP_VERSION,
       dbUrl: cleanDbUrl(cfg.dbUrl),
-      room: String(cfg.room || '').trim(),
+      room: sanitizeRoom(cfg.room),
       updatedAt: Date.now()
     };
-    const res = await fetch(endpoint, {
+    const res = await cloudFetch(endpoint, cfg, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(publicConfig)
@@ -2332,6 +2551,14 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
       if (manual) toast('جاري مزامنة حالية، انتظر لحظة');
       return null;
     }
+    if (!hasCloudAuthReady(cfg)) {
+      if (!manual) {
+        setCloudStatus('السحابة: بانتظار تسجيل الدخول', false);
+        return null;
+      }
+      toast('سجّل الدخول بحساب Firebase أولاً');
+      return null;
+    }
     if (!manual && (applyingRemote || hasPendingLocal || pushTimer !== null)) {
       return null;
     }
@@ -2340,7 +2567,7 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
       setCloudStatus('السحابة: جاري الجلب...', false);
       const ctrl = new AbortController();
       const tid = setTimeout(() => ctrl.abort(), 8000);
-      const res = await fetch(await withCloudAuth(url, cfg), { cache: 'no-store', signal: ctrl.signal }).finally(() => clearTimeout(tid));
+      const res = await cloudFetch(url, cfg, { cache: 'no-store', signal: ctrl.signal }).finally(() => clearTimeout(tid));
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const payload = await res.json();
       if (!payload || !payload.db) {
@@ -2377,22 +2604,17 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
     }
   }
 
-  function cloudPayloadWithoutSecrets() {
-    const copy = JSON.parse(JSON.stringify(db));
-    (copy.users || []).forEach(u => {
-      if (!u) return;
-      delete u.password;
-      // keep role/email/username/halaqaId only
-    });
-    return copy;
-  }
-
   async function cloudPush(manual) {
     if (applyingRemote) return false;
     const cfg = loadCloudCfg();
     const url = cloudEndpoint(cfg);
     if (!cfg.enabled || !url) {
       if (manual) toast('فعّل المزامنة وضع رابطاً صحيحاً أولاً');
+      return false;
+    }
+    if (!hasCloudAuthReady(cfg)) {
+      if (manual) toast('سجّل الدخول بحساب Firebase أولاً');
+      setCloudStatus('السحابة: بانتظار تسجيل الدخول', false);
       return false;
     }
     if (syncInFlight) {
@@ -2406,13 +2628,14 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
     const rev = Date.now();
     let merged = db;
     try {
-      const peek = await fetch(await withCloudAuth(url, cfg), { cache: 'no-store' });
+      const peek = await cloudFetch(url, cfg, { cache: 'no-store' });
       if (peek.ok) {
         const remotePayload = await peek.json();
         if (remotePayload && remotePayload.db) merged = normalizeDb(mergeDbs(db, remotePayload.db));
       }
     } catch (_) {}
     db = merged;
+    writeStore(PRIMARY_KEY, JSON.stringify(db));
     const payload = {
       updatedAt: rev,
       stamp: computeDbStamp(db),
@@ -2423,7 +2646,7 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
       setCloudStatus('السحابة: جاري الرفع...', false);
       const ctrl = new AbortController();
       const tid = setTimeout(() => ctrl.abort(), 12000);
-      const res = await fetch(await withCloudAuth(url, cfg), {
+      const res = await cloudFetch(url, cfg, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
@@ -2452,7 +2675,7 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
 
   function weeklyBackupBase(cfg) {
     if (!cfg.dbUrl || !/^https:\/\//i.test(cfg.dbUrl)) return '';
-    return cfg.dbUrl + '/rooms/' + encodeURIComponent(cfg.room || 'alkabeer-mosque') + '/backups';
+    return cfg.dbUrl + '/rooms/' + encodeURIComponent(sanitizeRoom(cfg.room)) + '/backups';
   }
 
   function downloadWeeklyBackupFile(payload) {
@@ -2474,17 +2697,20 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
     }
   }
 
+  let _weeklyBackupRunning = false;
   async function runWeeklyBackupOnAdminLogin() {
-    if (!isAdmin()) return;
+    if (!isOwner() || _weeklyBackupRunning) return;
     const cfg = loadCloudCfg();
     const base = weeklyBackupBase(cfg);
     if (!cfg.enabled || !base) {
       setCloudStatus('النسخ الاحتياطي: تعذر التنفيذ لأن المزامنة السحابية غير مفعلة', true);
       return;
     }
+    if (!hasCloudAuthReady(cfg)) return;
+    _weeklyBackupRunning = true;
     try {
-      const metaUrl = base + '/meta.json' + (cfg.secret ? '?auth=' + encodeURIComponent(cfg.secret) : '');
-      const metaRes = await fetch(metaUrl, { cache: 'no-store' });
+      const metaUrl = base + '/meta.json';
+      const metaRes = await cloudFetch(metaUrl, cfg, { cache: 'no-store' });
       if (!metaRes.ok) throw new Error('HTTP ' + metaRes.status);
       const meta = await metaRes.json();
       const lastAt = Number((meta && meta.lastBackupAt) || readStore(WEEKLY_BACKUP_LOCAL_KEY) || 0);
@@ -2499,25 +2725,24 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
       const createdAt = Date.now();
       const payload = {
         app: 'mosque-attendance',
-        version: 'v79',
+        version: APP_VERSION,
         createdAt,
-        createdBy: session.username,
+        createdBy: (session && (session.email || session.username)) || 'owner',
         db: stripSecrets(db)
       };
       const dateKey = new Date(createdAt).toISOString().slice(0, 10);
-      const auth = cfg.secret ? '?auth=' + encodeURIComponent(cfg.secret) : '';
-      const backupUrl = base + '/' + dateKey + '.json' + auth;
-      const backupRes = await fetch(backupUrl, {
+      const backupUrl = base + '/' + dateKey + '.json';
+      const backupRes = await cloudFetch(backupUrl, cfg, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
       });
       if (!backupRes.ok) throw new Error('HTTP ' + backupRes.status);
 
-      const metaWrite = await fetch(metaUrl, {
+      const metaWrite = await cloudFetch(metaUrl, cfg, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ lastBackupAt: createdAt, file: dateKey + '.json', createdBy: session.username })
+        body: JSON.stringify({ lastBackupAt: createdAt, file: dateKey + '.json', createdBy: (session && (session.email || session.username)) || 'owner' })
       });
       if (!metaWrite.ok) throw new Error('HTTP ' + metaWrite.status);
 
@@ -2528,6 +2753,8 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
     } catch (err) {
       setCloudStatus('تعذر إنشاء النسخة الاحتياطية (' + formatCloudErr(err) + ')', true);
       toast('تعذر إنشاء النسخة الأسبوعية؛ تحقق من صلاحيات Firebase Rules');
+    } finally {
+      _weeklyBackupRunning = false;
     }
   }
 
@@ -2574,12 +2801,12 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
     secretEl.value = initialCfg.secret;
 
     saveBtn.addEventListener('click', async () => {
-      if (!isAdmin()) return toast('هذه الصلاحية للمدير فقط');
+      if (!isOwner()) return toast('هذه الصلاحية للمالك فقط');
       const prev = loadCloudCfg();
       const next = {
         enabled: enabledEl.checked,
         dbUrl: cleanDbUrl(urlEl.value),
-        room: roomEl.value.trim() || 'alkabeer-mosque',
+        room: sanitizeRoom(roomEl.value),
         secret: secretEl.value.trim()
       };
       urlEl.value = next.dbUrl;
@@ -2627,19 +2854,44 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
     });
 
     if (initialCfg.enabled && cloudEndpoint(initialCfg)) {
-      cloudPull(false);
+      if (hasCloudAuthReady(initialCfg)) {
+        cloudPull(false);
+      } else {
+        setCloudStatus('السحابة: بانتظار تسجيل الدخول', false);
+      }
     } else {
       setCloudStatus('السحابة: غير مفعلة (محلي فقط)', false);
     }
 
+    if (typeof fbAuth !== 'undefined' && fbAuth && typeof fbAuth.onAuthStateChanged === 'function') {
+      let _backupCheckedUid = '';
+      fbAuth.onAuthStateChanged((user) => {
+        const cfg = loadCloudCfg();
+        if (!cfg.enabled || !cloudEndpoint(cfg)) return;
+        if (!user) {
+          _backupCheckedUid = '';
+          if (!cfg.secret) setCloudStatus('السحابة: بانتظار تسجيل الدخول', false);
+          return;
+        }
+        if (!hasPendingLocal && !syncInFlight) cloudPull(false);
+        else if (hasPendingLocal && !syncInFlight) cloudPush(false);
+        if (isOwner() && _backupCheckedUid !== user.uid) {
+          _backupCheckedUid = user.uid;
+          setTimeout(() => { runWeeklyBackupOnAdminLogin(); }, 2500);
+        }
+      });
+    }
+
     setInterval(() => {
       const cfg = loadCloudCfg();
-      if (!cfg.enabled || !cloudEndpoint(cfg)) return;
+      if (!cfg.enabled || !cloudEndpoint(cfg) || !hasCloudAuthReady(cfg)) return;
       const ae = document.activeElement;
       const editingNote = ae && ae.classList && ae.classList.contains('student-note');
-      const waModalEl = document.getElementById('waModal');
-      const waOpen = waModalEl && !waModalEl.classList.contains('hidden');
-      if (!document.hidden && !hasPendingLocal && !syncInFlight && !editingNote && !waOpen) {
+      const anyModalOpen = ['waModal', 'studentModal', 'quranModal', 'logoutModal'].some(id => {
+        const el = document.getElementById(id);
+        return el && !el.classList.contains('hidden');
+      });
+      if (!document.hidden && !hasPendingLocal && !syncInFlight && !editingNote && !anyModalOpen) {
         cloudPull(false);
       }
     }, 60000);
@@ -3181,11 +3433,8 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
           e.excused.map(x => x.date).join(' | ')
         ]);
       });
-      const csv = '\uFEFF' + rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
-      a.download = `attendance_log_${hName || 'halaqa'}_${todayStr()}.csv`;
-      a.click();
+      const csv = '\uFEFF' + rows.map(r => r.map(csvSafeCell).join(',')).join('\n');
+      downloadBlob(`attendance_log_${hName || 'halaqa'}_${todayStr()}.csv`, new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
     });
   }
 
@@ -3326,8 +3575,6 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
       highestTotal: 'Highest Total',
       avgPoints: 'Average Points',
       codeLbl: 'Code',
-      bulkTitle: 'Bulk Add or CSV Import for Current Halaqa',
-      restoreJson: 'Restore JSON',
       newAccUserPh: 'Display name (optional)',
       newAccEmailPh: 'Email (Firebase login)',
       newAccPassPh: '16-char password',
@@ -3481,8 +3728,6 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
       highestTotal: 'أعلى مجموع',
       avgPoints: 'متوسط النقاط',
       codeLbl: 'رقم',
-      bulkTitle: 'إضافة جماعية أو استيراد CSV للحلقة الحالية',
-      restoreJson: 'استعادة JSON',
       newAccUserPh: 'اسم العرض (اختياري)',
       newAccEmailPh: 'البريد الإلكتروني (دخول Firebase)',
       newAccPassPh: 'كلمة مرور 16 خانة',
@@ -3665,7 +3910,7 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
     const secInp = document.getElementById('cloudSecret');
     if (secInp) secInp.placeholder = t('cloudSecretPh');
     const cloudSt = document.getElementById('cloudSyncStatus');
-    if (cloudSt && cloudSt.textContent.includes('محلي فقط') || (cloudSt && cloudSt.textContent.includes('Disabled'))) {
+    if (cloudSt && (cloudSt.textContent.includes('محلي فقط') || cloudSt.textContent.includes('Disabled'))) {
       cloudSt.textContent = t('cloudOff');
     }
     const honorTh = document.querySelector('#tab-honor thead tr');
@@ -3703,6 +3948,28 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
   initPreferencesUI();
   initAttendanceLog();
   initWaReport();
+  window.addEventListener('pagehide', () => {
+    if (saveTimer) {
+      clearTimeout(saveTimer);
+      saveTimer = null;
+      try { flushLocalDb(); } catch (_) {}
+    }
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden' && saveTimer) {
+      clearTimeout(saveTimer);
+      saveTimer = null;
+      try { flushLocalDb(); } catch (_) {}
+    }
+  });
+  window.__mosqueFlushBeforeReload = () => {
+    if (saveTimer) {
+      clearTimeout(saveTimer);
+      saveTimer = null;
+      try { flushLocalDb(); } catch (_) {}
+    }
+  };
+
   initCloudSync();
   if (session) enterApp();
   if (typeof requestIdleCallback === 'function') {
@@ -3713,9 +3980,16 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
 <script>
 if ('serviceWorker' in navigator) {
   let swReg = null;
-  let forceApplyTimer = null;
   let applyingUpdate = false;
+  let reloadingForUpdate = false;
   let updatePending = false;
+
+  const reloadOnce = () => {
+    if (reloadingForUpdate) return;
+    reloadingForUpdate = true;
+    try { if (typeof window.__mosqueFlushBeforeReload === 'function') window.__mosqueFlushBeforeReload(); } catch (_) {}
+    window.location.reload();
+  };
 
   const formatBytes = (n) => {
     const b = Number(n) || 0;
@@ -3780,9 +4054,9 @@ if ('serviceWorker' in navigator) {
     }
     if (navigator.serviceWorker.controller) {
       navigator.serviceWorker.controller.postMessage({ type: 'APPLY_UPDATE' });
-      setTimeout(() => { window.location.reload(); }, 2000);
+      setTimeout(reloadOnce, 2000);
     } else {
-      window.location.reload();
+      reloadOnce();
     }
   };
 
@@ -3833,101 +4107,15 @@ if ('serviceWorker' in navigator) {
     if (data.type === 'UPDATE_AVAILABLE') {
       scheduleForcedUpdate({ bytes: data.bytes || 0, files: data.files || 0 });
     } else if (data.type === 'UPDATE_APPLIED') {
-      if (applyingUpdate) window.location.reload();
+      if (applyingUpdate) reloadOnce();
     }
+  });
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (applyingUpdate) reloadOnce();
   });
 }
 </script>
 
-
-
-<script id="v51-perf-js">
-(function(){
-  // Coalesce rapid localStorage writes into a single micro/macro-task
-  const _origSetItem = Storage.prototype.setItem;
-  const _pendingWrites = new Map();
-  let _flushTimer = null;
-
-  function flushStorage() {
-    _flushTimer = null;
-    _pendingWrites.forEach((val, key) => {
-      try { _origSetItem.call(localStorage, key, val); } catch (_) {}
-    });
-    _pendingWrites.clear();
-  }
-
-  window.__v51FlushStorage = flushStorage;
-  Storage.prototype.setItem = function(key, value) {
-    if (this === localStorage && typeof key === 'string' && key.indexOf('mosque_') === 0) {
-      _pendingWrites.set(key, String(value));
-      if (!_flushTimer) {
-        _flushTimer = setTimeout(flushStorage, 120);
-      }
-      return;
-    }
-    return _origSetItem.apply(this, arguments);
-  };
-
-  window.addEventListener('pagehide', flushStorage, { capture: true });
-  document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'hidden') flushStorage();
-  });
-})();
-</script>
-
-
-<script id="v54-speed-js">
-(function(){
-  // Avoid redundant localStorage writes when value is unchanged
-  const _set = Storage.prototype.setItem;
-  const _get = Storage.prototype.getItem;
-  Storage.prototype.setItem = function(k, v) {
-    if (this === localStorage) {
-      const sv = String(v);
-      try { if (_get.call(localStorage, k) === sv) return; } catch (_) {}
-    }
-    return _set.call(this, k, v);
-  };
-})();
-</script>
-
-
-<script id="v56-speed-js">
-(function(){
-  // Defer non-critical JSON serialization & use passive listeners where possible
-  const origAdd = EventTarget.prototype.addEventListener;
-  EventTarget.prototype.addEventListener = function(type, fn, opts){
-    if ((type === 'touchstart' || type === 'touchmove' || type === 'wheel') && opts === undefined) {
-      opts = { passive: true };
-    }
-    return origAdd.call(this, type, fn, opts);
-  };
-  // Use requestAnimationFrame for toast hiding to keep UI thread smooth
-  const origLog = window.requestAnimationFrame;
-  if (!origLog) return;
-})();
-</script>
-
-
-<script id="v57-perf-js">
-(function(){
-  // Avoid redundant DOM re-renders on rapid tab clicks & keep large attendance logs collapsed by default
-  const origScroll = window.scrollTo;
-  if (origScroll) {
-    window.scrollTo = function(opts){
-      try {
-        if (opts && typeof opts === 'object') opts.behavior = 'instant';
-      } catch (_) {}
-      return origScroll.apply(window, arguments);
-    };
-  }
-})();
-</script>
-
-
-<script id="v79-monthly-reset-js">
-/* عرض الشهر يتم بفلتر التاريخ. لا يُمسح السجل تلقائياً حتى لا تضيع لائحة الشرف وسجل الحضور. */
-</script>
 
 </body>
 </html>
