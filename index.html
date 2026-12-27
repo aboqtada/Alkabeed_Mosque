@@ -82,34 +82,44 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
 .update-lock-card p{margin:0 0 16px;color:#52685f;font-size:14px;line-height:1.5;}
 .update-lock-card button{width:100%;}
 
-.bulk-actions{display:flex;flex-direction:column;gap:8px;margin-top:10px;}
-.bulk-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.bulk-actions{display:flex;flex-direction:column;gap:6px;margin-top:10px;}
+.bulk-row{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
 .bulk-row:not(:has(#backupJsonBtn:not(.hidden))){grid-template-columns:1fr;}
 .bulk-action{
   width:100%;
-  min-height:46px;
+  min-height:40px;
   margin:0;
   box-sizing:border-box;
   display:flex;
   align-items:center;
   justify-content:center;
   text-align:center;
-  font-size:14px;
-  font-weight:800;
-  line-height:1.25;
-  border-radius:12px;
-  padding:10px 12px;
+  font-size:13px;
+  font-weight:700;
+  line-height:1.2;
+  border-radius:11px;
+  padding:8px 10px;
   border:1px solid var(--border);
   background:var(--card);
   color:var(--text);
   cursor:pointer;
 }
 .bulk-action.btn-primary{
+  min-height:44px;
+  font-size:14.5px;
+  font-weight:800;
+  padding:10px 12px;
+  border-radius:12px;
   background:linear-gradient(135deg,#0b6e64 0%,#138a7e 100%);
   color:#fff;
   border-color:#09544d;
 }
 .bulk-action.btn-soft{
+  min-height:36px;
+  font-size:12.5px;
+  font-weight:700;
+  padding:6px 10px;
+  border-radius:10px;
   background:var(--primary-soft);
   color:var(--primary-dark);
   border-color:#b7dfd7;
@@ -137,7 +147,7 @@ html[data-theme="dark"] .bulk-action.btn-soft{border-color:#24584f;}
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 
-<style id="v84-ios-polish">
+<style id="v86-ios-polish">
 :root{
   --radius:18px;
   --radius-sm:12px;
@@ -413,7 +423,9 @@ td{padding:10px 8px;font-size:13.5px;}
   box-shadow:0 6px 20px rgba(245,158,11,0.15);
 }
 /* Bulk actions already styled */
-.bulk-action{border-radius:14px;min-height:48px;font-size:14.5px;}
+.bulk-action{border-radius:11px;min-height:40px;font-size:13px;}
+.bulk-action.btn-primary{border-radius:12px;min-height:44px;font-size:14.5px;}
+.bulk-action.btn-soft{border-radius:10px;min-height:36px;font-size:12.5px;padding:6px 10px;}
 .bulk-action.btn-primary{box-shadow:0 2px 8px rgba(13,115,105,0.28);border:none;}
 /* Container spacing */
 .container{padding:14px 14px calc(140px + env(safe-area-inset-bottom,0px));}
@@ -489,6 +501,68 @@ html[data-theme="dark"] .btn-primary{
 .student-card,.card{contain:layout style paint;}
 </style>
 
+
+<style id="v86-date-picker">
+.date-picker-btn{
+  display:inline-flex;align-items:center;justify-content:space-between;gap:10px;
+  min-height:48px;padding:10px 14px;border-radius:14px;
+  background:#f7faf9;border:1px solid var(--hairline, var(--border));
+  color:var(--text);font-weight:700;font-size:14.5px;text-align:right;
+  box-shadow:var(--shadow-soft, none);
+}
+.date-picker-btn svg{flex:0 0 auto;color:var(--primary);opacity:.9;}
+.date-picker-btn:active{transform:scale(0.98);}
+.date-picker-sheet{
+  max-width:360px;width:100%;padding:16px;border-radius:22px;
+  background:var(--card);border:1px solid var(--hairline, var(--border));
+  box-shadow:0 20px 50px rgba(9,84,77,0.18);
+}
+.dp-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;}
+.dp-header h3{font-size:16px;font-weight:800;color:var(--primary-dark);}
+.dp-selected{
+  text-align:center;font-size:20px;font-weight:800;letter-spacing:-0.02em;
+  color:var(--primary-dark);margin:6px 0 14px;padding:10px 12px;
+  background:var(--primary-soft);border-radius:14px;
+}
+.dp-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;}
+.dp-nav-btn{
+  width:40px;height:40px;border-radius:12px;border:1px solid var(--hairline, var(--border));
+  background:var(--primary-soft);color:var(--primary-dark);font-size:22px;font-weight:700;padding:0;
+}
+.dp-month-btn{
+  flex:1;min-height:40px;border-radius:12px;border:1px solid var(--hairline, var(--border));
+  background:#f7faf9;color:var(--text);font-weight:800;font-size:14.5px;
+}
+.dp-weekdays{
+  display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-bottom:6px;
+}
+.dp-weekdays span{
+  text-align:center;font-size:11.5px;font-weight:700;color:var(--muted);padding:6px 0;
+}
+.dp-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:14px;}
+.dp-day{
+  aspect-ratio:1;min-height:40px;border-radius:12px;border:0;
+  background:transparent;color:var(--text);font-weight:700;font-size:14px;
+  display:grid;place-items:center;padding:0;
+}
+.dp-day.muted{color:var(--muted);opacity:.45;font-weight:600;}
+.dp-day.today{box-shadow:inset 0 0 0 1.5px var(--primary);}
+.dp-day.selected{
+  background:linear-gradient(180deg,#128a7f 0%,#0d7369 100%);
+  color:#fff;box-shadow:0 2px 8px rgba(13,115,105,0.28);
+}
+.dp-day:not(.muted):active{transform:scale(0.94);}
+.dp-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.dp-footer-actions{display:flex;gap:8px;}
+html[data-theme="dark"] .date-picker-btn,
+html[data-theme="dark"] .dp-month-btn{background:#121b18;border-color:rgba(255,255,255,0.08);}
+html[data-theme="dark"] .dp-selected{background:var(--primary-soft);}
+html[data-theme="dark"] .dp-nav-btn{background:var(--primary-soft);border-color:rgba(255,255,255,0.08);}
+html[data-theme="dark"] .dp-day.selected{
+  background:linear-gradient(180deg,#1ca898 0%,#0d7369 100%);
+}
+</style>
+
 </head>
 <body>
 
@@ -536,7 +610,11 @@ html[data-theme="dark"] .btn-primary{
     <section id="tab-teacher">
       <div class="card">
         <div class="row" style="justify-content:space-between; gap:10px;">
-          <input id="dateInput" type="date" style="flex:1 1 170px; min-width:150px;">
+          <button type="button" id="datePickerBtn" class="date-picker-btn" style="flex:1 1 170px; min-width:150px;" aria-label="اختيار التاريخ">
+            <span id="datePickerLabel">—</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </button>
+          <input type="hidden" id="dateInput" value="">
           <button id="openWaReportBtn" type="button" class="btn-wa-solid" style="flex:1 1 180px;">إرسال تقرير واتساب</button>
         </div>
       </div>
@@ -947,6 +1025,29 @@ html[data-theme="dark"] .btn-primary{
     <button id="applyUpdateBtn2" type="button" class="btn-primary">تحديث الآن</button>
   </div>
 </div>
+<div id="datePickerModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="dpTitle">
+  <div class="modal-card date-picker-sheet">
+    <div class="dp-header">
+      <h3 id="dpTitle" style="margin:0;">اختيار التاريخ</h3>
+      <button type="button" id="dpCloseBtn" class="btn-sm" aria-label="إغلاق">✕</button>
+    </div>
+    <div class="dp-selected" id="dpSelectedLabel"></div>
+    <div class="dp-nav">
+      <button type="button" id="dpPrev" class="dp-nav-btn" aria-label="الشهر السابق">‹</button>
+      <button type="button" id="dpMonthBtn" class="dp-month-btn"></button>
+      <button type="button" id="dpNext" class="dp-nav-btn" aria-label="الشهر التالي">›</button>
+    </div>
+    <div class="dp-weekdays" id="dpWeekdays"></div>
+    <div class="dp-grid" id="dpGrid"></div>
+    <div class="dp-footer">
+      <button type="button" id="dpTodayBtn" class="btn-sm btn-soft">اليوم</button>
+      <div class="dp-footer-actions">
+        <button type="button" id="dpCancelBtn" class="btn-sm">إلغاء</button>
+        <button type="button" id="dpOkBtn" class="btn-sm btn-primary">تم</button>
+      </div>
+    </div>
+  </div>
+</div>
 <div id="toast" class="toast hidden"></div>
 
 <script>
@@ -964,7 +1065,7 @@ html[data-theme="dark"] .btn-primary{
     messagingSenderId: "350720582259",
     appId: "1:350720582259:web:b038e888c4b85d4a3bc006"
   };
-  const APP_VERSION = 'v84';
+  const APP_VERSION = 'v86';
   const DEFAULT_CLOUD_DB_URL = 'https://alkabeer-mosque-77749-default-rtdb.firebaseio.com';
   const DEFAULT_CLOUD_ROOM = 'alkabeer-mosque-9xK2mP7qL4';
   const ADMIN_EMAIL = 'mohammed.saarabia@gmail.com';
@@ -1466,7 +1567,7 @@ html[data-theme="dark"] .btn-primary{
     applyRoleConstraints();
     document.getElementById('loginView').classList.add('hidden');
     document.getElementById('appView').classList.remove('hidden');
-    document.getElementById('dateInput').value = state.date;
+    syncDatePickerUI();
     renderAll();
     if (isOwner() && fbAuth && fbAuth.currentUser) setTimeout(() => { runWeeklyBackupOnAdminLogin(); }, 2500);
   }
@@ -1946,8 +2047,7 @@ html[data-theme="dark"] .btn-primary{
     state.page = 1;
     renderAll();
   });
-  document.getElementById('dateInput').addEventListener('change', e => { state.date = e.target.value || todayStr(); renderTeacher(); updateSticky(); });
-  document.getElementById('todayBtn')?.addEventListener('click', () => { state.date = todayStr(); document.getElementById('dateInput').value = state.date; renderTeacher(); updateSticky(); });
+  document.getElementById('todayBtn')?.addEventListener('click', () => { state.date = todayStr(); syncDatePickerUI(); renderTeacher(); updateSticky(); });
   document.getElementById('searchInput')?.addEventListener('input', e => { state.search = e.target.value; state.page = 1; renderTeacher(); });
   document.getElementById('statusFilter')?.addEventListener('change', e => { state.statusFilter = e.target.value; state.page = 1; renderTeacher(); });
 
@@ -3320,16 +3420,160 @@ html[data-theme="dark"] .btn-primary{
     }));
   }
 
+  // أشهر التقويم السوري / الشامي
+  const SY_MONTHS = [
+    'كانون الثاني', 'شباط', 'آذار', 'نيسان', 'أيار', 'حزيران',
+    'تموز', 'آب', 'أيلول', 'تشرين الأول', 'تشرين الثاني', 'كانون الأول'
+  ];
+  const EN_MONTHS = [
+    'January', 'February', 'March', 'April', 'May', 'June',
+    'July', 'August', 'September', 'October', 'November', 'December'
+  ];
+  const AR_WEEK_SHORT = ['أحد', 'إثن', 'ثلا', 'أرب', 'خمي', 'جمع', 'سبت'];
+  const EN_WEEK_SHORT = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+
   function formatArDate(isoDate) {
     const parts = String(isoDate || '').split('-').map(Number);
     if (parts.length !== 3 || parts.some(isNaN)) return String(isoDate || '');
     const [y, m, d] = parts;
     const dt = new Date(y, m - 1, d);
-    const dayName = AR_DAYS[dt.getDay()] || '';
+    const dayName = (typeof AR_DAYS !== 'undefined' ? AR_DAYS[dt.getDay()] : '') || '';
+    const monthName = SY_MONTHS[m - 1] || String(m);
     const dd = String(d).padStart(2, '0');
-    const mm = String(m).padStart(2, '0');
-    return `${dayName} ${dd}-${mm}-${y}`;
+    return `${dayName} ${dd} ${monthName} ${y}`;
   }
+
+  function formatDisplayDate(isoDate) {
+    const parts = String(isoDate || '').split('-').map(Number);
+    if (parts.length !== 3 || parts.some(isNaN)) return String(isoDate || '');
+    const [y, m, d] = parts;
+    const lang = (typeof getLangPref === 'function' ? getLangPref() : 'ar');
+    if (lang === 'en') {
+      return `${EN_MONTHS[m - 1]} ${d}, ${y}`;
+    }
+    const dt = new Date(y, m - 1, d);
+    const dayName = (typeof AR_DAYS !== 'undefined' ? AR_DAYS[dt.getDay()] : '') || '';
+    return `${dayName} ${d} ${SY_MONTHS[m - 1]} ${y}`;
+  }
+
+  function syncDatePickerUI() {
+    const hidden = document.getElementById('dateInput');
+    const label = document.getElementById('datePickerLabel');
+    if (hidden) hidden.value = state.date;
+    if (label) label.textContent = formatDisplayDate(state.date);
+  }
+
+  let _dpViewY = 0, _dpViewM = 0, _dpTemp = '';
+
+  function openDatePicker() {
+    const parts = String(state.date || todayStr()).split('-').map(Number);
+    _dpTemp = state.date || todayStr();
+    _dpViewY = parts[0];
+    _dpViewM = parts[1] - 1;
+    const modal = document.getElementById('datePickerModal');
+    if (!modal) return;
+    modal.classList.remove('hidden');
+    renderDatePicker();
+  }
+
+  function closeDatePicker() {
+    const modal = document.getElementById('datePickerModal');
+    if (modal) modal.classList.add('hidden');
+  }
+
+  function renderDatePicker() {
+    const lang = (typeof getLangPref === 'function' ? getLangPref() : 'ar');
+    const isAr = lang !== 'en';
+    const title = document.getElementById('dpTitle');
+    if (title) title.textContent = isAr ? 'اختيار التاريخ' : 'Select Date';
+    const sel = document.getElementById('dpSelectedLabel');
+    if (sel) sel.textContent = formatDisplayDate(_dpTemp);
+    const monthBtn = document.getElementById('dpMonthBtn');
+    if (monthBtn) {
+      monthBtn.textContent = isAr
+        ? `${SY_MONTHS[_dpViewM]} ${_dpViewY}`
+        : `${EN_MONTHS[_dpViewM]} ${_dpViewY}`;
+    }
+    const todayLbl = document.getElementById('dpTodayBtn');
+    if (todayLbl) todayLbl.textContent = isAr ? 'اليوم' : 'Today';
+    const cancelLbl = document.getElementById('dpCancelBtn');
+    if (cancelLbl) cancelLbl.textContent = isAr ? 'إلغاء' : 'Cancel';
+    const okLbl = document.getElementById('dpOkBtn');
+    if (okLbl) okLbl.textContent = isAr ? 'تم' : 'OK';
+
+    const weekEl = document.getElementById('dpWeekdays');
+    if (weekEl) {
+      const names = isAr ? AR_WEEK_SHORT : EN_WEEK_SHORT;
+      weekEl.innerHTML = names.map(n => `<span>${n}</span>`).join('');
+    }
+
+    const first = new Date(_dpViewY, _dpViewM, 1);
+    const startDow = first.getDay(); // 0 Sun
+    const daysInMonth = new Date(_dpViewY, _dpViewM + 1, 0).getDate();
+    const prevDays = new Date(_dpViewY, _dpViewM, 0).getDate();
+    const today = todayStr();
+    const grid = document.getElementById('dpGrid');
+    if (!grid) return;
+    const cells = [];
+    for (let i = 0; i < startDow; i++) {
+      const d = prevDays - startDow + 1 + i;
+      cells.push(`<button type="button" class="dp-day muted" disabled>${d}</button>`);
+    }
+    for (let d = 1; d <= daysInMonth; d++) {
+      const iso = `${_dpViewY}-${String(_dpViewM + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+      const cls = ['dp-day'];
+      if (iso === today) cls.push('today');
+      if (iso === _dpTemp) cls.push('selected');
+      cells.push(`<button type="button" class="${cls.join(' ')}" data-iso="${iso}">${d}</button>`);
+    }
+    let nextD = 1;
+    while (cells.length % 7 !== 0) {
+      cells.push(`<button type="button" class="dp-day muted" disabled>${nextD++}</button>`);
+    }
+    grid.innerHTML = cells.join('');
+  }
+
+  function initDatePicker() {
+    const btn = document.getElementById('datePickerBtn');
+    if (btn) btn.addEventListener('click', openDatePicker);
+    document.getElementById('dpCloseBtn')?.addEventListener('click', closeDatePicker);
+    document.getElementById('dpCancelBtn')?.addEventListener('click', closeDatePicker);
+    document.getElementById('dpPrev')?.addEventListener('click', () => {
+      _dpViewM -= 1;
+      if (_dpViewM < 0) { _dpViewM = 11; _dpViewY -= 1; }
+      renderDatePicker();
+    });
+    document.getElementById('dpNext')?.addEventListener('click', () => {
+      _dpViewM += 1;
+      if (_dpViewM > 11) { _dpViewM = 0; _dpViewY += 1; }
+      renderDatePicker();
+    });
+    document.getElementById('dpTodayBtn')?.addEventListener('click', () => {
+      _dpTemp = todayStr();
+      const p = _dpTemp.split('-').map(Number);
+      _dpViewY = p[0]; _dpViewM = p[1] - 1;
+      renderDatePicker();
+    });
+    document.getElementById('dpOkBtn')?.addEventListener('click', () => {
+      state.date = _dpTemp || todayStr();
+      syncDatePickerUI();
+      closeDatePicker();
+      if (typeof renderTeacher === 'function') renderTeacher();
+      if (typeof updateSticky === 'function') updateSticky();
+      if (state.tab === 'honor' && typeof renderHonor === 'function') renderHonor();
+      if (state.tab === 'attendance' && typeof renderAttendanceLog === 'function') renderAttendanceLog();
+    });
+    document.getElementById('dpGrid')?.addEventListener('click', e => {
+      const b = e.target.closest('button.dp-day[data-iso]');
+      if (!b) return;
+      _dpTemp = b.dataset.iso;
+      renderDatePicker();
+    });
+    document.getElementById('datePickerModal')?.addEventListener('click', e => {
+      if (e.target.id === 'datePickerModal') closeDatePicker();
+    });
+  }
+
 
   function statusLabel(st) {
     if (st === 'present') return 'حاضر';
@@ -4329,6 +4573,7 @@ html[data-theme="dark"] .btn-primary{
       if (sel) {
         sel.addEventListener('change', e => {
           applyLangPref(e.target.value);
+          try { syncDatePickerUI(); } catch (_) {}
           if (session) renderAll();
           toast(e.target.value === 'en' ? 'English' : 'العربية');
         });
@@ -4362,6 +4607,8 @@ html[data-theme="dark"] .btn-primary{
   };
 
   initCloudSync();
+  initDatePicker();
+  try { syncDatePickerUI(); } catch (_) {}
   if (session) enterApp();
   if (typeof requestIdleCallback === 'function') {
     requestIdleCallback(() => { try { getQuranIndexed(); } catch (_) {} }, { timeout: 1500 });
