@@ -147,7 +147,7 @@ html[data-theme="dark"] .bulk-action.btn-soft{border-color:#24584f;}
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 
-<style id="v86-ios-polish">
+<style id="v87-ios-polish">
 :root{
   --radius:18px;
   --radius-sm:12px;
@@ -502,7 +502,7 @@ html[data-theme="dark"] .btn-primary{
 </style>
 
 
-<style id="v86-date-picker">
+<style id="v87-date-picker">
 .date-picker-btn{
   display:inline-flex;align-items:center;justify-content:space-between;gap:10px;
   min-height:48px;padding:10px 14px;border-radius:14px;
@@ -563,6 +563,67 @@ html[data-theme="dark"] .dp-day.selected{
 }
 </style>
 
+
+<style id="v87-halaqa-picker">
+.halaqa-select-btn{
+  display:inline-flex;align-items:center;justify-content:space-between;gap:8px;
+  min-width:170px;max-width:min(240px,70vw);min-height:40px;
+  padding:8px 12px;border-radius:12px;
+  background:#f7faf9;border:1px solid var(--hairline, var(--border));
+  color:var(--text);font-weight:700;font-size:13.5px;
+  box-shadow:var(--shadow-soft,none);
+}
+.halaqa-select-btn .halaqa-chevron{color:var(--primary);flex:0 0 auto;opacity:.85;}
+.halaqa-select-btn:disabled,
+.halaqa-select-btn.is-locked{
+  opacity:0.95;cursor:default;
+  background:#eef3f1;color:var(--muted);
+}
+.halaqa-select-btn:not(:disabled):not(.is-locked):active{transform:scale(0.98);}
+#halaqaSelectLabel{
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:180px;
+}
+.halaqa-picker-sheet{
+  max-width:360px;width:100%;padding:14px;border-radius:20px;
+  background:var(--card);border:1px solid var(--hairline, var(--border));
+  box-shadow:0 18px 44px rgba(9,84,77,0.16);
+}
+.hp-header{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:10px;padding-bottom:8px;
+  border-bottom:1px solid var(--hairline, var(--border));
+}
+.hp-header h3{font-size:16px;font-weight:800;color:var(--primary-dark);}
+.hp-list{display:flex;flex-direction:column;gap:6px;max-height:min(52dvh,360px);overflow:auto;}
+.hp-item{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  width:100%;text-align:right;padding:12px 14px;border-radius:14px;
+  border:1px solid var(--hairline, var(--border));background:#f7faf9;
+  color:var(--text);font-weight:700;font-size:14.5px;
+}
+.hp-item .hp-radio{
+  width:20px;height:20px;border-radius:50%;flex:0 0 auto;
+  border:2px solid #9bb8af;background:#fff;box-sizing:border-box;
+}
+.hp-item.selected{
+  background:var(--primary-soft);
+  border-color:#99d6cb;
+  color:var(--primary-dark);
+  box-shadow:0 1px 6px rgba(13,115,105,0.1);
+}
+.hp-item.selected .hp-radio{
+  border-color:var(--primary);
+  background:radial-gradient(circle at center, var(--primary) 0 55%, #fff 58% 100%);
+}
+.hp-item:active{transform:scale(0.985);}
+html[data-theme="dark"] .halaqa-select-btn,
+html[data-theme="dark"] .hp-item{background:#121b18;border-color:rgba(255,255,255,0.08);}
+html[data-theme="dark"] .halaqa-select-btn:disabled,
+html[data-theme="dark"] .halaqa-select-btn.is-locked{background:#1a2824;}
+html[data-theme="dark"] .hp-item.selected{background:var(--primary-soft);border-color:#24584f;}
+html[data-theme="dark"] .hp-item .hp-radio{background:#15221e;border-color:#3a524a;}
+</style>
+
 </head>
 <body>
 
@@ -600,7 +661,11 @@ html[data-theme="dark"] .dp-day.selected{
         </div>
       </div>
       <div class="row no-print">
-        <select id="halaqaSelect" style="width:auto; min-width:170px;"></select>
+        <button type="button" id="halaqaSelectBtn" class="halaqa-select-btn" aria-haspopup="listbox" aria-expanded="false">
+          <span id="halaqaSelectLabel">—</span>
+          <svg class="halaqa-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <select id="halaqaSelect" class="hidden" aria-hidden="true" tabindex="-1"></select>
       </div>
     </div>
   </header>
@@ -1025,6 +1090,15 @@ html[data-theme="dark"] .dp-day.selected{
     <button id="applyUpdateBtn2" type="button" class="btn-primary">تحديث الآن</button>
   </div>
 </div>
+<div id="halaqaPickerModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="hpTitle">
+  <div class="modal-card halaqa-picker-sheet">
+    <div class="hp-header">
+      <h3 id="hpTitle" style="margin:0;">اختيار الحلقة</h3>
+      <button type="button" id="hpCloseBtn" class="btn-sm" aria-label="إغلاق">✕</button>
+    </div>
+    <div id="hpList" class="hp-list" role="listbox"></div>
+  </div>
+</div>
 <div id="datePickerModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="dpTitle">
   <div class="modal-card date-picker-sheet">
     <div class="dp-header">
@@ -1065,7 +1139,7 @@ html[data-theme="dark"] .dp-day.selected{
     messagingSenderId: "350720582259",
     appId: "1:350720582259:web:b038e888c4b85d4a3bc006"
   };
-  const APP_VERSION = 'v86';
+  const APP_VERSION = 'v87';
   const DEFAULT_CLOUD_DB_URL = 'https://alkabeer-mosque-77749-default-rtdb.firebaseio.com';
   const DEFAULT_CLOUD_ROOM = 'alkabeer-mosque-9xK2mP7qL4';
   const ADMIN_EMAIL = 'mohammed.saarabia@gmail.com';
@@ -1577,10 +1651,12 @@ html[data-theme="dark"] .dp-day.selected{
     applyRoleConstraints();
     const admin = isAdmin();
     const hSel = document.getElementById('halaqaSelect');
+    const hBtn = document.getElementById('halaqaSelectBtn');
+    const hLbl = document.getElementById('halaqaSelectLabel');
     const hSig = admin
       ? ('A:' + state.activeHalaqa + ':' + db.halaqas.map(h => h.id + '=' + h.name).join('|'))
       : ('T:' + state.activeHalaqa + ':' + ((db.halaqas.find(h => h.id === state.activeHalaqa) || db.halaqas[0]).name));
-    if (hSel.dataset.sig !== hSig) {
+    if (hSel && hSel.dataset.sig !== hSig) {
       if (admin) {
         hSel.innerHTML = db.halaqas.map(h => `<option value="${esc(h.id)}">${esc(h.name)}</option>`).join('');
         hSel.disabled = false;
@@ -1591,7 +1667,14 @@ html[data-theme="dark"] .dp-day.selected{
       }
       hSel.dataset.sig = hSig;
     }
-    if (hSel.value !== state.activeHalaqa) hSel.value = state.activeHalaqa;
+    if (hSel && hSel.value !== state.activeHalaqa) hSel.value = state.activeHalaqa;
+    const curName = ((db.halaqas.find(h => h.id === state.activeHalaqa) || db.halaqas[0]) || {}).name || '—';
+    if (hLbl) hLbl.textContent = curName;
+    if (hBtn) {
+      hBtn.disabled = !admin;
+      hBtn.classList.toggle('is-locked', !admin);
+      hBtn.setAttribute('aria-expanded', 'false');
+    }
 
     const curH = currentHalaqa();
     const roleTxt = roleLabel(getUserRole(session));
@@ -2038,7 +2121,7 @@ html[data-theme="dark"] .dp-day.selected{
     renderAll();
     window.scrollTo({ top: 0, behavior: "instant" });
   });
-  document.getElementById('halaqaSelect').addEventListener('change', e => {
+  document.getElementById('halaqaSelect')?.addEventListener('change', e => {
     if (!isAdmin()) {
       e.target.value = state.activeHalaqa;
       return;
@@ -2047,6 +2130,46 @@ html[data-theme="dark"] .dp-day.selected{
     state.page = 1;
     renderAll();
   });
+
+  function openHalaqaPicker() {
+    if (!isAdmin()) return;
+    const modal = document.getElementById('halaqaPickerModal');
+    const list = document.getElementById('hpList');
+    const title = document.getElementById('hpTitle');
+    if (!modal || !list) return;
+    const isAr = (typeof getLangPref === 'function' ? getLangPref() : 'ar') !== 'en';
+    if (title) title.textContent = isAr ? 'اختيار الحلقة' : 'Select Halaqa';
+    list.innerHTML = (db.halaqas || []).map(h => {
+      const sel = h.id === state.activeHalaqa;
+      return `<button type="button" class="hp-item${sel ? ' selected' : ''}" role="option" aria-selected="${sel ? 'true' : 'false'}" data-hid="${esc(h.id)}"><span>${esc(h.name)}</span><span class="hp-radio" aria-hidden="true"></span></button>`;
+    }).join('') || `<div style="text-align:center;color:var(--muted);padding:16px;">${isAr ? 'لا توجد حلقات' : 'No halaqas'}</div>`;
+    modal.classList.remove('hidden');
+    const btn = document.getElementById('halaqaSelectBtn');
+    if (btn) btn.setAttribute('aria-expanded', 'true');
+  }
+  function closeHalaqaPicker() {
+    const modal = document.getElementById('halaqaPickerModal');
+    if (modal) modal.classList.add('hidden');
+    const btn = document.getElementById('halaqaSelectBtn');
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+  }
+  function initHalaqaPicker() {
+    document.getElementById('halaqaSelectBtn')?.addEventListener('click', openHalaqaPicker);
+    document.getElementById('hpCloseBtn')?.addEventListener('click', closeHalaqaPicker);
+    document.getElementById('halaqaPickerModal')?.addEventListener('click', e => {
+      if (e.target.id === 'halaqaPickerModal') closeHalaqaPicker();
+    });
+    document.getElementById('hpList')?.addEventListener('click', e => {
+      const item = e.target.closest('.hp-item[data-hid]');
+      if (!item || !isAdmin()) return;
+      state.activeHalaqa = validHalaqaId(item.dataset.hid);
+      state.page = 1;
+      const hSel = document.getElementById('halaqaSelect');
+      if (hSel) hSel.value = state.activeHalaqa;
+      closeHalaqaPicker();
+      renderAll();
+    });
+  }
   document.getElementById('todayBtn')?.addEventListener('click', () => { state.date = todayStr(); syncDatePickerUI(); renderTeacher(); updateSticky(); });
   document.getElementById('searchInput')?.addEventListener('input', e => { state.search = e.target.value; state.page = 1; renderTeacher(); });
   document.getElementById('statusFilter')?.addEventListener('change', e => { state.statusFilter = e.target.value; state.page = 1; renderTeacher(); });
