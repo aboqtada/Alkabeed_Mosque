@@ -11,6 +11,11 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>نظام حضور ونقاط طلاب المسجد</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap"></noscript>
+
 <style>:root{--bg:#f1f5f4;--bg-grad:linear-gradient(180deg,#dcece6 0%,#edf4f1 170px,#f6f8f7 100%);--card:#ffffff;--text:#0f241c;--muted:#52685f;--primary:#0d7369;--primary-dark:#09544d;--primary-soft:#e3f5f1;--gold:#a85b08;--gold-soft:#fef4dc;--danger:#b8292f;--danger-soft:#fde8e9;--ok:#167a48;--ok-soft:#e1f6eb;--indigo:#3949ab;--indigo-soft:#e8ecfc;--sky:#126b9c;--sky-soft:#e3f2fa;--border:#cfe0d8;--shadow:0 3px 12px rgba(9,84,77,0.06);--radius:15px;}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}html,body{margin:0;padding:0;background:var(--bg-grad);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",system-ui,"Segoe UI",Helvetica,Arial,sans-serif;font-size:15px;line-height:1.45;}.hidden{display:none !important;}button,input,select,textarea{font:inherit;color:inherit;}html{scroll-behavior:auto;}body{overflow-x:hidden;-webkit-overflow-scrolling:touch;}button,a,select,input{touch-action:manipulation;}button{cursor:pointer;border:1px solid var(--border);background:var(--card);border-radius:11px;padding:9px 13px;font-weight:700;transition:none;}button:active{transform:scale(0.98);}.btn-primary{background:linear-gradient(135deg,#0b6e64 0%,#138a7e 100%);color:#fff;border-color:#09544d;}.btn-soft{background:var(--primary-soft);color:var(--primary-dark);border-color:#b7dfd7;}.btn-warn{background:var(--gold-soft);color:var(--gold);border-color:#f3d18a;}.btn-danger{background:var(--danger-soft);color:var(--danger);border-color:#fecaca;}.btn-wa{background:#dcfce7;color:#166534;border-color:#86efac;}.btn-wa-solid{background:linear-gradient(135deg,#15803d 0%,#16a34a 100%);color:#fff;border-color:#166534;}.btn-sm{padding:6px 10px;font-size:13px;border-radius:9px;}input[type="text"],input[type="url"],input[type="tel"],input[type="password"],input[type="date"],input[type="number"],select,textarea{width:100%;border:1px solid var(--border);background:#fff;border-radius:11px;padding:9px 12px;outline:none;}input:focus,select:focus,textarea:focus{border-color:var(--primary);}textarea{min-height:92px;resize:vertical;}.login-wrap{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:16px;}.login-card{width:100%;max-width:400px;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px;box-shadow:var(--shadow);}.login-title{margin:0 0 4px;font-size:20px;text-align:center;font-weight:800;}.login-sub{margin:0 0 18px;color:var(--muted);font-size:13px;text-align:center;}.err-box{background:var(--danger-soft);color:var(--danger);border:1px solid #fecaca;border-radius:10px;padding:9px 11px;font-size:13px;margin-bottom:12px;}.topbar{position:sticky;top:0;z-index:30;background:#ffffff;border-bottom:1px solid var(--border);padding:10px 12px;box-shadow:0 2px 8px rgba(18,33,26,0.04);}.topbar-inner{max-width:980px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;}.brand{display:flex;align-items:center;gap:10px;}.brand-badge{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#09544d 0%,#148b7f 100%);color:#fff;display:grid;place-items:center;font-size:19px;flex:0 0 auto;}.brand h1{margin:0;font-size:17px;font-weight:800;}.brand small{color:var(--muted);font-size:12px;display:block;}.bottom-nav{position:fixed;bottom:0;inset-inline:0;z-index:35;background:#ffffff;border-top:1px solid var(--border);box-shadow:0 -4px 18px rgba(9,84,77,0.08);padding:4px 6px calc(6px + env(safe-area-inset-bottom,0px));transform:translateZ(0);contain:layout style;}.bottom-nav-inner{max-width:640px;margin:0 auto;display:flex;align-items:stretch;justify-content:space-around;gap:2px;}.bottom-nav button{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:transparent;border:0;border-radius:12px;padding:5px 4px 4px;min-height:54px;color:var(--muted);font-size:11.5px;font-weight:700;line-height:1.2;transition:color .1s ease,transform .06s ease;}.bottom-nav button:active{transform:scale(0.95);}.bottom-nav .nav-icon-wrap{width:44px;height:28px;border-radius:999px;display:grid;place-items:center;pointer-events:none;}.bottom-nav .nav-icon{width:22px;height:22px;display:block;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;}.bottom-nav .nav-label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;pointer-events:none;}.bottom-nav button.active{background:transparent;color:var(--primary-dark);font-weight:800;}.bottom-nav button.active .nav-icon-wrap{background:var(--primary-soft);color:var(--primary-dark);}.bottom-nav button.active .nav-icon{stroke-width:2.2;}.role-badge{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:800;vertical-align:middle;margin-inline-start:4px;}.role-admin{background:linear-gradient(135deg,#fff4d6 0%,#fde7a8 100%);color:#8a5a00;border:1px solid #e0b84e;box-shadow:0 1px 0 rgba(224,184,78,0.35);}.role-teacher{background:var(--primary-soft);color:var(--primary-dark);border:1px solid #99d6cb;}.role-supervisor{background:var(--indigo-soft);color:var(--indigo);border:1px solid #a5b4fc;}select:disabled{background:#eef3f1;color:var(--muted);cursor:not-allowed;opacity:0.95;}.container{max-width:980px;margin:0 auto;padding:12px 12px calc(136px + env(safe-area-inset-bottom,0px));}.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:13px;margin-bottom:10px;box-shadow:var(--shadow);}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;}.field{margin-bottom:10px;}.field label{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:4px;}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:8px;margin-bottom:10px;}.stat{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px;text-align:center;box-shadow:var(--shadow);}.stat b{display:block;font-size:19px;color:var(--primary-dark);}.stat span{font-size:12px;color:var(--muted);font-weight:600;}.student-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:13px;margin-bottom:10px;box-shadow:var(--shadow);contain:layout style;}.student-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:9px;}.student-name{font-weight:800;font-size:16px;}.student-meta{font-size:12px;color:var(--muted);}.att-row{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px;}.att-btn.active-present{background:var(--ok-soft);color:var(--ok);border-color:#86efac;}.att-btn.active-absent{background:var(--danger-soft);color:var(--danger);border-color:#fca5a5;}.att-btn.active-late{background:var(--gold-soft);color:var(--gold);border-color:#fcd34d;}.att-btn.active-excused{background:var(--sky-soft);color:var(--sky);border-color:#7dd3fc;}.quiet-btn{width:100%;margin-bottom:8px;}.quiet-btn.on{background:var(--primary-soft);color:var(--primary-dark);border-color:#5eead4;}.page-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;}.page-box{border:1px solid var(--border);border-radius:11px;padding:8px;text-align:center;background:#f8fbf9;}.page-box label{display:block;font-size:12px;color:var(--muted);margin-bottom:4px;font-weight:700;}.stepper{display:flex;align-items:center;justify-content:space-between;gap:6px;}.stepper span{font-weight:800;min-width:28px;}.recite-picker-btn{margin-top:6px;width:100%;padding:7px 9px;font-size:12px;font-weight:700;border-radius:9px;background:#ffffff;border:1px solid var(--border);color:var(--text);text-align:right;display:flex;align-items:center;justify-content:space-between;gap:6px;}.recite-picker-btn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}.recite-picker-btn::after{content:'▾';color:var(--muted);flex:0 0 auto;}.recite-picker-btn.locked{background:#eef3f1;color:var(--muted);border-style:dashed;cursor:not-allowed;}.recite-picker-btn.locked::after{content:'🔒';font-size:11px;}.quran-results{max-height:56dvh;overflow:auto;border:1px solid var(--border);border-radius:11px;background:#f8fbf9;}.quran-opt{width:100%;text-align:right;border:0;border-bottom:1px solid var(--border);background:#fff;border-radius:0;padding:10px 12px;font-size:13.5px;font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:8px;}.quran-opt:last-child{border-bottom:0;}.quran-opt.active{background:var(--primary-soft);color:var(--primary-dark);}.quran-surah-chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px;}.quran-chip{flex:0 0 auto;padding:5px 10px;font-size:12px;border-radius:999px;background:#f8fbf9;}.quran-chip.active{background:var(--primary);color:#fff;border-color:var(--primary-dark);}.quran-range-bar{background:var(--primary-soft);border:1px solid #99d6cb;border-radius:11px;padding:8px 10px;margin-bottom:8px;font-size:12.5px;color:var(--primary-dark);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;}.quran-range-bar b{font-weight:800;}.bottom-criteria{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:9px;}.crit-btn.on-mushaf{background:var(--ok-soft);color:var(--ok);border-color:#4ade80;}.crit-btn.on-seat{background:var(--indigo-soft);color:var(--indigo);border-color:#a5b4fc;}.note-box{margin-bottom:9px;}.note-box label{display:block;font-size:12px;color:var(--muted);font-weight:700;margin-bottom:4px;}.note-box input{padding:7px 10px;font-size:13.5px;background:#f8fbf9;}.wa-mode-row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px;}.wa-mode-row button.active{background:#166534;color:#fff;border-color:#166534;}.wa-preview{min-height:220px;font-size:13.5px;line-height:1.55;background:#f8fbf9;}.student-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px dashed var(--border);padding-top:8px;}.score-badge{background:var(--gold-soft);color:var(--gold);border:1px solid #f59e0b;border-radius:999px;padding:4px 12px;font-weight:800;font-size:13.5px;}.podium{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:10px;}.podium-item{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:13px;text-align:center;box-shadow:var(--shadow);}.podium-item.first{border-color:#f59e0b;background:linear-gradient(180deg,#fff7e0 0%,#ffffff 78%);}table{width:100%;border-collapse:collapse;font-size:13px;}th,td{border-bottom:1px solid var(--border);padding:8px 6px;text-align:right;}th{background:#e6f1ec;color:#09544d;font-weight:800;}.modal-backdrop{position:fixed;inset:0;background:rgba(18,33,26,0.45);z-index:60;display:flex;align-items:center;justify-content:center;padding:14px;}.modal-card{width:100%;max-width:460px;max-height:90dvh;overflow:auto;background:var(--card);border-radius:16px;padding:16px;border:1px solid var(--border);}.toast{position:fixed;bottom:calc(128px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:#12211a;color:#fff;padding:9px 15px;border-radius:999px;font-size:13px;z-index:80;white-space:nowrap;max-width:calc(100vw - 24px);overflow:hidden;text-overflow:ellipsis;}.summary-foot{text-align:center;font-size:12px;font-weight:700;color:var(--muted);padding:6px 8px 2px;margin-top:4px;}.fab-layer{position:fixed;inset-inline:0;bottom:calc(74px + env(safe-area-inset-bottom,0px));z-index:30;pointer-events:none;}.fab-inner{max-width:980px;margin:0 auto;padding-inline:14px;display:flex;justify-content:flex-end;}.fab-add{pointer-events:auto;display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#09544d 0%,#0f7d72 100%);color:#fff;border:0;border-radius:999px;padding:10px 16px;font-size:13.5px;font-weight:800;box-shadow:0 6px 18px rgba(9,84,77,0.28);}.fab-add:active{transform:scale(0.96);}.fab-add svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;}.attlog-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:13px;margin-bottom:10px;box-shadow:var(--shadow);}.attlog-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:9px;flex-wrap:wrap;}.attlog-badges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:9px;}.attlog-badge{border-radius:11px;padding:7px 4px;text-align:center;border:1px solid var(--border);background:#f8fbf9;}.attlog-badge b{display:block;font-size:17px;line-height:1.2;}.attlog-badge span{display:block;font-size:11.5px;font-weight:700;color:var(--muted);}.attlog-badge.is-present{background:var(--ok-soft);border-color:#86efac;}.attlog-badge.is-present b{color:var(--ok);}.attlog-badge.is-absent{background:var(--danger-soft);border-color:#fca5a5;}.attlog-badge.is-absent b{color:var(--danger);}.attlog-badge.is-late{background:var(--gold-soft);border-color:#fcd34d;}.attlog-badge.is-late b{color:var(--gold);}.attlog-badge.is-excused{background:var(--sky-soft);border-color:#7dd3fc;}.attlog-badge.is-excused b{color:var(--sky);}.attlog-details{border:1px solid var(--border);border-radius:11px;background:#f8fbf9;overflow:hidden;}.attlog-details > summary{cursor:pointer;list-style:none;user-select:none;padding:8px 11px;font-size:13px;font-weight:800;color:var(--primary-dark);display:flex;align-items:center;justify-content:space-between;gap:6px;}.attlog-details > summary::-webkit-details-marker{display:none;}.attlog-details > summary::after{content:'▾';font-size:13px;color:var(--muted);transition:transform .15s ease;}.attlog-details[open] > summary::after{transform:rotate(180deg);}.attlog-details[open] > summary{border-bottom:1px solid var(--border);background:#eef6f3;}.attlog-groups{padding:9px 10px;display:grid;gap:9px;}.attlog-group-title{font-size:12.5px;font-weight:800;margin:0 0 5px;display:flex;align-items:center;justify-content:space-between;}.attlog-group-title.is-present{color:var(--ok);}.attlog-group-title.is-absent{color:var(--danger);}.attlog-group-title.is-late{color:var(--gold);}.attlog-group-title.is-excused{color:var(--sky);}.attlog-date-list{list-style:none;margin:0;padding:0;display:grid;gap:4px;}.attlog-date-item{background:#ffffff;border:1px solid var(--border);border-radius:9px;padding:6px 9px;font-size:12.5px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;}.attlog-date-item.is-present{border-inline-start:3px solid var(--ok);}.attlog-date-item.is-absent{border-inline-start:3px solid var(--danger);}.attlog-date-item.is-late{border-inline-start:3px solid var(--gold);}.attlog-date-item.is-excused{border-inline-start:3px solid var(--sky);}.attlog-date-ar{font-weight:700;color:var(--text);}.attlog-date-iso{font-size:11.5px;color:var(--muted);direction:ltr;unicode-bidi:isolate;}.attlog-date-note{width:100%;font-size:12px;color:var(--muted);padding-top:3px;border-top:1px dashed var(--border);}.attlog-empty{font-size:12px;color:var(--muted);padding:4px 2px;}#attToggleAllBtn.is-expanded{background:var(--primary-soft);color:var(--primary-dark);border-color:#79c9bc;}#attToggleAllBtn.is-collapsed{background:var(--gold-soft);color:var(--gold);border-color:#f3d18a;}@media (max-width:420px){.bottom-nav button{font-size:10.5px;padding-inline:2px;}.bottom-nav .nav-icon-wrap{width:38px;height:26px;}}html[data-theme="dark"]{--bg:#0c1412;--bg-grad:linear-gradient(180deg,#10201c 0%,#0d1614 210px,#0a1110 100%);--card:#15221e;--text:#e6f2ed;--muted:#93aba2;--primary:#1ca898;--primary-dark:#58d4c5;--primary-soft:#143631;--gold:#f5b95b;--gold-soft:#332510;--danger:#f2747a;--danger-soft:#38181c;--ok:#4ade80;--ok-soft:#123322;--indigo:#93a4ff;--indigo-soft:#1e2547;--sky:#67c5f5;--sky-soft:#123042;--border:#263c35;--shadow:0 3px 14px rgba(0,0,0,0.35);}html[data-theme="dark"] input[type="text"],html[data-theme="dark"] input[type="url"],html[data-theme="dark"] input[type="tel"],html[data-theme="dark"] input[type="password"],html[data-theme="dark"] input[type="date"],html[data-theme="dark"] input[type="number"],html[data-theme="dark"] select,html[data-theme="dark"] textarea{background:#101b18;color:var(--text);border-color:var(--border);}html[data-theme="dark"] select:disabled{background:#1a2824;color:var(--muted);}html[data-theme="dark"] .topbar,html[data-theme="dark"] .bottom-nav{background:#121e1b;border-color:var(--border);}html[data-theme="dark"] .page-box,html[data-theme="dark"] .quran-results,html[data-theme="dark"] .quran-chip,html[data-theme="dark"] .recite-picker-btn,html[data-theme="dark"] .note-box input,html[data-theme="dark"] .wa-preview,html[data-theme="dark"] .attlog-badge,html[data-theme="dark"] .attlog-details{background:#101b18;border-color:var(--border);}html[data-theme="dark"] .quran-opt{background:#15221e;color:var(--text);}html[data-theme="dark"] .attlog-date-item{background:#15221e;border-color:var(--border);}html[data-theme="dark"] .attlog-details[open] > summary{background:#182b26;}html[data-theme="dark"] th{background:#182d27;color:#8ce2d6;}html[data-theme="dark"] .podium-item.first{background:linear-gradient(180deg,#332510 0%,#15221e 80%);}html[data-theme="dark"] .btn-wa{background:#133321;color:#86efac;border-color:#22543d;}html[data-theme="dark"] .recite-picker-btn.locked{background:#182420;color:var(--muted);}@media print{.topbar,.bottom-nav,.fab-layer,.summary-foot,.no-print,.toast{display:none !important;}body,.container{background:#fff;padding:0;max-width:100%;}.card,.student-card,.attlog-card{box-shadow:none;border:1px solid #ccc;break-inside:avoid;}}.update-banner{position:fixed;top:68px;left:50%;transform:translateX(-50%);z-index:85;width:calc(100vw - 24px);max-width:520px;background:#09544d;color:#fff;border:1px solid #58d4c5;border-radius:14px;padding:10px 12px;box-shadow:0 10px 26px rgba(9,84,77,0.35);display:flex;align-items:center;justify-content:space-between;gap:10px;}.update-banner span{font-size:13px;font-weight:700;}.update-banner .btn-upd{background:#fef4dc;color:#09544d;border:0;border-radius:9px;padding:6px 12px;font-size:12.5px;font-weight:800;white-space:nowrap;}.update-banner .btn-upd-later{background:transparent;color:#d8f3ee;border:1px solid rgba(255,255,255,0.35);border-radius:9px;padding:6px 9px;font-size:12px;white-space:nowrap;}.student-card.is-locked-att{background:#f5f7f6;border-color:#d5dfdb;opacity:0.94;}html[data-theme="dark"] .student-card.is-locked-att{background:#121b18;border-color:#22342e;}.student-card.is-locked-att .att-controls{display:none;}.att-lock-note{font-size:12.5px;color:var(--muted);background:#eef3f1;border:1px dashed var(--border);border-radius:10px;padding:8px 10px;margin-bottom:8px;text-align:center;font-weight:700;}html[data-theme="dark"] .att-lock-note{background:#172320;}.student-card,.attlog-card,.card{contain:layout style;}.student-card{contain:layout style;}.bottom-nav,.topbar{transform:translateZ(0);backface-visibility:hidden;}button:active{transform:scale(0.985);}
 .login-card .field{margin:0 0 14px;}
 .login-card .field label{display:block;margin-bottom:6px;font-size:13px;font-weight:700;color:var(--muted);}
@@ -673,6 +678,733 @@ html[data-theme="dark"] .app-select-btn{
 }
 </style>
 
+<style id="v94-header-greeting">
+.brand{min-width:0;max-width:100%;}
+.brand-text{min-width:0;}
+#headerGreeting{
+  margin:0;
+  font-size:17px;
+  font-weight:800;
+  line-height:1.35;
+  letter-spacing:-0.02em;
+  color:var(--text);
+  overflow-wrap:anywhere;
+}
+#headerGreeting bdi{
+  unicode-bidi:isolate;
+}
+</style>
+
+
+<style id="v95-ios-native">
+:root{
+  --ios-spring:cubic-bezier(0.22,1,0.36,1);
+  --ios-ease:cubic-bezier(0.25,0.1,0.25,1);
+  --ios-radius-card:20px;
+  --ios-radius-sheet:28px;
+  --ios-radius-ctrl:12px;
+  --ios-shadow-card:inset 0 1px 0 rgba(255,255,255,0.88),0 4px 16px rgba(9,84,77,0.055),0 1px 2px rgba(9,84,77,0.035);
+  --ios-shadow-bar:inset 0 1px 0 rgba(255,255,255,0.9),0 10px 30px rgba(9,84,77,0.10),0 2px 6px rgba(9,84,77,0.05);
+  --ios-shadow-thumb:0 3px 8px rgba(0,0,0,0.08),0 1px 1px rgba(0,0,0,0.04);
+  --ios-hairline-strong:rgba(15,36,28,0.11);
+}
+html[data-theme="dark"]{
+  --ios-shadow-card:inset 0 0.5px 0 rgba(255,255,255,0.075),0 6px 20px rgba(0,0,0,0.34),0 1px 2px rgba(0,0,0,0.22);
+  --ios-shadow-bar:inset 0 0.5px 0 rgba(255,255,255,0.10),0 12px 34px rgba(0,0,0,0.46),0 2px 6px rgba(0,0,0,0.25);
+  --ios-shadow-thumb:0 3px 10px rgba(0,0,0,0.42),0 1px 1px rgba(0,0,0,0.28);
+  --ios-hairline-strong:rgba(255,255,255,0.11);
+}
+
+/* === Typography: Native SF Pro/SF Arabic on Apple, Inter + IBM Plex Sans Arabic on Android/Windows === */
+html,body{
+  font-family:"SF Arabic","SF Pro Text","SF Pro Display","Inter","IBM Plex Sans Arabic",-apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  text-rendering:optimizeLegibility;
+  font-feature-settings:"kern" 1,"liga" 1,"calt" 1;
+  line-height:1.48;
+  overscroll-behavior-y:none;
+}
+@supports (-webkit-touch-callout:none){
+  html,body{
+    font-family:-apple-system,"SF Arabic","SF Pro Text","SF Pro Display",system-ui,sans-serif;
+  }
+}
+@supports (font:-apple-system-body){
+  html,body{
+    font-family:-apple-system,"SF Arabic","SF Pro Text","SF Pro Display",system-ui,sans-serif;
+  }
+}
+
+/* Protect Arabic cursive joins from negative letter-spacing distortion */
+html[lang="ar"],
+html[lang="ar"] body,
+html[lang="ar"] h1,
+html[lang="ar"] h2,
+html[lang="ar"] h3,
+html[lang="ar"] h4,
+html[lang="ar"] button,
+html[lang="ar"] input,
+html[lang="ar"] select,
+html[lang="ar"] textarea,
+html[lang="ar"] label,
+html[lang="ar"] .nav-label,
+html[lang="ar"] .student-name,
+html[lang="ar"] .brand h1,
+html[lang="ar"] .login-title,
+html[lang="ar"] #headerGreeting,
+html[lang="ar"] .dp-selected,
+html[lang="ar"] .score-badge,
+html[lang="ar"] .role-badge{
+  letter-spacing:0 !important;
+}
+html[lang="en"],
+html[lang="en"] body{
+  letter-spacing:-0.012em;
+}
+html[lang="en"] .brand h1,
+html[lang="en"] .login-title,
+html[lang="en"] #headerGreeting,
+html[lang="en"] h3{
+  letter-spacing:-0.022em;
+}
+
+/* Refined Apple font weights (avoid chunky synthetic 800 on Arabic) */
+h1,h2,h3,.login-title,.brand h1,#headerGreeting,.student-name,.dp-selected,.hp-header h3,.dp-header h3{
+  font-weight:700;
+}
+.brand h1,#headerGreeting{
+  font-size:17px;
+  line-height:1.3;
+}
+.login-title{
+  font-size:22px;
+  line-height:1.32;
+}
+.login-sub{
+  font-size:13.5px;
+  font-weight:400;
+}
+.student-name{
+  font-size:16.5px;
+  line-height:1.35;
+}
+.student-meta,.field label,.note-box label,.page-box label,.summary-foot{
+  font-weight:500;
+}
+button,.bulk-action,.date-picker-btn,.halaqa-select-btn,.app-select-btn,.recite-picker-btn,.hp-item,.dp-month-btn,.attlog-details > summary{
+  font-weight:600;
+}
+.btn-primary,.fab-add,.bulk-action.btn-primary,#loginBtn,.score-badge,.stat b,.attlog-badge b,th{
+  font-weight:700;
+}
+.bottom-nav button,.bottom-nav .nav-label{
+  font-weight:500;
+}
+.bottom-nav button.active,.bottom-nav button.active .nav-label{
+  font-weight:600;
+}
+.role-badge{
+  font-weight:600;
+}
+
+/* Crisp vertical number alignment (iOS tabular figures) */
+.stat b,.score-badge,.stepper span,.attlog-badge b,.attlog-date-iso,table td,table th,.dp-day,#newAccPass,input[type="number"],input[type="tel"]{
+  font-variant-numeric:tabular-nums;
+}
+
+/* Selection tint strictly derived from existing primary color */
+::selection{
+  background:rgba(13,115,105,0.18);
+}
+html[data-theme="dark"] ::selection{
+  background:rgba(28,168,152,0.28);
+}
+
+/* Subtle squircle app-icon badge */
+.brand-badge{
+  width:40px;
+  height:40px;
+  border-radius:12px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.34),inset 0 -1px 0 rgba(0,0,0,0.14),0 4px 12px rgba(9,84,77,0.22);
+  font-size:19px;
+}
+.login-card .brand-badge{
+  width:56px;
+  height:56px;
+  border-radius:16px;
+  font-size:27px;
+  margin:0 auto 14px !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.38),inset 0 -1.5px 0 rgba(0,0,0,0.14),0 8px 22px rgba(9,84,77,0.24);
+}
+
+/* === Topbar: True iOS Frosted Vibrancy Navigation Bar === */
+.topbar{
+  background:rgba(255,255,255,0.78);
+  -webkit-backdrop-filter:saturate(195%) blur(24px);
+  backdrop-filter:saturate(195%) blur(24px);
+  border-bottom:0.5px solid var(--ios-hairline-strong);
+  box-shadow:inset 0 -0.5px 0 rgba(255,255,255,0.6),0 1px 8px rgba(9,84,77,0.035);
+  padding-top:max(10px,env(safe-area-inset-top,0px));
+  padding-bottom:10px;
+  padding-inline:max(14px,env(safe-area-inset-left,0px)) max(14px,env(safe-area-inset-right,0px));
+}
+html[data-theme="dark"] .topbar{
+  background:rgba(18,30,27,0.78);
+  border-bottom:0.5px solid rgba(255,255,255,0.08);
+  box-shadow:inset 0 -0.5px 0 rgba(255,255,255,0.03),0 2px 12px rgba(0,0,0,0.24);
+}
+
+/* === Floating iOS Frosted Glass Tab Bar (exact same 6 tabs, labels & colors) === */
+.bottom-nav{
+  inset-inline:12px;
+  bottom:calc(8px + env(safe-area-inset-bottom,0px));
+  max-width:600px;
+  margin:0 auto;
+  border-radius:28px;
+  background:rgba(255,255,255,0.82);
+  -webkit-backdrop-filter:saturate(200%) blur(26px);
+  backdrop-filter:saturate(200%) blur(26px);
+  border:0.5px solid rgba(15,36,28,0.09);
+  box-shadow:var(--ios-shadow-bar);
+  padding:5px 6px;
+}
+html[data-theme="dark"] .bottom-nav{
+  background:rgba(18,30,27,0.82);
+  border:0.5px solid rgba(255,255,255,0.10);
+  box-shadow:var(--ios-shadow-bar);
+}
+.bottom-nav-inner{
+  max-width:none;
+  gap:2px;
+}
+.bottom-nav button{
+  min-height:54px;
+  padding:5px 2px 4px;
+  border-radius:22px;
+  gap:2px;
+  font-size:10.5px;
+  transition:color .2s var(--ios-spring),transform .16s var(--ios-spring);
+}
+.bottom-nav button:active{
+  transform:scale(0.92);
+  opacity:1;
+}
+.bottom-nav .nav-icon-wrap{
+  width:46px;
+  height:28px;
+  border-radius:999px;
+  transition:background .22s var(--ios-spring),transform .22s var(--ios-spring);
+}
+.bottom-nav .nav-icon{
+  width:21px;
+  height:21px;
+  stroke-width:1.85;
+  transition:stroke-width .15s ease,transform .2s var(--ios-spring);
+}
+.bottom-nav button.active .nav-icon-wrap{
+  box-shadow:inset 0 0.5px 0 rgba(255,255,255,0.65);
+}
+html[data-theme="dark"] .bottom-nav button.active .nav-icon-wrap{
+  box-shadow:inset 0 0.5px 0 rgba(255,255,255,0.09);
+}
+.bottom-nav button.active .nav-icon{
+  stroke-width:2.15;
+  transform:scale(1.04);
+}
+@media (max-width:390px){
+  .bottom-nav{
+    inset-inline:8px;
+    border-radius:25px;
+    padding:4px 4px;
+  }
+  .bottom-nav button{
+    font-size:10px;
+    min-height:52px;
+    padding-inline:1px;
+  }
+  .bottom-nav .nav-icon-wrap{
+    width:38px;
+    height:26px;
+  }
+}
+
+/* Keep safe breathing room above floating tab bar */
+.container{
+  padding:14px 14px calc(150px + env(safe-area-inset-bottom,0px));
+}
+.fab-layer{
+  bottom:calc(84px + env(safe-area-inset-bottom,0px));
+}
+.toast{
+  bottom:calc(138px + env(safe-area-inset-bottom,0px));
+  font-size:13.5px;
+  font-weight:500;
+  padding:11px 20px;
+  background:rgba(18,33,26,0.88);
+  -webkit-backdrop-filter:saturate(180%) blur(18px);
+  backdrop-filter:saturate(180%) blur(18px);
+  border:0.5px solid rgba(255,255,255,0.12);
+  box-shadow:0 12px 32px rgba(0,0,0,0.22);
+}
+
+/* === Inset Grouped Cards & Subtle Elevation (no paint clipping) === */
+.card,.student-card,.attlog-card,.podium-item,.stat{
+  border-radius:var(--ios-radius-card);
+  border:0.5px solid rgba(15,36,28,0.075);
+  box-shadow:var(--ios-shadow-card);
+  contain:layout style;
+}
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .student-card,
+html[data-theme="dark"] .attlog-card,
+html[data-theme="dark"] .podium-item,
+html[data-theme="dark"] .stat{
+  border:0.5px solid rgba(255,255,255,0.07);
+}
+.card,.student-card,.attlog-card{
+  padding:16px;
+  margin-bottom:12px;
+}
+.stat{
+  border-radius:18px;
+  padding:14px 10px;
+}
+.stat b{
+  font-size:23px;
+  line-height:1.15;
+  margin-bottom:3px;
+}
+.stat span{
+  font-size:12px;
+}
+.podium-item{
+  border-radius:20px;
+  padding:16px 14px;
+}
+.podium-item.first{
+  border-width:1px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.9),0 8px 24px rgba(245,158,11,0.16);
+}
+html[data-theme="dark"] .podium-item.first{
+  box-shadow:inset 0 0.5px 0 rgba(255,255,255,0.1),0 8px 24px rgba(0,0,0,0.35);
+}
+
+/* === Login Card === */
+.login-card{
+  border-radius:26px;
+  padding:30px 22px 24px;
+  border:0.5px solid rgba(15,36,28,0.08);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.92),0 18px 46px rgba(9,84,77,0.11),0 2px 6px rgba(9,84,77,0.05);
+}
+html[data-theme="dark"] .login-card{
+  border:0.5px solid rgba(255,255,255,0.08);
+  box-shadow:inset 0 0.5px 0 rgba(255,255,255,0.08),0 20px 50px rgba(0,0,0,0.48);
+}
+.login-card .login-sub{
+  margin:0 0 22px;
+}
+#loginBtn{
+  min-height:50px;
+  border-radius:14px;
+  font-size:16px;
+  margin-top:4px;
+}
+
+/* Fix eye-toggle patch inside password input (both light & dark modes) */
+.pass-toggle{
+  background:transparent !important;
+  border-radius:50%;
+  left:7px;
+  width:36px;
+  height:36px;
+  transition:background .15s ease,transform .12s ease;
+}
+.pass-toggle:active{
+  background:rgba(15,36,28,0.07) !important;
+  transform:translateY(-50%) scale(0.92);
+}
+html[data-theme="dark"] .pass-toggle{
+  background:transparent !important;
+}
+html[data-theme="dark"] .pass-toggle:active{
+  background:rgba(255,255,255,0.1) !important;
+}
+
+/* === Tactile Buttons with Subtle iOS Specular Rim === */
+button{
+  border-radius:var(--ios-radius-ctrl);
+  transition:transform .16s var(--ios-spring),opacity .14s ease,background .16s ease,box-shadow .16s ease;
+}
+button:active{
+  transform:scale(0.968);
+}
+.btn-primary,.btn-wa-solid,.fab-add,.bulk-action.btn-primary{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.24),0 3px 10px rgba(13,115,105,0.24);
+}
+.btn-wa-solid{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.24),0 3px 10px rgba(22,163,74,0.22);
+}
+.fab-add{
+  border-radius:999px;
+  padding:12px 19px;
+  font-size:14px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.26),0 10px 26px rgba(9,84,77,0.32),0 2px 6px rgba(9,84,77,0.18);
+}
+.btn-soft,.btn-warn,.btn-danger,.btn-wa{
+  border-width:0.5px;
+}
+
+/* === Native iOS Inputs (no auto-zoom on iPhone Safari) === */
+input[type="text"],input[type="url"],input[type="tel"],input[type="password"],
+input[type="date"],input[type="number"],input[type="email"],select,textarea{
+  -webkit-appearance:none;
+  appearance:none;
+  border-radius:13px;
+  border:0.5px solid var(--ios-hairline-strong);
+  transition:border-color .18s ease,background .18s ease,box-shadow .18s ease;
+}
+@media (max-width:768px){
+  input[type="text"],input[type="url"],input[type="tel"],input[type="password"],
+  input[type="date"],input[type="number"],input[type="email"],textarea,.note-box input{
+    font-size:16px;
+  }
+}
+
+/* === iOS UISwitch for checkbox (#cloudEnabled) === */
+#cloudEnabled{
+  -webkit-appearance:none;
+  appearance:none;
+  position:relative;
+  flex:0 0 48px;
+  width:48px;
+  height:28px;
+  min-height:28px;
+  border-radius:999px;
+  border:0;
+  padding:0;
+  margin:0;
+  background:rgba(15,36,28,0.16);
+  cursor:pointer;
+  transition:background .22s var(--ios-spring);
+  box-shadow:inset 0 1px 2px rgba(0,0,0,0.08);
+}
+html[data-theme="dark"] #cloudEnabled{
+  background:rgba(255,255,255,0.18);
+}
+#cloudEnabled::after{
+  content:"";
+  position:absolute;
+  top:2.5px;
+  inset-inline-start:2.5px;
+  width:23px;
+  height:23px;
+  border-radius:50%;
+  background:#ffffff;
+  box-shadow:0 2px 5px rgba(0,0,0,0.22),0 0.5px 1px rgba(0,0,0,0.12);
+  transition:transform .24s var(--ios-spring);
+}
+#cloudEnabled:checked{
+  background:var(--primary);
+}
+html[dir="rtl"] #cloudEnabled:checked::after{
+  transform:translateX(-20px);
+}
+html[dir="ltr"] #cloudEnabled:checked::after{
+  transform:translateX(20px);
+}
+#cloudEnabled:focus-visible{
+  outline:none;
+  box-shadow:0 0 0 3px rgba(13,115,105,0.24);
+}
+
+/* === iOS UISegmentedControl (.att-row & .wa-mode-row) === */
+.att-row{
+  border-radius:12px;
+  padding:3px;
+  gap:3px;
+  box-shadow:inset 0 1px 2px rgba(15,36,28,0.055);
+}
+html[data-theme="dark"] .att-row{
+  box-shadow:inset 0 1px 3px rgba(0,0,0,0.28);
+}
+.att-btn{
+  border-radius:9.5px !important;
+  min-height:36px;
+  padding:7px 4px !important;
+  font-size:12.5px !important;
+  font-weight:600 !important;
+  transition:background .18s var(--ios-spring),color .18s ease,box-shadow .18s var(--ios-spring),transform .12s var(--ios-spring) !important;
+}
+.att-btn.active-present,
+.att-btn.active-absent,
+.att-btn.active-late,
+.att-btn.active-excused{
+  font-weight:700 !important;
+  box-shadow:var(--ios-shadow-thumb) !important;
+}
+.wa-mode-row{
+  background:#eef4f1;
+  border-radius:12px;
+  padding:3px;
+  gap:3px;
+}
+html[data-theme="dark"] .wa-mode-row{
+  background:#1a2824;
+}
+.wa-mode-row button{
+  border:0;
+  background:transparent;
+  border-radius:9.5px;
+  font-size:12px;
+  min-height:36px;
+  padding:6px 4px;
+  box-shadow:none;
+  color:var(--muted);
+}
+.wa-mode-row button.active{
+  box-shadow:var(--ios-shadow-thumb);
+}
+
+/* === iOS UIStepper Capsule (.stepper) === */
+.page-box{
+  border-radius:15px;
+  padding:10px 9px;
+  border:0.5px solid var(--hairline);
+}
+.page-box label{
+  font-size:12px;
+  margin-bottom:7px;
+}
+.stepper{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:var(--card);
+  border:0.5px solid var(--ios-hairline-strong);
+  border-radius:11px;
+  padding:2px;
+  gap:0;
+  box-shadow:0 1px 2px rgba(15,36,28,0.04);
+}
+html[data-theme="dark"] .stepper{
+  background:#15221e;
+  border-color:rgba(255,255,255,0.10);
+  box-shadow:0 1px 3px rgba(0,0,0,0.28);
+}
+.stepper button{
+  border:0 !important;
+  background:transparent !important;
+  border-radius:8.5px !important;
+  min-width:34px;
+  width:34px;
+  height:34px;
+  padding:0 !important;
+  font-size:19px !important;
+  font-weight:500 !important;
+  line-height:1 !important;
+  display:grid;
+  place-items:center;
+  color:var(--primary-dark);
+  box-shadow:none !important;
+  transition:background .12s ease,transform .12s var(--ios-spring);
+}
+.stepper button:active{
+  background:rgba(15,36,28,0.07) !important;
+  transform:scale(0.9);
+}
+html[data-theme="dark"] .stepper button:active{
+  background:rgba(255,255,255,0.10) !important;
+}
+.stepper span{
+  flex:1 1 auto;
+  min-width:30px;
+  font-size:15.5px;
+  font-weight:700;
+  line-height:22px;
+  border-inline:0.5px solid var(--hairline);
+  padding-inline:4px;
+}
+html[data-theme="dark"] .stepper span{
+  border-inline-color:rgba(255,255,255,0.08);
+}
+
+/* Student card crisp inner layout */
+.score-badge{
+  font-size:13.5px;
+  padding:5px 13px;
+  border-width:0.5px;
+}
+.student-foot{
+  border-top:0.5px solid var(--ios-hairline-strong);
+  padding-top:11px;
+  margin-top:6px;
+}
+.recite-picker-btn{
+  border-radius:10px;
+  border-width:0.5px;
+  min-height:36px;
+  padding:6px 10px;
+}
+.quiet-btn,.crit-btn{
+  border-radius:12px;
+  border-width:0.5px;
+}
+.att-lock-note{
+  border-radius:12px;
+  font-weight:500;
+  font-size:12.5px;
+}
+
+/* Toolbar pickers */
+.date-picker-btn,.halaqa-select-btn,.app-select-btn{
+  border-radius:13px;
+  border-width:0.5px;
+}
+.hp-item{
+  border-radius:14px;
+  border-width:0.5px;
+  transition:background .16s ease,border-color .16s ease,transform .14s var(--ios-spring);
+}
+.dp-day{
+  border-radius:50%;
+  transition:background .15s ease,transform .12s var(--ios-spring);
+}
+
+/* Honor table — clean iOS grouped rows */
+table th{
+  font-size:12px;
+  padding:11px 8px;
+  white-space:nowrap;
+}
+table td{
+  padding:11px 8px;
+  font-size:13.5px;
+  border-bottom:0.5px solid var(--ios-hairline-strong);
+}
+table tbody tr:last-child td{
+  border-bottom:0;
+}
+
+/* Horizontal chips — iOS carousel without ugly scrollbar */
+.quran-surah-chips{
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+  -ms-overflow-style:none;
+}
+.quran-surah-chips::-webkit-scrollbar{
+  display:none;
+}
+.quran-chip{
+  border-width:0.5px;
+  padding:6px 12px;
+  font-weight:600;
+}
+.quran-results{
+  border-radius:14px;
+  border-width:0.5px;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior-y:contain;
+}
+.quran-opt{
+  border-bottom:0.5px solid var(--ios-hairline-strong);
+  padding:12px 14px;
+}
+
+/* Attendance log cards */
+.attlog-details{
+  border-radius:14px;
+  border-width:0.5px;
+}
+.attlog-badge{
+  border-radius:13px;
+  border-width:0.5px;
+}
+.attlog-date-item{
+  border-radius:11px;
+  border-width:0.5px;
+}
+
+/* === iOS Modals: Bottom Action Sheets on Mobile, Centered Alerts for Confirmations === */
+@keyframes iosSheetUp{
+  from{transform:translate3d(0,48px,0);opacity:0.4;}
+  to{transform:translate3d(0,0,0);opacity:1;}
+}
+@keyframes iosAlertPop{
+  from{transform:scale(0.93);opacity:0;}
+  to{transform:scale(1);opacity:1;}
+}
+.modal-backdrop{
+  -webkit-backdrop-filter:saturate(140%) blur(10px);
+  backdrop-filter:saturate(140%) blur(10px);
+}
+.modal-card{
+  border-radius:24px;
+  border:0.5px solid rgba(15,36,28,0.09);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.8),0 24px 60px rgba(0,0,0,0.20);
+  overscroll-behavior-y:contain;
+  -webkit-overflow-scrolling:touch;
+  animation:iosAlertPop .22s var(--ios-spring);
+}
+html[data-theme="dark"] .modal-card{
+  border:0.5px solid rgba(255,255,255,0.09);
+  box-shadow:inset 0 0.5px 0 rgba(255,255,255,0.08),0 26px 64px rgba(0,0,0,0.52);
+}
+.update-lock-card{
+  border-radius:24px;
+  box-shadow:0 24px 64px rgba(0,0,0,0.28);
+  animation:iosAlertPop .22s var(--ios-spring);
+}
+.update-banner{
+  border-radius:18px;
+  -webkit-backdrop-filter:saturate(180%) blur(16px);
+  backdrop-filter:saturate(180%) blur(16px);
+  box-shadow:0 14px 36px rgba(9,84,77,0.34);
+}
+@media (max-width:600px){
+  .modal-backdrop:not(#logoutModal){
+    align-items:flex-end;
+    padding:0;
+  }
+  .modal-backdrop:not(#logoutModal) > .modal-card{
+    width:100% !important;
+    max-width:100% !important;
+    margin:0 !important;
+    max-height:90dvh;
+    border-radius:28px 28px 0 0;
+    border-bottom:0;
+    border-inline:0;
+    padding:10px 18px max(22px,calc(16px + env(safe-area-inset-bottom,0px)));
+    animation:iosSheetUp .28s var(--ios-spring);
+  }
+  .modal-backdrop:not(#logoutModal) > .modal-card::before{
+    content:"";
+    display:block;
+    width:38px;
+    height:5px;
+    border-radius:999px;
+    margin:0 auto 14px;
+    background:rgba(15,36,28,0.18);
+  }
+  html[data-theme="dark"] .modal-backdrop:not(#logoutModal) > .modal-card::before{
+    background:rgba(255,255,255,0.24);
+  }
+  #logoutModal .modal-card{
+    border-radius:22px;
+    max-width:320px !important;
+    padding:22px 20px 18px;
+  }
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:0.01ms !important;
+    transition-duration:0.01ms !important;
+  }
+}
+</style>
+
 </head>
 <body>
 
@@ -704,9 +1436,8 @@ html[data-theme="dark"] .app-select-btn{
     <div class="topbar-inner">
       <div class="brand">
         <div class="brand-badge">🕌</div>
-        <div>
-          <h1>نظام حضور ونقاط طلاب المسجد</h1>
-          <small id="headerMeta"></small>
+        <div class="brand-text">
+          <h1 id="headerGreeting">أهلاً بك</h1>
         </div>
       </div>
       <div class="row no-print">
@@ -1237,7 +1968,7 @@ html[data-theme="dark"] .app-select-btn{
     messagingSenderId: "350720582259",
     appId: "1:350720582259:web:b038e888c4b85d4a3bc006"
   };
-  const APP_VERSION = 'v93';
+  const APP_VERSION = 'v95';
   const DEFAULT_CLOUD_DB_URL = 'https://alkabeer-mosque-77749-default-rtdb.firebaseio.com';
   const DEFAULT_CLOUD_ROOM = 'alkabeer-mosque-9xK2mP7qL4';
   const ADMIN_EMAIL = 'mohammed.saarabia@gmail.com';
@@ -1506,6 +2237,20 @@ html[data-theme="dark"] .app-select-btn{
     const sUser = String(session.username || '').trim();
     if (sUser && !sUser.includes('@')) return sUser;
     return String(session.email || sUser || '');
+  }
+
+  function updateHeaderGreeting() {
+    const el = document.getElementById('headerGreeting');
+    if (!el) return;
+    const name = String(displaySessionName() || '').trim();
+    if (!name) {
+      el.textContent = t('welcomeFallback');
+      return;
+    }
+    const bdi = document.createElement('bdi');
+    bdi.textContent = name;
+    el.textContent = `${t('welcomePrefix')} `;
+    el.appendChild(bdi);
   }
 
   let _idSeq = 0;
@@ -1778,14 +2523,7 @@ html[data-theme="dark"] .app-select-btn{
       hBtn.setAttribute('aria-expanded', 'false');
     }
 
-    const curH = currentHalaqa();
-    const roleTxt = roleLabel(getUserRole(session));
-    if (admin) {
-      document.getElementById('headerMeta').textContent = `${displaySessionName()} (${roleTxt}) • ${curH ? curH.name : ''}`;
-    } else {
-      const hCnt = db.students.filter(s => s.halaqaId === state.activeHalaqa).length;
-      document.getElementById('headerMeta').textContent = `${displaySessionName()} (${roleTxt}) • ${curH ? curH.name : ''} • ${hCnt} ${t('studentsShort')}`;
-    }
+    updateHeaderGreeting();
 
     document.querySelectorAll('.nav button').forEach(b => {
       const isAct = b.dataset.tab === state.tab;
@@ -4430,6 +5168,8 @@ html[data-theme="dark"] .app-select-btn{
   const I18N = {
     en: {
       title: 'Mosque Students Attendance & Points',
+      welcomePrefix: 'Welcome,',
+      welcomeFallback: 'Welcome',
       loginSub: 'Sign in with your account',
       loginUser: 'Email',
       loginPass: 'Password',
@@ -4583,6 +5323,8 @@ html[data-theme="dark"] .app-select-btn{
     },
     ar: {
       title: 'نظام حضور ونقاط طلاب المسجد',
+      welcomePrefix: 'أهلاً بك',
+      welcomeFallback: 'أهلاً بك',
       loginSub: 'سجّل الدخول بحسابك',
       loginUser: 'البريد الإلكتروني',
       loginPass: 'كلمة المرور',
@@ -4818,7 +5560,7 @@ html[data-theme="dark"] .app-select-btn{
     setTxt('waCopyBtn', t('waCopyBtn'));
     setTxt('waSendBtn', t('waSendBtn'));
 
-    document.querySelectorAll('.brand h1').forEach(h => { h.textContent = t('title'); });
+    updateHeaderGreeting();
 
     ['prefThemeSelect', 'teacherThemeSelect'].forEach(id => {
       const themeSel = document.getElementById(id);
