@@ -1,14 +1,14 @@
-const CACHE_NAME = 'mosque-attendance-v89';
+const CACHE_NAME = 'mosque-attendance-v92';
 const PENDING_CACHE = CACHE_NAME + '-pending';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
+  './cloud-config.json',
   './icon-192.png',
   './icon-512.png'
 ];
-// Track canonical text files once (prevents double-counting './' and './index.html')
-const TEXT_ASSETS = ['./index.html', './manifest.json'];
+const TEXT_ASSETS = ['./index.html', './manifest.json', './cloud-config.json'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -21,9 +21,14 @@ self.addEventListener('activate', (event) => {
     caches.keys()
       .then((keys) => Promise.all(
         keys
-          .filter((k) => k !== CACHE_NAME && k !== PENDING_CACHE)
+          .filter((k) => k !== CACHE_NAME && k !== PENDING_CACHE && !k.startsWith('mosque-attendance-'))
           .map((k) => caches.delete(k))
       ))
+      .then(() => caches.keys().then((keys) => Promise.all(
+        keys
+          .filter((k) => k.startsWith('mosque-attendance-') && k !== CACHE_NAME && k !== PENDING_CACHE)
+          .map((k) => caches.delete(k))
+      )))
       .then(() => self.clients.claim())
   );
 });
@@ -46,7 +51,7 @@ async function fetchFresh(url) {
   const buf = await res.clone().arrayBuffer();
   const ct = (res.headers.get('content-type') || '').toLowerCase();
   let text = '';
-  if (ct.includes('text') || ct.includes('json') || ct.includes('javascript') || url.endsWith('.html') || url.endsWith('manifest.json')) {
+  if (ct.includes('text') || ct.includes('json') || ct.includes('javascript') || url.endsWith('.html') || url.endsWith('manifest.json') || url.endsWith('cloud-config.json')) {
     text = new TextDecoder().decode(buf);
   }
   return { res, buf, text, isText: !!text };
@@ -81,7 +86,6 @@ async function checkForUpdate() {
       } catch (_) {}
     }
 
-    // Refresh icons quietly without forced update lock
     for (const url of ['./icon-192.png', './icon-512.png']) {
       try {
         const fetched = await fetchFresh(url);
@@ -121,7 +125,6 @@ self.addEventListener('fetch', (event) => {
   const reqUrl = new URL(event.request.url);
   if (reqUrl.origin !== self.location.origin) return;
 
-  // Network-first for cloud-config.json so endpoint changes take effect immediately
   if (reqUrl.pathname.endsWith('/cloud-config.json')) {
     event.respondWith(
       fetch(event.request, { cache: 'no-store' }).catch(() => caches.match(event.request))

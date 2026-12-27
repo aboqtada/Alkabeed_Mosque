@@ -147,7 +147,7 @@ html[data-theme="dark"] .bulk-action.btn-soft{border-color:#24584f;}
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 
-<style id="v89-ios-polish">
+<style id="v91-ios-polish">
 :root{
   --radius:18px;
   --radius-sm:12px;
@@ -502,7 +502,7 @@ html[data-theme="dark"] .btn-primary{
 </style>
 
 
-<style id="v89-date-picker">
+<style id="v91-date-picker">
 .date-picker-btn{
   display:inline-flex;align-items:center;justify-content:space-between;gap:10px;
   min-height:48px;padding:10px 14px;border-radius:14px;
@@ -564,7 +564,7 @@ html[data-theme="dark"] .dp-day.selected{
 </style>
 
 
-<style id="v89-halaqa-picker">
+<style id="v91-halaqa-picker">
 .halaqa-select-btn{
   display:inline-flex;align-items:center;justify-content:space-between;gap:8px;
   min-width:170px;max-width:min(240px,70vw);min-height:40px;
@@ -625,7 +625,7 @@ html[data-theme="dark"] .hp-item .hp-radio{background:#15221e;border-color:#3a52
 </style>
 
 
-<style id="v89-halaqa-fix">
+<style id="v91-halaqa-fix">
 .halaqa-select-btn{pointer-events:auto !important; position:relative; z-index:5; -webkit-user-select:none; user-select:none;}
 .halaqa-select-btn.is-locked{cursor:default;}
 #halaqaPickerModal{z-index:90;}
@@ -634,7 +634,7 @@ html[data-theme="dark"] .hp-item .hp-radio{background:#15221e;border-color:#3a52
 </style>
 
 
-<style id="v89-app-select">
+<style id="v91-app-select">
 select.app-select-native{
   position:absolute !important;
   width:1px !important;height:1px !important;
@@ -1113,6 +1113,46 @@ html[data-theme="dark"] .app-select-btn{
   </div>
 </div>
 
+
+<!-- نافذة تعديل حساب -->
+<div id="editAccountModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="editAccTitle">
+  <div class="modal-card" style="max-width:440px;">
+    <h3 id="editAccTitle" style="margin:0 0 10px;">تعديل الحساب</h3>
+    <input type="hidden" id="editAccOrigUsername">
+    <div class="field">
+      <label for="editAccUser">اسم المستخدم</label>
+      <input id="editAccUser" type="text" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="editAccEmail">البريد الإلكتروني (Firebase)</label>
+      <input id="editAccEmail" type="email" dir="ltr" autocomplete="off" style="direction:ltr;text-align:left;">
+    </div>
+    <div class="field">
+      <label for="editAccHalaqa">الحلقة المسندة</label>
+      <select id="editAccHalaqa"></select>
+    </div>
+    <div class="field">
+      <label for="editAccRole">الصلاحية</label>
+      <select id="editAccRole">
+        <option value="teacher">مدرس (بدون إعدادات)</option>
+        <option value="supervisor">مشرف (مثل المدير بدون حسابات)</option>
+        <option value="admin">مدير (صلاحيات كاملة)</option>
+      </select>
+    </div>
+    <div style="background:var(--gold-soft);border:1px solid #f3d18a;border-radius:12px;padding:10px 12px;margin-bottom:12px;">
+      <div style="font-size:12.5px;font-weight:800;color:var(--gold);margin-bottom:6px;">كلمة المرور (Firebase Authentication)</div>
+      <div style="font-size:12px;color:var(--muted);line-height:1.45;margin-bottom:8px;">
+        لأسباب أمنية لا تُحفظ كلمات المرور داخل التطبيق. يمكنك إرسال رابط إعادة تعيين كلمة المرور إلى بريد الحساب مباشرة.
+      </div>
+      <button id="sendAccResetBtn" type="button" class="btn-sm btn-warn" style="width:100%;">إرسال رابط تغيير كلمة المرور</button>
+    </div>
+    <div class="row" style="justify-content:flex-end;gap:8px;">
+      <button id="cancelEditAccBtn" type="button">إلغاء</button>
+      <button id="saveEditAccBtn" type="button" class="btn-primary">حفظ التعديلات</button>
+    </div>
+  </div>
+</div>
+
 <!-- نافذة تأكيد تسجيل الخروج -->
 <div id="logoutModal" class="modal-backdrop hidden">
   <div class="modal-card" style="max-width:360px; text-align:center;">
@@ -1197,7 +1237,7 @@ html[data-theme="dark"] .app-select-btn{
     messagingSenderId: "350720582259",
     appId: "1:350720582259:web:b038e888c4b85d4a3bc006"
   };
-  const APP_VERSION = 'v89';
+  const APP_VERSION = 'v92';
   const DEFAULT_CLOUD_DB_URL = 'https://alkabeer-mosque-77749-default-rtdb.firebaseio.com';
   const DEFAULT_CLOUD_ROOM = 'alkabeer-mosque-9xK2mP7qL4';
   const ADMIN_EMAIL = 'mohammed.saarabia@gmail.com';
@@ -1432,11 +1472,12 @@ html[data-theme="dark"] .app-select-btn{
 
   function displayUserName(u) {
     if (!u) return '';
-    let email = String(u.email || '').trim().toLowerCase();
-    if (!email && u.username === 'admin' && typeof ADMIN_EMAIL !== 'undefined') email = String(ADMIN_EMAIL).trim().toLowerCase();
-    if (!email && String(u.username || '').includes('@')) email = String(u.username).trim().toLowerCase();
-    if (email && email.includes('@')) return email;
-    return String(u.username || '');
+    const uname = String(u.username || '').trim();
+    if (uname && !uname.includes('@') && uname.toLowerCase() !== 'admin') return uname;
+    if (uname && uname.toLowerCase() === 'admin' && u.displayName) return String(u.displayName).trim();
+    if (uname) return uname;
+    const email = String(u.email || '').trim().toLowerCase();
+    return email;
   }
 
   function nextStudentCode() {
@@ -1451,18 +1492,20 @@ html[data-theme="dark"] .app-select-btn{
 
   function displaySessionName() {
     if (!session) return '';
-    let email = String(session.email || '').trim().toLowerCase();
-    if (!email && session.username === 'admin' && typeof ADMIN_EMAIL !== 'undefined') email = String(ADMIN_EMAIL).trim().toLowerCase();
-    if (!email && String(session.username || '').includes('@')) email = String(session.username).trim().toLowerCase();
-    // fallback: look up user record
-    if (!email || !email.includes('@')) {
-      try {
-        const found = (db.users || []).find(x => x.username === session.username);
-        if (found) email = displayUserName(found);
-      } catch (_) {}
-    }
-    if (email && email.includes('@')) return email;
-    return session.username || '';
+    try {
+      const email = String(session.email || '').trim().toLowerCase();
+      const found = (db.users || []).find(x =>
+        (session.username && x.username === session.username) ||
+        (email && String(x.email || '').trim().toLowerCase() === email)
+      );
+      if (found) {
+        const uname = displayUserName(found);
+        if (uname) return uname;
+      }
+    } catch (_) {}
+    const sUser = String(session.username || '').trim();
+    if (sUser && !sUser.includes('@')) return sUser;
+    return String(session.email || sUser || '');
   }
 
   let _idSeq = 0;
@@ -1650,7 +1693,7 @@ html[data-theme="dark"] .app-select-btn{
       username: u.username,
       halaqaId: validHalaqaId(u.halaqaId),
       role: getUserRole(u),
-      email: String((session && session.email) || u.email || '').trim().toLowerCase(),
+      email: String(u.email || (session && session.email) || '').trim().toLowerCase(),
       auth: (session && session.auth) || ''
     };
     writeStore(SESSION_KEY, JSON.stringify(session));
@@ -2023,9 +2066,14 @@ html[data-theme="dark"] .app-select-btn{
       const scopeTxt = (r === 'admin' || r === 'supervisor') ? `${esc(t('allHalaqasDefault'))}${esc(hName)}` : esc(hName);
       const isOwnerUser = String(u.email || '').trim().toLowerCase() === ADMIN_EMAIL;
       const canDel = u.username !== 'admin' && !isOwnerUser && (!session || u.username !== session.username);
-      return `<div class="row" style="justify-content:space-between; padding:7px 0; border-bottom:1px solid var(--border);">
-        <span><b>${esc(displayUserName(u))}</b> ${badge} <span style="color:var(--muted); font-size:12.5px;">(${scopeTxt})</span></span>
-        ${canDel ? `<button type="button" class="btn-sm btn-danger" data-del-u="${esc(u.username)}">${esc(t('deleteBtn'))}</button>` : ''}
+      const uEmail = String(u.email || '').trim().toLowerCase();
+      const emBadge = uEmail ? ` <span dir="ltr" style="color:var(--muted); font-size:11.5px; unicode-bidi:isolate;">${esc(uEmail)}</span>` : '';
+      const canEditAcc = canManageAccounts();
+      const editBtnHtml = canEditAcc ? `<button type="button" class="btn-sm" data-edit-u="${esc(u.username)}">${esc(t('editBtn'))}</button>` : '';
+      const delBtnHtml = canDel ? `<button type="button" class="btn-sm btn-danger" data-del-u="${esc(u.username)}">${esc(t('deleteBtn'))}</button>` : '';
+      return `<div class="row" style="justify-content:space-between; padding:7px 0; border-bottom:1px solid var(--border); gap:6px;">
+        <span style="flex:1 1 auto;min-width:0;"><b>${esc(displayUserName(u))}</b>${emBadge} ${badge} <span style="color:var(--muted); font-size:12.5px;">(${scopeTxt})</span></span>
+        <div class="row" style="gap:6px;flex-shrink:0;">${editBtnHtml}${delBtnHtml}</div>
       </div>`;
     }).join('');
     const c = db.config;
@@ -2045,8 +2093,11 @@ html[data-theme="dark"] .app-select-btn{
     const shown = displaySessionName();
     const roleTxt = roleLabel(getUserRole(session));
     const curH = currentHalaqa();
+    const accEmail = String((session && session.email) || '').trim().toLowerCase();
+    const emailRow = accEmail ? `<div><b>${esc(t('loginUser'))}:</b> <span dir="ltr" style="unicode-bidi:isolate;">${esc(accEmail)}</span></div>` : '';
     box.innerHTML = `
-      <div><b>${esc(t('userLbl'))}:</b> <span dir="ltr" style="unicode-bidi:isolate;">${esc(shown)}</span></div>
+      <div><b>${esc(t('userLbl'))}:</b> <span>${esc(shown)}</span></div>
+      ${emailRow}
       <div><b>${esc(t('roleLbl'))}:</b> ${esc(roleTxt)}</div>
       <div><b>${esc(t('curHalaqaLbl'))}:</b> ${esc(curH ? curH.name : '-')}</div>
       <div><b>الإصدار:</b> <span dir="ltr">${esc(APP_VERSION)}</span></div>
@@ -2822,7 +2873,7 @@ html[data-theme="dark"] .app-select-btn{
     for (const k of Object.keys(db.records || {})) {
       const parsed = parseRecKey(k);
       if (!parsed || !(parsed.sid in totals) || !inRange(parsed.date, state.honorRange)) continue;
-      totals[parsed.sid] += calcPoints(db.records[k]);
+      if (!isAttLocked(db.records[k])) totals[parsed.sid] += calcPoints(db.records[k]);
     }
     const sorted = students.map(s => ({
       name: s.name,
@@ -2985,6 +3036,117 @@ html[data-theme="dark"] .app-select-btn{
     db.users = db.users.filter(x => x.username !== u);
     markDeleted('users', u);
     saveNow(); renderSettings();
+  });
+
+  function openEditAccountModal(username) {
+    if (!canManageAccounts()) return toast('تعديل الحسابات للمالك والمدير فقط');
+    const target = db.users.find(x => x.username === username);
+    if (!target) return;
+    const modal = document.getElementById('editAccountModal');
+    if (!modal) return;
+    const isOwnerAcc = target.username === 'admin' || String(target.email || '').trim().toLowerCase() === ADMIN_EMAIL;
+    document.getElementById('editAccOrigUsername').value = target.username;
+    const uInp = document.getElementById('editAccUser');
+    uInp.value = target.username || '';
+    uInp.disabled = isOwnerAcc;
+    const eInp = document.getElementById('editAccEmail');
+    eInp.value = String(target.email || '').trim().toLowerCase();
+    eInp.disabled = isOwnerAcc;
+    const hSel = document.getElementById('editAccHalaqa');
+    hSel.innerHTML = db.halaqas.map(h => `<option value="${esc(h.id)}">${esc(h.name)}</option>`).join('');
+    hSel.value = validHalaqaId(target.halaqaId);
+    const rSel = document.getElementById('editAccRole');
+    rSel.value = getUserRole(target);
+    rSel.disabled = isOwnerAcc;
+    try {
+      if (typeof enhanceSelect === 'function') {
+        enhanceSelect(hSel, { compact: false });
+        enhanceSelect(rSel, { compact: false });
+        syncAppSelectBtn(hSel);
+        syncAppSelectBtn(rSel);
+      }
+    } catch (_) {}
+    modal.classList.remove('hidden');
+  }
+
+  function closeEditAccountModal() {
+    document.getElementById('editAccountModal')?.classList.add('hidden');
+  }
+
+  document.getElementById('accountsList').addEventListener('click', e => {
+    const btn = e.target.closest('button[data-edit-u]');
+    if (!btn) return;
+    openEditAccountModal(btn.dataset.editU);
+  });
+
+  document.getElementById('cancelEditAccBtn')?.addEventListener('click', closeEditAccountModal);
+  document.getElementById('editAccountModal')?.addEventListener('click', e => {
+    if (e.target.id === 'editAccountModal') closeEditAccountModal();
+  });
+
+  document.getElementById('sendAccResetBtn')?.addEventListener('click', async () => {
+    if (!canManageAccounts()) return toast('هذه الصلاحية للمالك والمدير فقط');
+    const email = String(document.getElementById('editAccEmail')?.value || '').trim().toLowerCase();
+    if (!email || !email.includes('@')) return toast('أدخل بريداً إلكترونياً صالحاً أولاً');
+    if (!fbAuth || typeof fbAuth.sendPasswordResetEmail !== 'function') {
+      return toast('خدمة Firebase Auth غير متاحة حالياً');
+    }
+    const btn = document.getElementById('sendAccResetBtn');
+    const prev = btn ? btn.textContent : '';
+    if (btn) { btn.disabled = true; btn.textContent = 'جاري الإرسال...'; }
+    try {
+      await fbAuth.sendPasswordResetEmail(email);
+      toast('تم إرسال رابط تغيير كلمة المرور إلى ' + email, 6000);
+    } catch (err) {
+      const code = String((err && err.code) || '');
+      toast('تعذر إرسال الرابط' + (code ? ' (' + code.replace('auth/', '') + ')' : ''));
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = prev || 'إرسال رابط تغيير كلمة المرور'; }
+    }
+  });
+
+  document.getElementById('saveEditAccBtn')?.addEventListener('click', () => {
+    if (!canManageAccounts()) return toast('تعديل الحسابات للمالك والمدير فقط');
+    const orig = document.getElementById('editAccOrigUsername')?.value || '';
+    const target = db.users.find(x => x.username === orig);
+    if (!target) return;
+    const isOwnerAcc = target.username === 'admin' || String(target.email || '').trim().toLowerCase() === ADMIN_EMAIL;
+    const nextUser = isOwnerAcc ? target.username : String(document.getElementById('editAccUser')?.value || '').trim();
+    const nextEmail = isOwnerAcc ? ADMIN_EMAIL : String(document.getElementById('editAccEmail')?.value || '').trim().toLowerCase();
+    const nextHalaqa = validHalaqaId(document.getElementById('editAccHalaqa')?.value);
+    const roleRaw = document.getElementById('editAccRole')?.value || 'teacher';
+    const nextRole = isOwnerAcc ? 'admin' : (roleRaw === 'admin' ? 'admin' : (roleRaw === 'supervisor' ? 'supervisor' : 'teacher'));
+
+    if (!nextUser) return toast('أدخل اسم المستخدم');
+    if (nextEmail && !nextEmail.includes('@')) return toast('أدخل بريداً إلكترونياً صالحاً');
+    if (db.users.some(u => u !== target && String(u.username || '').toLowerCase() === nextUser.toLowerCase())) {
+      return toast('اسم المستخدم مستخدم لحساب آخر');
+    }
+    if (nextEmail && db.users.some(u => u !== target && String(u.email || '').toLowerCase() === nextEmail)) {
+      return toast('هذا البريد مرتبط بحساب آخر');
+    }
+
+    const oldUsername = target.username;
+    target.username = nextUser;
+    target.email = nextEmail;
+    target.halaqaId = nextHalaqa;
+    target.role = nextRole;
+    target.password = '';
+    target.updatedAt = Date.now();
+    clearDeleted('users', nextUser);
+
+    if (session && session.username === oldUsername) {
+      session.username = nextUser;
+      session.email = nextEmail;
+      session.halaqaId = nextHalaqa;
+      session.role = nextRole;
+      writeStore(SESSION_KEY, JSON.stringify(session));
+    }
+
+    saveNow();
+    closeEditAccountModal();
+    renderAll();
+    toast('تم تحديث الحساب');
   });
 
   document.getElementById('saveCfgBtn').addEventListener('click', () => {
@@ -3565,7 +3727,7 @@ html[data-theme="dark"] .app-select-btn{
       if (!cfg.enabled || !cloudEndpoint(cfg) || !hasCloudAuthReady(cfg)) return;
       const ae = document.activeElement;
       const editingNote = ae && ae.classList && ae.classList.contains('student-note');
-      const anyModalOpen = ['waModal', 'studentModal', 'quranModal', 'logoutModal'].some(id => {
+      const anyModalOpen = ['waModal', 'studentModal', 'quranModal', 'logoutModal', 'editAccountModal'].some(id => {
         const el = document.getElementById(id);
         return el && !el.classList.contains('hidden');
       });
