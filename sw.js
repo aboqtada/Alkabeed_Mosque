@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mosque-attendance-v78';
+const CACHE_NAME = 'mosque-attendance-v80';
 const ASSETS = [
   './',
   './index.html',
@@ -6,11 +6,12 @@ const ASSETS = [
   './icon-192.png',
   './icon-512.png'
 ];
+// Compare only text assets for forced update (binary icons cause false positives via TextDecoder)
+const TEXT_ASSETS = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(ASSETS))
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS))
   );
 });
 
@@ -40,7 +41,12 @@ async function fetchFresh(url) {
   const res = await fetch(`${url}${sep}_u=${Date.now()}`, { cache: 'no-store' });
   if (!res || !res.ok) return null;
   const buf = await res.clone().arrayBuffer();
-  return { res, buf, text: new TextDecoder().decode(buf) };
+  const ct = (res.headers.get('content-type') || '').toLowerCase();
+  let text = '';
+  if (ct.includes('text') || ct.includes('json') || ct.includes('javascript') || url.endsWith('.html') || url.endsWith('/') || url.endsWith('manifest.json')) {
+    text = new TextDecoder().decode(buf);
+  }
+  return { res, buf, text, isText: !!text };
 }
 
 async function checkForUpdate() {
@@ -51,10 +57,10 @@ async function checkForUpdate() {
     let totalBytes = 0;
     let fileCount = 0;
 
-    for (const url of ASSETS) {
+    for (const url of TEXT_ASSETS) {
       try {
         const fetched = await fetchFresh(url);
-        if (!fetched) continue;
+        if (!fetched || !fetched.isText) continue;
         const cached = (await pending.match(url)) || (await cache.match(url));
         const prevText = cached ? await cached.clone().text() : '';
         if (prevText && fetched.text !== prevText) {
@@ -65,7 +71,6 @@ async function checkForUpdate() {
         } else if (!prevText) {
           await cache.put(url, fetched.res.clone());
         } else if (await pending.match(url)) {
-          // already staged
           hasUpdate = true;
           totalBytes += fetched.buf.byteLength;
           fileCount += 1;
@@ -73,7 +78,15 @@ async function checkForUpdate() {
       } catch (_) {}
     }
 
-    // Deduplicate size from pending keys if needed
+    // Refresh icons quietly without forced update lock
+    for (const url of ASSETS) {
+      if (TEXT_ASSETS.includes(url)) continue;
+      try {
+        const fetched = await fetchFresh(url);
+        if (fetched) await cache.put(url, fetched.res.clone());
+      } catch (_) {}
+    }
+
     if (hasUpdate && totalBytes === 0) {
       const keys = await pending.keys();
       for (const req of keys) {
@@ -88,11 +101,7 @@ async function checkForUpdate() {
 
     if (hasUpdate) {
       const clients = await self.clients.matchAll({ type: 'window' });
-      clients.forEach((c) => c.postMessage({
-        type: 'UPDATE_AVAILABLE',
-        bytes: totalBytes,
-        files: fileCount
-      }));
+      clients.forEach((c) => c.postMessage({ type: 'UPDATE_AVAILABLE', bytes: totalBytes, files: fileCount }));
     }
   } catch (_) {}
 }

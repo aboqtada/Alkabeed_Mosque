@@ -320,6 +320,7 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
         </div>
         <p style="margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.4;">يُنشأ الحساب على Firebase Authentication ويُربط بالصلاحية المختارة هنا. انسخ كلمة المرور قبل الإضافة.</p>
         <button id="addAccBtn" type="button" class="btn-primary" style="margin-top:8px;">إضافة حساب</button>
+        <div id="newPassReveal" class="hidden" style="margin-top:8px;padding:10px;border-radius:10px;background:#fef4dc;color:#7a3e00;font-size:13px;line-height:1.5;word-break:break-all;"></div>
         <div id="accountsList" style="margin-top:10px;"></div>
       </div>
 
@@ -342,7 +343,11 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
           <button type="button" class="btn-sm admin-only hidden" id="cloudPullBtn" style="flex:1; min-width:0;">جلب الآن</button>
           <button type="button" class="btn-sm btn-soft" id="cloudPushBtn" style="flex:1; min-width:0;">رفع الآن</button>
         </div>
-        <div style="font-size:11.5px;color:var(--muted);margin-top:6px;" id="cloudHelpNote">المدرس: رفع فقط • المدير: رفع وجلب • إعدادات الربط للمالك فقط</div>
+        <div class="row admin-only hidden" id="exportStudentsRow" style="gap:8px; margin-top:8px;">
+          <button type="button" class="btn-sm btn-soft" id="exportStudentsCsvBtn" style="flex:1; min-width:0;">تحميل Excel (CSV)</button>
+          <button type="button" class="btn-sm" id="exportStudentsJsonBtn" style="flex:1; min-width:0;">تحميل JSON</button>
+        </div>
+        <div style="font-size:11.5px;color:var(--muted);margin-top:6px;" id="cloudHelpNote">المدرس: رفع فقط • المدير/مشرف: رفع وجلب + تصدير • إعدادات الربط للمالك فقط</div>
       </div>
 
       <div class="card admin-only hidden">
@@ -684,7 +689,7 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
         { id: 'h2', name: 'حلقة العصر' }
       ],
       users: [
-        { username: 'admin', password: 'admin', halaqaId: 'h1', role: 'admin' }
+        { username: 'admin', password: '', halaqaId: 'h1', role: 'admin', email: 'mohammed.saarabia@gmail.com' }
       ],
       students: [
         { id: 's1', name: 'عبد الله أحمد', code: '001', halaqaId: 'h1' },
@@ -710,6 +715,21 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
   }
 
   let db = loadDB();
+  try {
+    (db.users || []).forEach(u => {
+      if (u && (u.username === 'admin' || String(u.email||'').toLowerCase() === String(ADMIN_EMAIL||'').toLowerCase())) {
+        u.password = '';
+        if (!u.email && typeof ADMIN_EMAIL !== 'undefined') u.email = ADMIN_EMAIL;
+      }
+    });
+    // مسح كلمة admin القديمة من التخزين المحلي
+    try {
+      const raw = JSON.stringify(db);
+      if (raw.includes('"password":"admin"')) {
+        (db.users || []).forEach(u => { if (u && u.password === 'admin') u.password = ''; });
+      }
+    } catch (_) {}
+  } catch (_) {}
   try { ensureAdminEmailLink(); } catch (_) {}
 
   let session = loadSession();
@@ -735,7 +755,7 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
   }
   function scheduleSave() {
     hasPendingLocal = true;
-    if (saveTimer) return;
+    clearTimeout(saveTimer);
     saveTimer = setTimeout(() => {
       saveTimer = null;
       flushLocalDb();
@@ -828,7 +848,7 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
   function normalizeUsersList(users, halaqas, baseUsers) {
     const list = Array.isArray(users) && users.length ? users.map(u => Object.assign({}, u)) : baseUsers.map(u => Object.assign({}, u));
     if (!list.some(u => u.username === 'admin')) {
-      list.unshift({ username: 'admin', password: 'admin', halaqaId: halaqas[0].id, role: 'admin', email: (typeof ADMIN_EMAIL !== 'undefined' ? ADMIN_EMAIL : '') });
+      list.unshift({ username: 'admin', password: '', halaqaId: halaqas[0].id, role: 'admin', email: (typeof ADMIN_EMAIL !== 'undefined' ? ADMIN_EMAIL : '') });
     }
     return list.map(u => ({
       username: String(u.username || '').trim(),
@@ -878,7 +898,9 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
       return {
         username: u.username,
         halaqaId: validHalaqaId(u.halaqaId),
-        role: getUserRole(u)
+        role: getUserRole(u),
+        email: String(s.email || u.email || '').trim().toLowerCase(),
+        auth: s.auth || (String(s.email || u.email || '').includes('@') ? 'firebase' : 'local')
       };
     } catch (_) { return null; }
   }
@@ -892,11 +914,14 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
     document.getElementById('loginUser').value = '';
     document.getElementById('loginPass').value = '';
     document.getElementById('studentModal').classList.add('hidden');
+    const qm = document.getElementById('quranModal');
+    if (qm) qm.classList.add('hidden');
     document.getElementById('waModal').classList.add('hidden');
     document.getElementById('logoutModal').classList.add('hidden');
     document.getElementById('tab-settings').classList.add('hidden');
     document.querySelectorAll('.admin-only').forEach(el => el.classList.add('hidden'));
     document.querySelectorAll('.owner-only').forEach(el => el.classList.add('hidden'));
+    document.querySelectorAll('.accounts-only').forEach(el => el.classList.add('hidden'));
     document.getElementById('appView').classList.add('hidden');
     document.getElementById('loginView').classList.remove('hidden');
     if (msg) toast(msg);
@@ -933,19 +958,21 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
     session = {
       username: u.username,
       halaqaId: validHalaqaId(u.halaqaId),
-      role: getUserRole(u)
+      role: getUserRole(u),
+      email: String((session && session.email) || u.email || '').trim().toLowerCase(),
+      auth: (session && session.auth) || ''
     };
     writeStore(SESSION_KEY, JSON.stringify(session));
     applyRoleConstraints();
     return true;
   }
 
-  function toast(msg) {
+  function toast(msg, ms) {
     const el = document.getElementById('toast');
     el.textContent = msg;
     el.classList.remove('hidden');
     clearTimeout(toast._t);
-    toast._t = setTimeout(() => el.classList.add('hidden'), 1800);
+    toast._t = setTimeout(() => el.classList.add('hidden'), ms || 2200);
   }
 
   function esc(str) {
@@ -1340,6 +1367,17 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
       err.classList.remove('hidden');
       return;
     }
+    // منع الدخول القديم admin / admin
+    if (u.toLowerCase() === 'admin' || (u.toLowerCase() === 'admin' && p === 'admin')) {
+      err.textContent = 'الحساب الافتراضي معطّل. سجّل الدخول بإيميل المالك.';
+      err.classList.remove('hidden');
+      return;
+    }
+    if (!u.includes('@')) {
+      err.textContent = 'أدخل بريداً إلكترونياً صالحاً للدخول.';
+      err.classList.remove('hidden');
+      return;
+    }
     err.classList.add('hidden');
     btn.disabled = true;
     const prevTxt = btn.textContent;
@@ -1394,22 +1432,11 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
         }
       }
 
-      // Local fallback for teacher usernames without @
-      const found = db.users.find(x => x.username === u && x.password === p);
-      if (!found) {
-        err.textContent = 'بيانات الدخول غير صحيحة.';
-        err.classList.remove('hidden');
-        return;
-      }
-      session = {
-        username: found.username,
-        halaqaId: validHalaqaId(found.halaqaId),
-        role: getUserRole(found),
-        auth: 'local',
-        email: String(found.email || (String(found.username||'').includes('@') ? found.username : '') || '').trim().toLowerCase()
-      };
-      writeStore(SESSION_KEY, JSON.stringify(session));
-      enterApp();
+      // الدخول المحلي معطل — استخدم البريد عبر Firebase فقط
+      err.textContent = 'يجب تسجيل الدخول بالبريد الإلكتروني المسجّل (Firebase).';
+      err.classList.remove('hidden');
+      return;
+
     } finally {
       btn.disabled = false;
       btn.textContent = prevTxt;
@@ -1650,6 +1677,9 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
       if (qNorm) {
         if (isNum) {
           if (row.page !== numVal && !row.norm.includes(qNorm)) continue;
+        } else if (qNorm.length <= 2) {
+          const words = row.norm.split(/\s+/);
+          if (!words.includes(qNorm)) continue;
         } else if (!row.norm.includes(qNorm)) continue;
       }
       filtered.push(row.item);
@@ -1832,7 +1862,10 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
       return;
     }
     if (btn.dataset.manageAct === 'del') {
+      if (!confirm('حذف الطالب «' + (targetStudent.name || '') + '» وسجلاته؟')) return;
       db.students = db.students.filter(x => x.id !== sid);
+      const rec = db.records || {};
+      Object.keys(rec).forEach(k => { if (k.endsWith('__' + sid)) delete rec[k]; });
       saveNow();
       renderAll();
       toast('تم حذف الطالب');
@@ -1866,10 +1899,10 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
     let added = 0;
     for (const name of lines) {
       if (db.students.length >= db.config.capacity) break;
-      db.students.push({ id: 's_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7), name, code: String(db.students.length + 1).padStart(3, '0'), halaqaId: state.activeHalaqa });
+      db.students.push({ id: 's_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7), name, code: nextStudentCode(), halaqaId: state.activeHalaqa });
       added++;
     }
-    saveNow(); document.getElementById('bulkNamesInput').value = ''; updateSticky(); toast(`تمت إضافة ${added} طالب`);
+    saveNow(); document.getElementById('bulkNamesInput').value = ''; renderAll(); toast(`تمت إضافة ${added} طالب`);
   });
 
   document.getElementById('csvFileInput').addEventListener('change', e => {
@@ -1881,13 +1914,65 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
       let added = 0;
       for (const name of lines) {
         if (name === 'الاسم' || name === 'name' || db.students.length >= db.config.capacity) continue;
-        db.students.push({ id: 's_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7), name, code: String(db.students.length + 1).padStart(3, '0'), halaqaId: state.activeHalaqa });
+        db.students.push({ id: 's_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7), name, code: nextStudentCode(), halaqaId: state.activeHalaqa });
         added++;
       }
-      saveNow(); updateSticky(); toast(`تم استيراد ${added} طالب`);
+      saveNow(); renderAll(); toast(`تم استيراد ${added} طالب`);
     };
     r.readAsText(f);
   });
+
+  
+  function downloadBlob(filename, blob) {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { try { URL.revokeObjectURL(a.href); } catch (_) {} a.remove(); }, 800);
+  }
+
+  function buildStudentsExportRows() {
+    const hMap = {};
+    (db.halaqas || []).forEach(h => { hMap[h.id] = h.name; });
+    return (db.students || []).slice().sort((a, b) => String(a.code || '').localeCompare(String(b.code || ''), 'ar', { numeric: true })).map(s => ({
+      name: s.name || '',
+      code: s.code || '',
+      halaqa: hMap[s.halaqaId] || '',
+      halaqaId: s.halaqaId || '',
+      id: s.id || ''
+    }));
+  }
+
+  function exportStudentsCsv() {
+    if (!isAdmin()) return toast('هذه الصلاحية للمدير والمشرف والمالك فقط');
+    const rows = buildStudentsExportRows();
+    const lines = [['الاسم', 'الرقم', 'الحلقة'].join(',')];
+    rows.forEach(r => {
+      const cells = [r.name, r.code, r.halaqa].map(v => {
+        const s = String(v == null ? '' : v).replace(/"/g, '""');
+        return /[",\n]/.test(s) ? '"' + s + '"' : s;
+      });
+      lines.push(cells.join(','));
+    });
+    downloadBlob('students_' + todayStr() + '.csv', new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8' }));
+    toast('تم تحميل Excel (CSV) — ' + rows.length + ' طالب');
+  }
+
+  function exportStudentsJson() {
+    if (!isAdmin()) return toast('هذه الصلاحية للمدير والمشرف والمالك فقط');
+    const payload = {
+      exportedAt: new Date().toISOString(),
+      students: buildStudentsExportRows(),
+      halaqas: (db.halaqas || []).map(h => ({ id: h.id, name: h.name })),
+      count: (db.students || []).length
+    };
+    downloadBlob('students_' + todayStr() + '.json', new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }));
+    toast('تم تحميل JSON — ' + payload.count + ' طالب');
+  }
+
+  document.getElementById('exportStudentsCsvBtn')?.addEventListener('click', exportStudentsCsv);
+  document.getElementById('exportStudentsJsonBtn')?.addEventListener('click', exportStudentsJson);
 
   document.getElementById('backupJsonBtn').addEventListener('click', () => {
     if (!isAdmin()) return toast('هذه الصلاحية للمدير فقط');
@@ -1952,9 +2037,12 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
     if (!isAdmin()) return toast('هذه الصلاحية للمدير فقط');
     const id = e.target.dataset.delH;
     if (!id || db.halaqas.length <= 1) return;
+    const hName = (db.halaqas.find(h => h.id === id) || {}).name || '';
+    if (!confirm('حذف الحلقة «' + hName + '»؟ سيُنقل طلابها وحساباتها إلى أول حلقة.')) return;
     db.halaqas = db.halaqas.filter(h => h.id !== id);
     const fallbackH = db.halaqas[0].id;
     db.users.forEach(u => { if (u.halaqaId === id) u.halaqaId = fallbackH; });
+    db.students.forEach(s => { if (s.halaqaId === id) s.halaqaId = fallbackH; });
     if (session && session.halaqaId === id) {
       session.halaqaId = fallbackH;
       writeStore(SESSION_KEY, JSON.stringify(session));
@@ -2049,14 +2137,20 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
         }
       }
 
-      db.users.push({ username, password, halaqaId, role, email });
+      db.users.push({ username, password: '', halaqaId, role, email }); // كلمة المرور على Firebase فقط
       if (document.getElementById('newAccEmail')) document.getElementById('newAccEmail').value = '';
       document.getElementById('newAccUser').value = '';
       refreshGeneratedAccPass();
       document.getElementById('newAccRole').value = 'teacher';
       saveNow();
       renderSettings();
-      toast('تم إنشاء الحساب على Firebase وربطه بالتطبيق • كلمة المرور: ' + password);
+      const box = document.getElementById('newPassReveal');
+      if (box) {
+        box.classList.remove('hidden');
+        box.textContent = 'كلمة مرور ' + email + ': ' + password + ' — انسخها الآن، لن تُعرض مرة أخرى ولن تُرفع للسحابة.';
+      }
+      try { if (navigator.clipboard) navigator.clipboard.writeText(password); } catch (_) {}
+      toast('تم إنشاء الحساب. كلمة المرور نُسخت: ' + password, 12000);
     } finally {
       if (btn) { btn.disabled = false; btn.textContent = prev || 'إضافة حساب'; }
     }
@@ -2065,6 +2159,7 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
     if (!isAdmin()) return toast('هذه الصلاحية للمدير فقط');
     const u = e.target.dataset.delU;
     if (!u || u === 'admin' || (session && u === session.username)) return;
+    if (!confirm('حذف الحساب «' + u + '» من التطبيق؟ حساب Firebase يبقى حتى يُعطّل من لوحة Authentication.')) return;
     db.users = db.users.filter(x => x.username !== u);
     saveNow(); renderSettings();
   });
@@ -2119,8 +2214,64 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
   function cloudEndpoint(cfg) {
     if (!cfg.dbUrl || !/^https:\/\//i.test(cfg.dbUrl)) return '';
     const safeRoom = encodeURIComponent(cfg.room || 'alkabeer-mosque');
-    const authParam = cfg.secret ? ('?auth=' + encodeURIComponent(cfg.secret)) : '';
-    return cfg.dbUrl + '/rooms/' + safeRoom + '/db.json' + authParam;
+    return cfg.dbUrl + '/rooms/' + safeRoom + '/db.json';
+  }
+
+  async function withCloudAuth(url, cfg) {
+    if (!url) return '';
+    let token = '';
+    try {
+      if (typeof fbAuth !== 'undefined' && fbAuth && fbAuth.currentUser) {
+        token = await fbAuth.currentUser.getIdToken();
+      }
+    } catch (_) {}
+    const q = [];
+    if (token) q.push('auth=' + encodeURIComponent(token));
+    else if (cfg && cfg.secret) q.push('auth=' + encodeURIComponent(cfg.secret));
+    if (!q.length) return url;
+    return url + (url.indexOf('?') >= 0 ? '&' : '?') + q.join('&');
+  }
+
+  function stripSecrets(src) {
+    const copy = JSON.parse(JSON.stringify(src));
+    (copy.users || []).forEach(u => { delete u.password; });
+    return copy;
+  }
+
+  function mergeById(localArr, remoteArr, key) {
+    const map = new Map();
+    (remoteArr || []).forEach(x => { if (x && x[key] != null) map.set(x[key], Object.assign({}, x)); });
+    (localArr || []).forEach(x => {
+      if (!x || x[key] == null) return;
+      if (!map.has(x[key]) || hasPendingLocal) map.set(x[key], Object.assign({}, map.get(x[key]) || {}, x));
+    });
+    return Array.from(map.values());
+  }
+
+  function mergeRecords(localRec, remoteRec) {
+    const out = Object.assign({}, remoteRec || {});
+    const loc = localRec || {};
+    Object.keys(loc).forEach(k => {
+      if (hasPendingLocal || !(k in out)) out[k] = loc[k];
+    });
+    return out;
+  }
+
+  function mergeDbs(localDb, remoteDb) {
+    const remote = remoteDb || {};
+    const users = mergeById(localDb.users, remote.users, 'username');
+    const passMap = {};
+    (localDb.users || []).forEach(u => { if (u && u.password) passMap[u.username] = u.password; });
+    users.forEach(u => {
+      if (!u.password && passMap[u.username]) u.password = passMap[u.username];
+    });
+    return {
+      config: Object.assign({}, remote.config || {}, hasPendingLocal ? (localDb.config || {}) : {}),
+      halaqas: mergeById(localDb.halaqas, remote.halaqas, 'id'),
+      users: users,
+      students: mergeById(localDb.students, remote.students, 'id'),
+      records: mergeRecords(localDb.records, remote.records)
+    };
   }
 
   function cloudConfigEndpoint(cfg) {
@@ -2189,7 +2340,7 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
       setCloudStatus('السحابة: جاري الجلب...', false);
       const ctrl = new AbortController();
       const tid = setTimeout(() => ctrl.abort(), 8000);
-      const res = await fetch(url, { cache: 'no-store', signal: ctrl.signal }).finally(() => clearTimeout(tid));
+      const res = await fetch(await withCloudAuth(url, cfg), { cache: 'no-store', signal: ctrl.signal }).finally(() => clearTimeout(tid));
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const payload = await res.json();
       if (!payload || !payload.db) {
@@ -2203,7 +2354,7 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
         applyingRemote = true;
         clearTimeout(pushTimer);
         pushTimer = null;
-        db = normalizeDb(payload.db);
+        db = normalizeDb(mergeDbs(db, payload.db));
         if (!db.halaqas.some(h => h.id === state.activeHalaqa)) {
           state.activeHalaqa = db.halaqas[0].id;
         }
@@ -2226,6 +2377,16 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
     }
   }
 
+  function cloudPayloadWithoutSecrets() {
+    const copy = JSON.parse(JSON.stringify(db));
+    (copy.users || []).forEach(u => {
+      if (!u) return;
+      delete u.password;
+      // keep role/email/username/halaqaId only
+    });
+    return copy;
+  }
+
   async function cloudPush(manual) {
     if (applyingRemote) return false;
     const cfg = loadCloudCfg();
@@ -2243,17 +2404,26 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
     pushTimer = null;
     syncInFlight = true;
     const rev = Date.now();
+    let merged = db;
+    try {
+      const peek = await fetch(await withCloudAuth(url, cfg), { cache: 'no-store' });
+      if (peek.ok) {
+        const remotePayload = await peek.json();
+        if (remotePayload && remotePayload.db) merged = normalizeDb(mergeDbs(db, remotePayload.db));
+      }
+    } catch (_) {}
+    db = merged;
     const payload = {
       updatedAt: rev,
       stamp: computeDbStamp(db),
-      by: (session && session.username) || 'unknown',
-      db: db
+      by: (session && (session.email || session.username)) || 'unknown',
+      db: stripSecrets(db)
     };
     try {
       setCloudStatus('السحابة: جاري الرفع...', false);
       const ctrl = new AbortController();
-      const tid = setTimeout(() => ctrl.abort(), 8000);
-      const res = await fetch(url, {
+      const tid = setTimeout(() => ctrl.abort(), 12000);
+      const res = await fetch(await withCloudAuth(url, cfg), {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
@@ -2329,10 +2499,10 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
       const createdAt = Date.now();
       const payload = {
         app: 'mosque-attendance',
-        version: 'v61',
+        version: 'v79',
         createdAt,
         createdBy: session.username,
-        db: db
+        db: stripSecrets(db)
       };
       const dateKey = new Date(createdAt).toISOString().slice(0, 10);
       const auth = cfg.secret ? '?auth=' + encodeURIComponent(cfg.secret) : '';
@@ -3170,6 +3340,8 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
       cloudSecretPh: 'Optional key/token (leave empty)',
       cloudPushBtn: 'Push Now',
       cloudPullBtn: 'Pull Now',
+      exportStudentsCsv: 'Download Excel (CSV)',
+      exportStudentsJson: 'Download JSON',
       cfgCapacityLbl: 'Max Capacity',
       cfgQuietLbl: 'Quiet Points',
       cfgReciteLbl: 'Recitation Page Points',
@@ -3240,6 +3412,7 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
       studentsCount: 'طلاب الحلقة',
       presentToday: 'حاضر اليوم',
       roleAdmin: 'المالك',
+      roleSupervisor: 'مشرف',
       roleTeacher: 'مدرس',
       userLbl: 'المستخدم',
       roleLbl: 'الصلاحية',
@@ -3322,6 +3495,8 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
       cloudSecretPh: 'مفتاح/رمز اختياري (اتركه فارغاً)',
       cloudPushBtn: 'رفع الآن',
       cloudPullBtn: 'جلب الآن',
+      exportStudentsCsv: 'تحميل Excel (CSV)',
+      exportStudentsJson: 'تحميل JSON',
       cfgCapacityLbl: 'السعة القصوى',
       cfgQuietLbl: 'نقاط الهدوء',
       cfgReciteLbl: 'نقاط صفحة التسميع',
@@ -3341,8 +3516,8 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
     return v === 'en' ? 'en' : 'ar';
   }
   function resetDefaultPrefsOnOpen() {
-    writeStore(THEME_KEY, 'light');
-    writeStore(LANG_KEY, 'ar');
+    if (!readStore(THEME_KEY)) writeStore(THEME_KEY, 'light');
+    if (!readStore(LANG_KEY)) writeStore(LANG_KEY, 'ar');
   }
   function t(key) {
     const lang = getLangPref();
@@ -3473,6 +3648,8 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
     setTxt('cloudSyncToggleLbl', t('cloudSyncToggle'));
     setTxt('cloudPushBtn', t('cloudPushBtn'));
     setTxt('cloudPullBtn', t('cloudPullBtn'));
+    setTxt('exportStudentsCsvBtn', t('exportStudentsCsv'));
+    setTxt('exportStudentsJsonBtn', t('exportStudentsJson'));
     setTxt('cfgCapacityLbl', t('cfgCapacityLbl'));
     setTxt('cfgQuietLbl', t('cfgQuietLbl'));
     setTxt('cfgReciteLbl', t('cfgReciteLbl'));
@@ -3500,8 +3677,8 @@ html[data-theme="dark"] .login-card input[type="password"]{background:#121b18;bo
 
   function initPreferencesUI() {
     resetDefaultPrefsOnOpen();
-    applyThemePref('light');
-    applyLangPref('ar');
+    applyThemePref(getThemePref());
+    applyLangPref(getLangPref());
     ['prefThemeSelect', 'teacherThemeSelect'].forEach(id => {
       const sel = document.getElementById(id);
       if (sel) {
@@ -3748,52 +3925,8 @@ if ('serviceWorker' in navigator) {
 </script>
 
 
-<script id="v58-monthly-reset-js">
-(function(){
-  const RESET_KEY = 'mosque_last_points_reset_v58';
-  function currentMonthKey() {
-    const d = new Date();
-    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
-  }
-  function runMonthlyResetIfNeeded() {
-    try {
-      const raw = localStorage.getItem('mosque_halaqa_db_v10');
-      if (!raw) return;
-      const monthKey = currentMonthKey();
-      const lastReset = localStorage.getItem(RESET_KEY);
-      if (!lastReset) {
-        localStorage.setItem(RESET_KEY, monthKey);
-        return;
-      }
-      if (lastReset !== monthKey) {
-        const dbObj = JSON.parse(raw);
-        if (dbObj && dbObj.records && typeof dbObj.records === 'object') {
-          const prefix = monthKey + '-';
-          const nextRecords = {};
-          for (const k of Object.keys(dbObj.records)) {
-            const dPart = k.split('__')[0] || '';
-            if (dPart.startsWith(prefix)) {
-              const r = Object.assign({}, dbObj.records[k]);
-              r.quiet = false;
-              r.recite = 0;
-              r.recitePage = '';
-              r.recitePages = [];
-              r.read = 0;
-              r.mushaf = false;
-              r.seat = false;
-              nextRecords[k] = r;
-            }
-          }
-          dbObj.records = nextRecords;
-          localStorage.setItem('mosque_halaqa_db_v10', JSON.stringify(dbObj));
-        }
-        localStorage.setItem(RESET_KEY, monthKey);
-      }
-    } catch (_) {}
-  }
-  runMonthlyResetIfNeeded();
-  setInterval(runMonthlyResetIfNeeded, 3600000);
-})();
+<script id="v79-monthly-reset-js">
+/* عرض الشهر يتم بفلتر التاريخ. لا يُمسح السجل تلقائياً حتى لا تضيع لائحة الشرف وسجل الحضور. */
 </script>
 
 </body>
