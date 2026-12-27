@@ -147,7 +147,7 @@ html[data-theme="dark"] .bulk-action.btn-soft{border-color:#24584f;}
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 
-<style id="v87-ios-polish">
+<style id="v89-ios-polish">
 :root{
   --radius:18px;
   --radius-sm:12px;
@@ -502,7 +502,7 @@ html[data-theme="dark"] .btn-primary{
 </style>
 
 
-<style id="v87-date-picker">
+<style id="v89-date-picker">
 .date-picker-btn{
   display:inline-flex;align-items:center;justify-content:space-between;gap:10px;
   min-height:48px;padding:10px 14px;border-radius:14px;
@@ -564,7 +564,7 @@ html[data-theme="dark"] .dp-day.selected{
 </style>
 
 
-<style id="v87-halaqa-picker">
+<style id="v89-halaqa-picker">
 .halaqa-select-btn{
   display:inline-flex;align-items:center;justify-content:space-between;gap:8px;
   min-width:170px;max-width:min(240px,70vw);min-height:40px;
@@ -622,6 +622,55 @@ html[data-theme="dark"] .halaqa-select-btn:disabled,
 html[data-theme="dark"] .halaqa-select-btn.is-locked{background:#1a2824;}
 html[data-theme="dark"] .hp-item.selected{background:var(--primary-soft);border-color:#24584f;}
 html[data-theme="dark"] .hp-item .hp-radio{background:#15221e;border-color:#3a524a;}
+</style>
+
+
+<style id="v89-halaqa-fix">
+.halaqa-select-btn{pointer-events:auto !important; position:relative; z-index:5; -webkit-user-select:none; user-select:none;}
+.halaqa-select-btn.is-locked{cursor:default;}
+#halaqaPickerModal{z-index:90;}
+#halaqaPickerModal .halaqa-picker-sheet{position:relative; z-index:91;}
+.topbar .row.no-print{position:relative; z-index:6;}
+</style>
+
+
+<style id="v89-app-select">
+select.app-select-native{
+  position:absolute !important;
+  width:1px !important;height:1px !important;
+  opacity:0 !important;pointer-events:none !important;
+  margin:0 !important;padding:0 !important;border:0 !important;
+  clip:rect(0,0,0,0) !important;
+}
+.app-select-wrap{position:relative;width:100%;}
+.app-select-btn{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  width:100%;min-height:48px;padding:10px 14px;border-radius:14px;
+  background:#f7faf9;border:1px solid var(--hairline, var(--border));
+  color:var(--text);font-weight:700;font-size:14.5px;text-align:right;
+  box-shadow:var(--shadow-soft,none);
+}
+.app-select-btn .app-select-label{
+  flex:1 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.app-select-btn .app-select-chevron{
+  flex:0 0 auto;color:var(--primary);opacity:.9;
+}
+.app-select-btn:active{transform:scale(0.98);}
+.app-select-btn:disabled{opacity:.7;cursor:not-allowed;}
+.app-select-sheet{
+  max-width:360px;width:100%;padding:14px;border-radius:20px;
+  background:var(--card);border:1px solid var(--hairline, var(--border));
+  box-shadow:0 18px 44px rgba(9,84,77,0.16);
+}
+#appSelectModal{z-index:95;}
+html[data-theme="dark"] .app-select-btn{
+  background:#121b18;border-color:rgba(255,255,255,0.08);
+}
+/* compact variant for toolbar selects */
+.app-select-btn.is-compact{
+  min-height:40px;padding:8px 12px;font-size:13.5px;width:auto;min-width:140px;
+}
 </style>
 
 </head>
@@ -1090,6 +1139,15 @@ html[data-theme="dark"] .hp-item .hp-radio{background:#15221e;border-color:#3a52
     <button id="applyUpdateBtn2" type="button" class="btn-primary">تحديث الآن</button>
   </div>
 </div>
+<div id="appSelectModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="appSelectTitle">
+  <div class="modal-card app-select-sheet">
+    <div class="hp-header">
+      <h3 id="appSelectTitle" style="margin:0;">اختيار</h3>
+      <button type="button" id="appSelectCloseBtn" class="btn-sm" aria-label="إغلاق">✕</button>
+    </div>
+    <div id="appSelectList" class="hp-list" role="listbox"></div>
+  </div>
+</div>
 <div id="halaqaPickerModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="hpTitle">
   <div class="modal-card halaqa-picker-sheet">
     <div class="hp-header">
@@ -1139,7 +1197,7 @@ html[data-theme="dark"] .hp-item .hp-radio{background:#15221e;border-color:#3a52
     messagingSenderId: "350720582259",
     appId: "1:350720582259:web:b038e888c4b85d4a3bc006"
   };
-  const APP_VERSION = 'v87';
+  const APP_VERSION = 'v89';
   const DEFAULT_CLOUD_DB_URL = 'https://alkabeer-mosque-77749-default-rtdb.firebaseio.com';
   const DEFAULT_CLOUD_ROOM = 'alkabeer-mosque-9xK2mP7qL4';
   const ADMIN_EMAIL = 'mohammed.saarabia@gmail.com';
@@ -1671,8 +1729,9 @@ html[data-theme="dark"] .hp-item .hp-radio{background:#15221e;border-color:#3a52
     const curName = ((db.halaqas.find(h => h.id === state.activeHalaqa) || db.halaqas[0]) || {}).name || '—';
     if (hLbl) hLbl.textContent = curName;
     if (hBtn) {
-      hBtn.disabled = !admin;
+      hBtn.disabled = false;
       hBtn.classList.toggle('is-locked', !admin);
+      hBtn.setAttribute('aria-disabled', admin ? 'false' : 'true');
       hBtn.setAttribute('aria-expanded', 'false');
     }
 
@@ -2154,7 +2213,13 @@ html[data-theme="dark"] .hp-item .hp-radio{background:#15221e;border-color:#3a52
     if (btn) btn.setAttribute('aria-expanded', 'false');
   }
   function initHalaqaPicker() {
-    document.getElementById('halaqaSelectBtn')?.addEventListener('click', openHalaqaPicker);
+    const btn = document.getElementById('halaqaSelectBtn');
+    if (btn && !btn.dataset.bound) {
+      btn.dataset.bound = '1';
+      const open = (e) => { e.preventDefault(); e.stopPropagation(); openHalaqaPicker(); };
+      btn.addEventListener('click', open);
+      btn.addEventListener('touchend', open, { passive: false });
+    }
     document.getElementById('hpCloseBtn')?.addEventListener('click', closeHalaqaPicker);
     document.getElementById('halaqaPickerModal')?.addEventListener('click', e => {
       if (e.target.id === 'halaqaPickerModal') closeHalaqaPicker();
@@ -4676,6 +4741,144 @@ html[data-theme="dark"] .hp-item .hp-radio{background:#15221e;border-color:#3a52
       honorTh.innerHTML = `<th>${esc(t('colRank'))}</th><th>${esc(t('colStudent'))}</th><th>${esc(t('colAtt'))}</th><th>${esc(t('colQuiet'))}</th><th>${esc(t('colRecite'))}</th><th>${esc(t('colRead'))}</th><th>${esc(t('colMushaf'))}</th><th>${esc(t('colSeat'))}</th><th>${esc(t('colTotal'))}</th>`;
     }
     document.title = t('title');
+    try {
+      ['prefThemeSelect','teacherThemeSelect','prefLangSelect','teacherLangSelect','newAccRole','newAccHalaqa','honorRange','attRangeSelect','stHalaqa','waStudentSelect'].forEach(id => {
+        const s = document.getElementById(id);
+        if (s) syncAppSelectBtn(s);
+      });
+    } catch (_) {}
+  }
+
+
+  // —— Unified app-styled select (replaces native black Android pickers) ——
+  let _appSelectTarget = null;
+  const APP_SELECT_TITLES = {
+    prefThemeSelect: { ar: 'وضع العرض', en: 'Display mode' },
+    teacherThemeSelect: { ar: 'وضع العرض', en: 'Display mode' },
+    prefLangSelect: { ar: 'اللغة', en: 'Language' },
+    teacherLangSelect: { ar: 'اللغة', en: 'Language' },
+    newAccRole: { ar: 'صلاحية الحساب', en: 'Account role' },
+    newAccHalaqa: { ar: 'الحلقة المسندة', en: 'Assigned halaqa' },
+    honorRange: { ar: 'فترة لائحة الشرف', en: 'Honor period' },
+    attRangeSelect: { ar: 'فترة السجل', en: 'Log period' },
+    stHalaqa: { ar: 'الحلقة', en: 'Halaqa' },
+    waStudentSelect: { ar: 'الطالب', en: 'Student' },
+    statusFilter: { ar: 'تصفية الحالة', en: 'Status filter' }
+  };
+
+  function appSelectTitleFor(sel) {
+    const id = sel && sel.id;
+    const map = APP_SELECT_TITLES[id];
+    const isAr = (typeof getLangPref === 'function' ? getLangPref() : 'ar') !== 'en';
+    if (map) return isAr ? map.ar : map.en;
+    return isAr ? 'اختيار' : 'Select';
+  }
+
+  function syncAppSelectBtn(sel) {
+    if (!sel || !sel._appSelectBtn) return;
+    const opt = sel.options[sel.selectedIndex];
+    const label = sel._appSelectBtn.querySelector('.app-select-label');
+    if (label) label.textContent = opt ? (opt.textContent || '').trim() : '—';
+    sel._appSelectBtn.disabled = !!sel.disabled;
+  }
+
+  function openAppSelect(sel) {
+    if (!sel || sel.disabled) return;
+    _appSelectTarget = sel;
+    const modal = document.getElementById('appSelectModal');
+    const list = document.getElementById('appSelectList');
+    const title = document.getElementById('appSelectTitle');
+    if (!modal || !list) return;
+    if (title) title.textContent = appSelectTitleFor(sel);
+    const opts = Array.from(sel.options || []);
+    if (!opts.length) {
+      list.innerHTML = `<div style="text-align:center;color:var(--muted);padding:16px;">—</div>`;
+    } else {
+      list.innerHTML = opts.map(opt => {
+        const selOn = opt.selected || opt.value === sel.value;
+        return `<button type="button" class="hp-item${selOn ? ' selected' : ''}" role="option" data-value="${esc(opt.value)}"><span>${esc((opt.textContent || '').trim())}</span><span class="hp-radio" aria-hidden="true"></span></button>`;
+      }).join('');
+    }
+    modal.classList.remove('hidden');
+  }
+
+  function closeAppSelect() {
+    const modal = document.getElementById('appSelectModal');
+    if (modal) modal.classList.add('hidden');
+    _appSelectTarget = null;
+  }
+
+  function enhanceSelect(sel, opts) {
+    if (!sel || sel.dataset.appSelect === '1') return;
+    if (sel.id === 'halaqaSelect') return; // already custom
+    sel.dataset.appSelect = '1';
+    sel.classList.add('app-select-native');
+    const wrap = document.createElement('div');
+    wrap.className = 'app-select-wrap';
+    const compact = !!(opts && opts.compact);
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'app-select-btn' + (compact ? ' is-compact' : '');
+    btn.innerHTML = '<span class="app-select-label">—</span><svg class="app-select-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>';
+    const parent = sel.parentNode;
+    parent.insertBefore(wrap, sel);
+    wrap.appendChild(btn);
+    wrap.appendChild(sel);
+    sel._appSelectBtn = btn;
+    const open = (e) => { e.preventDefault(); e.stopPropagation(); openAppSelect(sel); };
+    btn.addEventListener('click', open);
+    btn.addEventListener('touchend', open, { passive: false });
+    sel.addEventListener('change', () => syncAppSelectBtn(sel));
+    const mo = new MutationObserver(() => syncAppSelectBtn(sel));
+    mo.observe(sel, { childList: true, subtree: true, characterData: true, attributes: true });
+    syncAppSelectBtn(sel);
+  }
+
+  function initAppSelects() {
+    const ids = [
+      'prefThemeSelect', 'teacherThemeSelect',
+      'prefLangSelect', 'teacherLangSelect',
+      'newAccRole', 'newAccHalaqa',
+      'honorRange', 'attRangeSelect',
+      'stHalaqa', 'waStudentSelect', 'statusFilter'
+    ];
+    ids.forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const compact = id === 'honorRange' || id === 'attRangeSelect' || id === 'statusFilter';
+      enhanceSelect(el, { compact });
+    });
+    const modal = document.getElementById('appSelectModal');
+    document.getElementById('appSelectCloseBtn')?.addEventListener('click', closeAppSelect);
+    modal?.addEventListener('click', e => { if (e.target.id === 'appSelectModal') closeAppSelect(); });
+    document.getElementById('appSelectList')?.addEventListener('click', e => {
+      const item = e.target.closest('.hp-item[data-value]');
+      if (!item || !_appSelectTarget) return;
+      const val = item.getAttribute('data-value');
+      const sel = _appSelectTarget;
+      const prev = sel.value;
+      sel.value = val;
+      // ensure option selected flags
+      Array.from(sel.options).forEach(o => { o.selected = (o.value === val); });
+      if (sel.value !== prev) {
+        sel.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+      syncAppSelectBtn(sel);
+      // twin theme/lang selects stay in sync
+      if (sel.id === 'prefThemeSelect' || sel.id === 'teacherThemeSelect') {
+        ['prefThemeSelect', 'teacherThemeSelect'].forEach(id => {
+          const o = document.getElementById(id);
+          if (o && o !== sel) { o.value = val; Array.from(o.options).forEach(op => { op.selected = op.value === val; }); syncAppSelectBtn(o); }
+        });
+      }
+      if (sel.id === 'prefLangSelect' || sel.id === 'teacherLangSelect') {
+        ['prefLangSelect', 'teacherLangSelect'].forEach(id => {
+          const o = document.getElementById(id);
+          if (o && o !== sel) { o.value = val; Array.from(o.options).forEach(op => { op.selected = op.value === val; }); syncAppSelectBtn(o); }
+        });
+      }
+      closeAppSelect();
+    });
   }
 
   function initPreferencesUI() {
@@ -4705,6 +4908,7 @@ html[data-theme="dark"] .hp-item .hp-radio{background:#15221e;border-color:#3a52
   }
 
   initPreferencesUI();
+  initAppSelects();
   initAttendanceLog();
   initWaReport();
   window.addEventListener('pagehide', () => {
@@ -4731,6 +4935,7 @@ html[data-theme="dark"] .hp-item .hp-radio{background:#15221e;border-color:#3a52
 
   initCloudSync();
   initDatePicker();
+  initHalaqaPicker();
   try { syncDatePickerUI(); } catch (_) {}
   if (session) enterApp();
   if (typeof requestIdleCallback === 'function') {
