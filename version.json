@@ -1,24 +1,27 @@
 {
-  "version": "1.300.0",
-  "versionCode": 130000,
-  "buildId": "20261228-1.300.0",
+  "version": "1.300.1",
+  "versionCode": 130001,
+  "buildId": "20261228-1.300.1",
   "mandatory": true,
-  "minVersionCode": 100,
-  "notesAr": "الإصدار 1.300.0 — اختيار الصلاحية قبل الحلقة وإخفاء اختيار الحلقة للمشرف والمدير، تحسين المنطق واللغات والتحديث، وترقية الإصدار.",
-  "notesEn": "Version 1.300.0 — Role selection before halaqa, hide halaqa picker for supervisors and admins, logic/i18n/updater improvements.",
+  "notesAr": "قصر شاشة الإعدادات على صلاحية المدير فقط وترقية الإصدار إلى 1.300.1.",
+  "notesEn": "Restrict settings screen strictly to manager role and bump version to 1.300.1.",
   "assets": {
-    "index.html": {
-      "sha256": "12b1de20d8f27f543aaa36bf1cfc582cf57fd7b258ac953131dd7b17b4c035d6",
-      "size": 327266
+    "cloud-config.json": {
+      "sha256": "5aec16eb9579d96287222583ab96c1fd74d79a6bfb533dc5cff2ec627c170ee8",
+      "size": 321
     },
     "manifest.json": {
-      "sha256": "ccc8d308814d8c93e5587d7f842855a578785758efed7fb9fc61785b74facb8b",
+      "sha256": "2f0908d06c6c5719fc3e566c9754173adae0db4d26554bbdf920718852c9a5f0",
       "size": 1050
     },
-    "cloud-config.json": {
-      "sha256": "224757c184b37eb63aefc36eaf94ec6790676cadbb96033191a026d0f4774cae",
-      "size": 321
+    "sw.js": {
+      "sha256": "63cd28c91b552255cdf285864118fafecaef5feaa12eea0bbdc4fb83b1490fc8",
+      "size": 20173
+    },
+    "index.html": {
+      "sha256": "21a5f215e1c731098ad411ab88143e2e53b5e281f03ed69af5d31b63f5cbb0e0",
+      "size": 328380
     }
   },
-  "totalSize": 328637
+  "totalSize": 349924
 }
