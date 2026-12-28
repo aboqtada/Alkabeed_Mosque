@@ -1,9 +1,28 @@
 {
-  "version": "1.0.9",
-  "versionCode": 109,
-  "buildId": "20261228-1.0.9",
-  "mandatory": false,
+  "version": "1.100.0",
+  "versionCode": 110000,
+  "buildId": "20261228-1.100.0",
+  "mandatory": true,
   "minVersionCode": 100,
-  "notesAr": "الإصدار 1.0.9 — قصر تعديل وحذف الحسابات على المالك مع إخفاء حسابه من جميع الحسابات، قصر إضافة وحذف الطلاب على المشرف والمدير والمالك، وإضافة ميزة نقل الطالب بين الحلقات مع الحفاظ على جميع بياناته (للمدير والمالك فقط).",
-  "notesEn": "Version 1.0.9 — Owner-only account management with hidden owner account, supervisor/admin/owner student add/delete permissions, and student transfer between halaqas (admin/owner only)."
+  "notesAr": "الإصدار 1.100.0 — استبدال نوافذ التأكيد الأصلية بنافذة منبثقة مخصصة بهوية التطبيق دون إظهار اسم المستودع، إزالة نصوص التذييل من شاشة تسجيل الدخول، وترقية الإصدار.",
+  "notesEn": "Version 1.100.0 — Branded confirmation modal replacing native dialogs, removed login footer texts, and version bump.",
+  "assets": {
+    "index.html": {
+      "sha256": "2d48a38bcbaa93fc4ed6d5157a2f1047154f052fee5b278c89912458a12a637d",
+      "size": 322199
+    },
+    "manifest.json": {
+      "sha256": "307a3b8b436e5022d5cd29c4c9ee65d4ba73fa8061fc0e208aaecc4bb148401d",
+      "size": 1049
+    },
+    "cloud-config.json": {
+      "sha256": "1719c72442be5cdb3a5381fd892c719f7b821025c4c60758b74d0b142eca1a20",
+      "size": 320
+    },
+    "sw.js": {
+      "sha256": "8f55aea99d26df93f696788a3ea8639c4b12c1ce24e55c413527c02c8655fb0e",
+      "size": 20173
+    }
+  },
+  "totalSize": 343741
 }

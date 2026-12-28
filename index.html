@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0d7369">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://*.googleapis.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self';">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="app-version" content="1.0.9">
+<meta name="app-version" content="1.100.0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="نظام إدارة المسجد">
@@ -1700,6 +1700,16 @@ html[data-theme="dark"] .update-lock{
   #halaqaSelectLabel{max-width:118px;}
   #syncChip{font-size:11px;padding:3px 9px;min-height:28px;}
 }
+
+/* Custom Branded Confirm Modal (iOS Sheet/Alert Style) */
+.app-confirm-card{max-width:360px;width:100%;text-align:center;padding:22px 20px 18px;border-radius:24px;}
+.app-confirm-badge{width:46px;height:46px;margin:0 auto 12px;border-radius:14px;background:var(--primary-soft);color:var(--primary-dark);display:grid;place-items:center;font-size:22px;box-shadow:inset 0 0.5px 0 rgba(255,255,255,0.65);}
+.app-confirm-badge.is-danger{background:var(--danger-soft);color:var(--danger);}
+.app-confirm-title{margin:0 0 6px;font-size:17px;font-weight:700;color:var(--text);}
+.app-confirm-msg{margin:0 0 18px;font-size:13.5px;line-height:1.55;color:var(--muted);white-space:pre-line;}
+.app-confirm-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.app-confirm-actions button{min-height:44px;border-radius:13px;font-size:14px;}
+
 </style>
 
 </head>
@@ -1732,10 +1742,7 @@ html[data-theme="dark"] .update-lock{
         <button id="resendVerifyBtn" type="button" class="btn-sm btn-soft" style="flex:1;">إعادة الإرسال</button>
       </div>
     </div>
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px;">
-      <span id="forgotPassNote" style="font-size:11.5px;color:var(--muted);">لتغيير كلمة المرور راجع المدير</span>
-      <span id="authShieldNote" style="font-size:11.5px;color:var(--muted);">🔒 Firebase Auth + تحقق البريد</span>
-    </div>
+    
   </div>
 </div>
 
@@ -2007,7 +2014,7 @@ html[data-theme="dark"] .update-lock{
       </div>
       <div class="card">
         <h3 id="updateCenterTitle" style="margin:0 0 8px;">تحديثات التطبيق</h3>
-        <div id="updateStatusLine" style="font-size:13px;color:var(--muted);margin-bottom:10px;">الإصدار الحالي: <b dir="ltr">1.0.9</b></div>
+        <div id="updateStatusLine" style="font-size:13px;color:var(--muted);margin-bottom:10px;">الإصدار الحالي: <b dir="ltr">1.100.0</b></div>
         <button id="manualCheckUpdateBtn" type="button" class="btn-soft" style="width:100%;">التحقق من التحديثات</button>
       </div>
       <div class="card">
@@ -2309,6 +2316,20 @@ html[data-theme="dark"] .update-lock{
     </div>
   </div>
 </div>
+
+<!-- نافذة تأكيد مخصصة بهوية التطبيق -->
+<div id="appConfirmModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="appConfirmTitle">
+  <div class="modal-card app-confirm-card">
+    <div id="appConfirmBadge" class="app-confirm-badge">🕌</div>
+    <h3 id="appConfirmTitle" class="app-confirm-title">تأكيد الإجراء</h3>
+    <p id="appConfirmMsg" class="app-confirm-msg"></p>
+    <div class="app-confirm-actions">
+      <button id="appConfirmCancel" type="button">إلغاء</button>
+      <button id="appConfirmOk" type="button" class="btn-primary">تأكيد</button>
+    </div>
+  </div>
+</div>
+
 <div id="toast" class="toast hidden"></div>
 
 <script>
@@ -2326,9 +2347,9 @@ html[data-theme="dark"] .update-lock{
     messagingSenderId: "350720582259",
     appId: "1:350720582259:web:b038e888c4b85d4a3bc006"
   };
-  const APP_VERSION = '1.0.9';
-  const APP_VERSION_CODE = 109;
-  const APP_BUILD_ID = '20261228-1.0.9';
+  const APP_VERSION = '1.100.0';
+  const APP_VERSION_CODE = 110000;
+  const APP_BUILD_ID = '20261228-1.100.0';
   const PENDING_CLOUD_SYNC_KEY = 'mosque_pending_cloud_sync_v1';
   const DEFAULT_CLOUD_DB_URL = 'https://alkabeer-mosque-77749-default-rtdb.firebaseio.com';
   const DEFAULT_CLOUD_ROOM = 'alkabeer-mosque-9xK2mP7qL4';
@@ -2836,6 +2857,47 @@ html[data-theme="dark"] .update-lock{
     applyRoleConstraints();
     return true;
   }
+
+  let _confirmResolver = null;
+  function appConfirm(opts) {
+    const o = opts || {};
+    const modal = document.getElementById('appConfirmModal');
+    if (!modal) return Promise.resolve(true);
+    const titleEl = document.getElementById('appConfirmTitle');
+    const msgEl = document.getElementById('appConfirmMsg');
+    const okBtn = document.getElementById('appConfirmOk');
+    const cancelBtn = document.getElementById('appConfirmCancel');
+    const badgeEl = document.getElementById('appConfirmBadge');
+    if (titleEl) titleEl.textContent = o.title || 'تأكيد الإجراء';
+    if (msgEl) msgEl.textContent = o.message || '';
+    if (okBtn) {
+      okBtn.textContent = o.okText || 'تأكيد';
+      okBtn.className = o.danger ? 'btn-danger' : 'btn-primary';
+    }
+    if (cancelBtn) cancelBtn.textContent = o.cancelText || 'إلغاء';
+    if (badgeEl) {
+      badgeEl.classList.toggle('is-danger', !!o.danger);
+      badgeEl.textContent = o.danger ? '⚠️' : '🕌';
+    }
+    modal.classList.remove('hidden');
+    return new Promise(resolve => {
+      _confirmResolver = resolve;
+    });
+  }
+  (function initAppConfirm() {
+    const modal = document.getElementById('appConfirmModal');
+    const okBtn = document.getElementById('appConfirmOk');
+    const cancelBtn = document.getElementById('appConfirmCancel');
+    const finish = (val) => {
+      if (modal) modal.classList.add('hidden');
+      const r = _confirmResolver;
+      _confirmResolver = null;
+      if (r) r(val);
+    };
+    okBtn?.addEventListener('click', () => finish(true));
+    cancelBtn?.addEventListener('click', () => finish(false));
+    modal?.addEventListener('click', e => { if (e.target.id === 'appConfirmModal') finish(false); });
+  })();
 
   function toast(msg, ms) {
     const el = document.getElementById('toast');
@@ -3545,8 +3607,7 @@ html[data-theme="dark"] .update-lock{
       return;
     }
     if (act === 'del') {
-      if (!confirm('حذف الطالب «' + (targetStudent.name || '') + '» وسجلاته؟')) return;
-      deleteStudentById(sid);
+      appConfirm({ title: 'حذف طالب', message: 'هل أنت متأكد من حذف الطالب «' + (targetStudent.name || '') + '» وجميع سجلاته؟', okText: 'حذف', cancelText: 'إلغاء', danger: true }).then(ok => { if (ok) deleteStudentById(sid); });
       return;
     }
     const r = getRec(state.date, sid);
@@ -3853,14 +3914,7 @@ html[data-theme="dark"] .update-lock{
   document.getElementById('markAllPresentBtn')?.addEventListener('click', () => {
     const rest = db.students.filter(s => s.halaqaId === state.activeHalaqa && !['present', 'absent', 'late', 'excused'].includes((db.records[recKey(state.date, s.id)] || {}).status));
     if (!rest.length) return toast('لا يوجد طلاب دون تسجيل');
-    if (!confirm('تسجيل ' + rest.length + ' طالباً «حاضر» بتاريخ ' + state.date + '؟')) return;
-    rest.forEach(s => {
-      const r = getRec(state.date, s.id);
-      clearDeleted('records', recKey(state.date, s.id));
-      r.status = 'present';
-      r.updatedAt = Date.now();
-    });
-    saveNow(); renderTeacher(); toast('تم تحضير ' + rest.length);
+    appConfirm({ title: 'تحضير الباقين', message: 'تسجيل ' + rest.length + ' طالباً «حاضر» بتاريخ ' + state.date + '؟', okText: 'تأكيد التحضير', cancelText: 'إلغاء' }).then(ok => { if (!ok) return; rest.forEach(s => { const r = getRec(state.date, s.id); clearDeleted('records', recKey(state.date, s.id)); r.status = 'present'; r.updatedAt = Date.now(); }); saveNow(); renderTeacher(); toast('تم تحضير ' + rest.length); });
   });
   function applyExtraLabels() {
     const en = document.documentElement.lang === 'en';
@@ -4014,8 +4068,7 @@ html[data-theme="dark"] .update-lock{
     }
     if (btn.dataset.manageAct === 'del') {
       if (!canManageStudents()) return toast('حذف الطلاب متاح للمشرف والمدير والمالك فقط');
-      if (!confirm('حذف الطالب «' + (targetStudent.name || '') + '» وسجلاته؟')) return;
-      deleteStudentById(sid);
+      appConfirm({ title: 'حذف طالب', message: 'هل أنت متأكد من حذف الطالب «' + (targetStudent.name || '') + '» وجميع سجلاته؟', okText: 'حذف', cancelText: 'إلغاء', danger: true }).then(ok => { if (ok) deleteStudentById(sid); });
     }
   });
 
@@ -4224,18 +4277,7 @@ html[data-theme="dark"] .update-lock{
     const id = btn.dataset.delH;
     if (!id || db.halaqas.length <= 1) return;
     const hName = (db.halaqas.find(h => h.id === id) || {}).name || '';
-    if (!confirm('حذف الحلقة «' + hName + '»؟ سيُنقل طلابها وحساباتها إلى أول حلقة.')) return;
-    db.halaqas = db.halaqas.filter(h => h.id !== id);
-    markDeleted('halaqas', id);
-    const fallbackH = db.halaqas[0].id;
-    db.users.forEach(u => { if (u.halaqaId === id) { u.halaqaId = fallbackH; u.updatedAt = Date.now(); } });
-    db.students.forEach(s => { if (s.halaqaId === id) { s.halaqaId = fallbackH; s.updatedAt = Date.now(); } });
-    if (session && session.halaqaId === id) {
-      session.halaqaId = fallbackH;
-      writeStore(SESSION_KEY, JSON.stringify(session));
-    }
-    if (state.activeHalaqa === id) state.activeHalaqa = fallbackH;
-    saveNow(); renderAll();
+    appConfirm({ title: 'حذف حلقة', message: 'حذف الحلقة «' + hName + '»؟ سيُنقل طلابها وحساباتها إلى أول حلقة.', okText: 'حذف الحلقة', cancelText: 'إلغاء', danger: true }).then(ok => { if (!ok) return; db.halaqas = db.halaqas.filter(h => h.id !== id); markDeleted('halaqas', id); const fallbackH = db.halaqas[0].id; db.users.forEach(u => { if (u.halaqaId === id) { u.halaqaId = fallbackH; u.updatedAt = Date.now(); } }); db.students.forEach(s => { if (s.halaqaId === id) { s.halaqaId = fallbackH; s.updatedAt = Date.now(); } }); if (session && session.halaqaId === id) { session.halaqaId = fallbackH; writeStore(SESSION_KEY, JSON.stringify(session)); } if (state.activeHalaqa === id) state.activeHalaqa = fallbackH; saveNow(); renderAll(); });
   });
 
   function generatePass16() {
@@ -4360,10 +4402,7 @@ html[data-theme="dark"] .update-lock{
     const target = db.users.find(x => x.username === u);
     if (!target) return;
     if (String(target.email || '').trim().toLowerCase() === ADMIN_EMAIL) return toast('لا يمكن حذف حساب المدير');
-    if (!confirm('حذف الحساب «' + u + '» من التطبيق؟ حساب Firebase يبقى حتى يُعطّل من لوحة Authentication.')) return;
-    db.users = db.users.filter(x => x.username !== u);
-    markDeleted('users', u);
-    saveNow(); renderSettings();
+    appConfirm({ title: 'حذف حساب', message: 'حذف الحساب «' + u + '» من التطبيق؟\nسيبقى حساب Firebase حتى يُعطّل من لوحة Authentication.', okText: 'حذف الحساب', cancelText: 'إلغاء', danger: true }).then(ok => { if (!ok) return; db.users = db.users.filter(x => x.username !== u); markDeleted('users', u); saveNow(); renderSettings(); });
   });
 
   function openEditAccountModal(username) {
@@ -6602,9 +6641,9 @@ html[data-theme="dark"] .update-lock{
 </script>
 <script>
 (function () {
-  const CURRENT_VERSION = '1.0.9';
-  const CURRENT_VERSION_CODE = 109;
-  const CURRENT_BUILD_ID = '20261228-1.0.9';
+  const CURRENT_VERSION = '1.100.0';
+  const CURRENT_VERSION_CODE = 110000;
+  const CURRENT_BUILD_ID = '20261228-1.100.0';
 
   const ATTEMPT_KEY = 'mosque_upd_attempt_v1';
   const DISMISSED_KEY = 'mosque_upd_dismissed_v1';
