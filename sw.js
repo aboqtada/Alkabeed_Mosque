@@ -1,6 +1,6 @@
-const APP_VERSION = 'v101';
-const APP_VERSION_CODE = 101;
-const APP_BUILD_ID = '20261228-v101';
+const APP_VERSION = 'v102';
+const APP_VERSION_CODE = 102;
+const APP_BUILD_ID = '20261228-v102';
 
 const CACHE_PREFIX = 'mosque-attendance-';
 const CACHE_NAME = `${CACHE_PREFIX}${APP_VERSION}`;
@@ -12,6 +12,32 @@ const PENDING_META_KEY = './__mosque_pending_meta__.json';
 const CORE_ASSETS = ['./index.html', './manifest.json', './cloud-config.json', './version.json'];
 const ICON_ASSETS = ['./icon-192.png', './icon-512.png'];
 const ALL_ASSETS = [...CORE_ASSETS, ...ICON_ASSETS];
+
+function buildOfflineResponse(detailText) {
+  const msg = detailText ? `<p>${detailText}</p>` : '';
+  const body = `<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0d7369"><title>غير متصل بالإنترنت</title><style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,sans-serif;background:linear-gradient(180deg,#dcece6 0%,#f1f5f4 100%);color:#0f241c;}
+.card{width:100%;max-width:340px;background:#fff;border-radius:22px;padding:28px 22px;text-align:center;border:0.5px solid rgba(15,36,28,0.10);box-shadow:0 12px 32px rgba(9,84,77,0.10);}
+.badge{width:54px;height:54px;margin:0 auto 14px;border-radius:16px;background:#e3f5f1;color:#09544d;display:flex;align-items:center;justify-content:center;font-size:26px;}
+h3{margin:0 0 8px;font-size:18px;font-weight:700;}
+p{margin:0 0 18px;color:#52685f;font-size:14px;line-height:1.55;}
+button{width:100%;min-height:46px;border:0;border-radius:13px;background:#0d7369;color:#fff;font:inherit;font-size:14.5px;font-weight:600;cursor:pointer;}
+button:active{transform:scale(0.98);opacity:.92;}
+@media(prefers-color-scheme:dark){
+  body{background:linear-gradient(180deg,#10201c 0%,#0c1412 100%);color:#e6f2ed;}
+  .card{background:#15221e;border-color:rgba(255,255,255,0.10);box-shadow:0 14px 36px rgba(0,0,0,0.42);}
+  .badge{background:#143631;color:#58d4c5;}
+  p{color:#93aba2;}
+  button{background:#1ca898;color:#091a16;}
+}
+</style></head><body><div class="card"><div class="badge" aria-hidden="true">📴</div><h3>غير متصل بالإنترنت</h3>${msg}<button type="button" onclick="location.reload()">إعادة المحاولة</button></div></body></html>`;
+  return new Response(body, {
+    status: 503,
+    headers: { 'Content-Type': 'text/html; charset=utf-8' }
+  });
+}
+
 
 let activeCheckPromise = null;
 
@@ -508,10 +534,7 @@ self.addEventListener('fetch', (event) => {
       } catch (_) {
         const cache = await caches.open(CACHE_NAME);
         const cached = await cache.match('./index.html');
-        return cached || new Response('<!doctype html><html dir="rtl" lang="ar"><meta charset="utf-8"><body style="font-family:sans-serif;text-align:center;padding:40px"><h3>غير متصل بالإنترنت</h3><p>تحقق من الشبكة وأعد المحاولة.</p></body></html>', {
-          status: 503,
-          headers: { 'Content-Type': 'text/html; charset=utf-8' }
-        });
+        return cached || buildOfflineResponse('تحقق من الشبكة وأعد المحاولة.');
       }
     })());
     return;
@@ -533,10 +556,7 @@ self.addEventListener('fetch', (event) => {
       return res;
     } catch (_) {
       return isDoc
-        ? new Response('<!doctype html><html dir="rtl" lang="ar"><meta charset="utf-8"><body style="font-family:sans-serif;text-align:center;padding:40px"><h3>غير متصل بالإنترنت</h3></body></html>', {
-            status: 503,
-            headers: { 'Content-Type': 'text/html; charset=utf-8' }
-          })
+        ? buildOfflineResponse('تحقق من اتصال الشبكة ثم أعد المحاولة.')
         : new Response('', { status: 503 });
     }
   })());

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#0d7369">
-<meta name="app-version" content="v101">
+<meta name="app-version" content="v102">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="نظام إدارة المسجد">
@@ -1420,6 +1420,244 @@ html[data-theme="dark"] .update-lock-card p{color:#a8beb6;}
 html[data-theme="dark"] .update-notes{background:#101b18;border-color:#263c35;color:#cfe2db;}
 html[data-theme="dark"] .update-progress{background:rgba(255,255,255,0.12);}
 </style>
+<style id="v102-ios-consistency">
+/* 1) حقل البحث #searchInput (نهاري + ليلي + زر الإلغاء) */
+input[type="search"]{
+  -webkit-appearance:none;
+  appearance:none;
+  width:100%;
+  min-height:48px;
+  border-radius:13px;
+  border:0.5px solid var(--ios-hairline-strong);
+  background:#f7faf9;
+  color:var(--text);
+  padding:11px 14px;
+  font:inherit;
+  outline:none;
+  transition:border-color .18s ease,background .18s ease,box-shadow .18s ease;
+}
+.row > input[type="search"]{
+  width:auto;
+  min-width:0;
+}
+input[type="search"]::placeholder{color:var(--muted);opacity:.85;}
+input[type="search"]:focus{
+  border-color:var(--primary);
+  background:#fff;
+  box-shadow:0 0 0 3px rgba(13,115,105,0.12);
+}
+input[type="search"]::-webkit-search-decoration,
+input[type="search"]::-webkit-search-results-button,
+input[type="search"]::-webkit-search-results-decoration{display:none;}
+input[type="search"]::-webkit-search-cancel-button{opacity:.55;cursor:pointer;}
+html[data-theme="dark"] input[type="search"]{
+  background:#121b18;
+  color:var(--text);
+  border-color:rgba(255,255,255,0.08);
+}
+html[data-theme="dark"] input[type="search"]:focus{
+  background:#15221e;
+  box-shadow:0 0 0 3px rgba(28,168,152,0.2);
+}
+
+/* 2) توحيد #autoSyncToggle كمفتاح iOS UISwitch مطابق لـ #cloudEnabled */
+#autoSyncToggle{
+  -webkit-appearance:none;
+  appearance:none;
+  position:relative;
+  flex:0 0 48px;
+  width:48px;
+  height:28px;
+  min-height:28px;
+  border-radius:999px;
+  border:0;
+  padding:0;
+  margin:0;
+  background:rgba(15,36,28,0.16);
+  cursor:pointer;
+  transition:background .22s var(--ios-spring);
+  box-shadow:inset 0 1px 2px rgba(0,0,0,0.08);
+}
+html[data-theme="dark"] #autoSyncToggle{background:rgba(255,255,255,0.18);}
+#autoSyncToggle::after{
+  content:"";
+  position:absolute;
+  top:2.5px;
+  inset-inline-start:2.5px;
+  width:23px;
+  height:23px;
+  border-radius:50%;
+  background:#ffffff;
+  box-shadow:0 2px 5px rgba(0,0,0,0.22),0 0.5px 1px rgba(0,0,0,0.12);
+  transition:transform .24s var(--ios-spring);
+}
+#autoSyncToggle:checked{background:var(--primary);}
+html[dir="rtl"] #autoSyncToggle:checked::after{transform:translateX(-20px);}
+html[dir="ltr"] #autoSyncToggle:checked::after{transform:translateX(20px);}
+#autoSyncToggle:focus-visible{
+  outline:none;
+  box-shadow:0 0 0 3px rgba(13,115,105,0.24);
+}
+
+/* 3) منع تمدّد القوائم المدمجة داخل أشرطة الأدوات */
+.app-select-wrap.is-compact-wrap,
+.app-select-wrap:has(> .app-select-btn.is-compact){
+  width:auto !important;
+  flex:0 0 auto;
+}
+#tab-teacher .app-select-btn.is-compact{
+  min-height:48px;
+  border-radius:13px;
+  min-width:122px;
+}
+
+/* 4) شارة المزامنة العلوية #syncChip بهوية iOS */
+#syncChip{
+  display:inline-flex;
+  align-items:center;
+  min-height:30px;
+  padding:4px 11px;
+  border-radius:999px;
+  font:inherit;
+  font-size:11.5px;
+  font-weight:600;
+  white-space:nowrap;
+  border:0.5px solid var(--ios-hairline-strong);
+  background:var(--primary-soft);
+  color:var(--primary-dark);
+  box-shadow:inset 0 0.5px 0 rgba(255,255,255,0.55);
+  transition:background .2s ease,color .2s ease,border-color .2s ease;
+}
+#syncChip.hidden{display:none !important;}
+#syncChip[data-sync-state="ok"]{
+  background:var(--ok-soft);
+  color:var(--ok);
+  border-color:rgba(22,122,72,0.24);
+}
+#syncChip[data-sync-state="pending"]{
+  background:var(--gold-soft);
+  color:var(--gold);
+  border-color:rgba(168,91,8,0.26);
+}
+#syncChip[data-sync-state="err"]{
+  background:var(--danger-soft);
+  color:var(--danger);
+  border-color:rgba(184,41,47,0.26);
+}
+#syncChip[data-sync-state="offline"]{
+  background:rgba(82,104,95,0.12);
+  color:var(--muted);
+  border-color:var(--ios-hairline-strong);
+}
+html[data-theme="dark"] #syncChip{
+  box-shadow:inset 0 0.5px 0 rgba(255,255,255,0.08);
+}
+
+/* 5) موازنة ارتفاعات الأزرار المجاورة للحقول */
+#openWaReportBtn{min-height:48px;border-radius:14px;}
+#genAccPassBtn,
+#attToggleAllBtn{min-height:48px;border-radius:13px;padding:0 15px;flex:0 0 auto;}
+#addHalaqaBtn{min-height:48px;border-radius:13px;padding:0 18px;}
+#tab-teacher .row > .app-select-wrap + #markAllPresentBtn,
+#markAllPresentBtn{min-height:42px;border-radius:12px;}
+
+/* 6) فواصل قوائم iOS الدقيقة دون خط زائد بعد العنصر الأخير */
+#halaqasList > .row,
+#accountsList > .row,
+#studentsManageList > .row{
+  border-bottom:0.5px solid var(--ios-hairline-strong) !important;
+  padding:10px 2px !important;
+}
+#halaqasList > .row:last-child,
+#accountsList > .row:last-child,
+#studentsManageList > .row:last-child{
+  border-bottom:0 !important;
+}
+
+/* 7) إصلاح الصناديق ذات الألوان الخطية الثابتة */
+#newPassReveal{
+  background:var(--gold-soft) !important;
+  border:0.5px solid rgba(168,91,8,0.28) !important;
+  color:var(--gold) !important;
+  border-radius:14px !important;
+  font-weight:600 !important;
+}
+#editAccountModal .modal-card > div[style*="gold-soft"]{
+  border:0.5px solid rgba(168,91,8,0.28) !important;
+  border-radius:14px !important;
+}
+
+/* 8) تناسق الوضع الليلي للشارات والأزرار والتنبيهات */
+html[data-theme="dark"] .role-admin{
+  background:linear-gradient(135deg,#3a2c12 0%,#2d210b 100%);
+  color:#f5c76b;
+  border:0.5px solid rgba(245,185,91,0.34);
+  box-shadow:none;
+}
+html[data-theme="dark"] .role-teacher{
+  border:0.5px solid rgba(88,212,197,0.28);
+}
+html[data-theme="dark"] .role-supervisor{
+  border:0.5px solid rgba(147,164,255,0.30);
+}
+html[data-theme="dark"] .err-box,
+html[data-theme="dark"] .btn-danger{
+  border:0.5px solid rgba(242,116,122,0.30);
+}
+html[data-theme="dark"] .btn-warn,
+html[data-theme="dark"] .score-badge{
+  border:0.5px solid rgba(245,185,91,0.32);
+  box-shadow:none;
+}
+html[data-theme="dark"] .attlog-head .score-badge{
+  border-color:rgba(88,212,197,0.32) !important;
+}
+html[data-theme="dark"] .btn-soft,
+html[data-theme="dark"] .quran-range-bar{
+  border:0.5px solid rgba(88,212,197,0.26);
+}
+html[data-theme="dark"] .attlog-badge.is-present{border-color:rgba(74,222,128,0.28);}
+html[data-theme="dark"] .attlog-badge.is-absent{border-color:rgba(242,116,122,0.28);}
+html[data-theme="dark"] .attlog-badge.is-late{border-color:rgba(245,185,91,0.28);}
+html[data-theme="dark"] .attlog-badge.is-excused{border-color:rgba(103,197,245,0.28);}
+
+/* 9) توحيد نافذة التحديث وشريط التحديث مع أسلوب iOS الزجاجي */
+.update-lock{
+  background:rgba(15,36,28,0.48);
+  -webkit-backdrop-filter:saturate(150%) blur(12px);
+  backdrop-filter:saturate(150%) blur(12px);
+}
+html[data-theme="dark"] .update-lock{
+  background:rgba(4,12,10,0.68);
+}
+.update-notes{
+  border-radius:14px;
+  border-width:0.5px;
+  border-color:var(--ios-hairline-strong);
+}
+.update-banner .btn-upd,
+.update-banner .btn-upd-later{
+  border-radius:11px;
+  font-weight:600;
+}
+.update-banner .btn-upd{
+  background:#fff;
+  color:var(--primary-dark);
+}
+
+/* 10) نقل أيقونة إظهار كلمة المرور لليمين في حقل #loginPass (LTR) */
+.pass-wrap input#loginPass{
+  padding:11px 52px 11px 14px !important;
+}
+.pass-toggle{
+  right:7px !important;
+  left:auto !important;
+}
+
+@media (max-width:768px){
+  input[type="search"]{font-size:16px;}
+}
+</style>
 </head>
 <body>
 
@@ -1456,7 +1694,7 @@ html[data-theme="dark"] .update-progress{background:rgba(255,255,255,0.12);}
         </div>
       </div>
       <div class="row no-print">
-        <button type="button" id="syncChip" class="hidden" style="font:inherit; font-size:11px; border:0; border-radius:999px; padding:4px 10px; background:rgba(127,127,127,.2); color:inherit; white-space:nowrap;"></button>
+        <button type="button" id="syncChip" class="hidden"></button>
         <button type="button" id="halaqaSelectBtn" class="halaqa-select-btn" aria-haspopup="listbox" aria-expanded="false">
           <span id="halaqaSelectLabel">—</span>
           <svg class="halaqa-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
@@ -1713,7 +1951,7 @@ html[data-theme="dark"] .update-progress{background:rgba(255,255,255,0.12);}
       </div>
       <div class="card">
         <h3 id="updateCenterTitle" style="margin:0 0 8px;">تحديثات التطبيق</h3>
-        <div id="updateStatusLine" style="font-size:13px;color:var(--muted);margin-bottom:10px;">الإصدار الحالي: <b dir="ltr">v101</b></div>
+        <div id="updateStatusLine" style="font-size:13px;color:var(--muted);margin-bottom:10px;">الإصدار الحالي: <b dir="ltr">v102</b></div>
         <button id="manualCheckUpdateBtn" type="button" class="btn-soft" style="width:100%;">التحقق من التحديثات</button>
       </div>
       <div class="card">
@@ -2011,9 +2249,9 @@ html[data-theme="dark"] .update-progress{background:rgba(255,255,255,0.12);}
     messagingSenderId: "350720582259",
     appId: "1:350720582259:web:b038e888c4b85d4a3bc006"
   };
-  const APP_VERSION = 'v101';
-  const APP_VERSION_CODE = 101;
-  const APP_BUILD_ID = '20261228-v101';
+  const APP_VERSION = 'v102';
+  const APP_VERSION_CODE = 102;
+  const APP_BUILD_ID = '20261228-v102';
   const PENDING_CLOUD_SYNC_KEY = 'mosque_pending_cloud_sync_v1';
   const DEFAULT_CLOUD_DB_URL = 'https://alkabeer-mosque-77749-default-rtdb.firebaseio.com';
   const DEFAULT_CLOUD_ROOM = 'alkabeer-mosque-9xK2mP7qL4';
@@ -4163,6 +4401,7 @@ html[data-theme="dark"] .update-progress{background:rgba(255,255,255,0.12);}
     if (!el) return;
     const pending = hasPendingLocal || readStore(PENDING_CLOUD_SYNC_KEY) === '1';
     const i = !navigator.onLine ? 0 : isErr ? 1 : pending ? 2 : 3;
+    el.dataset.syncState = ['offline', 'err', 'pending', 'ok'][i];
     el.textContent = (document.documentElement.lang === 'en'
       ? ['📴 Offline', '⚠️ Sync failed', '⏳ Pending', '✅ Saved']
       : ['📴 دون إنترنت', '⚠️ تعذرت المزامنة', '⏳ بانتظار الرفع', '✅ محفوظ'])[i];
@@ -5884,7 +6123,9 @@ html[data-theme="dark"] .update-progress{background:rgba(255,255,255,0.12);}
     attRangeSelect: { ar: 'فترة السجل', en: 'Log period' },
     stHalaqa: { ar: 'الحلقة', en: 'Halaqa' },
     waStudentSelect: { ar: 'الطالب', en: 'Student' },
-    statusFilter: { ar: 'تصفية الحالة', en: 'Status filter' }
+    statusFilter: { ar: 'تصفية الحالة', en: 'Status filter' },
+    editAccRole: { ar: 'الصلاحية', en: 'Role' },
+    editAccHalaqa: { ar: 'الحلقة المسندة', en: 'Assigned halaqa' }
   };
 
   function appSelectTitleFor(sel) {
@@ -5937,6 +6178,7 @@ html[data-theme="dark"] .update-progress{background:rgba(255,255,255,0.12);}
     const wrap = document.createElement('div');
     wrap.className = 'app-select-wrap';
     const compact = !!(opts && opts.compact);
+    if (compact) wrap.classList.add('is-compact-wrap');
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'app-select-btn' + (compact ? ' is-compact' : '');
@@ -6069,9 +6311,9 @@ html[data-theme="dark"] .update-progress{background:rgba(255,255,255,0.12);}
 </script>
 <script>
 (function () {
-  const CURRENT_VERSION = 'v101';
-  const CURRENT_VERSION_CODE = 101;
-  const CURRENT_BUILD_ID = '20261228-v101';
+  const CURRENT_VERSION = 'v102';
+  const CURRENT_VERSION_CODE = 102;
+  const CURRENT_BUILD_ID = '20261228-v102';
 
   const ATTEMPT_KEY = 'mosque_upd_attempt_v1';
   const DISMISSED_KEY = 'mosque_upd_dismissed_v1';

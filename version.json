@@ -1,25 +1,25 @@
 {
   "schemaVersion": 1,
   "app": "mosque-attendance",
-  "version": "v101",
-  "versionCode": 101,
-  "minVersionCode": 101,
-  "buildId": "20261228-v101",
-  "releasedAt": "2026-12-27T23:01:08.452443+00:00",
+  "version": "v102",
+  "versionCode": 102,
+  "minVersionCode": 102,
+  "buildId": "20261228-v102",
+  "releasedAt": "2026-12-28T00:13:57.210118+00:00",
   "mandatory": true,
-  "notesAr": "بحث عن الطالب، وفلتر حسب الحالة، وزر تحضير الباقين، ومؤشر مزامنة أعلى الشاشة.",
-  "notesEn": "Student search, status filter, mark-the-rest-present, sync indicator.",
+  "notesAr": "توحيد الهوية البصرية بنمط iOS (حقل البحث، مفتاح المزامنة التلقائية، القوائم المدمجة، شارة المزامنة، الوضع الليلي، نافذة التحديث، أيقونة إظهار كلمة المرور، وصفحة عدم الاتصال) دون تعديل الإعدادات.",
+  "notesEn": "Unified iOS visual consistency (search input, auto-sync switch, compact selects, sync chip, dark mode, updater sheet, password eye toggle, and offline page) without changing settings.",
   "assets": {
     "index.html": {
-      "sha256": "dc183228d9cb225f0c7ff64c73143474fb9df984f5d61351baf9acea847a6534",
-      "size": 296126
+      "sha256": "e6e0921612c4ce6e52d49694a738530e1af7d1b4ae33f25ded2026cc129b80b7",
+      "size": 303536
     },
     "manifest.json": {
       "sha256": "17663a79018cd1631ea42e488810a7a06a29343e7a73f49ee4fce8cf385b1eb8",
       "size": 997
     },
     "cloud-config.json": {
-      "sha256": "015ec7f67e4af8eb90c57c69e60334bc9fd742fbe8d7f97a20db231d8e8d98d7",
+      "sha256": "8e0e39fae3abd7bea414a01a3f4f0063afb1acf0620222365b7edfada8b9cc9e",
       "size": 312
     },
     "icon-192.png": {
@@ -31,5 +31,5 @@
       "size": 373880
     }
   },
-  "totalSize": 731119
+  "totalSize": 738529
 }
