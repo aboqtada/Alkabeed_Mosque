@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0d7369">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://*.googleapis.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self';">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="app-version" content="1.100.0">
+<meta name="app-version" content="1.200.0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="نظام إدارة المسجد">
@@ -1952,9 +1952,9 @@ html[data-theme="dark"] .update-lock{
           </div>
           <select id="newAccHalaqa" title="الحلقة المسندة"></select>
           <select id="newAccRole" title="صلاحية الحساب">
-            <option id="roleTeacherOpt" value="teacher">مدرس (بدون إعدادات)</option>
-            <option id="roleSupervisorOpt" value="supervisor">مشرف (مثل المدير بدون حسابات)</option>
-            <option id="roleAdminOpt" value="admin">مدير (صلاحيات كاملة)</option>
+            <option id="roleTeacherOpt" value="teacher">مدرس</option>
+            <option id="roleSupervisorOpt" value="supervisor">مشرف</option>
+            <option id="roleAdminOpt" value="admin">مدير</option>
           </select>
         </div>
         
@@ -1993,7 +1993,7 @@ html[data-theme="dark"] .update-lock{
         <div style="font-size:11.5px;color:var(--muted);margin-top:6px;" id="cloudHelpNote">المدرس: رفع وجلب • المدير/مشرف: رفع وجلب + تصدير • إعدادات الربط للمدير فقط</div>
       </div>
 
-      <div class="card admin-only hidden">
+      <div class="card owner-only hidden">
         <h3 id="cfgTitle" style="margin:0 0 8px;">إعدادات النقاط والسعة</h3>
         <div class="grid-2">
           <div class="field"><label id="cfgCapacityLbl">السعة القصوى</label><input id="cfgCapacity" type="number" min="10" max="5000"></div>
@@ -2014,7 +2014,7 @@ html[data-theme="dark"] .update-lock{
       </div>
       <div class="card">
         <h3 id="updateCenterTitle" style="margin:0 0 8px;">تحديثات التطبيق</h3>
-        <div id="updateStatusLine" style="font-size:13px;color:var(--muted);margin-bottom:10px;">الإصدار الحالي: <b dir="ltr">1.100.0</b></div>
+        <div id="updateStatusLine" style="font-size:13px;color:var(--muted);margin-bottom:10px;">الإصدار الحالي: <b dir="ltr">1.200.0</b></div>
         <button id="manualCheckUpdateBtn" type="button" class="btn-soft" style="width:100%;">التحقق من التحديثات</button>
       </div>
       <div class="card">
@@ -2221,9 +2221,9 @@ html[data-theme="dark"] .update-lock{
     <div class="field">
       <label for="editAccRole">الصلاحية</label>
       <select id="editAccRole">
-        <option value="teacher">مدرس (بدون إعدادات)</option>
-        <option value="supervisor">مشرف (مثل المدير بدون حسابات)</option>
-        <option value="admin">مدير (صلاحيات كاملة)</option>
+        <option value="teacher">مدرس</option>
+        <option value="supervisor">مشرف</option>
+        <option value="admin">مدير</option>
       </select>
     </div>
     <div id="editAccResetBox" class="owner-only hidden" style="background:var(--gold-soft);border:1px solid #f3d18a;border-radius:12px;padding:10px 12px;margin-bottom:12px;">
@@ -2347,9 +2347,9 @@ html[data-theme="dark"] .update-lock{
     messagingSenderId: "350720582259",
     appId: "1:350720582259:web:b038e888c4b85d4a3bc006"
   };
-  const APP_VERSION = '1.100.0';
-  const APP_VERSION_CODE = 110000;
-  const APP_BUILD_ID = '20261228-1.100.0';
+  const APP_VERSION = '1.200.0';
+  const APP_VERSION_CODE = 120000;
+  const APP_BUILD_ID = '20261228-1.200.0';
   const PENDING_CLOUD_SYNC_KEY = 'mosque_pending_cloud_sync_v1';
   const DEFAULT_CLOUD_DB_URL = 'https://alkabeer-mosque-77749-default-rtdb.firebaseio.com';
   const DEFAULT_CLOUD_ROOM = 'alkabeer-mosque-9xK2mP7qL4';
@@ -2828,6 +2828,8 @@ html[data-theme="dark"] .update-lock{
     if (bulkCard) bulkCard.classList.toggle('hidden', !canSt);
     const pullBtn = document.getElementById('cloudPullBtn');
     if (pullBtn) pullBtn.classList.toggle('hidden', !admin);
+    const cfgCard = document.getElementById('cfgTitle')?.closest('.card');
+    if (cfgCard) cfgCard.classList.toggle('hidden', !owner);
     if (!admin) {
       if (session) {
         const assigned = validHalaqaId(session.halaqaId);
@@ -6083,9 +6085,9 @@ html[data-theme="dark"] .update-lock{
       newAccUserPh: 'Username',
       newAccEmailPh: 'Email (Firebase login)',
       newAccPassPh: '16-char password',
-      roleTeacherOpt: 'Teacher (no settings)',
-      roleAdminOpt: 'Admin (full access)',
-      roleSupervisorOpt: 'Supervisor (no accounts)',
+      roleTeacherOpt: 'Teacher',
+      roleAdminOpt: 'Admin',
+      roleSupervisorOpt: 'Supervisor',
       allHalaqasDefault: 'All halaqas — default: ',
       cloudOff: 'Cloud: Disabled (local only)',
       cloudSyncToggle: 'Enable sync between teachers and admin devices',
@@ -6239,9 +6241,9 @@ html[data-theme="dark"] .update-lock{
       newAccUserPh: 'اسم المستخدم',
       newAccEmailPh: 'البريد الإلكتروني (دخول Firebase)',
       newAccPassPh: 'كلمة مرور 16 خانة',
-      roleTeacherOpt: 'مدرس (بدون إعدادات)',
-      roleAdminOpt: 'مدير (صلاحيات كاملة)',
-      roleSupervisorOpt: 'مشرف (مثل المدير بدون حسابات)',
+      roleTeacherOpt: 'مدرس',
+      roleAdminOpt: 'مدير',
+      roleSupervisorOpt: 'مشرف',
       allHalaqasDefault: 'كل الحلقات — افتراضياً: ',
       cloudOff: 'السحابة: غير مفعلة (محلي فقط)',
       cloudSyncToggle: 'تفعيل المزامنة بين جوالات المدرسين والمدير',
@@ -6641,9 +6643,9 @@ html[data-theme="dark"] .update-lock{
 </script>
 <script>
 (function () {
-  const CURRENT_VERSION = '1.100.0';
-  const CURRENT_VERSION_CODE = 110000;
-  const CURRENT_BUILD_ID = '20261228-1.100.0';
+  const CURRENT_VERSION = '1.200.0';
+  const CURRENT_VERSION_CODE = 120000;
+  const CURRENT_BUILD_ID = '20261228-1.200.0';
 
   const ATTEMPT_KEY = 'mosque_upd_attempt_v1';
   const DISMISSED_KEY = 'mosque_upd_dismissed_v1';

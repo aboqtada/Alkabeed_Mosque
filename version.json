@@ -1,28 +1,28 @@
 {
-  "version": "1.100.0",
-  "versionCode": 110000,
-  "buildId": "20261228-1.100.0",
+  "version": "1.200.0",
+  "versionCode": 120000,
+  "buildId": "20261228-1.200.0",
   "mandatory": true,
   "minVersionCode": 100,
-  "notesAr": "الإصدار 1.100.0 — استبدال نوافذ التأكيد الأصلية بنافذة منبثقة مخصصة بهوية التطبيق دون إظهار اسم المستودع، إزالة نصوص التذييل من شاشة تسجيل الدخول، وترقية الإصدار.",
-  "notesEn": "Version 1.100.0 — Branded confirmation modal replacing native dialogs, removed login footer texts, and version bump.",
+  "notesAr": "الإصدار 1.200.0 — إخفاء إعدادات النقاط والسعة عن المشرف، تبسيط قائمة صلاحيات الحساب (مدرس، مشرف، مدير)، وترقية الإصدار.",
+  "notesEn": "Version 1.200.0 — Hide points & capacity settings from supervisors, simplify account role options, and version bump.",
   "assets": {
     "index.html": {
-      "sha256": "2d48a38bcbaa93fc4ed6d5157a2f1047154f052fee5b278c89912458a12a637d",
-      "size": 322199
+      "sha256": "6cd02652cd80b867bbd8f1e3240adfc1520a0f5612b2bc0b5484165c078fc093",
+      "size": 321999
     },
     "manifest.json": {
-      "sha256": "307a3b8b436e5022d5cd29c4c9ee65d4ba73fa8061fc0e208aaecc4bb148401d",
+      "sha256": "ca23bbe7edc612b4ef1fef595d0325362249dd69136e6851728b0e0b82d7d690",
       "size": 1049
     },
     "cloud-config.json": {
-      "sha256": "1719c72442be5cdb3a5381fd892c719f7b821025c4c60758b74d0b142eca1a20",
+      "sha256": "4092f35ae1087dfe5896a1124b372ea2707fb85afac8c766003ef64411d4c973",
       "size": 320
     },
     "sw.js": {
-      "sha256": "8f55aea99d26df93f696788a3ea8639c4b12c1ce24e55c413527c02c8655fb0e",
+      "sha256": "c8ec73d1ddcc9ac93143d363952c992b82955fba611aea9152d2578d3085c4ec",
       "size": 20173
     }
   },
-  "totalSize": 343741
+  "totalSize": 343541
 }
