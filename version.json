@@ -1,32 +1,9 @@
 {
-  "version": "v110",
-  "versionCode": 110,
-  "minVersionCode": 110,
-  "buildId": "20261228-v110",
-  "mandatory": true,
-  "notesAr": "تسجيل عضويات Firebase تلقائياً عند إنشاء الحساب، وتحسين صلاحيات المزامنة والتحديث.",
-  "notesEn": "Automatic Firebase membership registration and improved sync permissions and updates.",
-  "assets": {
-    "index.html": {
-      "sha256": "d01603bf1b529098a8b659e72f902fa15475832cad9a3f6fad14ab367f0a9421",
-      "size": 319833
-    },
-    "manifest.json": {
-      "sha256": "589d58ec538ef812a245d405192fea1b555814884e8799f7b0437199d92e0128",
-      "size": 996
-    },
-    "cloud-config.json": {
-      "sha256": "4ff2cfe9475d2eab7b664efefa7b9f10d1014f558c3313c4e136d3508e5b3f6f",
-      "size": 311
-    },
-    "icon-192.png": {
-      "sha256": "4e43b9fab6ccdfa1ead1ad24009a2f5723624d8223d181db47db21f42ab55cf4",
-      "size": 59804
-    },
-    "icon-512.png": {
-      "sha256": "0ed6e42d89ad3661245f4aac2840255d9282460c5e95d4a0bc518d87544c4b76",
-      "size": 373880
-    }
-  },
-  "totalSize": 754824
+  "version": "1.0.0",
+  "versionCode": 100,
+  "buildId": "20261228-1.0.0",
+  "mandatory": false,
+  "minVersionCode": 100,
+  "notesAr": "الإصدار 1.0.0 — توحيد مسمى المدير وتحديث رقم الإصدار في جميع الملفات.",
+  "notesEn": "Version 1.0.0 — unified Manager role label and version metadata."
 }
