@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0d7369">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://*.googleapis.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self';">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="app-version" content="1.300.0">
+<meta name="app-version" content="1.300.1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="نظام إدارة المسجد">
@@ -1710,6 +1710,48 @@ html[data-theme="dark"] .update-lock{
 .app-confirm-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
 .app-confirm-actions button{min-height:44px;border-radius:13px;font-size:14px;}
 
+
+/* === App-aligned Select Sheet (#appSelectModal & #halaqaPickerModal) === */
+#appSelectModal .app-select-sheet,
+#halaqaPickerModal .halaqa-picker-sheet{
+  background:linear-gradient(180deg,#f7fbf9 0%,var(--card) 100%);
+  border:1px solid var(--border);
+  box-shadow:0 22px 54px rgba(9,84,77,0.18),inset 0 1px 0 rgba(255,255,255,0.9);
+}
+html[data-theme="dark"] #appSelectModal .app-select-sheet,
+html[data-theme="dark"] #halaqaPickerModal .halaqa-picker-sheet{
+  background:linear-gradient(180deg,#182924 0%,#13201c 100%);
+  border:1px solid rgba(88,212,197,0.22);
+  box-shadow:0 24px 60px rgba(0,0,0,0.62),inset 0 1px 0 rgba(255,255,255,0.08);
+}
+#appSelectModal .hp-header,
+#halaqaPickerModal .hp-header{
+  border-bottom:1px solid var(--border);
+}
+#appSelectModal .hp-item,
+#halaqaPickerModal .hp-item{
+  background:var(--card);
+  border:1px solid var(--border);
+  color:var(--text);
+}
+#appSelectModal .hp-item.selected,
+#halaqaPickerModal .hp-item.selected{
+  background:var(--primary-soft);
+  border-color:var(--primary);
+  color:var(--primary-dark);
+}
+html[data-theme="dark"] #appSelectModal .hp-item,
+html[data-theme="dark"] #halaqaPickerModal .hp-item{
+  background:#101b18;
+  border-color:rgba(255,255,255,0.09);
+}
+html[data-theme="dark"] #appSelectModal .hp-item.selected,
+html[data-theme="dark"] #halaqaPickerModal .hp-item.selected{
+  background:var(--primary-soft);
+  border-color:var(--primary);
+  color:#8ce2d6;
+}
+
 </style>
 
 </head>
@@ -1992,7 +2034,7 @@ html[data-theme="dark"] .update-lock{
           <button type="button" class="btn-sm" id="exportStudentsCsvBtn" style="flex:1; min-width:0;">تحميل Excel (CSV)</button>
           <button type="button" class="btn-sm" id="exportStudentsJsonBtn" style="flex:1; min-width:0;">تحميل JSON</button>
         </div>
-        <div style="font-size:11.5px;color:var(--muted);margin-top:6px;" id="cloudHelpNote">المدرس: رفع وجلب • المدير/مشرف: رفع وجلب + تصدير • إعدادات الربط للمدير فقط</div>
+        <div style="font-size:11.5px;color:var(--muted);margin-top:6px;" id="cloudHelpNote">المدرس: رفع وجلب • المدير/مشرف: رفع وجلب + تصدير • إعدادات الربط لـ owner فقط</div>
       </div>
 
       <div class="card owner-only hidden" id="ownerSettingsCard" style="border-inline-start:4px solid var(--gold);">
@@ -2000,7 +2042,7 @@ html[data-theme="dark"] .update-lock{
           <h3 id="ownerCfgTitle" style="margin:0;">إعدادات المالك المستقلة (owner)</h3>
           <span class="role-badge role-admin">owner</span>
         </div>
-        <div style="font-size:12px;color:var(--muted);margin-bottom:10px;">هذه الإعدادات خاصة بحساب المالك فقط ومفصولة عن إعدادات المشرفين والمدراء والمدرسين.</div>
+        <div style="font-size:12px;color:var(--muted);margin-bottom:10px;">هذه الإعدادات خاصة بحساب owner فقط ومفصولة عن إعدادات المشرفين والمدراء والمدرسين.</div>
         <div class="grid-2">
           <div class="field"><label id="ownerAliasLbl" for="ownerDisplayAlias">الاسم التعريفي للمالك</label><input id="ownerDisplayAlias" type="text" placeholder="owner"></div>
           <div class="field"><label id="ownerWeeklyBackupLbl" for="ownerAutoBackupToggle">النسخ الاحتياطي الأسبوعي التلقائي</label><select id="ownerAutoBackupToggle"><option value="1">مفعّل</option><option value="0">معطّل</option></select></div>
@@ -2027,7 +2069,7 @@ html[data-theme="dark"] .update-lock{
       </div>
       <div class="card">
         <h3 id="updateCenterTitle" style="margin:0 0 8px;">تحديثات التطبيق</h3>
-        <div id="updateStatusLine" style="font-size:13px;color:var(--muted);margin-bottom:10px;">الإصدار الحالي: <b dir="ltr">1.300.0</b></div>
+        <div id="updateStatusLine" style="font-size:13px;color:var(--muted);margin-bottom:10px;">الإصدار الحالي: <b dir="ltr">1.300.1</b></div>
         <button id="manualCheckUpdateBtn" type="button" class="btn-soft" style="width:100%;">التحقق من التحديثات</button>
       </div>
       <div class="card">
@@ -2130,7 +2172,7 @@ html[data-theme="dark"] .update-lock{
 </div>
 
 
-<!-- نافذة نقل طالب إلى حلقة أخرى (للمدير والمالك فقط) -->
+<!-- نافذة نقل طالب إلى حلقة أخرى (للمدير و owner فقط) -->
 <div id="transferStudentModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="transferModalTitle">
   <div class="modal-card" style="max-width:420px;">
     <h3 id="transferModalTitle" style="margin:0 0 10px;">نقل الطالب إلى حلقة أخرى</h3>
@@ -2240,7 +2282,7 @@ html[data-theme="dark"] .update-lock{
       <select id="editAccHalaqa"></select>
     </div>
     <div id="editAccResetBox" class="owner-only hidden" style="background:var(--gold-soft);border:1px solid #f3d18a;border-radius:12px;padding:10px 12px;margin-bottom:12px;">
-      <div style="font-size:12.5px;font-weight:800;color:var(--gold);margin-bottom:6px;">كلمة المرور (للمدير فقط — Firebase Authentication)</div>
+      <div style="font-size:12.5px;font-weight:800;color:var(--gold);margin-bottom:6px;">كلمة المرور (لـ owner فقط — Firebase Authentication)</div>
       <div style="font-size:12px;color:var(--muted);line-height:1.45;margin-bottom:8px;">
         لأسباب أمنية لا تُحفظ كلمات المرور داخل التطبيق ولا يمكن تعديلها إلا من قِبل مدير عبر إرسال رابط إعادة تعيين كلمة المرور.
       </div>
@@ -2360,9 +2402,9 @@ html[data-theme="dark"] .update-lock{
     messagingSenderId: "350720582259",
     appId: "1:350720582259:web:b038e888c4b85d4a3bc006"
   };
-  const APP_VERSION = '1.300.0';
-  const APP_VERSION_CODE = 130000;
-  const APP_BUILD_ID = '20261228-1.300.0';
+  const APP_VERSION = '1.300.1';
+  const APP_VERSION_CODE = 130001;
+  const APP_BUILD_ID = '20261228-1.300.1';
   const PENDING_CLOUD_SYNC_KEY = 'mosque_pending_cloud_sync_v1';
   const DEFAULT_CLOUD_DB_URL = 'https://alkabeer-mosque-77749-default-rtdb.firebaseio.com';
   const DEFAULT_CLOUD_ROOM = 'alkabeer-mosque-9xK2mP7qL4';
@@ -2640,6 +2682,12 @@ html[data-theme="dark"] .update-lock{
 
   function displaySessionName() {
     if (!session) return '';
+    if (isOwner()) {
+      try {
+        const prefs = loadOwnerPrefs();
+        if (prefs && prefs.alias) return String(prefs.alias).trim();
+      } catch (_) {}
+    }
     try {
       const email = String(session.email || '').trim().toLowerCase();
       const found = (db.users || []).find(x =>
@@ -3331,8 +3379,8 @@ html[data-theme="dark"] .update-lock{
   function renderAccount() {
     const box = document.getElementById('accountInfoBox');
     if (!box || !session) return;
-    const shown = displaySessionName();
-    const roleTxt = roleLabel(getUserRole(session), session);
+    const shown = isOwner() ? loadOwnerPrefs().alias : displaySessionName();
+    const roleTxt = isOwner() ? 'owner' : roleLabel(getUserRole(session), session);
     const curH = currentHalaqa();
     const accEmail = String((session && session.email) || '').trim().toLowerCase();
     const emailRow = accEmail ? `<div><b>${esc(t('loginUser'))}:</b> <span dir="ltr" style="unicode-bidi:isolate;">${esc(accEmail)}</span></div>` : '';
@@ -4037,7 +4085,7 @@ html[data-theme="dark"] .update-lock{
   }
 
   function deleteStudentById(sid) {
-    if (!canManageStudents()) return toast('حذف الطلاب متاح للمشرف والمدير والمالك فقط');
+    if (!canManageStudents()) return toast('حذف الطلاب متاح للمشرف والمدير و owner فقط');
     db.students = db.students.filter(x => x.id !== sid);
     markDeleted('students', sid);
     const rec = db.records || {};
@@ -4054,7 +4102,7 @@ html[data-theme="dark"] .update-lock{
   }
 
   function openTransferStudentModal(student) {
-    if (!canTransferStudents()) return toast('نقل الطلاب متاح لحساب المدير والمالك فقط');
+    if (!canTransferStudents()) return toast('نقل الطلاب متاح لحساب المدير و owner فقط');
     if (!student) return;
     const modal = document.getElementById('transferStudentModal');
     if (!modal) return;
@@ -4081,7 +4129,7 @@ html[data-theme="dark"] .update-lock{
     if (e.target.id === 'transferStudentModal') closeTransferStudentModal();
   });
   document.getElementById('confirmTransferBtn')?.addEventListener('click', () => {
-    if (!canTransferStudents()) return toast('نقل الطلاب متاح لحساب المدير والمالك فقط');
+    if (!canTransferStudents()) return toast('نقل الطلاب متاح لحساب المدير و owner فقط');
     const sid = document.getElementById('transferStudentId').value;
     const targetH = validHalaqaId(document.getElementById('transferTargetHalaqa').value);
     const s = db.students.find(x => x.id === sid);
@@ -4098,7 +4146,7 @@ html[data-theme="dark"] .update-lock{
   });
 
   document.getElementById('studentsTabAddBtn').addEventListener('click', () => {
-    if (!canManageStudents()) return toast('إضافة الطلاب متاحة للمشرف والمدير والمالك فقط');
+    if (!canManageStudents()) return toast('إضافة الطلاب متاحة للمشرف والمدير و owner فقط');
     openModal(null);
   });
   document.getElementById('studentsManageList').addEventListener('click', e => {
@@ -4112,23 +4160,23 @@ html[data-theme="dark"] .update-lock{
       return;
     }
     if (btn.dataset.manageAct === 'edit') {
-      if (!canManageStudents()) return toast('تعديل بيانات الطالب متاح للمشرف والمدير والمالك فقط');
+      if (!canManageStudents()) return toast('تعديل بيانات الطالب متاح للمشرف والمدير و owner فقط');
       openModal(targetStudent);
       return;
     }
     if (btn.dataset.manageAct === 'del') {
-      if (!canManageStudents()) return toast('حذف الطلاب متاح للمشرف والمدير والمالك فقط');
+      if (!canManageStudents()) return toast('حذف الطلاب متاح للمشرف والمدير و owner فقط');
       appConfirm({ title: 'حذف طالب', message: 'هل أنت متأكد من حذف الطالب «' + (targetStudent.name || '') + '» وجميع سجلاته؟', okText: 'حذف', cancelText: 'إلغاء', danger: true }).then(ok => { if (ok) deleteStudentById(sid); });
     }
   });
 
   document.getElementById('stickyAddBtn').addEventListener('click', () => {
-    if (!canManageStudents()) return toast('إضافة الطلاب متاحة للمشرف والمدير والمالك فقط');
+    if (!canManageStudents()) return toast('إضافة الطلاب متاحة للمشرف والمدير و owner فقط');
     openModal(null);
   });
   document.getElementById('closeModalBtn').addEventListener('click', () => document.getElementById('studentModal').classList.add('hidden'));
   document.getElementById('saveStudentBtn').addEventListener('click', () => {
-    if (!canManageStudents()) return toast('إضافة وتعديل الطلاب متاح للمشرف والمدير والمالك فقط');
+    if (!canManageStudents()) return toast('إضافة وتعديل الطلاب متاح للمشرف والمدير و owner فقط');
     const name = document.getElementById('stName').value.trim();
     if (!name) return toast('اكتب اسم الطالب');
     const id = document.getElementById('editStudentId').value;
@@ -4167,7 +4215,7 @@ html[data-theme="dark"] .update-lock{
   }
 
   document.getElementById('bulkAddBtn').addEventListener('click', () => {
-    if (!canManageStudents()) return toast('إضافة الطلاب متاحة للمشرف والمدير والمالك فقط');
+    if (!canManageStudents()) return toast('إضافة الطلاب متاحة للمشرف والمدير و owner فقط');
     const lines = document.getElementById('bulkNamesInput').value.split(/\r?\n/).map(x => x.trim()).filter(Boolean);
     let added = 0, skippedCap = 0;
     for (const name of lines) {
@@ -4183,7 +4231,7 @@ html[data-theme="dark"] .update-lock{
   });
 
   document.getElementById('csvFileInput').addEventListener('change', e => {
-    if (!canManageStudents()) { e.target.value = ''; return toast('استيراد الطلاب متاح للمشرف والمدير والمالك فقط'); }
+    if (!canManageStudents()) { e.target.value = ''; return toast('استيراد الطلاب متاح للمشرف والمدير و owner فقط'); }
     const f = e.target.files[0];
     if (!f) return;
     const r = new FileReader();
@@ -4230,7 +4278,7 @@ html[data-theme="dark"] .update-lock{
   }
 
   function exportStudentsCsv() {
-    if (!isAdmin()) return toast('هذه الصلاحية للمدير والمشرف والمالك فقط');
+    if (!isAdmin()) return toast('هذه الصلاحية للمدير والمشرف و owner فقط');
     const rows = buildStudentsExportRows();
     const lines = [['الاسم', 'الرقم', 'الحلقة'].join(',')];
     rows.forEach(r => {
@@ -4241,7 +4289,7 @@ html[data-theme="dark"] .update-lock{
   }
 
   function exportStudentsJson() {
-    if (!isAdmin()) return toast('هذه الصلاحية للمدير والمشرف والمالك فقط');
+    if (!isAdmin()) return toast('هذه الصلاحية للمدير والمشرف و owner فقط');
     const payload = {
       exportedAt: new Date().toISOString(),
       students: buildStudentsExportRows(),
@@ -4256,14 +4304,14 @@ html[data-theme="dark"] .update-lock{
   document.getElementById('exportStudentsJsonBtn')?.addEventListener('click', exportStudentsJson);
 
   document.getElementById('backupJsonBtn').addEventListener('click', () => {
-    if (!isAdmin()) return toast('هذه الصلاحية للمدير فقط');
+    if (!isAdmin()) return toast('هذه الصلاحية لـ owner فقط');
     const safeDb = stripSecrets(db);
     downloadBlob(`mosque_backup_${todayStr()}.json`, new Blob([JSON.stringify(safeDb, null, 2)], { type: 'application/json' }));
     toast('تم تنزيل النسخة الاحتياطية');
   });
 
   document.getElementById('restoreJsonInput').addEventListener('change', e => {
-    if (!isAdmin()) { e.target.value = ''; return toast('هذه الصلاحية للمدير فقط'); }
+    if (!isAdmin()) { e.target.value = ''; return toast('هذه الصلاحية لـ owner فقط'); }
     const f = e.target.files[0];
     if (!f) return;
     const r = new FileReader();
@@ -4311,7 +4359,7 @@ html[data-theme="dark"] .update-lock{
   document.getElementById('printBtn').addEventListener('click', () => window.print());
 
   document.getElementById('addHalaqaBtn').addEventListener('click', () => {
-    if (!isAdmin()) return toast('هذه الصلاحية للمدير فقط');
+    if (!isAdmin()) return toast('هذه الصلاحية لـ owner فقط');
     const name = document.getElementById('newHalaqaName').value.trim();
     if (!name) return;
     const newHid = makeUniqueId('h');
@@ -4321,7 +4369,7 @@ html[data-theme="dark"] .update-lock{
     saveNow(); renderAll(); toast('تمت إضافة الحلقة');
   });
   document.getElementById('halaqasList').addEventListener('click', e => {
-    if (!isAdmin()) return toast('هذه الصلاحية للمدير فقط');
+    if (!isAdmin()) return toast('هذه الصلاحية لـ owner فقط');
     const btn = e.target.closest('button[data-del-h]');
     if (!btn) return;
     const id = btn.dataset.delH;
@@ -4383,7 +4431,7 @@ html[data-theme="dark"] .update-lock{
   }
 
   document.getElementById('addAccBtn').addEventListener('click', async () => {
-    if (!isOwner()) return toast('إضافة الحسابات لحساب المالك فقط');
+    if (!isOwner()) return toast('إضافة الحسابات لـ owner فقط');
     const email = String(document.getElementById('newAccEmail')?.value || '').trim().toLowerCase();
     let username = document.getElementById('newAccUser').value.trim();
     const password = document.getElementById('newAccPass').value || generatePass16();
@@ -4445,7 +4493,7 @@ html[data-theme="dark"] .update-lock{
     }
   });
   document.getElementById('accountsList').addEventListener('click', e => {
-    if (!isOwner()) return toast('حذف الحسابات لحساب المالك فقط');
+    if (!isOwner()) return toast('حذف الحسابات لـ owner فقط');
     const btn = e.target.closest('button[data-del-u]');
     if (!btn) return;
     const u = btn.dataset.delU;
@@ -4457,7 +4505,7 @@ html[data-theme="dark"] .update-lock{
   });
 
   function openEditAccountModal(username) {
-    if (!isOwner()) return toast('تعديل الحسابات لحساب المالك فقط');
+    if (!isOwner()) return toast('تعديل الحسابات لـ owner فقط');
     const target = db.users.find(x => x.username === username);
     if (!target) return;
     const modal = document.getElementById('editAccountModal');
@@ -4506,7 +4554,7 @@ html[data-theme="dark"] .update-lock{
   });
 
   document.getElementById('sendAccResetBtn')?.addEventListener('click', async () => {
-    if (!isOwner()) return toast('تعديل كلمة المرور للمدير فقط');
+    if (!isOwner()) return toast('تعديل كلمة المرور لـ owner فقط');
     const email = String(document.getElementById('editAccEmail')?.value || '').trim().toLowerCase();
     if (!email || !email.includes('@')) return toast('أدخل بريداً إلكترونياً صالحاً أولاً');
     if (!fbAuth || typeof fbAuth.sendPasswordResetEmail !== 'function') {
@@ -4527,7 +4575,7 @@ html[data-theme="dark"] .update-lock{
   });
 
   document.getElementById('saveEditAccBtn')?.addEventListener('click', () => {
-    if (!isOwner()) return toast('تعديل الحسابات لحساب المالك فقط');
+    if (!isOwner()) return toast('تعديل الحسابات لـ owner فقط');
     const orig = document.getElementById('editAccOrigUsername')?.value || '';
     const target = db.users.find(x => x.username === orig);
     if (!target) return;
@@ -4606,7 +4654,7 @@ html[data-theme="dark"] .update-lock{
   syncOwnerPrefsUI();
 
   document.getElementById('saveCfgBtn').addEventListener('click', () => {
-    if (!isAdmin()) return toast('هذه الصلاحية للمدير فقط');
+    if (!isAdmin()) return toast('هذه الصلاحية لـ owner فقط');
     db.config.capacity = Math.max(10, Number(document.getElementById('cfgCapacity').value) || 500);
     db.config.quietPts = Number(document.getElementById('cfgQuiet').value) || 0;
     db.config.recitePts = Number(document.getElementById('cfgRecite').value) || 0;
@@ -5223,7 +5271,7 @@ html[data-theme="dark"] .update-lock{
     secretEl.value = initialCfg.secret;
 
     saveBtn.addEventListener('click', async () => {
-      if (!isOwner()) return toast('هذه الصلاحية للمدير فقط');
+      if (!isOwner()) return toast('هذه الصلاحية لـ owner فقط');
       const prev = loadCloudCfg();
       const next = {
         enabled: enabledEl.checked,
@@ -5266,7 +5314,7 @@ html[data-theme="dark"] .update-lock{
     });
 
     pushBtn.addEventListener('click', () => { if (!session) return toast('سجّل الدخول أولاً'); cloudPush(true); });
-    pullBtn.addEventListener('click', () => { if (!isAdmin()) return toast('هذه الصلاحية للمدير فقط'); cloudPull(true); });
+    pullBtn.addEventListener('click', () => { if (!isAdmin()) return toast('هذه الصلاحية لـ owner فقط'); cloudPull(true); });
 
     const teacherPullBtn = document.getElementById('teacherPullBtn');
     if (teacherPullBtn) teacherPullBtn.addEventListener('click', () => { if (!session) return toast('سجّل الدخول أولاً'); cloudPull(true); });
@@ -6097,7 +6145,7 @@ html[data-theme="dark"] .update-lock{
       totalPrefix: 'Total:',
       studentsCount: 'Halaqa Students',
       presentToday: 'Present Today',
-      roleAdmin: 'المالك',
+      roleAdmin: 'owner',
       roleSupervisor: 'Supervisor',
       roleTeacher: 'Teacher',
       userLbl: 'User',
@@ -6253,7 +6301,7 @@ html[data-theme="dark"] .update-lock{
       totalPrefix: 'المجموع:',
       studentsCount: 'طلاب الحلقة',
       presentToday: 'حاضر اليوم',
-      roleAdmin: 'المالك',
+      roleAdmin: 'owner',
       roleSupervisor: 'مشرف',
       roleTeacher: 'مدرس',
       userLbl: 'المستخدم',
@@ -6730,9 +6778,9 @@ html[data-theme="dark"] .update-lock{
 </script>
 <script>
 (function () {
-  const CURRENT_VERSION = '1.300.0';
-  const CURRENT_VERSION_CODE = 130000;
-  const CURRENT_BUILD_ID = '20261228-1.300.0';
+  const CURRENT_VERSION = '1.300.1';
+  const CURRENT_VERSION_CODE = 130001;
+  const CURRENT_BUILD_ID = '20261228-1.300.1';
 
   const ATTEMPT_KEY = 'mosque_upd_attempt_v1';
   const DISMISSED_KEY = 'mosque_upd_dismissed_v1';

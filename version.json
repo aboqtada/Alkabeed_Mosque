@@ -3,6 +3,22 @@
   "versionCode": 130001,
   "buildId": "20261228-1.300.1",
   "mandatory": true,
-  "notesAr": "عرض الاسم التعريفي لـ owner في الحساب والترويسة، توحيد مسميات المالك (owner)، ومواءمة شاشات الاختيار مع الهوية البصرية.",
-  "notesEn": "Display owner alias in Account & header, unify owner naming, and align picker modals with app visual identity."
+  "minVersionCode": 100,
+  "notesAr": "الإصدار 1.300.0 — اختيار الصلاحية قبل الحلقة وإخفاء اختيار الحلقة للمشرف والمدير، تحسين المنطق واللغات والتحديث، وترقية الإصدار.",
+  "notesEn": "Version 1.300.0 — Role selection before halaqa, hide halaqa picker for supervisors and admins, logic/i18n/updater improvements.",
+  "assets": {
+    "index.html": {
+      "sha256": "12b1de20d8f27f543aaa36bf1cfc582cf57fd7b258ac953131dd7b17b4c035d6",
+      "size": 327266
+    },
+    "manifest.json": {
+      "sha256": "ccc8d308814d8c93e5587d7f842855a578785758efed7fb9fc61785b74facb8b",
+      "size": 1050
+    },
+    "cloud-config.json": {
+      "sha256": "224757c184b37eb63aefc36eaf94ec6790676cadbb96033191a026d0f4774cae",
+      "size": 321
+    }
+  },
+  "totalSize": 328637
 }
