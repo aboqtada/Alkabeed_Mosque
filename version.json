@@ -1,25 +1,25 @@
 {
   "schemaVersion": 1,
   "app": "mosque-attendance",
-  "version": "v102",
-  "versionCode": 102,
-  "minVersionCode": 102,
-  "buildId": "20261228-v102",
-  "releasedAt": "2026-12-28T00:13:57.210118+00:00",
+  "version": "v103",
+  "versionCode": 103,
+  "minVersionCode": 103,
+  "buildId": "20261228-v103",
+  "releasedAt": "2026-12-28T00:36:18.945698+00:00",
   "mandatory": true,
-  "notesAr": "توحيد الهوية البصرية بنمط iOS (حقل البحث، مفتاح المزامنة التلقائية، القوائم المدمجة، شارة المزامنة، الوضع الليلي، نافذة التحديث، أيقونة إظهار كلمة المرور، وصفحة عدم الاتصال) دون تعديل الإعدادات.",
-  "notesEn": "Unified iOS visual consistency (search input, auto-sync switch, compact selects, sync chip, dark mode, updater sheet, password eye toggle, and offline page) without changing settings.",
+  "notesAr": "نقل زر اختيار الحلقة إلى الزاوية اليسرى مع تحسين محاذاة الشريط العلوي والرسالة الترحيبية والإبقاء على شارة المزامنة في مكانها، ورفع رقم الإصدار إلى v103.",
+  "notesEn": "Moved the halaqa selector to the far-left corner, refined topbar alignment with the welcome greeting while keeping the sync badge in place, and bumped version to v103.",
   "assets": {
     "index.html": {
-      "sha256": "e6e0921612c4ce6e52d49694a738530e1af7d1b4ae33f25ded2026cc129b80b7",
-      "size": 303536
+      "sha256": "dd423c46fbd001d315642046ede9f6f20a8ea09a20c92ebf084690ad2bd8b5eb",
+      "size": 304334
     },
     "manifest.json": {
       "sha256": "17663a79018cd1631ea42e488810a7a06a29343e7a73f49ee4fce8cf385b1eb8",
       "size": 997
     },
     "cloud-config.json": {
-      "sha256": "8e0e39fae3abd7bea414a01a3f4f0063afb1acf0620222365b7edfada8b9cc9e",
+      "sha256": "588b17579ede9e8f16f655e1464f8d675de9b685248d51eb0ef04253984a62f3",
       "size": 312
     },
     "icon-192.png": {
@@ -31,5 +31,5 @@
       "size": 373880
     }
   },
-  "totalSize": 738529
+  "totalSize": 739327
 }

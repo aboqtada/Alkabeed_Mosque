@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#0d7369">
-<meta name="app-version" content="v102">
+<meta name="app-version" content="v103">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="نظام إدارة المسجد">
@@ -1658,6 +1658,48 @@ html[data-theme="dark"] .update-lock{
   input[type="search"]{font-size:16px;}
 }
 </style>
+
+<style id="v103-topbar-layout">
+.topbar-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:nowrap;
+}
+.topbar .brand{
+  flex:1 1 auto;
+  min-width:0;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.topbar .row.no-print{
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:8px;
+  flex:0 0 auto;
+  flex-wrap:nowrap;
+}
+#syncChip{
+  order:1;
+  flex:0 0 auto;
+}
+#halaqaSelectBtn{
+  order:2;
+  flex:0 0 auto;
+  margin-inline-start:2px;
+}
+@media (max-width:480px){
+  .topbar-inner{gap:8px;}
+  #headerGreeting{font-size:15.5px;}
+  .halaqa-select-btn{min-width:128px;max-width:155px;padding:7px 10px;font-size:12.5px;}
+  #halaqaSelectLabel{max-width:118px;}
+  #syncChip{font-size:11px;padding:3px 9px;min-height:28px;}
+}
+</style>
+
 </head>
 <body>
 
@@ -1951,7 +1993,7 @@ html[data-theme="dark"] .update-lock{
       </div>
       <div class="card">
         <h3 id="updateCenterTitle" style="margin:0 0 8px;">تحديثات التطبيق</h3>
-        <div id="updateStatusLine" style="font-size:13px;color:var(--muted);margin-bottom:10px;">الإصدار الحالي: <b dir="ltr">v102</b></div>
+        <div id="updateStatusLine" style="font-size:13px;color:var(--muted);margin-bottom:10px;">الإصدار الحالي: <b dir="ltr">v103</b></div>
         <button id="manualCheckUpdateBtn" type="button" class="btn-soft" style="width:100%;">التحقق من التحديثات</button>
       </div>
       <div class="card">
@@ -2249,9 +2291,9 @@ html[data-theme="dark"] .update-lock{
     messagingSenderId: "350720582259",
     appId: "1:350720582259:web:b038e888c4b85d4a3bc006"
   };
-  const APP_VERSION = 'v102';
-  const APP_VERSION_CODE = 102;
-  const APP_BUILD_ID = '20261228-v102';
+  const APP_VERSION = 'v103';
+  const APP_VERSION_CODE = 103;
+  const APP_BUILD_ID = '20261228-v103';
   const PENDING_CLOUD_SYNC_KEY = 'mosque_pending_cloud_sync_v1';
   const DEFAULT_CLOUD_DB_URL = 'https://alkabeer-mosque-77749-default-rtdb.firebaseio.com';
   const DEFAULT_CLOUD_ROOM = 'alkabeer-mosque-9xK2mP7qL4';
@@ -6311,9 +6353,9 @@ html[data-theme="dark"] .update-lock{
 </script>
 <script>
 (function () {
-  const CURRENT_VERSION = 'v102';
-  const CURRENT_VERSION_CODE = 102;
-  const CURRENT_BUILD_ID = '20261228-v102';
+  const CURRENT_VERSION = 'v103';
+  const CURRENT_VERSION_CODE = 103;
+  const CURRENT_BUILD_ID = '20261228-v103';
 
   const ATTEMPT_KEY = 'mosque_upd_attempt_v1';
   const DISMISSED_KEY = 'mosque_upd_dismissed_v1';
