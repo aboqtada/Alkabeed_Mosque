@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0d7369">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://*.googleapis.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self';">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="app-version" content="1.0.0">
+<meta name="app-version" content="1.0.1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="نظام إدارة المسجد">
@@ -2305,9 +2305,9 @@ html[data-theme="dark"] .update-lock{
     messagingSenderId: "350720582259",
     appId: "1:350720582259:web:b038e888c4b85d4a3bc006"
   };
-  const APP_VERSION = '1.0.0';
-  const APP_VERSION_CODE = 106;
-  const APP_BUILD_ID = '20261228-1.0.0';
+  const APP_VERSION = '1.0.1';
+  const APP_VERSION_CODE = 101;
+  const APP_BUILD_ID = '20261228-1.0.1';
   const PENDING_CLOUD_SYNC_KEY = 'mosque_pending_cloud_sync_v1';
   const DEFAULT_CLOUD_DB_URL = 'https://alkabeer-mosque-77749-default-rtdb.firebaseio.com';
   const DEFAULT_CLOUD_ROOM = 'alkabeer-mosque-9xK2mP7qL4';
@@ -2535,8 +2535,12 @@ html[data-theme="dark"] .update-lock{
     return getUserRole(session) === 'admin';
   }
 
-  function roleLabel(role) {
-    if (role === 'admin') return t('roleAdmin');
+  function roleLabel(role, userObj) {
+    const uEmail = String((userObj && userObj.email) || '').trim().toLowerCase();
+    const isOwnerAcc = (uEmail && uEmail === String(ADMIN_EMAIL || '').trim().toLowerCase())
+      || (!userObj && role === 'admin' && isOwner());
+    if (isOwnerAcc) return t('roleAdmin');
+    if (role === 'admin') return (getLangPref() === 'en' ? 'Admin' : 'مدير');
     if (role === 'supervisor') return t('roleSupervisor');
     return t('roleTeacher');
   }
@@ -3141,7 +3145,7 @@ html[data-theme="dark"] .update-lock{
     document.getElementById('newAccHalaqa').innerHTML = db.halaqas.map(h => `<option value="${esc(h.id)}">${esc(h.name)}</option>`).join('');
     document.getElementById('accountsList').innerHTML = db.users.map(u => {
       const r = getUserRole(u);
-      const badge = `<span class="role-badge ${r === 'admin' ? 'role-admin' : (r === 'supervisor' ? 'role-supervisor' : 'role-teacher')}">${roleLabel(r)}</span>`;
+      const badge = `<span class="role-badge ${r === 'admin' ? 'role-admin' : (r === 'supervisor' ? 'role-supervisor' : 'role-teacher')}">${roleLabel(r, u)}</span>`;
       const hName = (db.halaqas.find(h => h.id === u.halaqaId) || {}).name || '';
       const scopeTxt = (r === 'admin' || r === 'supervisor') ? `${esc(t('allHalaqasDefault'))}${esc(hName)}` : esc(hName);
       const isOwnerUser = String(u.email || '').trim().toLowerCase() === ADMIN_EMAIL;
@@ -3171,7 +3175,7 @@ html[data-theme="dark"] .update-lock{
     const box = document.getElementById('accountInfoBox');
     if (!box || !session) return;
     const shown = displaySessionName();
-    const roleTxt = roleLabel(getUserRole(session));
+    const roleTxt = roleLabel(getUserRole(session), session);
     const curH = currentHalaqa();
     const accEmail = String((session && session.email) || '').trim().toLowerCase();
     const emailRow = accEmail ? `<div><b>${esc(t('loginUser'))}:</b> <span dir="ltr" style="unicode-bidi:isolate;">${esc(accEmail)}</span></div>` : '';
@@ -5860,7 +5864,7 @@ html[data-theme="dark"] .update-lock{
       totalPrefix: 'Total:',
       studentsCount: 'Halaqa Students',
       presentToday: 'Present Today',
-      roleAdmin: 'Owner',
+      roleAdmin: 'المالك',
       roleSupervisor: 'Supervisor',
       roleTeacher: 'Teacher',
       userLbl: 'User',
@@ -6016,7 +6020,7 @@ html[data-theme="dark"] .update-lock{
       totalPrefix: 'المجموع:',
       studentsCount: 'طلاب الحلقة',
       presentToday: 'حاضر اليوم',
-      roleAdmin: 'مدير',
+      roleAdmin: 'المالك',
       roleSupervisor: 'مشرف',
       roleTeacher: 'مدرس',
       userLbl: 'المستخدم',
@@ -6491,9 +6495,9 @@ html[data-theme="dark"] .update-lock{
 </script>
 <script>
 (function () {
-  const CURRENT_VERSION = '1.0.0';
-  const CURRENT_VERSION_CODE = 106;
-  const CURRENT_BUILD_ID = '20261228-1.0.0';
+  const CURRENT_VERSION = '1.0.1';
+  const CURRENT_VERSION_CODE = 101;
+  const CURRENT_BUILD_ID = '20261228-1.0.1';
 
   const ATTEMPT_KEY = 'mosque_upd_attempt_v1';
   const DISMISSED_KEY = 'mosque_upd_dismissed_v1';

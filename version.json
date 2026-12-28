@@ -1,7 +1,7 @@
 {
-  "version": "1.0.0",
-  "versionCode": 100,
-  "buildId": "20261228-1.0.0",
+  "version": "1.0.1",
+  "versionCode": 101,
+  "buildId": "20261228-1.0.1",
   "mandatory": false,
   "minVersionCode": 100,
   "notesAr": "الإصدار 1.0.0 — توحيد مسمى المدير وتحديث رقم الإصدار في جميع الملفات.",
