@@ -1,24 +1,28 @@
 {
-  "version": "1.300.1",
-  "versionCode": 130001,
-  "buildId": "20261228-1.300.1",
-  "mandatory": true,
-  "minVersionCode": 100,
-  "notesAr": "الإصدار 1.300.0 — اختيار الصلاحية قبل الحلقة وإخفاء اختيار الحلقة للمشرف والمدير، تحسين المنطق واللغات والتحديث، وترقية الإصدار.",
-  "notesEn": "Version 1.300.0 — Role selection before halaqa, hide halaqa picker for supervisors and admins, logic/i18n/updater improvements.",
+  "version": "1.4.0",
+  "versionCode": 140000,
+  "minVersionCode": 100000,
+  "buildId": "20261228-1.4.0",
+  "mandatory": false,
+  "notesAr": "ترقية المعمارية إلى 1.4.0: تراتبية صلاحيات واضحة (owner > admin > supervisor > teacher) وتوحيد ألوان الخيارات الداكنة مع هوية التطبيق.",
+  "notesEn": "Architecture v1.4.0: role hierarchy (owner > admin > supervisor > teacher) and brand-aligned dark option styling.",
+  "totalSize": 349346,
   "assets": {
     "index.html": {
-      "sha256": "12b1de20d8f27f543aaa36bf1cfc582cf57fd7b258ac953131dd7b17b4c035d6",
-      "size": 327266
+      "sha256": "95f6f6c5579db514f02004a90eacda7669b4e9131565561ef6d164bc7ddb146e",
+      "size": 332250
     },
     "manifest.json": {
-      "sha256": "ccc8d308814d8c93e5587d7f842855a578785758efed7fb9fc61785b74facb8b",
-      "size": 1050
+      "sha256": "73194c4f2d71a368094b1ccff8ae4643abe39ad6cfe952eff600fd3c2fc7ffcf",
+      "size": 1046
     },
     "cloud-config.json": {
-      "sha256": "224757c184b37eb63aefc36eaf94ec6790676cadbb96033191a026d0f4774cae",
-      "size": 321
+      "sha256": "065b3c01d8dce2137adba4afe8f8591900d15e3f3565794bf271a12750b03b91",
+      "size": 317
+    },
+    "sw.js": {
+      "sha256": "e28514f9d6b416922c7e62b31dd79f5d4a2396faacc70e524faa33521347afc4",
+      "size": 15733
     }
-  },
-  "totalSize": 328637
+  }
 }

@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0d7369">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://*.googleapis.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self';">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="app-version" content="1.300.1">
+<meta name="app-version" content="1.4.0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="نظام إدارة المسجد">
@@ -1754,6 +1754,86 @@ html[data-theme="dark"] #halaqaPickerModal .hp-item.selected{
 
 </style>
 
+
+<style id="1.4.0-rbac-theme">
+/* v1.4.0 Role Hierarchy & Brand-Aligned Dark Option Surfaces */
+:root{
+  --role-owner-bg: linear-gradient(135deg,#fff4d6 0%,#fde7a8 100%);
+  --role-owner-fg: #7c4d00;
+  --role-owner-bd: #e0b84e;
+  --role-admin-bg: #e3f2fa;
+  --role-admin-fg: #0f567d;
+  --role-admin-bd: #8ecae6;
+  --role-supervisor-bg: var(--indigo-soft);
+  --role-supervisor-fg: var(--indigo);
+  --role-supervisor-bd: #a5b4fc;
+  --role-teacher-bg: var(--primary-soft);
+  --role-teacher-fg: var(--primary-dark);
+  --role-teacher-bd: #99d6cb;
+}
+html[data-theme="dark"]{
+  --role-owner-bg: linear-gradient(135deg,#3a2c12 0%,#261b08 100%);
+  --role-owner-fg: #f7cb6d;
+  --role-owner-bd: rgba(247,203,109,0.36);
+  --role-admin-bg: #122d3d;
+  --role-admin-fg: #7dd3fc;
+  --role-admin-bd: rgba(125,211,252,0.32);
+  --role-supervisor-bg: #1e2547;
+  --role-supervisor-fg: #a5b4fc;
+  --role-supervisor-bd: rgba(165,180,252,0.32);
+  --role-teacher-bg: #143631;
+  --role-teacher-fg: #58d4c5;
+  --role-teacher-bd: rgba(88,212,197,0.30);
+}
+.role-owner{background:var(--role-owner-bg);color:var(--role-owner-fg);border:1px solid var(--role-owner-bd);}
+.role-admin{background:var(--role-admin-bg);color:var(--role-admin-fg);border:1px solid var(--role-admin-bd);}
+.role-supervisor{background:var(--role-supervisor-bg);color:var(--role-supervisor-fg);border:1px solid var(--role-supervisor-bd);}
+.role-teacher{background:var(--role-teacher-bg);color:var(--role-teacher-fg);border:1px solid var(--role-teacher-bd);}
+
+/* Eliminate harsh black/near-black option surfaces in modals, sheets, chips & toasts */
+.toast{
+  background:rgba(9,84,77,0.94) !important;
+  color:#f2fbf8 !important;
+  border:1px solid rgba(153,214,203,0.35) !important;
+}
+html[data-theme="dark"] .toast{
+  background:rgba(20,54,49,0.96) !important;
+  color:#e6f2ed !important;
+  border:1px solid rgba(88,212,197,0.35) !important;
+}
+.update-lock{
+  background:rgba(9,84,77,0.56) !important;
+}
+html[data-theme="dark"] .update-lock{
+  background:rgba(10,22,19,0.78) !important;
+}
+.quran-chip.active{
+  background:linear-gradient(135deg,#09544d 0%,#0f7d72 100%) !important;
+  color:#fff !important;
+  border-color:#09544d !important;
+}
+.wa-mode-row button.active{
+  background:linear-gradient(135deg,#0b6e64 0%,#138a7e 100%) !important;
+  color:#fff !important;
+  border-color:#09544d !important;
+}
+#appSelectModal .hp-item.selected,
+#halaqaPickerModal .hp-item.selected{
+  background:var(--primary-soft) !important;
+  border-color:var(--primary) !important;
+  color:var(--primary-dark) !important;
+}
+.rbac-matrix-note{
+  font-size:12px;
+  color:var(--muted);
+  background:var(--primary-soft);
+  border:0.5px solid var(--border);
+  border-radius:12px;
+  padding:8px 11px;
+  margin-bottom:10px;
+}
+</style>
+
 </head>
 <body>
 
@@ -2069,7 +2149,7 @@ html[data-theme="dark"] #halaqaPickerModal .hp-item.selected{
       </div>
       <div class="card">
         <h3 id="updateCenterTitle" style="margin:0 0 8px;">تحديثات التطبيق</h3>
-        <div id="updateStatusLine" style="font-size:13px;color:var(--muted);margin-bottom:10px;">الإصدار الحالي: <b dir="ltr">1.300.1</b></div>
+        <div id="updateStatusLine" style="font-size:13px;color:var(--muted);margin-bottom:10px;">الإصدار الحالي: <b dir="ltr">1.4.0</b></div>
         <button id="manualCheckUpdateBtn" type="button" class="btn-soft" style="width:100%;">التحقق من التحديثات</button>
       </div>
       <div class="card">
@@ -2402,9 +2482,9 @@ html[data-theme="dark"] #halaqaPickerModal .hp-item.selected{
     messagingSenderId: "350720582259",
     appId: "1:350720582259:web:b038e888c4b85d4a3bc006"
   };
-  const APP_VERSION = '1.300.1';
-  const APP_VERSION_CODE = 130001;
-  const APP_BUILD_ID = '20261228-1.300.1';
+  const APP_VERSION = '1.4.0';
+  const APP_VERSION_CODE = 140000;
+  const APP_BUILD_ID = '20261228-1.4.0';
   const PENDING_CLOUD_SYNC_KEY = 'mosque_pending_cloud_sync_v1';
   const DEFAULT_CLOUD_DB_URL = 'https://alkabeer-mosque-77749-default-rtdb.firebaseio.com';
   const DEFAULT_CLOUD_ROOM = 'alkabeer-mosque-9xK2mP7qL4';
@@ -2525,7 +2605,7 @@ html[data-theme="dark"] #halaqaPickerModal .hp-item.selected{
         { id: 'h1', name: 'الحلقة الأولى' }
       ],
       users: [
-        { username: 'owner', password: '', halaqaId: 'h1', role: 'admin', email: ADMIN_EMAIL }
+        { username: 'owner', password: '', halaqaId: 'h1', role: 'owner', email: ADMIN_EMAIL }
       ],
       students: [],
       records: {},
@@ -2603,60 +2683,62 @@ html[data-theme="dark"] #halaqaPickerModal .hp-item.selected{
     scheduleCloudPush();
   }
 
+  // v1.4.0 Role Hierarchy: owner (4) > admin (3) > supervisor (2) > teacher (1)
+  const ROLE_RANK = { teacher: 1, supervisor: 2, admin: 3, owner: 4 };
+  const RBAC_POLICY = Object.freeze({
+    minRankForHalaqaSwitch: 2, // supervisor, admin, owner
+    minRankForStudentManage: 2, // supervisor, admin, owner
+    minRankForStudentTransfer: 3, // admin, owner
+    minRankForHalaqaManage: 3, // admin, owner
+    minRankForCloudPull: 2, // supervisor, admin, owner
+    minRankForCloudConfig: 4, // owner only
+    minRankForAccountManage: 4, // owner only
+    minRankForScoringConfig: 4 // owner only
+  });
+
   function getUserRole(u) {
     if (!u) return 'teacher';
-    if (u.username === 'owner' || u.username === 'admin') return 'admin';
-    if (String(u.email || '').trim().toLowerCase() === (typeof ADMIN_EMAIL !== 'undefined' ? ADMIN_EMAIL : '')) return 'admin';
+    const uname = String(u.username || '').trim().toLowerCase();
+    const email = String(u.email || '').trim().toLowerCase();
+    const adminEmail = String(typeof ADMIN_EMAIL !== 'undefined' ? ADMIN_EMAIL : '').trim().toLowerCase();
+    if (uname === 'owner' || (adminEmail && email === adminEmail)) return 'owner';
     const r = String(u.role || '').toLowerCase();
-    if (r === 'admin') return 'admin';
+    if (r === 'owner' || r === 'مالك') return 'owner';
+    if (r === 'admin' || r === 'مدير') return 'admin';
     if (r === 'supervisor' || r === 'مشرف') return 'supervisor';
     return 'teacher';
   }
 
-  function isAdmin() {
-    if (!session) return false;
-    const r = getUserRole(session);
-    return r === 'admin' || r === 'supervisor';
+  function roleRank(roleOrUser) {
+    const role = typeof roleOrUser === 'string' ? roleOrUser : getUserRole(roleOrUser);
+    return ROLE_RANK[role] || 1;
   }
 
-  function isOwner() {
+  function hasMinRole(minRank) {
     if (!session) return false;
-    if (session.username === 'owner' || session.username === 'admin') return true;
-    const em = String(session.email || '').trim().toLowerCase();
-    return !!em && em === String(ADMIN_EMAIL || '').trim().toLowerCase();
+    return roleRank(session) >= minRank;
   }
+
+  function isOwner() { return hasMinRole(RBAC_POLICY.minRankForCloudConfig); }
+  function isAdmin() { return hasMinRole(RBAC_POLICY.minRankForHalaqaSwitch); }
+  function isPureAdmin() { return session && getUserRole(session) === 'admin'; }
+  function isSupervisor() { return session && getUserRole(session) === 'supervisor'; }
 
   function isOwnerAccount(u) {
-    if (!u) return false;
-    if (['owner','admin'].includes(String(u.username || '').trim().toLowerCase())) return true;
-    const em = String(u.email || '').trim().toLowerCase();
-    return !!em && em === String(ADMIN_EMAIL || '').trim().toLowerCase();
+    return getUserRole(u) === 'owner';
   }
 
-  function canManageAccounts() {
-    return isOwner();
-  }
-
-  function canManageStudents() {
-    if (!session) return false;
-    if (isOwner()) return true;
-    const r = getUserRole(session);
-    return r === 'admin' || r === 'supervisor';
-  }
-
-  function canTransferStudents() {
-    if (!session) return false;
-    if (isOwner()) return true;
-    return getUserRole(session) === 'admin';
-  }
+  function canManageAccounts() { return hasMinRole(RBAC_POLICY.minRankForAccountManage); }
+  function canManageStudents() { return hasMinRole(RBAC_POLICY.minRankForStudentManage); }
+  function canTransferStudents() { return hasMinRole(RBAC_POLICY.minRankForStudentTransfer); }
+  function canManageHalaqas() { return hasMinRole(RBAC_POLICY.minRankForHalaqaManage); }
+  function canEditScoringConfig() { return hasMinRole(RBAC_POLICY.minRankForScoringConfig); }
 
   function roleLabel(role, userObj) {
-    const uEmail = String((userObj && userObj.email) || '').trim().toLowerCase();
-    const isOwnerAcc = (uEmail && uEmail === String(ADMIN_EMAIL || '').trim().toLowerCase())
-      || (!userObj && role === 'admin' && isOwner());
-    if (isOwnerAcc) return t('roleAdmin');
-    if (role === 'admin') return (getLangPref() === 'en' ? 'Admin' : 'مدير');
-    if (role === 'supervisor') return t('roleSupervisor');
+    const norm = userObj ? getUserRole(userObj) : (ROLE_RANK[role] ? role : 'teacher');
+    if (norm === 'owner') return 'owner';
+    if (norm === 'admin') return (getLangPref() === 'en' ? 'Admin' : 'مدير');
+    if (norm === 'supervisor') return t('roleSupervisor');
     return t('roleTeacher');
   }
 
@@ -3351,7 +3433,7 @@ html[data-theme="dark"] #halaqaPickerModal .hp-item.selected{
     const visibleUsers = db.users.filter(u => !isOwnerAccount(u));
     document.getElementById('accountsList').innerHTML = visibleUsers.length ? visibleUsers.map(u => {
       const r = getUserRole(u);
-      const badge = `<span class="role-badge ${r === 'admin' ? 'role-admin' : (r === 'supervisor' ? 'role-supervisor' : 'role-teacher')}">${roleLabel(r, u)}</span>`;
+      const badge = `<span class="role-badge ${r === 'owner' ? 'role-owner' : (r === 'admin' ? 'role-admin' : (r === 'supervisor' ? 'role-supervisor' : 'role-teacher'))}">${roleLabel(r, u)}</span>`;
       const hName = (db.halaqas.find(h => h.id === u.halaqaId) || {}).name || '';
       const scopeTxt = (r === 'admin' || r === 'supervisor') ? (getLangPref() === 'en' ? 'All halaqas' : 'كل الحلقات') : esc(hName);
       const canDel = isOwner() && (!session || u.username !== session.username);
@@ -3380,7 +3462,7 @@ html[data-theme="dark"] #halaqaPickerModal .hp-item.selected{
     const box = document.getElementById('accountInfoBox');
     if (!box || !session) return;
     const shown = isOwner() ? loadOwnerPrefs().alias : displaySessionName();
-    const roleTxt = isOwner() ? 'owner' : roleLabel(getUserRole(session), session);
+    const roleTxt = roleLabel(getUserRole(session), session);
     const curH = currentHalaqa();
     const accEmail = String((session && session.email) || '').trim().toLowerCase();
     const emailRow = accEmail ? `<div><b>${esc(t('loginUser'))}:</b> <span dir="ltr" style="unicode-bidi:isolate;">${esc(accEmail)}</span></div>` : '';
@@ -3455,7 +3537,7 @@ html[data-theme="dark"] #halaqaPickerModal .hp-item.selected{
       return false;
     }
     found.email = String(fbUser.email || email).toLowerCase();
-    if (found.email === ADMIN_EMAIL) found.role = 'admin';
+    if (found.email === ADMIN_EMAIL) found.role = 'owner';
     setAuthLockState(found.email, { fails: 0, until: 0 });
     hideVerifyBox();
     try { saveNow(); } catch (_) {}
@@ -4359,7 +4441,7 @@ html[data-theme="dark"] #halaqaPickerModal .hp-item.selected{
   document.getElementById('printBtn').addEventListener('click', () => window.print());
 
   document.getElementById('addHalaqaBtn').addEventListener('click', () => {
-    if (!isAdmin()) return toast('هذه الصلاحية لـ owner فقط');
+    if (!canManageHalaqas()) return toast('إدارة الحلقات متاحة للمدير و owner فقط');
     const name = document.getElementById('newHalaqaName').value.trim();
     if (!name) return;
     const newHid = makeUniqueId('h');
@@ -4369,7 +4451,7 @@ html[data-theme="dark"] #halaqaPickerModal .hp-item.selected{
     saveNow(); renderAll(); toast('تمت إضافة الحلقة');
   });
   document.getElementById('halaqasList').addEventListener('click', e => {
-    if (!isAdmin()) return toast('هذه الصلاحية لـ owner فقط');
+    if (!canManageHalaqas()) return toast('إدارة الحلقات متاحة للمدير و owner فقط');
     const btn = e.target.closest('button[data-del-h]');
     if (!btn) return;
     const id = btn.dataset.delH;
@@ -6778,9 +6860,9 @@ html[data-theme="dark"] #halaqaPickerModal .hp-item.selected{
 </script>
 <script>
 (function () {
-  const CURRENT_VERSION = '1.300.1';
-  const CURRENT_VERSION_CODE = 130001;
-  const CURRENT_BUILD_ID = '20261228-1.300.1';
+  const CURRENT_VERSION = '1.4.0';
+  const CURRENT_VERSION_CODE = 140000;
+  const CURRENT_BUILD_ID = '20261228-1.4.0';
 
   const ATTEMPT_KEY = 'mosque_upd_attempt_v1';
   const DISMISSED_KEY = 'mosque_upd_dismissed_v1';
