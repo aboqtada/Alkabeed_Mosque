@@ -1,6 +1,6 @@
-const APP_VERSION = '1.9.2';
-const APP_VERSION_CODE = 190200;
-const APP_BUILD_ID = '20261228-1.9.2';
+const APP_VERSION = '1.9.3';
+const APP_VERSION_CODE = 190300;
+const APP_BUILD_ID = '20261229-1.9.3';
 
 const CACHE_PREFIX = 'mosque-attendance-';
 const CACHE_NAME = `${CACHE_PREFIX}${APP_VERSION}`;
@@ -9,7 +9,7 @@ const PENDING_CACHE = `${CACHE_PREFIX}pending`;
 const META_KEY = './__mosque_meta__.json';
 const PENDING_META_KEY = './__mosque_pending_meta__.json';
 
-const APP_FILES = ["./css/app.css","./js/core.js","./js/ui.js","./js/sync.js","./js/reports.js","./js/prefs.js","./js/main.js","./js/update.js"];
+const APP_FILES = [];
 const CORE_ASSETS = [...APP_FILES, './index.html', './manifest.json', './cloud-config.json', './version.json'];
 const ICON_ASSETS = ['./icon-192.png', './icon-512.png'];
 

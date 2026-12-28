@@ -1,60 +1,28 @@
 {
-  "version": "1.9.2",
-  "versionCode": 190200,
+  "version": "1.9.3",
+  "versionCode": 190300,
   "minVersionCode": 100000,
-  "buildId": "20261228-1.9.2",
+  "buildId": "20261229-1.9.3",
   "mandatory": true,
-  "notesAr": "1.9.2: شكل أقرب لنظام iOS",
-  "notesEn": "1.9.2",
-  "totalSize": 363335,
+  "notesAr": "1.9.3: إصلاح ظهور التطبيق بدون تنسيق",
+  "notesEn": "1.9.3: fix unstyled screen",
+  "totalSize": 363013,
   "assets": {
     "index.html": {
-      "sha256": "9bd3c43c5314159f74b444b9104096862cf71e9dcdb436f9dfbfff217f1a9faf",
-      "size": 39950
+      "sha256": "8b4f44f0ac9ffc9688741daea8e8d581c2e0b342b6dc7e89610c7be2e847e924",
+      "size": 345452
     },
     "manifest.json": {
-      "sha256": "8d804ccbe349464bb601b303ca38be8bf4459e86e31cdf4f8aa0d6837197152d",
+      "sha256": "2827779b0f121efae188633e6714ace9c55474cb64fd00d5a6c929ba168ab4ec",
       "size": 1046
     },
     "cloud-config.json": {
-      "sha256": "e7f5744e88e4d0961fb6e4745e8cc4a7f49c051dbe6c776e45ea3ec468e84468",
+      "sha256": "100b2f53b3d642021d7da7ccc7e2296fcf6a7621dccc0d81df112d26e100bc09",
       "size": 317
     },
     "sw.js": {
-      "sha256": "b56edbf1f04fe41295eb52407cf15aa68e2566849b635178fd2b80633ae76dd3",
-      "size": 16322
-    },
-    "css/app.css": {
-      "sha256": "f4c2d7b493ccaea9473085a228debec7de3b01548cd2767bfeffe3de30f08a5d",
-      "size": 77260
-    },
-    "js/core.js": {
-      "sha256": "33879e431c42c014cab55bdf0d020293f9799f936c5d9914b3a4c2482db2a24d",
-      "size": 21210
-    },
-    "js/ui.js": {
-      "sha256": "f4144298e0f4c539e4c7e816608f9afdf98d4f0b957ca4109820604d2acff284",
-      "size": 46318
-    },
-    "js/sync.js": {
-      "sha256": "e092adc66277d19c1c0353701c390a2fb094ed26717c8418e151dacc34ffa46a",
-      "size": 33137
-    },
-    "js/reports.js": {
-      "sha256": "4cb2820dfa53b1ecf3896560015addd2784379cfc481238d2187f4ef29e26636",
-      "size": 27755
-    },
-    "js/prefs.js": {
-      "sha256": "9c20935eaad6d1f5e265da03a172c3a8ccb9e1a229cb908b4c8b00e1a6ea7e68",
-      "size": 14411
-    },
-    "js/main.js": {
-      "sha256": "0165127cfef2dbb7666449241202015b8b857f9b129552228956f3cf4c6b6a30",
-      "size": 65483
-    },
-    "js/update.js": {
-      "sha256": "357a56e1a143005836304967a5594899a9465ba5e09d3e88d3fa3de1454f7952",
-      "size": 20126
+      "sha256": "d55130733e2714f81619c0393f2f84ef2e2b8999680021f6481f8a6caf9e4e9e",
+      "size": 16198
     }
   }
 }
