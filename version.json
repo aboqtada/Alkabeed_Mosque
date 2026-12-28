@@ -1,27 +1,27 @@
 {
-  "version": "1.9.3",
-  "versionCode": 190300,
+  "version": "1.9.4",
+  "versionCode": 190400,
   "minVersionCode": 100000,
-  "buildId": "20261229-1.9.3",
+  "buildId": "20261229-1.9.4",
   "mandatory": true,
-  "notesAr": "1.9.3: إصلاح ظهور التطبيق بدون تنسيق",
-  "notesEn": "1.9.3: fix unstyled screen",
-  "totalSize": 363013,
+  "notesAr": "1.9.4: قوائم اختيار بألوان التطبيق وإزالة العناوين الكبيرة",
+  "notesEn": "1.9.4: themed pickers, no large titles",
+  "totalSize": 362480,
   "assets": {
     "index.html": {
-      "sha256": "8b4f44f0ac9ffc9688741daea8e8d581c2e0b342b6dc7e89610c7be2e847e924",
-      "size": 345452
+      "sha256": "805747ad3b5cf032d566de0cf5cd718ee1b9baa615cb8f237f848bfaa329488c",
+      "size": 344919
     },
     "manifest.json": {
-      "sha256": "2827779b0f121efae188633e6714ace9c55474cb64fd00d5a6c929ba168ab4ec",
+      "sha256": "7a3326c66fba664d5eb2cfed8c5931dcd5c1ffb172fce021667f481439fe0144",
       "size": 1046
     },
     "cloud-config.json": {
-      "sha256": "100b2f53b3d642021d7da7ccc7e2296fcf6a7621dccc0d81df112d26e100bc09",
+      "sha256": "fd3f62a311ca9e30558cb017d531567498914c56a0b794ad9efdd118081ef02d",
       "size": 317
     },
     "sw.js": {
-      "sha256": "d55130733e2714f81619c0393f2f84ef2e2b8999680021f6481f8a6caf9e4e9e",
+      "sha256": "be0cead7fa9e234c0e08b1f6d2d6488c68023ddf881c8c11cd20559b592a4ba3",
       "size": 16198
     }
   }

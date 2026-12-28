@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0d7369">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://*.googleapis.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self';">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="app-version" content="1.9.3">
+<meta name="app-version" content="1.9.4">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="نظام إدارة المسجد">
@@ -1780,16 +1780,13 @@ html[data-theme="dark"] .update-lock{
   margin-bottom:10px;
 }
 
-/* ===== لمسة iOS: نفس الألوان، أسطح مسطحة وزجاجية وعناوين كبيرة ===== */
+/* ===== لمسة iOS: نفس الألوان، أسطح مسطحة وزجاجية ===== */
 :root{--hairline:rgba(60,60,67,.14);--glass:rgba(255,255,255,.72);--seg:rgba(118,118,128,.12);--seg-on:#fff;}
 html[data-theme="dark"]{--hairline:rgba(235,235,245,.14);--glass:rgba(18,30,27,.72);--seg:rgba(118,118,128,.24);--seg-on:#2c3f39;}
 .card,.student-card,.attlog-card,.stat,.podium-item,.login-card{border-color:transparent !important;box-shadow:none !important;border-radius:20px !important;}
 .card,.student-card,.attlog-card{padding:16px;margin-bottom:14px;}
 .topbar,html[data-theme="dark"] .topbar{background:var(--glass) !important;border-bottom:.5px solid var(--hairline) !important;box-shadow:none !important;-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);}
 .bottom-nav,html[data-theme="dark"] .bottom-nav{background:var(--glass) !important;border:.5px solid var(--hairline) !important;-webkit-backdrop-filter:saturate(180%) blur(22px);backdrop-filter:saturate(180%) blur(22px);}
-#tab-teacher::before,#tab-honor::before,#tab-students::before,#tab-attendance::before,#tab-settings::before,#tab-account::before{display:block;font-size:32px;font-weight:800;letter-spacing:0;margin:4px 6px 12px;line-height:1.25;}
-#tab-teacher::before{content:'الأستاذ';}#tab-honor::before{content:'لائحة الشرف';}#tab-students::before{content:'الطلاب';}#tab-attendance::before{content:'السجل';}#tab-settings::before{content:'الإعدادات';}#tab-account::before{content:'الحساب';}
-html[lang="en"] #tab-teacher::before{content:'Teacher';}html[lang="en"] #tab-honor::before{content:'Honor board';}html[lang="en"] #tab-students::before{content:'Students';}html[lang="en"] #tab-attendance::before{content:'Attendance';}html[lang="en"] #tab-settings::before{content:'Settings';}html[lang="en"] #tab-account::before{content:'Account';}
 .btn-primary,.bulk-action.btn-primary,.fab-add{background:#0d7369 !important;box-shadow:none !important;border-color:transparent !important;}
 .btn-wa-solid{background:#168a43 !important;border-color:transparent !important;}
 .btn-soft,.btn-warn,.btn-danger,.btn-wa,.btn-primary,.btn-wa-solid,.bulk-action{border-color:transparent !important;border-radius:14px !important;min-height:44px;}
@@ -2147,7 +2144,7 @@ html[data-theme="dark"] input[type="email"]{background:#101b18 !important;color:
       </div>
       <div class="card">
         <h3 id="updateCenterTitle" style="margin:0 0 8px;">تحديثات التطبيق</h3>
-        <div id="updateStatusLine" style="font-size:13px;color:var(--muted);margin-bottom:10px;">الإصدار الحالي: <b dir="ltr">1.9.3</b></div>
+        <div id="updateStatusLine" style="font-size:13px;color:var(--muted);margin-bottom:10px;">الإصدار الحالي: <b dir="ltr">1.9.4</b></div>
         <button id="manualCheckUpdateBtn" type="button" class="btn-soft" style="width:100%;">التحقق من التحديثات</button>
       </div>
       <div class="card">
@@ -5799,9 +5796,15 @@ html[data-theme="dark"] input[type="email"]{background:#101b18 !important;color:
     wrap.appendChild(btn);
     wrap.appendChild(sel);
     sel._appSelectBtn = btn;
+    // تحديث نص الزر عند تغيير القيمة برمجياً (sel.value = ...)
+    const desc = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value');
+    Object.defineProperty(sel, 'value', {
+      configurable: true,
+      get() { return desc.get.call(sel); },
+      set(v) { desc.set.call(sel, v); syncAppSelectBtn(sel); }
+    });
     const open = (e) => { e.preventDefault(); e.stopPropagation(); openAppSelect(sel); };
     btn.addEventListener('click', open);
-    btn.addEventListener('touchend', open, { passive: false });
     sel.addEventListener('change', () => syncAppSelectBtn(sel));
     const mo = new MutationObserver(() => syncAppSelectBtn(sel));
     mo.observe(sel, { childList: true, subtree: true, characterData: true, attributes: true });
@@ -5810,17 +5813,8 @@ html[data-theme="dark"] input[type="email"]{background:#101b18 !important;color:
 
 
   function initAppSelects() {
-    const ids = [
-      'prefThemeSelect', 'teacherThemeSelect',
-      'prefLangSelect', 'teacherLangSelect',
-      'newAccRole', 'newAccHalaqa',
-      'honorRange', 'attRangeSelect',
-      'stHalaqa', 'waStudentSelect', 'statusFilter'
-    ];
-    ids.forEach(id => {
-      const el = document.getElementById(id);
-      if (!el) return;
-      const compact = id === 'honorRange' || id === 'attRangeSelect' || id === 'statusFilter';
+    document.querySelectorAll('select').forEach(el => {
+      const compact = el.id === 'honorRange' || el.id === 'attRangeSelect' || el.id === 'statusFilter';
       enhanceSelect(el, { compact });
     });
     const modal = document.getElementById('appSelectModal');
@@ -5902,11 +5896,11 @@ html[data-theme="dark"] input[type="email"]{background:#101b18 !important;color:
     appId: "1:350720582259:web:b038e888c4b85d4a3bc006"
   };
 
-  const APP_VERSION = '1.9.3';
+  const APP_VERSION = '1.9.4';
 
-  const APP_VERSION_CODE = 190300;
+  const APP_VERSION_CODE = 190400;
 
-  const APP_BUILD_ID = '20261229-1.9.3';
+  const APP_BUILD_ID = '20261229-1.9.4';
 
   const PENDING_CLOUD_SYNC_KEY = 'mosque_pending_cloud_sync_v1';
 
@@ -7275,6 +7269,10 @@ html[data-theme="dark"] input[type="email"]{background:#101b18 !important;color:
   let _appSelectTarget = null;
 
   const APP_SELECT_TITLES = {
+    ownerAutoBackupToggle: { ar: 'النسخ الاحتياطي التلقائي', en: 'Automatic backup' },
+    editAccRole: { ar: 'الصلاحية', en: 'Role' },
+    editAccHalaqa: { ar: 'الحلقة المسندة', en: 'Assigned circle' },
+    transferTargetHalaqa: { ar: 'نقل إلى حلقة', en: 'Move to circle' },
     prefThemeSelect: { ar: 'وضع العرض', en: 'Display mode' },
     teacherThemeSelect: { ar: 'وضع العرض', en: 'Display mode' },
     prefLangSelect: { ar: 'اللغة', en: 'Language' },
@@ -7371,9 +7369,9 @@ html[data-theme="dark"] input[type="email"]{background:#101b18 !important;color:
 </script>
 <script>
 (function () {
-  const CURRENT_VERSION = '1.9.3';
-  const CURRENT_VERSION_CODE = 190300;
-  const CURRENT_BUILD_ID = '20261229-1.9.3';
+  const CURRENT_VERSION = '1.9.4';
+  const CURRENT_VERSION_CODE = 190400;
+  const CURRENT_BUILD_ID = '20261229-1.9.4';
 
   const ATTEMPT_KEY = 'mosque_upd_attempt_v1';
   const DISMISSED_KEY = 'mosque_upd_dismissed_v1';
