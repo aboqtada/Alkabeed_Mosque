@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0d7369">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://*.googleapis.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self';">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="app-version" content="1.200.0">
+<meta name="app-version" content="1.300.0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="نظام إدارة المسجد">
@@ -1950,12 +1950,14 @@ html[data-theme="dark"] .update-lock{
             <input id="newAccPass" type="text" readonly autocomplete="off" placeholder="كلمة مرور 16 خانة" style="flex:1 1 auto; direction:ltr; text-align:left;">
             <button id="genAccPassBtn" type="button" class="btn-sm btn-soft" title="توليد كلمة مرور جديدة">توليد</button>
           </div>
-          <select id="newAccHalaqa" title="الحلقة المسندة"></select>
           <select id="newAccRole" title="صلاحية الحساب">
             <option id="roleTeacherOpt" value="teacher">مدرس</option>
             <option id="roleSupervisorOpt" value="supervisor">مشرف</option>
             <option id="roleAdminOpt" value="admin">مدير</option>
           </select>
+          <div id="newAccHalaqaWrap">
+            <select id="newAccHalaqa" title="الحلقة المسندة"></select>
+          </div>
         </div>
         
         <div id="newPassReveal" class="hidden" style="margin-top:8px;padding:10px 12px;border-radius:12px;background:#fef4dc;border:1px solid #f3d18a;color:#7a3e00;font-size:13px;line-height:1.5;word-break:break-all;font-weight:700;"></div>
@@ -1993,7 +1995,18 @@ html[data-theme="dark"] .update-lock{
         <div style="font-size:11.5px;color:var(--muted);margin-top:6px;" id="cloudHelpNote">المدرس: رفع وجلب • المدير/مشرف: رفع وجلب + تصدير • إعدادات الربط للمدير فقط</div>
       </div>
 
-      <div class="card owner-only hidden">
+      <div class="card owner-only hidden" id="ownerSettingsCard" style="border-inline-start:4px solid var(--gold);">
+        <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <h3 id="ownerCfgTitle" style="margin:0;">إعدادات المالك المستقلة (owner)</h3>
+          <span class="role-badge role-admin">owner</span>
+        </div>
+        <div style="font-size:12px;color:var(--muted);margin-bottom:10px;">هذه الإعدادات خاصة بحساب المالك فقط ومفصولة عن إعدادات المشرفين والمدراء والمدرسين.</div>
+        <div class="grid-2">
+          <div class="field"><label id="ownerAliasLbl" for="ownerDisplayAlias">الاسم التعريفي للمالك</label><input id="ownerDisplayAlias" type="text" placeholder="owner"></div>
+          <div class="field"><label id="ownerWeeklyBackupLbl" for="ownerAutoBackupToggle">النسخ الاحتياطي الأسبوعي التلقائي</label><select id="ownerAutoBackupToggle"><option value="1">مفعّل</option><option value="0">معطّل</option></select></div>
+        </div>
+        <button id="saveOwnerCfgBtn" type="button" class="btn-soft" style="margin-bottom:14px;">حفظ إعدادات المالك</button>
+        <hr style="border:0;border-top:1px dashed var(--border);margin:0 0 12px;">
         <h3 id="cfgTitle" style="margin:0 0 8px;">إعدادات النقاط والسعة</h3>
         <div class="grid-2">
           <div class="field"><label id="cfgCapacityLbl">السعة القصوى</label><input id="cfgCapacity" type="number" min="10" max="5000"></div>
@@ -2014,7 +2027,7 @@ html[data-theme="dark"] .update-lock{
       </div>
       <div class="card">
         <h3 id="updateCenterTitle" style="margin:0 0 8px;">تحديثات التطبيق</h3>
-        <div id="updateStatusLine" style="font-size:13px;color:var(--muted);margin-bottom:10px;">الإصدار الحالي: <b dir="ltr">1.200.0</b></div>
+        <div id="updateStatusLine" style="font-size:13px;color:var(--muted);margin-bottom:10px;">الإصدار الحالي: <b dir="ltr">1.300.0</b></div>
         <button id="manualCheckUpdateBtn" type="button" class="btn-soft" style="width:100%;">التحقق من التحديثات</button>
       </div>
       <div class="card">
@@ -2029,7 +2042,7 @@ html[data-theme="dark"] .update-lock{
   <div class="fab-layer no-print">
     <div class="fab-inner">
       <button id="stickyAddBtn" type="button" class="fab-add">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 51.0.0M5 12h14"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
         <span>إضافة طالب</span>
       </button>
     </div>
@@ -2215,16 +2228,16 @@ html[data-theme="dark"] .update-lock{
       <input id="editAccEmail" type="email" dir="ltr" autocomplete="off" style="direction:ltr;text-align:left;">
     </div>
     <div class="field">
-      <label for="editAccHalaqa">الحلقة المسندة</label>
-      <select id="editAccHalaqa"></select>
-    </div>
-    <div class="field">
       <label for="editAccRole">الصلاحية</label>
       <select id="editAccRole">
         <option value="teacher">مدرس</option>
         <option value="supervisor">مشرف</option>
         <option value="admin">مدير</option>
       </select>
+    </div>
+    <div id="editAccHalaqaField" class="field">
+      <label for="editAccHalaqa">الحلقة المسندة</label>
+      <select id="editAccHalaqa"></select>
     </div>
     <div id="editAccResetBox" class="owner-only hidden" style="background:var(--gold-soft);border:1px solid #f3d18a;border-radius:12px;padding:10px 12px;margin-bottom:12px;">
       <div style="font-size:12.5px;font-weight:800;color:var(--gold);margin-bottom:6px;">كلمة المرور (للمدير فقط — Firebase Authentication)</div>
@@ -2347,9 +2360,9 @@ html[data-theme="dark"] .update-lock{
     messagingSenderId: "350720582259",
     appId: "1:350720582259:web:b038e888c4b85d4a3bc006"
   };
-  const APP_VERSION = '1.200.0';
-  const APP_VERSION_CODE = 120000;
-  const APP_BUILD_ID = '20261228-1.200.0';
+  const APP_VERSION = '1.300.0';
+  const APP_VERSION_CODE = 130000;
+  const APP_BUILD_ID = '20261228-1.300.0';
   const PENDING_CLOUD_SYNC_KEY = 'mosque_pending_cloud_sync_v1';
   const DEFAULT_CLOUD_DB_URL = 'https://alkabeer-mosque-77749-default-rtdb.firebaseio.com';
   const DEFAULT_CLOUD_ROOM = 'alkabeer-mosque-9xK2mP7qL4';
@@ -2364,7 +2377,7 @@ html[data-theme="dark"] .update-lock{
 
   function ensureAdminEmailLink() {
     try {
-      const adm = db.users.find(x => x.username === 'admin' || getUserRole(x) === 'admin');
+      const adm = db.users.find(x => x.username === 'owner' || x.username === 'admin' || getUserRole(x) === 'admin');
       if (adm) {
         adm.email = ADMIN_EMAIL;
         adm.role = 'admin';
@@ -2380,7 +2393,7 @@ html[data-theme="dark"] .update-lock{
     if (found) return found;
     // Always map primary admin email to admin account
     if (email === ADMIN_EMAIL) {
-      found = db.users.find(x => x.username === 'admin' || getUserRole(x) === 'admin');
+      found = db.users.find(x => x.username === 'owner' || x.username === 'admin' || getUserRole(x) === 'admin');
       if (found) {
         found.email = ADMIN_EMAIL;
         found.role = 'admin';
@@ -2470,7 +2483,7 @@ html[data-theme="dark"] .update-lock{
         { id: 'h1', name: 'الحلقة الأولى' }
       ],
       users: [
-        { username: 'admin', password: '', halaqaId: 'h1', role: 'admin', email: ADMIN_EMAIL }
+        { username: 'owner', password: '', halaqaId: 'h1', role: 'admin', email: ADMIN_EMAIL }
       ],
       students: [],
       records: {},
@@ -2495,7 +2508,7 @@ html[data-theme="dark"] .update-lock{
   let db = loadDB();
   try {
     (db.users || []).forEach(u => {
-      if (u && (u.username === 'admin' || String(u.email||'').toLowerCase() === String(ADMIN_EMAIL||'').toLowerCase())) {
+      if (u && (u.username === 'owner' || u.username === 'admin' || String(u.email||'').toLowerCase() === String(ADMIN_EMAIL||'').toLowerCase())) {
         u.password = '';
         if (!u.email && typeof ADMIN_EMAIL !== 'undefined') u.email = ADMIN_EMAIL;
       }
@@ -2550,7 +2563,7 @@ html[data-theme="dark"] .update-lock{
 
   function getUserRole(u) {
     if (!u) return 'teacher';
-    if (u.username === 'admin') return 'admin';
+    if (u.username === 'owner' || u.username === 'admin') return 'admin';
     if (String(u.email || '').trim().toLowerCase() === (typeof ADMIN_EMAIL !== 'undefined' ? ADMIN_EMAIL : '')) return 'admin';
     const r = String(u.role || '').toLowerCase();
     if (r === 'admin') return 'admin';
@@ -2566,14 +2579,14 @@ html[data-theme="dark"] .update-lock{
 
   function isOwner() {
     if (!session) return false;
-    if (session.username === 'admin') return true;
+    if (session.username === 'owner' || session.username === 'admin') return true;
     const em = String(session.email || '').trim().toLowerCase();
     return !!em && em === String(ADMIN_EMAIL || '').trim().toLowerCase();
   }
 
   function isOwnerAccount(u) {
     if (!u) return false;
-    if (String(u.username || '').trim().toLowerCase() === 'admin') return true;
+    if (['owner','admin'].includes(String(u.username || '').trim().toLowerCase())) return true;
     const em = String(u.email || '').trim().toLowerCase();
     return !!em && em === String(ADMIN_EMAIL || '').trim().toLowerCase();
   }
@@ -2705,7 +2718,7 @@ html[data-theme="dark"] .update-lock{
 
   function normalizeUsersList(users, halaqas, baseUsers) {
     const list = Array.isArray(users) && users.length ? users.map(u => Object.assign({}, u)) : baseUsers.map(u => Object.assign({}, u));
-    if (!list.some(u => u.username === 'admin')) {
+    if (!list.some(u => u.username === 'owner' || u.username === 'admin')) {
       list.unshift({ username: 'admin', password: '', halaqaId: halaqas[0].id, role: 'admin', email: (typeof ADMIN_EMAIL !== 'undefined' ? ADMIN_EMAIL : '') });
     }
     return list.map(u => {
@@ -3242,6 +3255,40 @@ html[data-theme="dark"] .update-lock{
     `).join('') || `<tr><td colspan="9" style="text-align:center;">لا توجد بيانات</td></tr>`;
   }
 
+
+  function roleNeedsAssignedHalaqa(role) {
+    return String(role || 'teacher').toLowerCase() === 'teacher';
+  }
+  function syncRoleHalaqaVisibility(roleSelId, wrapId, halaqaSelId) {
+    const rSel = document.getElementById(roleSelId);
+    const wrap = document.getElementById(wrapId);
+    const hSel = document.getElementById(halaqaSelId);
+    if (!rSel || !wrap) return;
+    const needs = roleNeedsAssignedHalaqa(rSel.value);
+    wrap.classList.toggle('hidden', !needs);
+    if (hSel) {
+      hSel.disabled = !needs;
+      if (!needs && db && Array.isArray(db.halaqas) && db.halaqas.length) {
+        hSel.value = validHalaqaId(hSel.value || db.halaqas[0].id);
+      }
+      try { syncAppSelectBtn(hSel); } catch (_) {}
+    }
+  }
+  function initRoleHalaqaRules() {
+    const newRole = document.getElementById('newAccRole');
+    const editRole = document.getElementById('editAccRole');
+    if (newRole && !newRole.dataset.roleRuleBound) {
+      newRole.dataset.roleRuleBound = '1';
+      newRole.addEventListener('change', () => syncRoleHalaqaVisibility('newAccRole', 'newAccHalaqaWrap', 'newAccHalaqa'));
+    }
+    if (editRole && !editRole.dataset.roleRuleBound) {
+      editRole.dataset.roleRuleBound = '1';
+      editRole.addEventListener('change', () => syncRoleHalaqaVisibility('editAccRole', 'editAccHalaqaField', 'editAccHalaqa'));
+    }
+    syncRoleHalaqaVisibility('newAccRole', 'newAccHalaqaWrap', 'newAccHalaqa');
+    syncRoleHalaqaVisibility('editAccRole', 'editAccHalaqaField', 'editAccHalaqa');
+  }
+
   function renderSettings() {
     document.getElementById('halaqasList').innerHTML = db.halaqas.map(h => {
       const cnt = db.students.filter(s => s.halaqaId === h.id).length;
@@ -3252,12 +3299,13 @@ html[data-theme="dark"] .update-lock{
     }).join('');
     try { const p=document.getElementById('newAccPass'); if (p && !p.value) refreshGeneratedAccPass(); } catch(_){}
     document.getElementById('newAccHalaqa').innerHTML = db.halaqas.map(h => `<option value="${esc(h.id)}">${esc(h.name)}</option>`).join('');
+    syncRoleHalaqaVisibility('newAccRole', 'newAccHalaqaWrap', 'newAccHalaqa');
     const visibleUsers = db.users.filter(u => !isOwnerAccount(u));
     document.getElementById('accountsList').innerHTML = visibleUsers.length ? visibleUsers.map(u => {
       const r = getUserRole(u);
       const badge = `<span class="role-badge ${r === 'admin' ? 'role-admin' : (r === 'supervisor' ? 'role-supervisor' : 'role-teacher')}">${roleLabel(r, u)}</span>`;
       const hName = (db.halaqas.find(h => h.id === u.halaqaId) || {}).name || '';
-      const scopeTxt = (r === 'admin' || r === 'supervisor') ? `${esc(t('allHalaqasDefault'))}${esc(hName)}` : esc(hName);
+      const scopeTxt = (r === 'admin' || r === 'supervisor') ? (getLangPref() === 'en' ? 'All halaqas' : 'كل الحلقات') : esc(hName);
       const canDel = isOwner() && (!session || u.username !== session.username);
       const uEmail = String(u.email || '').trim().toLowerCase();
       const emBadge = uEmail ? ` <span dir="ltr" style="color:var(--muted); font-size:11.5px; unicode-bidi:isolate;">${esc(uEmail)}</span>` : '';
@@ -4342,6 +4390,7 @@ html[data-theme="dark"] .update-lock{
     const halaqaId = validHalaqaId(document.getElementById('newAccHalaqa').value);
     const roleRaw = document.getElementById('newAccRole').value;
     const role = roleRaw === 'admin' ? 'admin' : (roleRaw === 'supervisor' ? 'supervisor' : 'teacher');
+    const assignedHalaqaId = role === 'teacher' ? halaqaId : validHalaqaId(db.halaqas[0] && db.halaqas[0].id);
     if (!email || !email.includes('@')) return toast('أدخل بريداً إلكترونياً صالحاً');
     if (!username) return toast('أدخل اسم المستخدم');
     if (db.users.some(u => String(u.username || '').toLowerCase() === username.toLowerCase())) return toast('اسم المستخدم موجود');
@@ -4375,7 +4424,7 @@ html[data-theme="dark"] .update-lock{
       }
 
       clearDeleted('users', username);
-      db.users.push({ username, password: '', halaqaId, role, email, updatedAt: Date.now() }); // كلمة المرور على Firebase فقط
+      db.users.push({ username, password: '', halaqaId: assignedHalaqaId, role, email, updatedAt: Date.now() }); // كلمة المرور على Firebase فقط
       if (document.getElementById('newAccEmail')) document.getElementById('newAccEmail').value = '';
       document.getElementById('newAccUser').value = '';
       refreshGeneratedAccPass();
@@ -4400,7 +4449,7 @@ html[data-theme="dark"] .update-lock{
     const btn = e.target.closest('button[data-del-u]');
     if (!btn) return;
     const u = btn.dataset.delU;
-    if (!u || u === 'admin' || (session && u === session.username)) return;
+    if (!u || u === 'owner' || u === 'admin' || (session && u === session.username)) return;
     const target = db.users.find(x => x.username === u);
     if (!target) return;
     if (String(target.email || '').trim().toLowerCase() === ADMIN_EMAIL) return toast('لا يمكن حذف حساب المدير');
@@ -4413,7 +4462,7 @@ html[data-theme="dark"] .update-lock{
     if (!target) return;
     const modal = document.getElementById('editAccountModal');
     if (!modal) return;
-    const isOwnerAcc = target.username === 'admin' || String(target.email || '').trim().toLowerCase() === ADMIN_EMAIL;
+    const isOwnerAcc = target.username === 'owner' || target.username === 'admin' || String(target.email || '').trim().toLowerCase() === ADMIN_EMAIL;
     document.getElementById('editAccOrigUsername').value = target.username;
     const uInp = document.getElementById('editAccUser');
     uInp.value = target.username || '';
@@ -4427,6 +4476,7 @@ html[data-theme="dark"] .update-lock{
     const rSel = document.getElementById('editAccRole');
     rSel.value = getUserRole(target);
     rSel.disabled = isOwnerAcc;
+    syncRoleHalaqaVisibility('editAccRole', 'editAccHalaqaField', 'editAccHalaqa');
     const resetBox = document.getElementById('editAccResetBox');
     if (resetBox) resetBox.classList.toggle('hidden', !isOwner());
     try {
@@ -4481,7 +4531,7 @@ html[data-theme="dark"] .update-lock{
     const orig = document.getElementById('editAccOrigUsername')?.value || '';
     const target = db.users.find(x => x.username === orig);
     if (!target) return;
-    const isOwnerAcc = target.username === 'admin' || String(target.email || '').trim().toLowerCase() === ADMIN_EMAIL;
+    const isOwnerAcc = target.username === 'owner' || target.username === 'admin' || String(target.email || '').trim().toLowerCase() === ADMIN_EMAIL;
     const nextUser = isOwnerAcc ? target.username : String(document.getElementById('editAccUser')?.value || '').trim();
     const nextEmail = isOwnerAcc ? ADMIN_EMAIL : String(document.getElementById('editAccEmail')?.value || '').trim().toLowerCase();
     const nextHalaqa = validHalaqaId(document.getElementById('editAccHalaqa')?.value);
@@ -4500,7 +4550,7 @@ html[data-theme="dark"] .update-lock{
     const oldUsername = target.username;
     target.username = nextUser;
     target.email = nextEmail;
-    target.halaqaId = nextHalaqa;
+    target.halaqaId = nextRole === 'teacher' ? nextHalaqa : validHalaqaId(db.halaqas[0] && db.halaqas[0].id);
     target.role = nextRole;
     target.password = '';
     target.updatedAt = Date.now();
@@ -4519,6 +4569,41 @@ html[data-theme="dark"] .update-lock{
     renderAll();
     toast('تم تحديث الحساب');
   });
+
+    const OWNER_PREFS_KEY = 'mosque_owner_prefs_v1';
+  function loadOwnerPrefs() {
+    try {
+      const p = JSON.parse(readStore(OWNER_PREFS_KEY) || '{}');
+      return { alias: String(p.alias || 'owner').trim() || 'owner', autoBackup: p.autoBackup !== '0' };
+    } catch (_) { return { alias: 'owner', autoBackup: true }; }
+  }
+  function syncOwnerPrefsUI() {
+    const p = loadOwnerPrefs();
+    const aliasInp = document.getElementById('ownerDisplayAlias');
+    const bakSel = document.getElementById('ownerAutoBackupToggle');
+    if (aliasInp) aliasInp.value = p.alias;
+    if (bakSel) bakSel.value = p.autoBackup ? '1' : '0';
+  }
+  document.getElementById('saveOwnerCfgBtn')?.addEventListener('click', () => {
+    if (!isOwner()) return toast('هذه الصلاحية للمالك فقط');
+    const alias = String(document.getElementById('ownerDisplayAlias')?.value || 'owner').trim() || 'owner';
+    const autoBackup = (document.getElementById('ownerAutoBackupToggle')?.value || '1') !== '0';
+    writeStore(OWNER_PREFS_KEY, JSON.stringify({ alias, autoBackup: autoBackup ? '1' : '0' }));
+    const ownerUser = db.users.find(u => isOwnerAccount(u));
+    if (ownerUser) {
+      ownerUser.username = 'owner';
+      ownerUser.displayName = alias;
+      ownerUser.updatedAt = Date.now();
+    }
+    if (session && isOwner()) {
+      session.username = 'owner';
+      writeStore(SESSION_KEY, JSON.stringify(session));
+    }
+    saveNow();
+    renderAll();
+    toast('تم حفظ إعدادات المالك المستقلة');
+  });
+  syncOwnerPrefsUI();
 
   document.getElementById('saveCfgBtn').addEventListener('click', () => {
     if (!isAdmin()) return toast('هذه الصلاحية للمدير فقط');
@@ -4691,7 +4776,7 @@ html[data-theme="dark"] .update-lock{
     const mergedHalaqas = mergeById(localDb.halaqas, remote.halaqas, 'id', mergedDel.halaqas, null);
     const halaqas = mergedHalaqas.length ? mergedHalaqas : (remote.halaqas && remote.halaqas.length ? remote.halaqas : localDb.halaqas);
     const users = mergeById(localDb.users, remote.users, 'username', mergedDel.users, (u, k) => {
-      return k === 'admin' || String((u && u.email) || '').trim().toLowerCase() === ADMIN_EMAIL;
+      return k === 'owner' || k === 'admin' || String((u && u.email) || '').trim().toLowerCase() === ADMIN_EMAIL;
     }).map(u => Object.assign({}, u, { password: '' }));
     return {
       config: Object.assign({}, remote.config || {}, hasPendingLocal ? (localDb.config || {}) : {}),
@@ -5060,7 +5145,7 @@ html[data-theme="dark"] .update-lock{
         app: 'mosque-attendance',
         version: APP_VERSION,
         createdAt,
-        createdBy: (session && (session.email || session.username)) || 'admin',
+        createdBy: (session && (session.email || session.username)) || 'owner',
         db: stripSecrets(db)
       };
       const dateKey = new Date(createdAt).toISOString().slice(0, 10);
@@ -6434,6 +6519,7 @@ html[data-theme="dark"] .update-lock{
     }
     document.title = t('title');
     try {
+      syncRoleHalaqaVisibility('newAccRole', 'newAccHalaqaWrap', 'newAccHalaqa');
       ['prefThemeSelect','teacherThemeSelect','prefLangSelect','teacherLangSelect','newAccRole','newAccHalaqa','honorRange','attRangeSelect','stHalaqa','waStudentSelect'].forEach(id => {
         const s = document.getElementById(id);
         if (s) syncAppSelectBtn(s);
@@ -6603,6 +6689,7 @@ html[data-theme="dark"] .update-lock{
   }
 
   initPreferencesUI();
+  initRoleHalaqaRules();
   initAppSelects();
   initAttendanceLog();
   initWaReport();
@@ -6643,9 +6730,9 @@ html[data-theme="dark"] .update-lock{
 </script>
 <script>
 (function () {
-  const CURRENT_VERSION = '1.200.0';
-  const CURRENT_VERSION_CODE = 120000;
-  const CURRENT_BUILD_ID = '20261228-1.200.0';
+  const CURRENT_VERSION = '1.300.0';
+  const CURRENT_VERSION_CODE = 130000;
+  const CURRENT_BUILD_ID = '20261228-1.300.0';
 
   const ATTEMPT_KEY = 'mosque_upd_attempt_v1';
   const DISMISSED_KEY = 'mosque_upd_dismissed_v1';

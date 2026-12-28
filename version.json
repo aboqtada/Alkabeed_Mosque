@@ -1,28 +1,24 @@
 {
-  "version": "1.200.0",
-  "versionCode": 120000,
-  "buildId": "20261228-1.200.0",
+  "version": "1.300.0",
+  "versionCode": 130000,
+  "buildId": "20261228-1.300.0",
   "mandatory": true,
   "minVersionCode": 100,
-  "notesAr": "الإصدار 1.200.0 — إخفاء إعدادات النقاط والسعة عن المشرف، تبسيط قائمة صلاحيات الحساب (مدرس، مشرف، مدير)، وترقية الإصدار.",
-  "notesEn": "Version 1.200.0 — Hide points & capacity settings from supervisors, simplify account role options, and version bump.",
+  "notesAr": "الإصدار 1.300.0 — اختيار الصلاحية قبل الحلقة وإخفاء اختيار الحلقة للمشرف والمدير، تحسين المنطق واللغات والتحديث، وترقية الإصدار.",
+  "notesEn": "Version 1.300.0 — Role selection before halaqa, hide halaqa picker for supervisors and admins, logic/i18n/updater improvements.",
   "assets": {
     "index.html": {
-      "sha256": "6cd02652cd80b867bbd8f1e3240adfc1520a0f5612b2bc0b5484165c078fc093",
-      "size": 321999
+      "sha256": "12b1de20d8f27f543aaa36bf1cfc582cf57fd7b258ac953131dd7b17b4c035d6",
+      "size": 327266
     },
     "manifest.json": {
-      "sha256": "ca23bbe7edc612b4ef1fef595d0325362249dd69136e6851728b0e0b82d7d690",
-      "size": 1049
+      "sha256": "ccc8d308814d8c93e5587d7f842855a578785758efed7fb9fc61785b74facb8b",
+      "size": 1050
     },
     "cloud-config.json": {
-      "sha256": "4092f35ae1087dfe5896a1124b372ea2707fb85afac8c766003ef64411d4c973",
-      "size": 320
-    },
-    "sw.js": {
-      "sha256": "c8ec73d1ddcc9ac93143d363952c992b82955fba611aea9152d2578d3085c4ec",
-      "size": 20173
+      "sha256": "224757c184b37eb63aefc36eaf94ec6790676cadbb96033191a026d0f4774cae",
+      "size": 321
     }
   },
-  "totalSize": 343541
+  "totalSize": 328637
 }
