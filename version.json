@@ -1,28 +1,60 @@
 {
-  "version": "1.4.0",
-  "versionCode": 140000,
+  "version": "1.9.2",
+  "versionCode": 190200,
   "minVersionCode": 100000,
-  "buildId": "20261228-1.4.0",
-  "mandatory": false,
-  "notesAr": "ترقية المعمارية إلى 1.4.0: تراتبية صلاحيات واضحة (owner > admin > supervisor > teacher) وتوحيد ألوان الخيارات الداكنة مع هوية التطبيق.",
-  "notesEn": "Architecture v1.4.0: role hierarchy (owner > admin > supervisor > teacher) and brand-aligned dark option styling.",
-  "totalSize": 349346,
+  "buildId": "20261228-1.9.2",
+  "mandatory": true,
+  "notesAr": "1.9.2: شكل أقرب لنظام iOS",
+  "notesEn": "1.9.2",
+  "totalSize": 363335,
   "assets": {
     "index.html": {
-      "sha256": "95f6f6c5579db514f02004a90eacda7669b4e9131565561ef6d164bc7ddb146e",
-      "size": 332250
+      "sha256": "9bd3c43c5314159f74b444b9104096862cf71e9dcdb436f9dfbfff217f1a9faf",
+      "size": 39950
     },
     "manifest.json": {
-      "sha256": "73194c4f2d71a368094b1ccff8ae4643abe39ad6cfe952eff600fd3c2fc7ffcf",
+      "sha256": "8d804ccbe349464bb601b303ca38be8bf4459e86e31cdf4f8aa0d6837197152d",
       "size": 1046
     },
     "cloud-config.json": {
-      "sha256": "065b3c01d8dce2137adba4afe8f8591900d15e3f3565794bf271a12750b03b91",
+      "sha256": "e7f5744e88e4d0961fb6e4745e8cc4a7f49c051dbe6c776e45ea3ec468e84468",
       "size": 317
     },
     "sw.js": {
-      "sha256": "e28514f9d6b416922c7e62b31dd79f5d4a2396faacc70e524faa33521347afc4",
-      "size": 15733
+      "sha256": "b56edbf1f04fe41295eb52407cf15aa68e2566849b635178fd2b80633ae76dd3",
+      "size": 16322
+    },
+    "css/app.css": {
+      "sha256": "f4c2d7b493ccaea9473085a228debec7de3b01548cd2767bfeffe3de30f08a5d",
+      "size": 77260
+    },
+    "js/core.js": {
+      "sha256": "33879e431c42c014cab55bdf0d020293f9799f936c5d9914b3a4c2482db2a24d",
+      "size": 21210
+    },
+    "js/ui.js": {
+      "sha256": "f4144298e0f4c539e4c7e816608f9afdf98d4f0b957ca4109820604d2acff284",
+      "size": 46318
+    },
+    "js/sync.js": {
+      "sha256": "e092adc66277d19c1c0353701c390a2fb094ed26717c8418e151dacc34ffa46a",
+      "size": 33137
+    },
+    "js/reports.js": {
+      "sha256": "4cb2820dfa53b1ecf3896560015addd2784379cfc481238d2187f4ef29e26636",
+      "size": 27755
+    },
+    "js/prefs.js": {
+      "sha256": "9c20935eaad6d1f5e265da03a172c3a8ccb9e1a229cb908b4c8b00e1a6ea7e68",
+      "size": 14411
+    },
+    "js/main.js": {
+      "sha256": "0165127cfef2dbb7666449241202015b8b857f9b129552228956f3cf4c6b6a30",
+      "size": 65483
+    },
+    "js/update.js": {
+      "sha256": "357a56e1a143005836304967a5594899a9465ba5e09d3e88d3fa3de1454f7952",
+      "size": 20126
     }
   }
 }

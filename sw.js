@@ -1,6 +1,6 @@
-const APP_VERSION = '1.4.0';
-const APP_VERSION_CODE = 140000;
-const APP_BUILD_ID = '20261228-1.4.0';
+const APP_VERSION = '1.9.2';
+const APP_VERSION_CODE = 190200;
+const APP_BUILD_ID = '20261228-1.9.2';
 
 const CACHE_PREFIX = 'mosque-attendance-';
 const CACHE_NAME = `${CACHE_PREFIX}${APP_VERSION}`;
@@ -9,7 +9,8 @@ const PENDING_CACHE = `${CACHE_PREFIX}pending`;
 const META_KEY = './__mosque_meta__.json';
 const PENDING_META_KEY = './__mosque_pending_meta__.json';
 
-const CORE_ASSETS = ['./index.html', './manifest.json', './cloud-config.json', './version.json'];
+const APP_FILES = ["./css/app.css","./js/core.js","./js/ui.js","./js/sync.js","./js/reports.js","./js/prefs.js","./js/main.js","./js/update.js"];
+const CORE_ASSETS = [...APP_FILES, './index.html', './manifest.json', './cloud-config.json', './version.json'];
 const ICON_ASSETS = ['./icon-192.png', './icon-512.png'];
 
 function buildOfflineResponse(detailText) {
@@ -120,10 +121,11 @@ self.addEventListener('install', (event) => {
     await cache.put('./', idxRes.clone());
     assetHashes['index.html'] = { sha256: await sha256Hex(idxBuf), size: idxBuf.byteLength };
 
-    for (const url of ['./manifest.json', './cloud-config.json']) {
+    for (const url of ['./manifest.json', './cloud-config.json', ...APP_FILES]) {
       const res = await fetchNoStore(url, 12000);
       const buf = await res.clone().arrayBuffer();
-      JSON.parse(new TextDecoder().decode(buf));
+      if (url.endsWith('.json')) JSON.parse(new TextDecoder().decode(buf));
+      if (APP_FILES.includes(url)) await cache.put(`${url}?v=${APP_VERSION}`, res.clone());
       await cache.put(url, res.clone());
       assetHashes[url.replace('./', '')] = { sha256: await sha256Hex(buf), size: buf.byteLength };
     }
@@ -214,7 +216,8 @@ async function checkForUpdate() {
       const mandatory = !!remote.mandatory || (remote.minVersionCode > 0 && local.versionCode < remote.minVersionCode);
       const staging = await caches.open(PENDING_CACHE);
       const candidateNames = Object.keys(remote.assets || {}).length ? Object.keys(remote.assets) : ['index.html', 'manifest.json', 'cloud-config.json'];
-      const toDownload = candidateNames.filter((raw) => {
+      const files = candidateNames.filter((n) => !n.endsWith('sw.js'));
+      const toDownload = files.filter((raw) => {
         const name = raw.replace(/^\.\//, '');
         const rInfo = (remote.assets || {})[name] || {};
         const lInfo = (local.assets || {})[name] || {};
@@ -230,6 +233,8 @@ async function checkForUpdate() {
         const res = await fetchNoStore(path, name === 'index.html' ? 25000 : 15000);
         const buf = await res.clone().arrayBuffer();
         const hash = await sha256Hex(buf);
+        const expected = ((remote.assets || {})[name] || {}).sha256;
+        if (expected && hash && expected !== hash) throw new Error(`HASH_MISMATCH:${name}`);
         await staging.put(path, res.clone());
         stagedFiles.push(path);
         downloadedBytes += buf.byteLength;
@@ -265,6 +270,7 @@ async function applyPendingUpdate() {
       const res = await pending.match(path);
       if (!res) return { ok: false, error: `MISSING_STAGED:${path}` };
       await cache.put(path, res.clone());
+      if (/\.(js|css)$/.test(path)) await cache.put(`${path}?v=${meta.version}`, res.clone());
       if (path === './index.html') await cache.put('./', res.clone());
     }
     await writeJsonToCache(cache, META_KEY, { version: meta.version, versionCode: meta.versionCode, buildId: meta.buildId, assets: meta.assets || {}, installedAt: Date.now() });
@@ -300,11 +306,8 @@ self.addEventListener('fetch', (event) => {
   if (req.mode === 'navigate') {
     event.respondWith((async () => {
       try {
-        const fresh = await fetch(req, { cache: 'no-store' });
-        if (fresh && fresh.ok) {
-          const c = await caches.open(CACHE_NAME);
-          c.put('./index.html', fresh.clone()).catch(() => {});
-        }
+        const fresh = await fetchWithTimeout(req, { cache: 'no-store' }, 6000);
+        if (fresh && fresh.status >= 500) throw new Error('SERVER');
         return fresh;
       } catch (_) {
         const c = await caches.open(CACHE_NAME);
@@ -323,6 +326,6 @@ self.addEventListener('fetch', (event) => {
         c.put(req, net.clone()).catch(() => {});
       }
       return net;
-    } catch (_) { return buildOfflineResponse(); }
+    } catch (_) { return (await c.match(req, { ignoreSearch: true })) || buildOfflineResponse(); }
   })());
 });
