@@ -1,28 +1,28 @@
 {
-  "version": "1.200.1",
-  "versionCode": 120001,
-  "buildId": "20261228-1.200.1",
+  "version": "1.101.0",
+  "versionCode": 110100,
+  "buildId": "20261228-1.101.0",
   "mandatory": true,
   "minVersionCode": 100,
-  "notesAr": "ترقية إلى 1.200.0: تحسين منظومة اللغات، إصلاح أزرار ومؤشرات النظام، وتقوية استقرار المزامنة والتحديث دون تغيير الشكل أو الألوان.",
-  "notesEn": "Upgrade to 1.200.0: Improved i18n coverage, UI/SVG fixes, and stronger sync/update stability without changing layout or colors.",
+  "notesAr": "الإصدار 1.101.0 — إضافة إمكانية إنشاء حساب مشرف أو مدرس من قسم الحسابات مع عرض حسابات المشرفين والمدرسين فقط دون تعديل أو حذف، وترقية الإصدار إلى 1.101.0.",
+  "notesEn": "Version 1.101.0 — Add supervisor/teacher accounts from Accounts tab, view-only list of supervisors and teachers without edit/delete, and version bump to 1.101.0.",
   "assets": {
     "index.html": {
-      "sha256": "cef6cf241188173031e47f934696665580268cd964af57984120419fdc5042c7",
-      "size": 323345
+      "sha256": "e5969442348e72af4f37cc664ad1a93e9133fef66c9fd18c0c0359a1a7355a33",
+      "size": 321899
     },
     "manifest.json": {
-      "sha256": "7fa2e2abe3bd3b5d7f48f8aab414ef4937f0ce192c374316a5edd1e1d6691eff",
+      "sha256": "1e43deaf8f13db55b338f4b8d2e31f68cb3ea8e708dcbf6d7e2b91d4c639a3db",
       "size": 1050
     },
     "cloud-config.json": {
-      "sha256": "1d8852f1b83655f44b415266b8976c15fb6069a30e1ee1530c0dc67c2adfc17d",
+      "sha256": "cb34147f3b07ec4deccf9c25f8a011102242d356b1aa94e94efc2dc93346245b",
       "size": 321
     },
     "sw.js": {
-      "sha256": "e43d606ff35721bb49538f96f919c31b88194cac32a2a24df1902eb825505cd6",
-      "size": 20204
+      "sha256": "9c009d39a45eb713ff21aff68d2768dea445773d865cf77b47c3470ca7aa3d53",
+      "size": 20173
     }
   },
-  "totalSize": 344920
+  "totalSize": 343443
 }

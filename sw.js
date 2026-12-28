@@ -1,6 +1,6 @@
-const APP_VERSION = '1.200.1';
-const APP_VERSION_CODE = 120001;
-const APP_BUILD_ID = '20261228-1.200.1';
+const APP_VERSION = '1.101.0';
+const APP_VERSION_CODE = 110100;
+const APP_BUILD_ID = '20261228-1.101.0';
 
 const CACHE_PREFIX = 'mosque-attendance-';
 const CACHE_NAME = `${CACHE_PREFIX}${APP_VERSION}`;
@@ -557,7 +557,7 @@ self.addEventListener('fetch', (event) => {
     } catch (_) {
       return isDoc
         ? buildOfflineResponse('تحقق من اتصال الشبكة ثم أعد المحاولة.')
-        : new Response('', { status: 504, statusText: 'Gateway Timeout' });
+        : new Response('', { status: 503 });
     }
   })());
 });

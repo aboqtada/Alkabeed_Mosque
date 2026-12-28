@@ -1,8 +1,8 @@
 {
   "enabled": true,
-  "appVersion": "1.200.1",
-  "versionCode": 120001,
-  "buildId": "20261228-1.200.1",
+  "appVersion": "1.101.0",
+  "versionCode": 110100,
+  "buildId": "20261228-1.101.0",
   "dbUrl": "https://alkabeer-mosque-77749-default-rtdb.firebaseio.com",
   "room": "alkabeer-mosque-9xK2mP7qL4",
   "note": "Public deployment config. Do not put Firebase admin credentials or private secrets here."
