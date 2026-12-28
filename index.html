@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0d7369">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://*.googleapis.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self';">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="app-version" content="1.300.1">
+<meta name="app-version" content="1.300.0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="نظام إدارة المسجد">
@@ -2027,7 +2027,7 @@ html[data-theme="dark"] .update-lock{
       </div>
       <div class="card">
         <h3 id="updateCenterTitle" style="margin:0 0 8px;">تحديثات التطبيق</h3>
-        <div id="updateStatusLine" style="font-size:13px;color:var(--muted);margin-bottom:10px;">الإصدار الحالي: <b dir="ltr">1.300.1</b></div>
+        <div id="updateStatusLine" style="font-size:13px;color:var(--muted);margin-bottom:10px;">الإصدار الحالي: <b dir="ltr">1.300.0</b></div>
         <button id="manualCheckUpdateBtn" type="button" class="btn-soft" style="width:100%;">التحقق من التحديثات</button>
       </div>
       <div class="card">
@@ -2360,9 +2360,9 @@ html[data-theme="dark"] .update-lock{
     messagingSenderId: "350720582259",
     appId: "1:350720582259:web:b038e888c4b85d4a3bc006"
   };
-  const APP_VERSION = '1.300.1';
-  const APP_VERSION_CODE = 130001;
-  const APP_BUILD_ID = '20261228-1.300.1';
+  const APP_VERSION = '1.300.0';
+  const APP_VERSION_CODE = 130000;
+  const APP_BUILD_ID = '20261228-1.300.0';
   const PENDING_CLOUD_SYNC_KEY = 'mosque_pending_cloud_sync_v1';
   const DEFAULT_CLOUD_DB_URL = 'https://alkabeer-mosque-77749-default-rtdb.firebaseio.com';
   const DEFAULT_CLOUD_ROOM = 'alkabeer-mosque-9xK2mP7qL4';
@@ -2960,30 +2960,9 @@ html[data-theme="dark"] .update-lock{
     if (isOwner() && fbAuth && fbAuth.currentUser) setTimeout(() => { runWeeklyBackupOnAdminLogin(); }, 2500);
   }
 
-
-  function isStrictManagerRole() {
-    if (!session) return false;
-    const rawRole = String(session.role || '').toLowerCase();
-    const u = (db.users || []).find(x => x.username === session.username);
-    const dbRole = u ? String(u.role || '').toLowerCase() : '';
-    const isOwnerAcc = isOwner() || (u && isOwnerAccount(u));
-    return !isOwnerAcc && (rawRole === 'admin' || dbRole === 'admin');
-  }
-  function applySettingsTabGate() {
-    const allowed = isStrictManagerRole();
-    const sec = document.getElementById('tab-settings');
-    const navBtn = document.querySelector('.nav button[data-tab="settings"]');
-    if (navBtn) navBtn.classList.toggle('hidden', !allowed);
-    if (!allowed) {
-      if (sec) sec.classList.add('hidden');
-      if (state.tab === 'settings') state.tab = 'teacher';
-    }
-  }
-
   function renderAll() {
     if (!session) return;
     applyRoleConstraints();
-    applySettingsTabGate();
     const admin = isAdmin();
     const hSel = document.getElementById('halaqaSelect');
     const hBtn = document.getElementById('halaqaSelectBtn');
@@ -3022,10 +3001,8 @@ html[data-theme="dark"] .update-lock{
     });
     const fabBtn = document.getElementById('stickyAddBtn');
     if (fabBtn) fabBtn.classList.toggle('hidden', state.tab !== 'students' || !canManageStudents());
-    const _canSettings = isStrictManagerRole();
     ['teacher', 'honor', 'students', 'attendance', 'account', 'settings'].forEach(t => {
-      const hide = (t === 'settings') ? (!_canSettings || state.tab !== 'settings') : (t !== state.tab);
-      document.getElementById(`tab-${t}`).classList.toggle('hidden', hide);
+      document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== state.tab);
     });
 
     if (state.tab === 'teacher') renderTeacher();
@@ -3033,7 +3010,7 @@ html[data-theme="dark"] .update-lock{
     if (state.tab === 'honor') renderHonor();
     if (state.tab === 'attendance') renderAttendanceLog();
     if (state.tab === 'account') renderAccount();
-    if (state.tab === 'settings') { if (isStrictManagerRole()) renderSettings(); }
+    if (state.tab === 'settings') { if (admin) renderSettings(); }
     updateSticky();
   }
 
@@ -3313,7 +3290,6 @@ html[data-theme="dark"] .update-lock{
   }
 
   function renderSettings() {
-    if (!isStrictManagerRole()) return;
     document.getElementById('halaqasList').innerHTML = db.halaqas.map(h => {
       const cnt = db.students.filter(s => s.halaqaId === h.id).length;
       return `<div class="row" style="justify-content:space-between; padding:7px 0; border-bottom:1px solid var(--border);">
@@ -3604,7 +3580,6 @@ html[data-theme="dark"] .update-lock{
     const b = e.target.closest('button[data-tab]');
     if (!b) return;
     
-    if (b.dataset.tab === 'settings' && !isStrictManagerRole()) return;
     if (state.tab === b.dataset.tab) return;
     state.tab = b.dataset.tab;
     renderAll();
@@ -6755,9 +6730,9 @@ html[data-theme="dark"] .update-lock{
 </script>
 <script>
 (function () {
-  const CURRENT_VERSION = '1.300.1';
-  const CURRENT_VERSION_CODE = 130001;
-  const CURRENT_BUILD_ID = '20261228-1.300.1';
+  const CURRENT_VERSION = '1.300.0';
+  const CURRENT_VERSION_CODE = 130000;
+  const CURRENT_BUILD_ID = '20261228-1.300.0';
 
   const ATTEMPT_KEY = 'mosque_upd_attempt_v1';
   const DISMISSED_KEY = 'mosque_upd_dismissed_v1';
