@@ -1,24 +1,24 @@
 {
-  "version": "v106",
-  "versionCode": 106,
-  "minVersionCode": 106,
-  "buildId": "20261228-v106",
+  "version": "v108",
+  "versionCode": 108,
+  "minVersionCode": 108,
+  "buildId": "20261228-v108",
   "mandatory": true,
-  "notesAr": "حصر تعديل وإعادة تعيين كلمة المرور بالمالك فقط وإلغاء خيار استعادة كلمة المرور الذاتي للمستخدمين.",
-  "notesEn": "Restricted password modification and reset to the Owner only and removed self-service password reset.",
+  "notesAr": "إصلاح دخول المعلمين من جهاز جديد، ومنع استبدال إعدادات السحابة بالافتراضية.",
+  "notesEn": "Fixed first sign-in on new devices and default settings overwriting cloud settings.",
   "assets": {
     "index.html": {
-      "sha256": "d0fef66f7f2de9159fec72e4deab8c71131eeebc58fd46981294dfd1be27f117",
-      "size": 312196
+      "sha256": "fad96b9d6e125b14bd6911167538ede34dc17e2c1eadc7ab96bc18bf804cc428",
+      "size": 314876
     },
     "manifest.json": {
       "sha256": "589d58ec538ef812a245d405192fea1b555814884e8799f7b0437199d92e0128",
       "size": 996
     },
     "cloud-config.json": {
-      "sha256": "97cf3f718b273ae24ab55a915a14e31c3306ef5ba9efd5930e8f7f1d1a684b9e",
+      "sha256": "1b521271eb4606aa58c2632873de8e1b9a45005c185d4d985f89a4e8587c5385",
       "size": 312
     }
   },
-  "totalSize": 313504
+  "totalSize": 316184
 }

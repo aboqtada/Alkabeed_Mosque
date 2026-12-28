@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0d7369">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://*.googleapis.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self';">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="app-version" content="v106">
+<meta name="app-version" content="v108">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="نظام إدارة المسجد">
@@ -2007,7 +2007,7 @@ html[data-theme="dark"] .update-lock{
       </div>
       <div class="card">
         <h3 id="updateCenterTitle" style="margin:0 0 8px;">تحديثات التطبيق</h3>
-        <div id="updateStatusLine" style="font-size:13px;color:var(--muted);margin-bottom:10px;">الإصدار الحالي: <b dir="ltr">v106</b></div>
+        <div id="updateStatusLine" style="font-size:13px;color:var(--muted);margin-bottom:10px;">الإصدار الحالي: <b dir="ltr">v108</b></div>
         <button id="manualCheckUpdateBtn" type="button" class="btn-soft" style="width:100%;">التحقق من التحديثات</button>
       </div>
       <div class="card">
@@ -2305,9 +2305,9 @@ html[data-theme="dark"] .update-lock{
     messagingSenderId: "350720582259",
     appId: "1:350720582259:web:b038e888c4b85d4a3bc006"
   };
-  const APP_VERSION = 'v106';
-  const APP_VERSION_CODE = 106;
-  const APP_BUILD_ID = '20261228-v106';
+  const APP_VERSION = 'v108';
+  const APP_VERSION_CODE = 108;
+  const APP_BUILD_ID = '20261228-v108';
   const PENDING_CLOUD_SYNC_KEY = 'mosque_pending_cloud_sync_v1';
   const DEFAULT_CLOUD_DB_URL = 'https://alkabeer-mosque-77749-default-rtdb.firebaseio.com';
   const DEFAULT_CLOUD_ROOM = 'alkabeer-mosque-9xK2mP7qL4';
@@ -3227,21 +3227,32 @@ html[data-theme="dark"] .update-lock{
   function hideVerifyBox() {
     pendingVerifyUser = null;
     pendingVerifyEmail = '';
+    clearInterval(verifyTimer);
     document.getElementById('verifyBox')?.classList.add('hidden');
   }
   function showVerifyBox(fbUser, email) {
     pendingVerifyUser = fbUser;
     pendingVerifyEmail = email;
     const desc = document.getElementById('verifyDesc');
-    if (desc) desc.textContent = `تم إرسال/تأكيد طلب التحقق للبريد ${email}. افتح بريدك (أو الرسائل غير المرغوب فيها) واضغط على رابط التفعيل ثم اضغط «تحققت الآن».`;
+    if (desc) desc.textContent = `تم إرسال/تأكيد طلب التحقق للبريد ${email}. افتح بريدك (أو الرسائل غير المرغوب فيها) واضغط على رابط التفعيل وسيتم الدخول تلقائياً، أو اضغط «تحققت الآن».`;
     document.getElementById('verifyBox')?.classList.remove('hidden');
+    startVerifyWatch();
+  }
+  // The account list lives in the cloud: fetch it before judging permissions
+  async function pullBeforeLogin() {
+    const cfg = loadCloudCfg();
+    if (!cfg.enabled || !cloudEndpoint(cfg)) return true;
+    // Signing in may already have started a background sync: let it finish
+    for (let n = 0; n < 150 && syncInFlight; n++) await new Promise(r => setTimeout(r, 200));
+    return (await cloudPull(true)) !== null;
   }
   async function completeVerifiedFirebaseLogin(fbUser, email) {
+    const synced = await pullBeforeLogin();
     const found = resolveLocalUserFromFirebase(fbUser);
     if (!found) {
       try { await fbAuth.signOut(); } catch (_) {}
       const err = document.getElementById('loginError');
-      err.textContent = 'الحساب غير مرتبط بصلاحية في التطبيق.';
+      err.textContent = synced ? 'الحساب غير مرتبط بصلاحية في التطبيق.' : 'تعذر جلب بيانات الحساب من السحابة. تحقق من الإنترنت ثم أعد المحاولة.';
       err.classList.remove('hidden');
       return false;
     }
@@ -3249,7 +3260,7 @@ html[data-theme="dark"] .update-lock{
     if (found.email === ADMIN_EMAIL) found.role = 'admin';
     setAuthLockState(found.email, { fails: 0, until: 0 });
     hideVerifyBox();
-    try { saveNow(); } catch (_) {}
+    try { flushLocalDb(); } catch (_) {}
     session = {
       username: found.username,
       halaqaId: validHalaqaId(found.halaqaId),
@@ -3263,42 +3274,79 @@ html[data-theme="dark"] .update-lock{
     return true;
   }
 
-  document.getElementById('checkVerifiedBtn')?.addEventListener('click', async () => {
+  var verifyBusy = false, verifyTimer = null, lastRevalidate = 0;
+  var lastMail = { uid: '', at: 0 };
+  function showLoginError(msg) {
     const err = document.getElementById('loginError');
-    err.classList.add('hidden');
+    err.textContent = msg;
+    err.classList.remove('hidden');
+  }
+  async function sendVerifyMail(user) {
+    const wait = lastMail.uid === user.uid ? Math.ceil((lastMail.at + 60000 - Date.now()) / 1000) : 0;
+    if (wait > 0) return wait;
+    await user.sendEmailVerification({ url: window.location.href.split('#')[0] });
+    lastMail = { uid: user.uid, at: Date.now() };
+    return 0;
+  }
+  async function checkVerification(manual) {
+    if (verifyBusy) return;
     if (!fbAuth || !fbAuth.currentUser) {
-      err.textContent = 'انتهت جلسة التحقق. أدخل البريد وكلمة المرور مجدداً.';
-      err.classList.remove('hidden');
+      if (manual) showLoginError('انتهت جلسة التحقق. أدخل البريد وكلمة المرور مجدداً.');
       return;
     }
+    verifyBusy = true;
     try {
       await fbAuth.currentUser.reload();
       const cur = fbAuth.currentUser;
       if (!cur.emailVerified) {
-        err.textContent = 'لم يتم تأكيد البريد بعد. اضغط على الرابط المرسل إلى بريدك ثم أعد المحاولة.';
-        err.classList.remove('hidden');
+        if (manual) showLoginError('لم يتم تأكيد البريد بعد. اضغط على الرابط المرسل إلى بريدك ثم أعد المحاولة.');
         return;
       }
+      // Refresh the token so database rules see email_verified = true
+      await cur.getIdToken(true);
+      document.getElementById('loginError').classList.add('hidden');
       await completeVerifiedFirebaseLogin(cur, cur.email || pendingVerifyEmail);
     } catch (_) {
-      err.textContent = 'تعذر التحقق من حالة البريد الآن.';
-      err.classList.remove('hidden');
-    }
-  });
-
-  document.getElementById('resendVerifyBtn')?.addEventListener('click', async () => {
-    const err = document.getElementById('loginError');
-    if (!fbAuth || !fbAuth.currentUser) {
-      toast('أدخل البريد وكلمة المرور أولاً لإرسال رابط التحقق');
-      return;
-    }
+      if (manual) showLoginError('تعذر التحقق من حالة البريد الآن.');
+    } finally { verifyBusy = false; }
+  }
+  function startVerifyWatch() {
+    clearInterval(verifyTimer);
+    let tries = 0;
+    verifyTimer = setInterval(() => {
+      if (++tries > 60) return clearInterval(verifyTimer);
+      if (!document.hidden) checkVerification(false);
+    }, 5000);
+  }
+  function guardSession(user) {
+    if (session && (!user || !user.emailVerified)) forceLogout('انتهت الجلسة، سجّل الدخول من جديد');
+  }
+  async function revalidateSession() {
+    if (!session || !fbAuth || !fbAuth.currentUser || !navigator.onLine || Date.now() - lastRevalidate < 600000) return;
+    lastRevalidate = Date.now();
     try {
-      await fbAuth.currentUser.sendEmailVerification({ url: window.location.href.split('#')[0] });
-      err.classList.add('hidden');
-      toast('تمت إعادة إرسال رابط التحقق');
+      await fbAuth.currentUser.reload();
+      guardSession(fbAuth.currentUser);
     } catch (e) {
-      const code = String((e && e.code) || '');
-      toast(code === 'auth/too-many-requests' ? 'تم إرسال طلبات كثيرة، انتظر قليلاً' : 'تعذر إعادة الإرسال');
+      if (/user-(disabled|not-found|token-expired)/.test(String(e && e.code))) forceLogout('انتهت صلاحية هذا الحساب');
+    }
+  }
+  if (typeof fbAuth !== 'undefined' && fbAuth && typeof fbAuth.onAuthStateChanged === 'function') {
+    fbAuth.onAuthStateChanged(user => { guardSession(user); revalidateSession(); });
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) return;
+    if (pendingVerifyUser) checkVerification(false);
+    else revalidateSession();
+  });
+  document.getElementById('checkVerifiedBtn')?.addEventListener('click', () => checkVerification(true));
+  document.getElementById('resendVerifyBtn')?.addEventListener('click', async () => {
+    if (!fbAuth || !fbAuth.currentUser) return toast('أدخل البريد وكلمة المرور أولاً لإرسال رابط التحقق');
+    try {
+      const wait = await sendVerifyMail(fbAuth.currentUser);
+      toast(wait ? `انتظر ${wait} ثانية قبل إعادة الإرسال` : 'تمت إعادة إرسال رابط التحقق');
+    } catch (e) {
+      toast(e && e.code === 'auth/too-many-requests' ? 'تم إرسال طلبات كثيرة، انتظر قليلاً' : 'تعذر إعادة الإرسال');
     }
   });
 
@@ -3365,9 +3413,10 @@ html[data-theme="dark"] .update-lock{
         const cred = await fbAuth.signInWithEmailAndPassword(u, p);
         const fbUser = cred.user;
         if (!fbUser.emailVerified) {
-          try { await fbUser.sendEmailVerification({ url: window.location.href.split('#')[0] }); } catch (_) {}
+          let sent = true;
+          try { await sendVerifyMail(fbUser); } catch (_) { sent = false; }
           showVerifyBox(fbUser, u);
-          err.textContent = 'بريدك الإلكتروني غير مفعّل بعد. تم إرسال رابط التحقق.';
+          err.textContent = 'بريدك الإلكتروني غير مفعّل بعد. ' + (sent ? 'افتح رابط التفعيل المرسل إلى بريدك.' : 'تعذر إرسال الرابط، اضغط «إعادة الإرسال» بعد قليل.');
           err.classList.remove('hidden');
           return;
         }
@@ -6491,9 +6540,9 @@ html[data-theme="dark"] .update-lock{
 </script>
 <script>
 (function () {
-  const CURRENT_VERSION = 'v106';
-  const CURRENT_VERSION_CODE = 106;
-  const CURRENT_BUILD_ID = '20261228-v106';
+  const CURRENT_VERSION = 'v108';
+  const CURRENT_VERSION_CODE = 108;
+  const CURRENT_BUILD_ID = '20261228-v108';
 
   const ATTEMPT_KEY = 'mosque_upd_attempt_v1';
   const DISMISSED_KEY = 'mosque_upd_dismissed_v1';
