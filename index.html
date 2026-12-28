@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0d7369">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://*.googleapis.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self';">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="app-version" content="1.100.0">
+<meta name="app-version" content="1.200.0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="نظام إدارة المسجد">
@@ -1953,8 +1953,7 @@ html[data-theme="dark"] .update-lock{
           <select id="newAccHalaqa" title="الحلقة المسندة"></select>
           <select id="newAccRole" title="صلاحية الحساب">
             <option id="roleTeacherOpt" value="teacher">مدرس (بدون إعدادات)</option>
-            <option id="roleSupervisorOpt" value="supervisor">مشرف (مثل المدير بدون حسابات)</option>
-            <option id="roleAdminOpt" value="admin">مدير (صلاحيات كاملة)</option>
+            <option id="roleSupervisorOpt" value="supervisor">مشرف (بدون إدارة حسابات)</option>
           </select>
         </div>
         
@@ -2014,7 +2013,7 @@ html[data-theme="dark"] .update-lock{
       </div>
       <div class="card">
         <h3 id="updateCenterTitle" style="margin:0 0 8px;">تحديثات التطبيق</h3>
-        <div id="updateStatusLine" style="font-size:13px;color:var(--muted);margin-bottom:10px;">الإصدار الحالي: <b dir="ltr">1.100.0</b></div>
+        <div id="updateStatusLine" style="font-size:13px;color:var(--muted);margin-bottom:10px;">الإصدار الحالي: <b dir="ltr">1.101.0</b></div>
         <button id="manualCheckUpdateBtn" type="button" class="btn-soft" style="width:100%;">التحقق من التحديثات</button>
       </div>
       <div class="card">
@@ -2029,7 +2028,7 @@ html[data-theme="dark"] .update-lock{
   <div class="fab-layer no-print">
     <div class="fab-inner">
       <button id="stickyAddBtn" type="button" class="fab-add">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 51.0.0M5 12h14"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
         <span>إضافة طالب</span>
       </button>
     </div>
@@ -2347,9 +2346,9 @@ html[data-theme="dark"] .update-lock{
     messagingSenderId: "350720582259",
     appId: "1:350720582259:web:b038e888c4b85d4a3bc006"
   };
-  const APP_VERSION = '1.100.0';
-  const APP_VERSION_CODE = 110000;
-  const APP_BUILD_ID = '20261228-1.100.0';
+  const APP_VERSION = '1.200.0';
+  const APP_VERSION_CODE = 120000;
+  const APP_BUILD_ID = '20261228-1.200.0';
   const PENDING_CLOUD_SYNC_KEY = 'mosque_pending_cloud_sync_v1';
   const DEFAULT_CLOUD_DB_URL = 'https://alkabeer-mosque-77749-default-rtdb.firebaseio.com';
   const DEFAULT_CLOUD_ROOM = 'alkabeer-mosque-9xK2mP7qL4';
@@ -2578,8 +2577,15 @@ html[data-theme="dark"] .update-lock{
     return !!em && em === String(ADMIN_EMAIL || '').trim().toLowerCase();
   }
 
+  function isManager() {
+    if (!session) return false;
+    return isOwner() || getUserRole(session) === 'admin';
+  }
+  function canCreateAccounts() {
+    return isManager();
+  }
   function canManageAccounts() {
-    return isOwner();
+    return isManager();
   }
 
   function canManageStudents() {
@@ -2599,8 +2605,8 @@ html[data-theme="dark"] .update-lock{
     const uEmail = String((userObj && userObj.email) || '').trim().toLowerCase();
     const isOwnerAcc = (uEmail && uEmail === String(ADMIN_EMAIL || '').trim().toLowerCase())
       || (!userObj && role === 'admin' && isOwner());
-    if (isOwnerAcc) return t('roleAdmin');
-    if (role === 'admin') return (getLangPref() === 'en' ? 'Admin' : 'مدير');
+    if (isOwnerAcc) return t('roleOwner');
+    if (role === 'admin') return t('roleAdmin');
     if (role === 'supervisor') return t('roleSupervisor');
     return t('roleTeacher');
   }
@@ -3250,7 +3256,13 @@ html[data-theme="dark"] .update-lock{
     }).join('');
     try { const p=document.getElementById('newAccPass'); if (p && !p.value) refreshGeneratedAccPass(); } catch(_){}
     document.getElementById('newAccHalaqa').innerHTML = db.halaqas.map(h => `<option value="${esc(h.id)}">${esc(h.name)}</option>`).join('');
-    const visibleUsers = db.users.filter(u => !isOwnerAccount(u));
+    const managerOnlyView = !isOwner() && isManager();
+    const visibleUsers = db.users.filter(u => {
+      if (isOwnerAccount(u)) return false;
+      const r = getUserRole(u);
+      if (managerOnlyView) return r === 'supervisor' || r === 'teacher';
+      return true;
+    });
     document.getElementById('accountsList').innerHTML = visibleUsers.length ? visibleUsers.map(u => {
       const r = getUserRole(u);
       const badge = `<span class="role-badge ${r === 'admin' ? 'role-admin' : (r === 'supervisor' ? 'role-supervisor' : 'role-teacher')}">${roleLabel(r, u)}</span>`;
@@ -3266,7 +3278,7 @@ html[data-theme="dark"] .update-lock{
         <span style="flex:1 1 auto;min-width:0;"><b>${esc(displayUserName(u))}</b>${emBadge} ${badge} <span style="color:var(--muted); font-size:12.5px;">(${scopeTxt})</span></span>
         <div class="row" style="gap:6px;flex-shrink:0;">${editBtnHtml}${delBtnHtml}</div>
       </div>`;
-    }).join('') : `<div style="text-align:center;color:var(--muted);padding:12px;">لا توجد حسابات أخرى مسجلة.</div>`;
+    }).join('') : `<div style="text-align:center;color:var(--muted);padding:12px;">لا توجد حسابات مشرفين أو مدرسين مسجلة.</div>`;
     const c = db.config;
     document.getElementById('cfgCapacity').value = c.capacity;
     document.getElementById('cfgQuiet').value = c.quietPts;
@@ -4333,13 +4345,14 @@ html[data-theme="dark"] .update-lock{
   }
 
   document.getElementById('addAccBtn').addEventListener('click', async () => {
-    if (!isOwner()) return toast('إضافة الحسابات لحساب المالك فقط');
+    if (!canCreateAccounts()) return toast('إضافة الحسابات متاحة للمدير والمالك فقط');
     const email = String(document.getElementById('newAccEmail')?.value || '').trim().toLowerCase();
     let username = document.getElementById('newAccUser').value.trim();
     const password = document.getElementById('newAccPass').value || generatePass16();
     const halaqaId = validHalaqaId(document.getElementById('newAccHalaqa').value);
     const roleRaw = document.getElementById('newAccRole').value;
-    const role = roleRaw === 'admin' ? 'admin' : (roleRaw === 'supervisor' ? 'supervisor' : 'teacher');
+    if (!isOwner() && roleRaw === 'admin') return toast('لا يمكن للمدير إنشاء حساب مدير');
+    const role = (isOwner() && roleRaw === 'admin') ? 'admin' : (roleRaw === 'supervisor' ? 'supervisor' : 'teacher');
     if (!email || !email.includes('@')) return toast('أدخل بريداً إلكترونياً صالحاً');
     if (!username) return toast('أدخل اسم المستخدم');
     if (db.users.some(u => String(u.username || '').toLowerCase() === username.toLowerCase())) return toast('اسم المستخدم موجود');
@@ -4984,7 +4997,7 @@ html[data-theme="dark"] .update-lock{
       pushRetries = 0;
       hasPendingLocal = pushTimer !== null || saveTimer !== null;
       if (!hasPendingLocal) writeStore(PENDING_CLOUD_SYNC_KEY, '0');
-      const t = new Date(rev).toLocaleTimeString('ar-SY', { hour: '2-digit', minute: '2-digit' });
+      const t = new Date(rev).toLocaleTimeString(getLangPref() === 'en' ? 'en-US' : 'ar-SY', { hour: '2-digit', minute: '2-digit' });
       setCloudStatus('السحابة: تم الحفظ (' + t + ')', false);
       if (manual) toast('تم رفع البيانات إلى السحابة');
       return true;
@@ -5445,11 +5458,12 @@ html[data-theme="dark"] .update-lock{
 
 
   function statusLabel(st) {
-    if (st === 'present') return 'حاضر';
-    if (st === 'absent') return 'غائب';
-    if (st === 'late') return 'حاضر (متأخر)';
-    if (st === 'excused') return 'بعذر';
-    return 'لم يُحضّر';
+    const en = getLangPref() === 'en';
+    if (st === 'present') return en ? 'Present' : 'حاضر';
+    if (st === 'absent') return en ? 'Absent' : 'غائب';
+    if (st === 'late') return en ? 'Present (Late)' : 'حاضر (متأخر)';
+    if (st === 'excused') return en ? 'Excused' : 'بعذر';
+    return en ? 'Unmarked' : 'لم يُحضّر';
   }
 
   function peekRec(date, sid) {
@@ -5706,10 +5720,11 @@ html[data-theme="dark"] .update-lock{
   }
 
   function rangeLabelAr(range) {
-    if (range === 'day') return `اليوم المحدد (${state.date})`;
-    if (range === 'week') return `آخر 7 أيام حتى ${state.date}`;
-    if (range === 'month') return `آخر 30 يوماً حتى ${state.date}`;
-    return 'التراكمي الكامل';
+    const en = getLangPref() === 'en';
+    if (range === 'day') return en ? `Selected day (${state.date})` : `اليوم المحدد (${state.date})`;
+    if (range === 'week') return en ? `Last 7 days until ${state.date}` : `آخر 7 أيام حتى ${state.date}`;
+    if (range === 'month') return en ? `Last 30 days until ${state.date}` : `آخر 30 يوماً حتى ${state.date}`;
+    return en ? 'All Time' : 'التراكمي الكامل';
   }
 
   function collectStudentAttendanceLog(range) {
@@ -5797,13 +5812,14 @@ html[data-theme="dark"] .update-lock{
       totalExcused += e.excused.length;
     });
 
+    const enAtt = getLangPref() === 'en';
     document.getElementById('attLogStats').innerHTML = `
-      <div class="stat"><b>${list.length}</b><span>طلاب الحلقة</span></div>
-      <div class="stat"><b style="color:var(--ok);">${totalPresent}</b><span>إجمالي الحضور</span></div>
-      <div class="stat"><b style="color:var(--danger);">${totalAbsent}</b><span>إجمالي الغياب</span></div>
+      <div class="stat"><b>${list.length}</b><span>${esc(t('studentsCount'))}</span></div>
+      <div class="stat"><b style="color:var(--ok);">${totalPresent}</b><span>${esc(t('totalPresent'))}</span></div>
+      <div class="stat"><b style="color:var(--danger);">${totalAbsent}</b><span>${esc(t('totalAbsent'))}</span></div>
       ${(totalLate > 0 || totalExcused > 0)
-        ? `<div class="stat"><b style="color:var(--gold);">${totalLate} / ${totalExcused}</b><span>متأخر / بعذر</span></div>`
-        : `<div class="stat"><b>${daysCount}</b><span>أيام مرصودة</span></div>`}
+        ? `<div class="stat"><b style="color:var(--gold);">${totalLate} / ${totalExcused}</b><span>${esc(t('lateExcused'))}</span></div>`
+        : `<div class="stat"><b>${daysCount}</b><span>${enAtt ? 'Recorded Days' : 'أيام مرصودة'}</span></div>`}
     `;
 
     const q = (state.attSearch || '').trim().toLowerCase();
@@ -6010,7 +6026,8 @@ html[data-theme="dark"] .update-lock{
       totalPrefix: 'Total:',
       studentsCount: 'Halaqa Students',
       presentToday: 'Present Today',
-      roleAdmin: 'المالك',
+      roleOwner: 'Owner',
+      roleAdmin: 'Admin',
       roleSupervisor: 'Supervisor',
       roleTeacher: 'Teacher',
       userLbl: 'User',
@@ -6166,7 +6183,8 @@ html[data-theme="dark"] .update-lock{
       totalPrefix: 'المجموع:',
       studentsCount: 'طلاب الحلقة',
       presentToday: 'حاضر اليوم',
-      roleAdmin: 'المالك',
+      roleOwner: 'المالك',
+      roleAdmin: 'مدير',
       roleSupervisor: 'مشرف',
       roleTeacher: 'مدرس',
       userLbl: 'المستخدم',
@@ -6641,9 +6659,9 @@ html[data-theme="dark"] .update-lock{
 </script>
 <script>
 (function () {
-  const CURRENT_VERSION = '1.100.0';
-  const CURRENT_VERSION_CODE = 110000;
-  const CURRENT_BUILD_ID = '20261228-1.100.0';
+  const CURRENT_VERSION = '1.200.0';
+  const CURRENT_VERSION_CODE = 120000;
+  const CURRENT_BUILD_ID = '20261228-1.200.0';
 
   const ATTEMPT_KEY = 'mosque_upd_attempt_v1';
   const DISMISSED_KEY = 'mosque_upd_dismissed_v1';

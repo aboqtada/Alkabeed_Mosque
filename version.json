@@ -1,28 +1,28 @@
 {
-  "version": "1.100.0",
-  "versionCode": 110000,
-  "buildId": "20261228-1.100.0",
+  "version": "1.200.0",
+  "versionCode": 120000,
+  "buildId": "20261228-1.200.0",
   "mandatory": true,
   "minVersionCode": 100,
-  "notesAr": "الإصدار 1.100.0 — استبدال نوافذ التأكيد الأصلية بنافذة منبثقة مخصصة بهوية التطبيق دون إظهار اسم المستودع، إزالة نصوص التذييل من شاشة تسجيل الدخول، وترقية الإصدار.",
-  "notesEn": "Version 1.100.0 — Branded confirmation modal replacing native dialogs, removed login footer texts, and version bump.",
+  "notesAr": "ترقية إلى 1.200.0: تحسين منظومة اللغات، إصلاح أزرار ومؤشرات النظام، وتقوية استقرار المزامنة والتحديث دون تغيير الشكل أو الألوان.",
+  "notesEn": "Upgrade to 1.200.0: Improved i18n coverage, UI/SVG fixes, and stronger sync/update stability without changing layout or colors.",
   "assets": {
     "index.html": {
-      "sha256": "2d48a38bcbaa93fc4ed6d5157a2f1047154f052fee5b278c89912458a12a637d",
-      "size": 322199
+      "sha256": "77986ab4928bcbe834bb45ed59d2ec7c6c1163bb5b71b78cff98147c6e0bb48c",
+      "size": 323100
+    },
+    "sw.js": {
+      "sha256": "4ff6c6ce73ad9847f3984b76c9a95580111bb0ff5f68491d6ed7f49a9ca640ad",
+      "size": 20204
     },
     "manifest.json": {
-      "sha256": "307a3b8b436e5022d5cd29c4c9ee65d4ba73fa8061fc0e208aaecc4bb148401d",
+      "sha256": "ca23bbe7edc612b4ef1fef595d0325362249dd69136e6851728b0e0b82d7d690",
       "size": 1049
     },
     "cloud-config.json": {
-      "sha256": "1719c72442be5cdb3a5381fd892c719f7b821025c4c60758b74d0b142eca1a20",
+      "sha256": "4092f35ae1087dfe5896a1124b372ea2707fb85afac8c766003ef64411d4c973",
       "size": 320
-    },
-    "sw.js": {
-      "sha256": "8f55aea99d26df93f696788a3ea8639c4b12c1ce24e55c413527c02c8655fb0e",
-      "size": 20173
     }
   },
-  "totalSize": 343741
+  "totalSize": 344673
 }
