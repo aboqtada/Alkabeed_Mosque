@@ -1,28 +1,28 @@
 {
-  "version": "1.101.0",
-  "versionCode": 110100,
-  "minVersionCode": 110100,
-  "buildId": "20261228-1.101.0",
+  "version": "1.100.0",
+  "versionCode": 110000,
+  "buildId": "20261228-1.100.0",
   "mandatory": true,
-  "notesAr": "الإصدار 1.101.0 — إضافة صلاحية إنشاء حسابات مشرف ومدرس لحساب المدير (مع عرض المشرفين والمدرسين فقط ومنع التعديل أو الحذف دون المساس بالمالك أو باقي الحسابات)، وترقية الإصدار.",
-  "notesEn": "Version 1.101.0 — Allow admin role to create supervisor/teacher accounts with view-only list and no edit/delete rights, protecting owner and other accounts, plus version bump.",
+  "minVersionCode": 100,
+  "notesAr": "الإصدار 1.100.0 — استبدال نوافذ التأكيد الأصلية بنافذة منبثقة مخصصة بهوية التطبيق دون إظهار اسم المستودع، إزالة نصوص التذييل من شاشة تسجيل الدخول، وترقية الإصدار.",
+  "notesEn": "Version 1.100.0 — Branded confirmation modal replacing native dialogs, removed login footer texts, and version bump.",
   "assets": {
     "index.html": {
-      "sha256": "9dd08c85abd36ef54a0282f0a620a0d575198206f0b1beadffda8e98dc9a6fd4",
-      "size": 323165
+      "sha256": "2d48a38bcbaa93fc4ed6d5157a2f1047154f052fee5b278c89912458a12a637d",
+      "size": 322199
     },
     "manifest.json": {
-      "sha256": "1e43deaf8f13db55b338f4b8d2e31f68cb3ea8e708dcbf6d7e2b91d4c639a3db",
-      "size": 1050
+      "sha256": "307a3b8b436e5022d5cd29c4c9ee65d4ba73fa8061fc0e208aaecc4bb148401d",
+      "size": 1049
     },
     "cloud-config.json": {
-      "sha256": "cb34147f3b07ec4deccf9c25f8a011102242d356b1aa94e94efc2dc93346245b",
-      "size": 321
+      "sha256": "1719c72442be5cdb3a5381fd892c719f7b821025c4c60758b74d0b142eca1a20",
+      "size": 320
     },
     "sw.js": {
-      "sha256": "9c009d39a45eb713ff21aff68d2768dea445773d865cf77b47c3470ca7aa3d53",
+      "sha256": "8f55aea99d26df93f696788a3ea8639c4b12c1ce24e55c413527c02c8655fb0e",
       "size": 20173
     }
   },
-  "totalSize": 344709
+  "totalSize": 343741
 }
