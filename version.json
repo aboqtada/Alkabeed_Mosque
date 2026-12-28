@@ -1,26 +1,26 @@
 {
   "schemaVersion": 1,
   "app": "mosque-attendance",
-  "version": "v103",
-  "versionCode": 103,
-  "minVersionCode": 103,
-  "buildId": "20261228-v103",
-  "releasedAt": "2026-12-28T00:36:18.945698+00:00",
+  "version": "v104",
+  "versionCode": 104,
+  "minVersionCode": 104,
+  "buildId": "20261228-v104",
+  "releasedAt": "2026-12-28T11:30:00+00:00",
   "mandatory": true,
-  "notesAr": "نقل زر اختيار الحلقة إلى الزاوية اليسرى مع تحسين محاذاة الشريط العلوي والرسالة الترحيبية والإبقاء على شارة المزامنة في مكانها، ورفع رقم الإصدار إلى v103.",
-  "notesEn": "Moved the halaqa selector to the far-left corner, refined topbar alignment with the welcome greeting while keeping the sync badge in place, and bumped version to v103.",
+  "notesAr": "ترقية إلى v104: إلزام التحقق من البريد الإلكتروني عبر Firebase Auth، إضافة قفل تدريجي ضد التخمين، دعم استعادة كلمة المرور، وتشديد قواعد المزامنة.",
+  "notesEn": "Upgraded to v104: enforced Firebase email verification, exponential brute-force lockout, password reset flow, and hardened sync checks.",
   "assets": {
     "index.html": {
-      "sha256": "dd423c46fbd001d315642046ede9f6f20a8ea09a20c92ebf084690ad2bd8b5eb",
-      "size": 304334
+      "sha256": "1c58e4eca7d23f3e22f6d2329727cfe6156a2f7b178699e9f69133ae3f97b9a7",
+      "size": 311211
     },
     "manifest.json": {
-      "sha256": "17663a79018cd1631ea42e488810a7a06a29343e7a73f49ee4fce8cf385b1eb8",
-      "size": 997
+      "sha256": "589d58ec538ef812a245d405192fea1b555814884e8799f7b0437199d92e0128",
+      "size": 996
     },
     "cloud-config.json": {
-      "sha256": "588b17579ede9e8f16f655e1464f8d675de9b685248d51eb0ef04253984a62f3",
-      "size": 312
+      "sha256": "ffa8afb9bc60c5814b274514b62e92368415064ba1c4bdf3d905d1fcbead175b",
+      "size": 311
     },
     "icon-192.png": {
       "sha256": "4e43b9fab6ccdfa1ead1ad24009a2f5723624d8223d181db47db21f42ab55cf4",
@@ -31,5 +31,5 @@
       "size": 373880
     }
   },
-  "totalSize": 739327
+  "totalSize": 746202
 }
