@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0d7369">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://*.googleapis.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self';">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="app-version" content="1.200.0">
+<meta name="app-version" content="1.200.1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="نظام إدارة المسجد">
@@ -1965,7 +1965,7 @@ html[data-theme="dark"] .update-lock{
       <div class="card" id="cloudSyncCard">
         <h3 id="cloudTitle" style="margin:0 0 8px;">المزامنة السحابية</h3>
         <div id="cloudSyncStatus" style="font-size:12.5px; font-weight:700; margin-bottom:8px; color:var(--primary);">السحابة: جاري التحقق من الاتصال...</div>
-        <div class="owner-only hidden" id="cloudOwnerSettings">
+        <div class="owner-only hidden" id="cloudOwnerSettings" data-owner-only="1">
           <label style="display:flex; align-items:center; gap:8px; margin-bottom:10px; font-size:13px; cursor:pointer;">
             <input type="checkbox" id="cloudEnabled">
             <span id="cloudSyncToggleLbl">تفعيل المزامنة بين جوالات المدرسين والمدير</span>
@@ -2346,9 +2346,9 @@ html[data-theme="dark"] .update-lock{
     messagingSenderId: "350720582259",
     appId: "1:350720582259:web:b038e888c4b85d4a3bc006"
   };
-  const APP_VERSION = '1.200.0';
-  const APP_VERSION_CODE = 120000;
-  const APP_BUILD_ID = '20261228-1.200.0';
+  const APP_VERSION = '1.200.1';
+  const APP_VERSION_CODE = 120001;
+  const APP_BUILD_ID = '20261228-1.200.1';
   const PENDING_CLOUD_SYNC_KEY = 'mosque_pending_cloud_sync_v1';
   const DEFAULT_CLOUD_DB_URL = 'https://alkabeer-mosque-77749-default-rtdb.firebaseio.com';
   const DEFAULT_CLOUD_ROOM = 'alkabeer-mosque-9xK2mP7qL4';
@@ -3258,9 +3258,9 @@ html[data-theme="dark"] .update-lock{
     document.getElementById('newAccHalaqa').innerHTML = db.halaqas.map(h => `<option value="${esc(h.id)}">${esc(h.name)}</option>`).join('');
     const managerOnlyView = !isOwner() && isManager();
     const visibleUsers = db.users.filter(u => {
-      if (isOwnerAccount(u)) return false;
+      if (isOwnerAccount(u)) return isOwner();
       const r = getUserRole(u);
-      if (managerOnlyView) return r === 'supervisor' || r === 'teacher';
+      if (managerOnlyView) return r === 'supervisor' || r === 'admin' || r === 'teacher';
       return true;
     });
     document.getElementById('accountsList').innerHTML = visibleUsers.length ? visibleUsers.map(u => {
@@ -3268,10 +3268,11 @@ html[data-theme="dark"] .update-lock{
       const badge = `<span class="role-badge ${r === 'admin' ? 'role-admin' : (r === 'supervisor' ? 'role-supervisor' : 'role-teacher')}">${roleLabel(r, u)}</span>`;
       const hName = (db.halaqas.find(h => h.id === u.halaqaId) || {}).name || '';
       const scopeTxt = (r === 'admin' || r === 'supervisor') ? `${esc(t('allHalaqasDefault'))}${esc(hName)}` : esc(hName);
-      const canDel = isOwner() && (!session || u.username !== session.username);
+      const targetIsOwner = isOwnerAccount(u);
+      const canDel = !targetIsOwner && (isOwner() || isManager()) && (!session || u.username !== session.username);
       const uEmail = String(u.email || '').trim().toLowerCase();
       const emBadge = uEmail ? ` <span dir="ltr" style="color:var(--muted); font-size:11.5px; unicode-bidi:isolate;">${esc(uEmail)}</span>` : '';
-      const canEditAcc = isOwner();
+      const canEditAcc = isOwner() || (!targetIsOwner && isManager());
       const editBtnHtml = canEditAcc ? `<button type="button" class="btn-sm" data-edit-u="${esc(u.username)}">${esc(t('editBtn'))}</button>` : '';
       const delBtnHtml = canDel ? `<button type="button" class="btn-sm btn-danger" data-del-u="${esc(u.username)}">${esc(t('deleteBtn'))}</button>` : '';
       return `<div class="row" style="justify-content:space-between; padding:7px 0; border-bottom:1px solid var(--border); gap:6px;">
@@ -3510,7 +3511,7 @@ html[data-theme="dark"] .update-lock{
         } else if (code === 'auth/network-request-failed') {
           err.textContent = 'فشل الاتصال. تحقق من الإنترنت.';
         } else if (code === 'auth/too-many-requests') {
-          setAuthLockState(u, { fails: 5, until: Date.now() + 120000 });
+          setAuthLockState(u, { fails: 5, until: Date.now() + 120001 });
           err.textContent = 'محاولات كثيرة. حاول لاحقاً.';
         } else {
           err.textContent = 'تعذر تسجيل الدخول' + (code ? ' (' + code.replace('auth/', '') + ')' : '') + '.';
@@ -4407,7 +4408,7 @@ html[data-theme="dark"] .update-lock{
     }
   });
   document.getElementById('accountsList').addEventListener('click', e => {
-    if (!isOwner()) return toast('حذف الحسابات لحساب المالك فقط');
+    if (!isOwner() && !isManager()) return toast('حذف الحسابات متاح للمدير والمالك فقط');
     const btn = e.target.closest('button[data-del-u]');
     if (!btn) return;
     const u = btn.dataset.delU;
@@ -4419,7 +4420,7 @@ html[data-theme="dark"] .update-lock{
   });
 
   function openEditAccountModal(username) {
-    if (!isOwner()) return toast('تعديل الحسابات لحساب المالك فقط');
+    if (!isOwner() && !isManager()) return toast('تعديل الحسابات متاح للمدير والمالك فقط');
     const target = db.users.find(x => x.username === username);
     if (!target) return;
     const modal = document.getElementById('editAccountModal');
@@ -4488,7 +4489,7 @@ html[data-theme="dark"] .update-lock{
   });
 
   document.getElementById('saveEditAccBtn')?.addEventListener('click', () => {
-    if (!isOwner()) return toast('تعديل الحسابات لحساب المالك فقط');
+    if (!isOwner() && !isManager()) return toast('تعديل الحسابات متاح للمدير والمالك فقط');
     const orig = document.getElementById('editAccOrigUsername')?.value || '';
     const target = db.users.find(x => x.username === orig);
     if (!target) return;
@@ -4823,7 +4824,7 @@ html[data-theme="dark"] .update-lock{
   }
   // يجلب السجلات التي تغيّرت فقط منذ آخر مزامنة (مع هامش دقيقتين)
   async function pullChanges(url, cfg, last, rev) {
-    const q = url.replace(/\.json$/, '/log.json') + '?orderBy=%22%24key%22&startAt=%22' + (last - 120000) + '%22';
+    const q = url.replace(/\.json$/, '/log.json') + '?orderBy=%22%24key%22&startAt=%22' + (last - 120001) + '%22';
     const log = (await syncRequest(q, cfg)).body || {};
     const base = loadSyncBase(url);
     if (!base || !log[rev]) return false;
@@ -6659,16 +6660,16 @@ html[data-theme="dark"] .update-lock{
 </script>
 <script>
 (function () {
-  const CURRENT_VERSION = '1.200.0';
-  const CURRENT_VERSION_CODE = 120000;
-  const CURRENT_BUILD_ID = '20261228-1.200.0';
+  const CURRENT_VERSION = '1.200.1';
+  const CURRENT_VERSION_CODE = 120001;
+  const CURRENT_BUILD_ID = '20261228-1.200.1';
 
   const ATTEMPT_KEY = 'mosque_upd_attempt_v1';
   const DISMISSED_KEY = 'mosque_upd_dismissed_v1';
   const POLL_INTERVAL_MS = 5 * 60 * 1000;
   const CHECK_COOLDOWN_MS = 45 * 1000;
   const VISIBILITY_COOLDOWN_MS = 60 * 1000;
-  const BACKOFF_STEPS = [30000, 60000, 120000, 300000, 900000];
+  const BACKOFF_STEPS = [30000, 60000, 120001, 300000, 900000];
 
   const isEn = () => document.documentElement.lang === 'en';
   const L = {

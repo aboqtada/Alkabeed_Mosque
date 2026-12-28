@@ -1,28 +1,28 @@
 {
-  "version": "1.200.0",
-  "versionCode": 120000,
-  "buildId": "20261228-1.200.0",
+  "version": "1.200.1",
+  "versionCode": 120001,
+  "buildId": "20261228-1.200.1",
   "mandatory": true,
   "minVersionCode": 100,
   "notesAr": "ترقية إلى 1.200.0: تحسين منظومة اللغات، إصلاح أزرار ومؤشرات النظام، وتقوية استقرار المزامنة والتحديث دون تغيير الشكل أو الألوان.",
   "notesEn": "Upgrade to 1.200.0: Improved i18n coverage, UI/SVG fixes, and stronger sync/update stability without changing layout or colors.",
   "assets": {
     "index.html": {
-      "sha256": "77986ab4928bcbe834bb45ed59d2ec7c6c1163bb5b71b78cff98147c6e0bb48c",
-      "size": 323100
-    },
-    "sw.js": {
-      "sha256": "4ff6c6ce73ad9847f3984b76c9a95580111bb0ff5f68491d6ed7f49a9ca640ad",
-      "size": 20204
+      "sha256": "cef6cf241188173031e47f934696665580268cd964af57984120419fdc5042c7",
+      "size": 323345
     },
     "manifest.json": {
-      "sha256": "ca23bbe7edc612b4ef1fef595d0325362249dd69136e6851728b0e0b82d7d690",
-      "size": 1049
+      "sha256": "7fa2e2abe3bd3b5d7f48f8aab414ef4937f0ce192c374316a5edd1e1d6691eff",
+      "size": 1050
     },
     "cloud-config.json": {
-      "sha256": "4092f35ae1087dfe5896a1124b372ea2707fb85afac8c766003ef64411d4c973",
-      "size": 320
+      "sha256": "1d8852f1b83655f44b415266b8976c15fb6069a30e1ee1530c0dc67c2adfc17d",
+      "size": 321
+    },
+    "sw.js": {
+      "sha256": "e43d606ff35721bb49538f96f919c31b88194cac32a2a24df1902eb825505cd6",
+      "size": 20204
     }
   },
-  "totalSize": 344673
+  "totalSize": 344920
 }
