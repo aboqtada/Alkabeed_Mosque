@@ -1,35 +1,24 @@
 {
-  "schemaVersion": 1,
-  "app": "mosque-attendance",
-  "version": "v104",
-  "versionCode": 104,
-  "minVersionCode": 104,
-  "buildId": "20261228-v104",
-  "releasedAt": "2026-12-28T11:30:00+00:00",
+  "version": "v106",
+  "versionCode": 106,
+  "minVersionCode": 106,
+  "buildId": "20261228-v106",
   "mandatory": true,
-  "notesAr": "ترقية إلى v104: إلزام التحقق من البريد الإلكتروني عبر Firebase Auth، إضافة قفل تدريجي ضد التخمين، دعم استعادة كلمة المرور، وتشديد قواعد المزامنة.",
-  "notesEn": "Upgraded to v104: enforced Firebase email verification, exponential brute-force lockout, password reset flow, and hardened sync checks.",
+  "notesAr": "حصر تعديل وإعادة تعيين كلمة المرور بالمالك فقط وإلغاء خيار استعادة كلمة المرور الذاتي للمستخدمين.",
+  "notesEn": "Restricted password modification and reset to the Owner only and removed self-service password reset.",
   "assets": {
     "index.html": {
-      "sha256": "1c58e4eca7d23f3e22f6d2329727cfe6156a2f7b178699e9f69133ae3f97b9a7",
-      "size": 311211
+      "sha256": "d0fef66f7f2de9159fec72e4deab8c71131eeebc58fd46981294dfd1be27f117",
+      "size": 312196
     },
     "manifest.json": {
       "sha256": "589d58ec538ef812a245d405192fea1b555814884e8799f7b0437199d92e0128",
       "size": 996
     },
     "cloud-config.json": {
-      "sha256": "ffa8afb9bc60c5814b274514b62e92368415064ba1c4bdf3d905d1fcbead175b",
-      "size": 311
-    },
-    "icon-192.png": {
-      "sha256": "4e43b9fab6ccdfa1ead1ad24009a2f5723624d8223d181db47db21f42ab55cf4",
-      "size": 59804
-    },
-    "icon-512.png": {
-      "sha256": "0ed6e42d89ad3661245f4aac2840255d9282460c5e95d4a0bc518d87544c4b76",
-      "size": 373880
+      "sha256": "97cf3f718b273ae24ab55a915a14e31c3306ef5ba9efd5930e8f7f1d1a684b9e",
+      "size": 312
     }
   },
-  "totalSize": 746202
+  "totalSize": 313504
 }

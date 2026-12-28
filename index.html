@@ -4,7 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#0d7369">
-<meta name="app-version" content="v104">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://*.googleapis.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self';">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="app-version" content="v106">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="نظام إدارة المسجد">
@@ -1731,7 +1733,7 @@ html[data-theme="dark"] .update-lock{
       </div>
     </div>
     <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px;">
-      <button id="forgotPassBtn" type="button" style="border:0;background:transparent;color:var(--primary-dark);font-size:12.5px;padding:4px 2px;text-decoration:underline;">نسيت كلمة المرور؟</button>
+      <span id="forgotPassNote" style="font-size:11.5px;color:var(--muted);">لتغيير كلمة المرور راجع المالك</span>
       <span id="authShieldNote" style="font-size:11.5px;color:var(--muted);">🔒 Firebase Auth + تحقق البريد</span>
     </div>
   </div>
@@ -2005,7 +2007,7 @@ html[data-theme="dark"] .update-lock{
       </div>
       <div class="card">
         <h3 id="updateCenterTitle" style="margin:0 0 8px;">تحديثات التطبيق</h3>
-        <div id="updateStatusLine" style="font-size:13px;color:var(--muted);margin-bottom:10px;">الإصدار الحالي: <b dir="ltr">v104</b></div>
+        <div id="updateStatusLine" style="font-size:13px;color:var(--muted);margin-bottom:10px;">الإصدار الحالي: <b dir="ltr">v106</b></div>
         <button id="manualCheckUpdateBtn" type="button" class="btn-soft" style="width:100%;">التحقق من التحديثات</button>
       </div>
       <div class="card">
@@ -2196,10 +2198,10 @@ html[data-theme="dark"] .update-lock{
         <option value="admin">مدير (صلاحيات كاملة)</option>
       </select>
     </div>
-    <div style="background:var(--gold-soft);border:1px solid #f3d18a;border-radius:12px;padding:10px 12px;margin-bottom:12px;">
-      <div style="font-size:12.5px;font-weight:800;color:var(--gold);margin-bottom:6px;">كلمة المرور (Firebase Authentication)</div>
+    <div id="editAccResetBox" class="owner-only hidden" style="background:var(--gold-soft);border:1px solid #f3d18a;border-radius:12px;padding:10px 12px;margin-bottom:12px;">
+      <div style="font-size:12.5px;font-weight:800;color:var(--gold);margin-bottom:6px;">كلمة المرور (للمالك فقط — Firebase Authentication)</div>
       <div style="font-size:12px;color:var(--muted);line-height:1.45;margin-bottom:8px;">
-        لأسباب أمنية لا تُحفظ كلمات المرور داخل التطبيق. يمكنك إرسال رابط إعادة تعيين كلمة المرور إلى بريد الحساب مباشرة.
+        لأسباب أمنية لا تُحفظ كلمات المرور داخل التطبيق ولا يمكن تعديلها إلا من قِبل المالك عبر إرسال رابط إعادة تعيين كلمة المرور.
       </div>
       <button id="sendAccResetBtn" type="button" class="btn-sm btn-warn" style="width:100%;">إرسال رابط تغيير كلمة المرور</button>
     </div>
@@ -2303,9 +2305,9 @@ html[data-theme="dark"] .update-lock{
     messagingSenderId: "350720582259",
     appId: "1:350720582259:web:b038e888c4b85d4a3bc006"
   };
-  const APP_VERSION = 'v104';
-  const APP_VERSION_CODE = 104;
-  const APP_BUILD_ID = '20261228-v104';
+  const APP_VERSION = 'v106';
+  const APP_VERSION_CODE = 106;
+  const APP_BUILD_ID = '20261228-v106';
   const PENDING_CLOUD_SYNC_KEY = 'mosque_pending_cloud_sync_v1';
   const DEFAULT_CLOUD_DB_URL = 'https://alkabeer-mosque-77749-default-rtdb.firebaseio.com';
   const DEFAULT_CLOUD_ROOM = 'alkabeer-mosque-9xK2mP7qL4';
@@ -2627,7 +2629,7 @@ html[data-theme="dark"] .update-lock{
 
   function csvSafeCell(v) {
     let s = String(v == null ? '' : v);
-    if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+    if (/^[\s]*[=+\-@\t\r]/.test(s)) s = "'" + s;
     const escaped = s.replace(/"/g, '""');
     return /[",\n\r]/.test(escaped) ? '"' + escaped + '"' : escaped;
   }
@@ -2740,6 +2742,8 @@ html[data-theme="dark"] .update-lock{
     document.querySelectorAll('.owner-only').forEach(el => el.classList.add('hidden'));
     document.querySelectorAll('.accounts-only').forEach(el => el.classList.add('hidden'));
     document.getElementById('appView').classList.add('hidden');
+    const _npr = document.getElementById('newPassReveal');
+    if (_npr) { clearTimeout(_npr._hideT); _npr.textContent = ''; _npr.classList.add('hidden'); }
     document.getElementById('loginView').classList.remove('hidden');
     if (msg) toast(msg);
   }
@@ -4226,7 +4230,9 @@ html[data-theme="dark"] .update-lock{
       const box = document.getElementById('newPassReveal');
       if (box) {
         box.classList.remove('hidden');
-        box.textContent = 'كلمة مرور ' + email + ': ' + password + ' — انسخها الآن، لن تُعرض مرة أخرى ولن تُرفع للسحابة.';
+        box.textContent = 'كلمة مرور ' + email + ': ' + password + ' — انسخها الآن، ستُخفى تلقائياً بعد 60 ثانية ولن تُرفع للسحابة.';
+        clearTimeout(box._hideT);
+        box._hideT = setTimeout(() => { box.textContent = ''; box.classList.add('hidden'); }, 60000);
       }
       try { if (navigator.clipboard) navigator.clipboard.writeText(password); } catch (_) {}
       toast('تم إنشاء الحساب. كلمة المرور نُسخت: ' + password, 12000);
@@ -4269,6 +4275,8 @@ html[data-theme="dark"] .update-lock{
     const rSel = document.getElementById('editAccRole');
     rSel.value = getUserRole(target);
     rSel.disabled = isOwnerAcc;
+    const resetBox = document.getElementById('editAccResetBox');
+    if (resetBox) resetBox.classList.toggle('hidden', !isOwner());
     try {
       if (typeof enhanceSelect === 'function') {
         enhanceSelect(hSel, { compact: false });
@@ -4296,7 +4304,7 @@ html[data-theme="dark"] .update-lock{
   });
 
   document.getElementById('sendAccResetBtn')?.addEventListener('click', async () => {
-    if (!canManageAccounts()) return toast('هذه الصلاحية للمالك والمدير فقط');
+    if (!isOwner()) return toast('تعديل كلمة المرور للمالك فقط');
     const email = String(document.getElementById('editAccEmail')?.value || '').trim().toLowerCase();
     if (!email || !email.includes('@')) return toast('أدخل بريداً إلكترونياً صالحاً أولاً');
     if (!fbAuth || typeof fbAuth.sendPasswordResetEmail !== 'function') {
@@ -6483,9 +6491,9 @@ html[data-theme="dark"] .update-lock{
 </script>
 <script>
 (function () {
-  const CURRENT_VERSION = 'v103';
-  const CURRENT_VERSION_CODE = 103;
-  const CURRENT_BUILD_ID = '20261228-v103';
+  const CURRENT_VERSION = 'v106';
+  const CURRENT_VERSION_CODE = 106;
+  const CURRENT_BUILD_ID = '20261228-v106';
 
   const ATTEMPT_KEY = 'mosque_upd_attempt_v1';
   const DISMISSED_KEY = 'mosque_upd_dismissed_v1';
