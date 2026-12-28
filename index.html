@@ -1954,6 +1954,7 @@ html[data-theme="dark"] .update-lock{
           <select id="newAccRole" title="صلاحية الحساب">
             <option id="roleTeacherOpt" value="teacher">مدرس (بدون إعدادات)</option>
             <option id="roleSupervisorOpt" value="supervisor">مشرف (مثل المدير بدون حسابات)</option>
+            <option id="roleAdminOpt" value="admin">مدير (صلاحيات كاملة)</option>
           </select>
         </div>
         
@@ -2578,7 +2579,8 @@ html[data-theme="dark"] .update-lock{
   }
 
   function canManageAccounts() {
-    return isOwner();
+    if (isOwner()) return true;
+    return session && getUserRole(session) === 'admin';
   }
 
   function canManageStudents() {
@@ -2819,6 +2821,20 @@ html[data-theme="dark"] .update-lock{
     document.querySelectorAll('.admin-only').forEach(el => el.classList.toggle('hidden', !admin));
     document.querySelectorAll('.owner-only').forEach(el => el.classList.toggle('hidden', !owner));
     document.querySelectorAll('.accounts-only').forEach(el => el.classList.toggle('hidden', !canAcc));
+    const isDelegatedAdmin = !isOwner() && canAcc;
+    const newAccRoleSel = document.getElementById('newAccRole');
+    if (newAccRoleSel) {
+      Array.from(newAccRoleSel.options).forEach(opt => {
+        if (opt.value === 'admin') {
+          opt.disabled = isDelegatedAdmin;
+          opt.hidden = isDelegatedAdmin;
+        }
+      });
+      if (isDelegatedAdmin && newAccRoleSel.value === 'admin') {
+        newAccRoleSel.value = 'teacher';
+        try { if (typeof syncAppSelectBtn === 'function') syncAppSelectBtn(newAccRoleSel); } catch (_) {}
+      }
+    }
     document.querySelectorAll('.teacher-only').forEach(el => el.classList.toggle('hidden', admin));
     document.querySelectorAll('.student-manage-only').forEach(el => el.classList.toggle('hidden', !canSt));
     const tabAddBtn = document.getElementById('studentsTabAddBtn');
@@ -3249,23 +3265,29 @@ html[data-theme="dark"] .update-lock{
     }).join('');
     try { const p=document.getElementById('newAccPass'); if (p && !p.value) refreshGeneratedAccPass(); } catch(_){}
     document.getElementById('newAccHalaqa').innerHTML = db.halaqas.map(h => `<option value="${esc(h.id)}">${esc(h.name)}</option>`).join('');
+    const ownerView = isOwner();
     const visibleUsers = db.users.filter(u => {
       if (isOwnerAccount(u)) return false;
       const r = getUserRole(u);
-      return r === 'supervisor' || r === 'teacher';
+      if (!ownerView) return r === 'supervisor' || r === 'teacher';
+      return true;
     });
     document.getElementById('accountsList').innerHTML = visibleUsers.length ? visibleUsers.map(u => {
       const r = getUserRole(u);
       const badge = `<span class="role-badge ${r === 'admin' ? 'role-admin' : (r === 'supervisor' ? 'role-supervisor' : 'role-teacher')}">${roleLabel(r, u)}</span>`;
       const hName = (db.halaqas.find(h => h.id === u.halaqaId) || {}).name || '';
       const scopeTxt = (r === 'admin' || r === 'supervisor') ? `${esc(t('allHalaqasDefault'))}${esc(hName)}` : esc(hName);
+      const canDel = ownerView && (!session || u.username !== session.username);
       const uEmail = String(u.email || '').trim().toLowerCase();
       const emBadge = uEmail ? ` <span dir="ltr" style="color:var(--muted); font-size:11.5px; unicode-bidi:isolate;">${esc(uEmail)}</span>` : '';
+      const canEditAcc = ownerView;
+      const editBtnHtml = canEditAcc ? `<button type="button" class="btn-sm" data-edit-u="${esc(u.username)}">${esc(t('editBtn'))}</button>` : '';
+      const delBtnHtml = canDel ? `<button type="button" class="btn-sm btn-danger" data-del-u="${esc(u.username)}">${esc(t('deleteBtn'))}</button>` : '';
       return `<div class="row" style="justify-content:space-between; padding:7px 0; border-bottom:1px solid var(--border); gap:6px;">
         <span style="flex:1 1 auto;min-width:0;"><b>${esc(displayUserName(u))}</b>${emBadge} ${badge} <span style="color:var(--muted); font-size:12.5px;">(${scopeTxt})</span></span>
-        <span class="role-badge" style="background:var(--primary-soft);color:var(--primary-dark);font-size:11px;">عرض فقط</span>
+        <div class="row" style="gap:6px;flex-shrink:0;">${editBtnHtml}${delBtnHtml}</div>
       </div>`;
-    }).join('') : `<div style="text-align:center;color:var(--muted);padding:12px;">لا توجد حسابات أخرى مسجلة.</div>`;
+    }).join('') : `<div style="text-align:center;color:var(--muted);padding:12px;">لا توجد حسابات مشرفين أو مدرسين مسجلة.</div>`;
     const c = db.config;
     document.getElementById('cfgCapacity').value = c.capacity;
     document.getElementById('cfgQuiet').value = c.quietPts;
@@ -4332,13 +4354,14 @@ html[data-theme="dark"] .update-lock{
   }
 
   document.getElementById('addAccBtn').addEventListener('click', async () => {
-    if (!isOwner()) return toast('إضافة الحسابات لحساب المالك فقط');
+    if (!canManageAccounts()) return toast('إضافة الحسابات متاحة للمالك والمدير فقط');
     const email = String(document.getElementById('newAccEmail')?.value || '').trim().toLowerCase();
     let username = document.getElementById('newAccUser').value.trim();
     const password = document.getElementById('newAccPass').value || generatePass16();
     const halaqaId = validHalaqaId(document.getElementById('newAccHalaqa').value);
     const roleRaw = document.getElementById('newAccRole').value;
-    const role = roleRaw === 'supervisor' ? 'supervisor' : 'teacher';
+    let role = roleRaw === 'admin' ? 'admin' : (roleRaw === 'supervisor' ? 'supervisor' : 'teacher');
+    if (!isOwner() && role === 'admin') role = 'teacher';
     if (!email || !email.includes('@')) return toast('أدخل بريداً إلكترونياً صالحاً');
     if (!username) return toast('أدخل اسم المستخدم');
     if (db.users.some(u => String(u.username || '').toLowerCase() === username.toLowerCase())) return toast('اسم المستخدم موجود');
@@ -4393,8 +4416,8 @@ html[data-theme="dark"] .update-lock{
     }
   });
   document.getElementById('accountsList').addEventListener('click', e => {
+    if (!isOwner()) return toast('حذف الحسابات متاح لحساب المالك فقط');
     const btn = e.target.closest('button[data-del-u]');
-    if (btn) return toast('لا يمكن حذف حسابات المشرفين أو المدرسين');
     if (!btn) return;
     const u = btn.dataset.delU;
     if (!u || u === 'admin' || (session && u === session.username)) return;
@@ -4405,9 +4428,9 @@ html[data-theme="dark"] .update-lock{
   });
 
   function openEditAccountModal(username) {
+    if (!isOwner()) return toast('تعديل الحسابات متاح لحساب المالك فقط');
     const target = db.users.find(x => x.username === username);
     if (!target) return;
-    if (!isOwnerAccount(target)) return toast('تعديل حسابات المشرفين والمدرسين غير مسموح');
     const modal = document.getElementById('editAccountModal');
     if (!modal) return;
     const isOwnerAcc = target.username === 'admin' || String(target.email || '').trim().toLowerCase() === ADMIN_EMAIL;
@@ -4444,7 +4467,7 @@ html[data-theme="dark"] .update-lock{
   document.getElementById('accountsList').addEventListener('click', e => {
     const btn = e.target.closest('button[data-edit-u]');
     if (!btn) return;
-    toast('لا يمكن تعديل حسابات المشرفين أو المدرسين');
+    openEditAccountModal(btn.dataset.editU);
   });
 
   document.getElementById('cancelEditAccBtn')?.addEventListener('click', closeEditAccountModal);
@@ -4688,7 +4711,7 @@ html[data-theme="dark"] .update-lock{
     const mergedHalaqas = mergeById(localDb.halaqas, remote.halaqas, 'id', mergedDel.halaqas, null);
     const halaqas = mergedHalaqas.length ? mergedHalaqas : (remote.halaqas && remote.halaqas.length ? remote.halaqas : localDb.halaqas);
     const users = mergeById(localDb.users, remote.users, 'username', mergedDel.users, (u, k) => {
-      return k === 'admin' || String((u && u.email) || '').trim().toLowerCase() === ADMIN_EMAIL;
+      return k === 'admin' || String((u && u.email) || '').trim().toLowerCase() === ADMIN_EMAIL || getUserRole(u) === 'admin';
     }).map(u => Object.assign({}, u, { password: '' }));
     return {
       config: Object.assign({}, remote.config || {}, hasPendingLocal ? (localDb.config || {}) : {}),

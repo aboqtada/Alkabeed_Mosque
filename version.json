@@ -1,15 +1,15 @@
 {
   "version": "1.101.0",
   "versionCode": 110100,
+  "minVersionCode": 110100,
   "buildId": "20261228-1.101.0",
   "mandatory": true,
-  "minVersionCode": 100,
-  "notesAr": "الإصدار 1.101.0 — إضافة إمكانية إنشاء حساب مشرف أو مدرس من قسم الحسابات مع عرض حسابات المشرفين والمدرسين فقط دون تعديل أو حذف، وترقية الإصدار إلى 1.101.0.",
-  "notesEn": "Version 1.101.0 — Add supervisor/teacher accounts from Accounts tab, view-only list of supervisors and teachers without edit/delete, and version bump to 1.101.0.",
+  "notesAr": "الإصدار 1.101.0 — إضافة صلاحية إنشاء حسابات مشرف ومدرس لحساب المدير (مع عرض المشرفين والمدرسين فقط ومنع التعديل أو الحذف دون المساس بالمالك أو باقي الحسابات)، وترقية الإصدار.",
+  "notesEn": "Version 1.101.0 — Allow admin role to create supervisor/teacher accounts with view-only list and no edit/delete rights, protecting owner and other accounts, plus version bump.",
   "assets": {
     "index.html": {
-      "sha256": "e5969442348e72af4f37cc664ad1a93e9133fef66c9fd18c0c0359a1a7355a33",
-      "size": 321899
+      "sha256": "9dd08c85abd36ef54a0282f0a620a0d575198206f0b1beadffda8e98dc9a6fd4",
+      "size": 323165
     },
     "manifest.json": {
       "sha256": "1e43deaf8f13db55b338f4b8d2e31f68cb3ea8e708dcbf6d7e2b91d4c639a3db",
@@ -24,5 +24,5 @@
       "size": 20173
     }
   },
-  "totalSize": 343443
+  "totalSize": 344709
 }
