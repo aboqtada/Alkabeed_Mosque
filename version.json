@@ -1,9 +1,9 @@
 {
-  "version": "1.0.1",
-  "versionCode": 101,
-  "buildId": "20261228-1.0.1",
+  "version": "1.0.9",
+  "versionCode": 109,
+  "buildId": "20261228-1.0.9",
   "mandatory": false,
   "minVersionCode": 100,
-  "notesAr": "الإصدار 1.0.0 — توحيد مسمى المدير وتحديث رقم الإصدار في جميع الملفات.",
-  "notesEn": "Version 1.0.0 — unified Manager role label and version metadata."
+  "notesAr": "الإصدار 1.0.9 — قصر تعديل وحذف الحسابات على المالك مع إخفاء حسابه من جميع الحسابات، قصر إضافة وحذف الطلاب على المشرف والمدير والمالك، وإضافة ميزة نقل الطالب بين الحلقات مع الحفاظ على جميع بياناته (للمدير والمالك فقط).",
+  "notesEn": "Version 1.0.9 — Owner-only account management with hidden owner account, supervisor/admin/owner student add/delete permissions, and student transfer between halaqas (admin/owner only)."
 }
