@@ -1,6 +1,6 @@
-const APP_VERSION = '1.9.4';
-const APP_VERSION_CODE = 190400;
-const APP_BUILD_ID = '20261229-1.9.4';
+const APP_VERSION = '1.9.7';
+const APP_VERSION_CODE = 190700;
+const APP_BUILD_ID = '20261229-1.9.7';
 
 const CACHE_PREFIX = 'mosque-attendance-';
 const CACHE_NAME = `${CACHE_PREFIX}${APP_VERSION}`;

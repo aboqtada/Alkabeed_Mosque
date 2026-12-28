@@ -1,27 +1,27 @@
 {
-  "version": "1.9.4",
-  "versionCode": 190400,
+  "version": "1.9.7",
+  "versionCode": 190700,
   "minVersionCode": 100000,
-  "buildId": "20261229-1.9.4",
+  "buildId": "20261229-1.9.7",
   "mandatory": true,
-  "notesAr": "1.9.4: قوائم اختيار بألوان التطبيق وإزالة العناوين الكبيرة",
-  "notesEn": "1.9.4: themed pickers, no large titles",
-  "totalSize": 362480,
+  "notesAr": "1.9.7: تأكيد قبل منح الصلاحيات",
+  "notesEn": "1.9.7: confirm permission grants",
+  "totalSize": 366479,
   "assets": {
     "index.html": {
-      "sha256": "805747ad3b5cf032d566de0cf5cd718ee1b9baa615cb8f237f848bfaa329488c",
-      "size": 344919
+      "sha256": "dd2df93a03bc69f525ce3243709f21c2b8b1c7a37f32499a902a52043f580c9c",
+      "size": 348918
     },
     "manifest.json": {
-      "sha256": "7a3326c66fba664d5eb2cfed8c5931dcd5c1ffb172fce021667f481439fe0144",
+      "sha256": "050aaddaf78f46000aa2a158b05672791e0c86d4abc04dec15c81c3ecd786140",
       "size": 1046
     },
     "cloud-config.json": {
-      "sha256": "fd3f62a311ca9e30558cb017d531567498914c56a0b794ad9efdd118081ef02d",
+      "sha256": "9c3c6b43cbe09f2e79affc1dd51c474d3b44b234aadc9f4ae3da4d808265c765",
       "size": 317
     },
     "sw.js": {
-      "sha256": "be0cead7fa9e234c0e08b1f6d2d6488c68023ddf881c8c11cd20559b592a4ba3",
+      "sha256": "c8b03c07ac9a410f57af1c2dac3f9bc8f0725eda7580861b171584b7e1348293",
       "size": 16198
     }
   }

@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0d7369">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://*.googleapis.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self';">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="app-version" content="1.9.4">
+<meta name="app-version" content="1.9.7">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="نظام إدارة المسجد">
@@ -1801,6 +1801,12 @@ button:active{transform:none;opacity:.6;transition:opacity .05s;}
 html[data-theme="dark"] .card input[type="email"],html[data-theme="dark"] .login-card input{background:#101b18;color:var(--text);}
 html[data-theme="dark"] input[type="email"]{background:#101b18 !important;color:var(--text) !important;}
 
+/* نافذة تقرير واتساب: ارتفاع ثابت بكل الأوضاع، والمعاينة تملأ الفراغ */
+#waModal > .modal-card{height:90dvh !important;max-height:90dvh !important;display:flex;flex-direction:column;}
+#waModal > .modal-card > *,#waModal > .modal-card::before{flex:0 0 auto;}
+#waModal .field:has(> #waPreview){flex:1 0 auto;display:flex;flex-direction:column;}
+#waPreview{flex:1 1 0;min-height:150px !important;resize:none;}
+
 </style>
 
 
@@ -2144,7 +2150,7 @@ html[data-theme="dark"] input[type="email"]{background:#101b18 !important;color:
       </div>
       <div class="card">
         <h3 id="updateCenterTitle" style="margin:0 0 8px;">تحديثات التطبيق</h3>
-        <div id="updateStatusLine" style="font-size:13px;color:var(--muted);margin-bottom:10px;">الإصدار الحالي: <b dir="ltr">1.9.4</b></div>
+        <div id="updateStatusLine" style="font-size:13px;color:var(--muted);margin-bottom:10px;">الإصدار الحالي: <b dir="ltr">1.9.7</b></div>
         <button id="manualCheckUpdateBtn" type="button" class="btn-soft" style="width:100%;">التحقق من التحديثات</button>
       </div>
       <div class="card">
@@ -4398,11 +4404,12 @@ html[data-theme="dark"] input[type="email"]{background:#101b18 !important;color:
 
   // تحديث members في Firebase تلقائياً من حسابات التطبيق
   let membersBusy = false;
+  const refusedGrants = new Set();
   async function syncMembers(cfg) {
-    if (membersBusy || !canManageAccounts()) return;
+    if (membersBusy || !canManageAccounts() || document.querySelector('.modal-backdrop:not(.hidden)')) return;
     membersBusy = true;
-    const base = cfg.dbUrl + '/rooms/' + encodeURIComponent(sanitizeRoom(cfg.room)) + '/members/';
-    const send = (key, opts) => syncRequest(base + encodeURIComponent(key) + '.json', cfg, opts);
+    const root = cfg.dbUrl + '/rooms/' + encodeURIComponent(sanitizeRoom(cfg.room)) + '/members';
+    const send = (key, opts) => syncRequest(root + '/' + encodeURIComponent(key) + '.json', cfg, opts);
     try {
       const done = JSON.parse(readStore('mosque_members_v1') || '{}');
       const want = {};
@@ -4410,15 +4417,18 @@ html[data-theme="dark"] input[type="email"]{background:#101b18 !important;color:
         const role = getUserRole(u);
         if (u.email && role !== 'owner') want[u.email.toLowerCase().split('.').join(',')] = { r: role, u: u.username };
       });
-      for (const key of Object.keys(want)) {
+      const changed = Object.keys(want).filter(k => !done[k] || done[k].r !== want[k].r);
+      const server = changed.length ? (await syncRequest(root + '.json', cfg)).body || {} : {};
+      for (const key of changed) {
         const w = want[key];
-        if (done[key] && done[key].r === w.r) continue;
-        // المدير يضيف مدرساً أو مشرفاً جديداً فقط
-        if (!isOwner() && (done[key] || w.r === 'admin')) continue;
-        try {
-          await send(key, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(w.r) });
-          done[key] = w;
-        } catch (e) { if (!isOwner() && e.message === 'HTTP 401') done[key] = w; }
+        if (server[key] === w.r) { done[key] = w; continue; }
+        if (!isOwner() && (server[key] || w.r === 'admin')) continue;
+        if (refusedGrants.has(key + w.r)) continue;
+        // لا تُمنح صلاحية سحابية من بيانات متزامنة دون موافقة صريحة
+        const names = { admin: 'مدير', manager: 'مدير', supervisor: 'مشرف', teacher: 'مدرس' };
+        const ok = await appConfirm({ title: 'منح صلاحية', message: `منح صلاحية ${names[w.r] || w.r} للبريد ${key.split(',').join('.')}؟ وافق فقط إذا كان الحساب معروفاً لك.`, okText: 'منح', cancelText: 'رفض', danger: true });
+        if (!ok) { refusedGrants.add(key + w.r); continue; }
+        try { await send(key, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(w.r) }); done[key] = w; } catch (_) {}
       }
       if (isOwner()) for (const key of Object.keys(done)) {
         const name = done[key].u;
@@ -4542,9 +4552,15 @@ html[data-theme="dark"] input[type="email"]{background:#101b18 !important;color:
       const meta = await fetchRemoteMeta(url, cfg);
       const remoteRev = Number(meta.updatedAt || 0);
       rev = Math.max(Date.now(), remoteRev + 1);
+      // لو جهاز آخر رفع تعديلات نجلبها أولاً، حتى لا يمحو سجل قديم سجلاً أحدث
+      const last = Number(readStore(CLOUD_REV_KEY) || 0);
+      let upToDate = remoteRev === last, pulled = false;
+      if (!upToDate && last && meta.logAt === remoteRev && meta.fullAt && meta.fullAt <= last) {
+        upToDate = pulled = await pullChanges(url, cfg, last, remoteRev);
+      }
       const base = loadSyncBase(url);
       const sig = syncSig(db);
-      if (base && remoteRev && sig.rest === base.rest && Date.now() - Number(meta.fullAt || 0) < 86400000) {
+      if (upToDate && base && remoteRev && sig.rest === base.rest && Date.now() - Number(meta.fullAt || 0) < 86400000) {
         const dead = (db._deleted && db._deleted.records) || {};
         const changed = Object.keys(sig.rec).filter(k => sig.rec[k] !== base.rec[k] && db.records[k].updatedAt);
         const removed = Object.keys(base.rec).filter(k => !(k in sig.rec) && dead[k]);
@@ -4580,6 +4596,7 @@ html[data-theme="dark"] input[type="email"]{background:#101b18 !important;color:
         const ae = document.activeElement;
         if (session && syncSessionWithDb() && !(ae && ae.classList && ae.classList.contains('student-note'))) renderAll();
       }
+      if (pulled && session && !document.activeElement?.classList?.contains('student-note')) renderAll();
       pushRetries = 0;
       hasPendingLocal = pushTimer !== null || saveTimer !== null;
       if (!hasPendingLocal) writeStore(PENDING_CLOUD_SYNC_KEY, '0');
@@ -4844,10 +4861,7 @@ html[data-theme="dark"] input[type="email"]{background:#101b18 !important;color:
       if (!document.hidden && hasPendingLocal && pushTimer === null && !syncInFlight) cloudPush(false);
       const ae = document.activeElement;
       const editingNote = ae && ae.classList && ae.classList.contains('student-note');
-      const anyModalOpen = ['waModal', 'studentModal', 'quranModal', 'logoutModal', 'editAccountModal'].some(id => {
-        const el = document.getElementById(id);
-        return el && !el.classList.contains('hidden');
-      });
+      const anyModalOpen = !!document.querySelector('.modal-backdrop:not(.hidden)');
       if (!document.hidden && !hasPendingLocal && !syncInFlight && !editingNote && !anyModalOpen) {
         cloudPull(false);
       }
@@ -5896,11 +5910,11 @@ html[data-theme="dark"] input[type="email"]{background:#101b18 !important;color:
     appId: "1:350720582259:web:b038e888c4b85d4a3bc006"
   };
 
-  const APP_VERSION = '1.9.4';
+  const APP_VERSION = '1.9.7';
 
-  const APP_VERSION_CODE = 190400;
+  const APP_VERSION_CODE = 190700;
 
-  const APP_BUILD_ID = '20261229-1.9.4';
+  const APP_BUILD_ID = '20261229-1.9.7';
 
   const PENDING_CLOUD_SYNC_KEY = 'mosque_pending_cloud_sync_v1';
 
@@ -6620,6 +6634,8 @@ html[data-theme="dark"] input[type="email"]{background:#101b18 !important;color:
       appConfirm({ title: 'استعادة نسخة', message: 'ستحل بيانات النسخة محل البيانات الحالية. متابعة؟', okText: 'استعادة', cancelText: 'إلغاء', danger: true }).then(ok => {
         if (!ok) return;
         if (!canRestoreBackup()) return toast(denied);
+        // نسخة أمان من الوضع الحالي قبل الاستبدال
+        downloadBlob(`before_restore_${Date.now()}.json`, new Blob([JSON.stringify({ db: stripSecrets(db) })], { type: 'application/json' }));
         db = buildRestoredDb(candidate);
         if (syncSessionWithDb()) {
           state.activeHalaqa = validHalaqaId(state.activeHalaqa);
@@ -7270,8 +7286,6 @@ html[data-theme="dark"] input[type="email"]{background:#101b18 !important;color:
 
   const APP_SELECT_TITLES = {
     ownerAutoBackupToggle: { ar: 'النسخ الاحتياطي التلقائي', en: 'Automatic backup' },
-    editAccRole: { ar: 'الصلاحية', en: 'Role' },
-    editAccHalaqa: { ar: 'الحلقة المسندة', en: 'Assigned circle' },
     transferTargetHalaqa: { ar: 'نقل إلى حلقة', en: 'Move to circle' },
     prefThemeSelect: { ar: 'وضع العرض', en: 'Display mode' },
     teacherThemeSelect: { ar: 'وضع العرض', en: 'Display mode' },
@@ -7369,9 +7383,9 @@ html[data-theme="dark"] input[type="email"]{background:#101b18 !important;color:
 </script>
 <script>
 (function () {
-  const CURRENT_VERSION = '1.9.4';
-  const CURRENT_VERSION_CODE = 190400;
-  const CURRENT_BUILD_ID = '20261229-1.9.4';
+  const CURRENT_VERSION = '1.9.7';
+  const CURRENT_VERSION_CODE = 190700;
+  const CURRENT_BUILD_ID = '20261229-1.9.7';
 
   const ATTEMPT_KEY = 'mosque_upd_attempt_v1';
   const DISMISSED_KEY = 'mosque_upd_dismissed_v1';
@@ -7895,5 +7909,49 @@ html[data-theme="dark"] input[type="email"]{background:#101b18 !important;color:
 </script>
 
 
+<script>
+// طبقة الاعتمادية: حفظ دائم، نسخ يومية على الجهاز، والتقاط الأخطاء
+(function () {
+  try { navigator.storage?.persist?.().catch(() => {}); } catch (_) {}
+  let lastErr = 0;
+  window.addEventListener('error', e => {
+    if (!e.error) return;
+    try { if (saveTimer) flushLocalDb(); } catch (_) {}
+    if (Date.now() - lastErr > 60000) { lastErr = Date.now(); try { toast('صار خطأ غير متوقع، أعد فتح التطبيق إذا تكرر'); } catch (_) {} }
+  });
+  const snapKeys = async () => (await idb('readonly', s => s.getAllKeys())).filter(k => String(k).startsWith('snap:')).sort();
+  async function snapshot() {
+    try {
+      if (!recordsReady || !db.students.length) return;
+      const key = 'snap:' + todayStr(), keys = await snapKeys();
+      if (keys.includes(key)) return;
+      const json = JSON.stringify({ db: stripSecrets(db) });
+      await idb('readwrite', s => s.put(json, key));
+      for (const old of keys.concat(key).slice(0, -7)) await idb('readwrite', s => s.delete(old));
+    } catch (_) {}
+  }
+  setTimeout(snapshot, 20000);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) snapshot(); });
+  const bak = document.getElementById('backupJsonBtn');
+  if (!bak) return;
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'btn-soft'; b.style.cssText = 'width:100%;margin-top:8px';
+  b.textContent = 'تنزيل نسخة تلقائية سابقة';
+  (bak.closest('.bulk-row') || bak).after(b);
+  const mirror = () => b.classList.toggle('hidden', bak.classList.contains('hidden'));
+  new MutationObserver(mirror).observe(bak, { attributes: true }); mirror();
+  b.addEventListener('click', async () => {
+    if (!canRestoreBackup()) return toast('متاحة للمدير و owner فقط');
+    try {
+      const keys = await snapKeys();
+      const key = keys.filter(k => k < 'snap:' + todayStr()).pop() || keys.pop();
+      if (!key) return toast('لا توجد نسخة تلقائية بعد');
+      const json = await idb('readonly', s => s.get(key));
+      downloadBlob(`auto_backup_${key.slice(5)}.json`, new Blob([json], { type: 'application/json' }));
+    } catch (_) { toast('تعذرت قراءة النسخة'); }
+  });
+})();
+
+</script>
 </body>
 </html>
