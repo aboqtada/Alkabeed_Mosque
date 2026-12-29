@@ -1,8 +1,8 @@
 {
   "name": "نظام إدارة المسجد",
   "short_name": "نظام إدارة المسجد",
-  "version": "1.9.8",
-  "version_name": "1.9.8",
+  "version": "1.9.10",
+  "version_name": "1.9.10",
   "id": "./",
   "description": "تطبيق ويب سريع لإدارة حضور ونقاط طلاب حلقات المسجد ولائحة الشرف مع مزامنة سحابية آمنة.",
   "start_url": "./index.html",
@@ -12,7 +12,7 @@
   "dir": "rtl",
   "lang": "ar",
   "background_color": "#f1f5f4",
-  "theme_color": "#0d7369",
+  "theme_color": "#f4f9f8",
   "icons": [
     {
       "src": "icon-192.png",

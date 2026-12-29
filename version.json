@@ -1,28 +1,28 @@
 {
-  "version": "1.9.8",
-  "versionCode": 190800,
+  "version": "1.9.10",
+  "versionCode": 191000,
   "minVersionCode": 100000,
-  "buildId": "20261229-1.9.8",
+  "buildId": "20261229-1.9.10",
   "mandatory": true,
-  "notesAr": "1.9.8: تصميم دخول جديد وخط iOS وترجمة شاملة",
-  "notesEn": "1.9.8: new sign-in, iOS font, full translation",
-  "totalSize": 377882,
+  "notesAr": "1.9.10: إكمال الترجمة الإنكليزية",
+  "notesEn": "1.9.10: complete English translation",
+  "totalSize": 382153,
   "assets": {
     "index.html": {
-      "sha256": "c9dc06b643174d66b7f40897a19cf46ff169f6c29aa085776a8b959969471f50",
-      "size": 359838
+      "sha256": "7e4ded4cb9adbe87706960d855a8f5ac1bdeff1286690ae7fe80c27dd8eee667",
+      "size": 364103
     },
     "manifest.json": {
-      "sha256": "f33922e4c34e19fefc1c1dbd77ef41396d1b54f1899658ee1f748aef53a2918a",
-      "size": 1046
+      "sha256": "7ac1f7f2a6132f84d9b5da0954ad5885222e5236ca1f377818c7d8246c33c7c2",
+      "size": 1048
     },
     "cloud-config.json": {
-      "sha256": "5ed298c7614919a80ecf907e215aeee81349d15e337db3da06b7efb05bfe0f4e",
-      "size": 317
+      "sha256": "2ab4828727dc29e70011c3d67a5a53f40e47da9cfef8efcb2de7ad260a51dbfa",
+      "size": 319
     },
     "sw.js": {
-      "sha256": "3c7dbc4c99d2e0fbc3939fe01c8fe2ad7ff4bc65a4cfdd32f480974a0b9d4ab7",
-      "size": 16681
+      "sha256": "69c74b5b772102ef0e0a6735dc6d36737efaf0a1905ee12848b4d92b0e98263d",
+      "size": 16683
     }
   }
 }
