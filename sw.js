@@ -1,6 +1,6 @@
-const APP_VERSION = '1.9.7';
-const APP_VERSION_CODE = 190700;
-const APP_BUILD_ID = '20261229-1.9.7';
+const APP_VERSION = '1.9.8';
+const APP_VERSION_CODE = 190800;
+const APP_BUILD_ID = '20261229-1.9.8';
 
 const CACHE_PREFIX = 'mosque-attendance-';
 const CACHE_NAME = `${CACHE_PREFIX}${APP_VERSION}`;
@@ -328,4 +328,16 @@ self.addEventListener('fetch', (event) => {
       return net;
     } catch (_) { return (await c.match(req, { ignoreSearch: true })) || buildOfflineResponse(); }
   })());
+});
+
+// حفظ الخطوط لتعمل دون إنترنت
+self.addEventListener('fetch', e => {
+  if (e.request.method !== 'GET' || !/^https:\/\/fonts\.(googleapis|gstatic)\.com\//.test(e.request.url)) return;
+  e.respondWith(caches.open('mosque-fonts-v1').then(async c => {
+    const hit = await c.match(e.request.url);
+    if (hit) return hit;
+    const res = await fetch(e.request.url, { mode: 'cors' });
+    if (res.ok) c.put(e.request.url, res.clone());
+    return res;
+  }));
 });
