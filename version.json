@@ -1,27 +1,27 @@
 {
-  "version": "1.9.16",
-  "versionCode": 191600,
-  "minVersionCode": 191600,
-  "buildId": "20261229-1.9.16",
+  "version": "1.9.17",
+  "versionCode": 191700,
+  "minVersionCode": 191700,
+  "buildId": "20261229-1.9.17",
   "mandatory": true,
-  "notesAr": "1.9.16: تثبيت حجم نافذة اختيار التاريخ عند التنقل بين الأشهر",
-  "notesEn": "1.9.16: date picker no longer jumps between months",
-  "totalSize": 389085,
+  "notesAr": "1.9.17: دمج صفحة الحساب ضمن الإعدادات لكل المستخدمين",
+  "notesEn": "1.9.17: Account tab merged into Settings",
+  "totalSize": 388530,
   "assets": {
     "index.html": {
-      "sha256": "5e343a71eda4aa4c9b5fec872f838737c5114f43b63eeb8d567aae637bb1c9b3",
-      "size": 368945
+      "sha256": "1d7b65b28d097b1b5ee12324e30a4b05b41d83ad6784afcd339642ed5af49582",
+      "size": 368390
     },
     "manifest.json": {
-      "sha256": "a306b61f897fa19666e62731dc4c58fa7a3f3934c83afde57212447ec5e69b0c",
+      "sha256": "e34aed02810278d08e1d01db7078685da8436e7cac0c550822f77129e744066f",
       "size": 1048
     },
     "cloud-config.json": {
-      "sha256": "fb824fbecaf5bce24fc5db8075fdfde6e8d2d286e28ca15b458cacdd5fe5a429",
+      "sha256": "10792a831a1a6a8e671861f6020327f3470e8ca7f4f980d92b8a8e15f59d62aa",
       "size": 319
     },
     "sw.js": {
-      "sha256": "05e7adc4162c531256570081b2a236345eb3993c0a1f07981983664c42e9a779",
+      "sha256": "ef70bfb3063ce386ac9e0f02913ac0e1728b5185e320922709d105ba1a672b77",
       "size": 18773
     }
   }
