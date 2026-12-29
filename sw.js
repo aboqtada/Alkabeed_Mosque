@@ -1,6 +1,6 @@
-const APP_VERSION = '1.9.10';
-const APP_VERSION_CODE = 191000;
-const APP_BUILD_ID = '20261229-1.9.10';
+const APP_VERSION = '1.9.14';
+const APP_VERSION_CODE = 191400;
+const APP_BUILD_ID = '20261229-1.9.14';
 
 const CACHE_PREFIX = 'mosque-attendance-';
 const CACHE_NAME = `${CACHE_PREFIX}${APP_VERSION}`;
@@ -63,6 +63,8 @@ async function fetchNoStore(url, timeoutMs) {
   return res;
 }
 
+const clean = (r) => (r.redirected ? new Response(r.body, { status: r.status, headers: r.headers }) : r);
+
 async function sha256Hex(buf) {
   try {
     if (!self.crypto || !self.crypto.subtle) return '';
@@ -114,16 +116,25 @@ self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
     const assetHashes = {};
+    const release = await (await fetchNoStore('./version.json', 10000)).json();
+    if (release.buildId !== APP_BUILD_ID) throw new Error('RELEASE_NOT_READY');
+    const verify = async (name, buf) => {
+      const want = ((release.assets || {})[name] || {}).sha256;
+      const got = await sha256Hex(buf);
+      if (want && got && want !== got) throw new Error('HASH_MISMATCH:' + name);
+    };
     const idxRes = await fetchNoStore('./index.html', 20000);
     const idxBuf = await idxRes.clone().arrayBuffer();
     if (!isValidHtml(new TextDecoder().decode(idxBuf))) throw new Error('Invalid index.html');
-    await cache.put('./index.html', idxRes.clone());
-    await cache.put('./', idxRes.clone());
+    await verify('index.html', idxBuf);
+    await cache.put('./index.html', clean(idxRes.clone()));
+    await cache.put('./', clean(idxRes.clone()));
     assetHashes['index.html'] = { sha256: await sha256Hex(idxBuf), size: idxBuf.byteLength };
 
     for (const url of ['./manifest.json', './cloud-config.json', ...APP_FILES]) {
       const res = await fetchNoStore(url, 12000);
       const buf = await res.clone().arrayBuffer();
+      await verify(url.replace('./', ''), buf);
       if (url.endsWith('.json')) JSON.parse(new TextDecoder().decode(buf));
       if (APP_FILES.includes(url)) await cache.put(`${url}?v=${APP_VERSION}`, res.clone());
       await cache.put(url, res.clone());
@@ -179,7 +190,7 @@ async function fetchRemoteManifest() {
         versionCode: parseVersionCode(data.versionCode || data.version),
         minVersionCode: parseVersionCode(data.minVersionCode || 0),
         buildId: String(data.buildId || ''),
-        mandatory: data.mandatory !== false,
+        mandatory: data.mandatory === true,
         notesAr: String(data.notesAr || ''),
         notesEn: String(data.notesEn || ''),
         assets: (data.assets && typeof data.assets === 'object') ? data.assets : {},
@@ -191,7 +202,7 @@ async function fetchRemoteManifest() {
   const cfgRes = await fetchNoStore('./cloud-config.json', 10000);
   const cfg = await cfgRes.json();
   const vc = parseVersionCode(cfg.versionCode || cfg.appVersion);
-  return { source: 'cloud-config.json', version: String(cfg.appVersion), versionCode: vc, minVersionCode: vc, buildId: String(cfg.buildId || cfg.appVersion), mandatory: true, notesAr: '', notesEn: '', assets: {}, totalSize: 0, raw: cfg };
+  return { source: 'cloud-config.json', version: String(cfg.appVersion), versionCode: vc, minVersionCode: 0, buildId: String(cfg.buildId || cfg.appVersion), mandatory: false, notesAr: '', notesEn: '', assets: {}, totalSize: 0, raw: cfg };
 }
 
 function isRemoteNewer(remote, local) {
@@ -235,7 +246,7 @@ async function checkForUpdate() {
         const hash = await sha256Hex(buf);
         const expected = ((remote.assets || {})[name] || {}).sha256;
         if (expected && hash && expected !== hash) throw new Error(`HASH_MISMATCH:${name}`);
-        await staging.put(path, res.clone());
+        await staging.put(path, clean(res.clone()));
         stagedFiles.push(path);
         downloadedBytes += buf.byteLength;
         newAssetMeta[name] = { sha256: hash, size: buf.byteLength };
@@ -303,19 +314,21 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(fetch(req, { cache: 'no-store' }).catch(async () => (await caches.match(req)) || buildOfflineResponse()));
     return;
   }
-  if (req.mode === 'navigate') {
+  if (req.mode === 'navigate' && /\/(index\.html)?$/.test(url.pathname)) {
+    // من الذاكرة أولاً: النسخة الجديدة لا تعمل إلا بعد التحقق منها
     event.respondWith((async () => {
+      const c = await caches.open(CACHE_NAME);
+      const hit = (await c.match('./index.html')) || (await c.match('./'));
+      if (hit) return hit;
       try {
-        const fresh = await fetchWithTimeout(req, { cache: 'no-store' }, 6000);
-        if (fresh && fresh.status >= 500) throw new Error('SERVER');
-        return fresh;
-      } catch (_) {
-        const c = await caches.open(CACHE_NAME);
-        return (await c.match('./index.html')) || (await c.match('./')) || buildOfflineResponse();
-      }
+        const net = await fetchWithTimeout(req, { cache: 'no-store' }, 6000);
+        if (net.ok) await c.put('./index.html', clean(net.clone()));
+        return net;
+      } catch (_) { return buildOfflineResponse(); }
     })());
     return;
   }
+
   event.respondWith((async () => {
     const c = await caches.open(CACHE_NAME);
     const cached = await c.match(req);

@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#f4f9f8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://*.googleapis.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self';">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="app-version" content="1.9.10">
+<meta name="app-version" content="1.9.14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="نظام إدارة المسجد">
@@ -1840,6 +1840,15 @@ button:active{opacity:.65;transform:scale(.97);transition-duration:.05s;}
 @media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important;}}
 html[dir="ltr"] .app-select-btn{direction:ltr;text-align:left;justify-content:space-between;}
 
+
+/* === v1.9.14: أزرار النماذج + المفاتيح بالوضع الليلي === */
+#saveOwnerCfgBtn,#saveCfgBtn,#addAccBtn,#addHalaqaBtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;flex:1 1 100%;min-height:48px;padding:12px 18px;border-radius:999px;font-size:15px;}
+#saveOwnerCfgBtn::before,#saveCfgBtn::before,#addAccBtn::before,#addHalaqaBtn::before{content:"";width:19px;height:19px;flex:none;background:currentColor;-webkit-mask:var(--ico) center/contain no-repeat;mask:var(--ico) center/contain no-repeat;}
+#saveOwnerCfgBtn,#saveCfgBtn{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");}
+#addAccBtn,#addHalaqaBtn{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E");}
+#newHalaqaName{max-width:none !important;flex:1 1 100%;}
+html[data-theme="dark"] #cloudEnabled:checked,
+html[data-theme="dark"] #autoSyncToggle:checked{background:#1ca898;}
 </style>
 
 
@@ -1963,7 +1972,7 @@ html[dir="ltr"] .app-select-btn{direction:ltr;text-align:left;justify-content:sp
             <select id="honorRange" style="width:auto;">
               <option value="day">اليوم المحدد</option>
               <option value="week">آخر 7 أيام</option>
-              <option value="month">آخر 30 يوماً</option>
+              <option value="month" selected>شهري</option>
               <option value="all">التراكمي الكامل</option>
             </select>
             <button id="exportCsvBtn" type="button" class="btn-sm btn-soft">تصدير CSV</button>
@@ -1977,8 +1986,8 @@ html[dir="ltr"] .app-select-btn{direction:ltr;text-align:left;justify-content:sp
         <table>
           <thead>
             <tr>
-              <th>#</th><th>الطالب</th><th>حضور</th><th>هدوء</th>
-              <th>تسميع</th><th>تلاوة</th><th>مصحف</th><th>مشاركة</th><th>المجموع</th>
+              <th>#</th><th>الطالب</th><th>المجموع</th><th>التراكمي</th><th>حضور</th><th>هدوء</th>
+              <th>تسميع</th><th>تلاوة</th><th>مصحف</th><th>مشاركة</th>
             </tr>
           </thead>
           <tbody id="honorBody"></tbody>
@@ -2029,7 +2038,7 @@ html[dir="ltr"] .app-select-btn{direction:ltr;text-align:left;justify-content:sp
           <div class="row no-print">
             <select id="attRangeSelect" style="width:auto;">
               <option value="all">التراكمي الكامل</option>
-              <option value="month">آخر 30 يوماً</option>
+              <option value="month">شهري</option>
               <option value="week">آخر 7 أيام</option>
               <option value="day">اليوم المحدد</option>
             </select>
@@ -2162,7 +2171,7 @@ html[dir="ltr"] .app-select-btn{direction:ltr;text-align:left;justify-content:sp
           <div class="field"><label id="ownerAliasLbl" for="ownerDisplayAlias">الاسم التعريفي للمالك</label><input id="ownerDisplayAlias" type="text" placeholder="owner"></div>
           <div class="field"><label id="ownerWeeklyBackupLbl" for="ownerAutoBackupToggle">النسخ الاحتياطي الأسبوعي التلقائي</label><select id="ownerAutoBackupToggle"><option value="1">مفعّل</option><option value="0">معطّل</option></select></div>
         </div>
-        <button id="saveOwnerCfgBtn" type="button" class="btn-soft" style="margin-bottom:14px;">حفظ إعدادات المالك</button>
+        <button id="saveOwnerCfgBtn" type="button" class="btn-primary" style="margin-bottom:14px;">حفظ إعدادات المالك</button>
         <hr style="border:0;border-top:1px dashed var(--border);margin:0 0 12px;">
         <h3 id="cfgTitle" style="margin:0 0 8px;">إعدادات النقاط والسعة</h3>
         <div class="grid-2">
@@ -2184,7 +2193,7 @@ html[dir="ltr"] .app-select-btn{direction:ltr;text-align:left;justify-content:sp
       </div>
       <div class="card">
         <h3 id="updateCenterTitle" style="margin:0 0 8px;">تحديثات التطبيق</h3>
-        <div id="updateStatusLine" style="font-size:13px;color:var(--muted);margin-bottom:10px;">الإصدار الحالي: <b dir="ltr">1.9.10</b></div>
+        <div id="updateStatusLine" style="font-size:13px;color:var(--muted);margin-bottom:10px;">الإصدار الحالي: <b dir="ltr">1.9.14</b></div>
         <button id="manualCheckUpdateBtn" type="button" class="btn-soft" style="width:100%;">التحقق من التحديثات</button>
       </div>
       <div class="card">
@@ -3364,7 +3373,8 @@ html[dir="ltr"] .app-select-btn{direction:ltr;text-align:left;justify-content:sp
     if (!/^\d{4}-\d{2}-\d{2}$/.test(String(dateStr || ''))) return false;
     if (range === 'all') return true;
     if (range === 'day') return dateStr === state.date;
-    const days = range === 'week' ? 7 : 30;
+  if (range === 'month') return dateStr.slice(0, 7) === String(state.date).slice(0, 7);
+    const days = 7;
     const diff = (isoToUtcDayMs(state.date) - isoToUtcDayMs(dateStr)) / 86400000;
     return diff >= 0 && diff < days;
   }
@@ -3378,7 +3388,7 @@ html[dir="ltr"] .app-select-btn{direction:ltr;text-align:left;justify-content:sp
     const students = db.students.filter(s => s.halaqaId === state.activeHalaqa);
     const accMap = {};
     for (const s of students) {
-      accMap[s.id] = { s, days: 0, quiet: 0, recite: 0, read: 0, mushaf: 0, seat: 0, total: 0 };
+      accMap[s.id] = { s, days: 0, quiet: 0, recite: 0, read: 0, mushaf: 0, seat: 0, total: 0, all: 0 };
     }
     const c = db.config;
     const qPts = Number(c.quietPts || 0), rPts = Number(c.recitePts || 0), rdPts = Number(c.readPts || 0), mPts = Number(c.mushafPts || 0), sPts = Number(c.seatPts || 0);
@@ -3386,9 +3396,11 @@ html[dir="ltr"] .app-select-btn{direction:ltr;text-align:left;justify-content:sp
       const parsed = parseRecKey(k);
       if (!parsed) continue;
       const acc = accMap[parsed.sid];
-      if (!acc || !inRange(parsed.date, state.honorRange)) continue;
+      if (!acc) continue;
       const r = db.records[k];
       if (isAttLocked(r)) continue;
+      acc.all += calcPoints(r); // التراكمي: كل الأشهر
+      if (!inRange(parsed.date, state.honorRange)) continue;
       acc.days++;
       if (r.quiet) acc.quiet++;
       const recN = Math.max(0, Number(r.recite || 0) || 0);
@@ -3403,6 +3415,7 @@ html[dir="ltr"] .app-select-btn{direction:ltr;text-align:left;justify-content:sp
       x.recite = Math.round(x.recite * 10) / 10;
       x.read = Math.round(x.read * 10) / 10;
       x.total = Math.round(x.total * 10) / 10;
+    x.all = Math.round(x.all * 10) / 10;
       return x;
     }).sort((a, b) => (b.total - a.total) || (b.days - a.days) || String(a.s.name || '').localeCompare(String(b.s.name || ''), 'ar'));
 
@@ -3423,10 +3436,10 @@ html[dir="ltr"] .app-select-btn{direction:ltr;text-align:left;justify-content:sp
     `).join('');
     document.getElementById('honorBody').innerHTML = rows.map((x, i) => `
       <tr>
-        <td>${i + 1}</td><td>${esc(x.s.name)}</td><td>${x.days}</td><td>${x.quiet}</td>
-        <td>${x.recite}</td><td>${x.read}</td><td>${x.mushaf}</td><td>${x.seat}</td><td><b>${x.total}</b></td>
+        <td>${i + 1}</td><td>${esc(x.s.name)}</td><td><b>${x.total}</b></td><td>${x.all}</td><td>${x.days}</td><td>${x.quiet}</td>
+        <td>${x.recite}</td><td>${x.read}</td><td>${x.mushaf}</td><td>${x.seat}</td>
       </tr>
-    `).join('') || `<tr><td colspan="9" style="text-align:center;">لا توجد بيانات</td></tr>`;
+    `).join('') || `<tr><td colspan="10" style="text-align:center;">لا توجد بيانات</td></tr>`;
   }
 
 
@@ -5355,7 +5368,7 @@ html[dir="ltr"] .app-select-btn{direction:ltr;text-align:left;justify-content:sp
   function rangeLabelAr(range) {
     if (range === 'day') return `اليوم المحدد (${state.date})`;
     if (range === 'week') return `آخر 7 أيام حتى ${state.date}`;
-    if (range === 'month') return `آخر 30 يوماً حتى ${state.date}`;
+    if (range === 'month') return `شهري حتى ${state.date}`;
     return 'التراكمي الكامل';
   }
 
@@ -5767,7 +5780,7 @@ html[dir="ltr"] .app-select-btn{direction:ltr;text-align:left;justify-content:sp
     }
     const honorTh = document.querySelector('#tab-honor thead tr');
     if (honorTh) {
-      honorTh.innerHTML = `<th>${esc(t('colRank'))}</th><th>${esc(t('colStudent'))}</th><th>${esc(t('colAtt'))}</th><th>${esc(t('colQuiet'))}</th><th>${esc(t('colRecite'))}</th><th>${esc(t('colRead'))}</th><th>${esc(t('colMushaf'))}</th><th>${esc(t('colSeat'))}</th><th>${esc(t('colTotal'))}</th>`;
+      honorTh.innerHTML = `<th>${esc(t('colRank'))}</th><th>${esc(t('colStudent'))}</th><th>${esc(t('colTotal'))}</th><th>${esc(document.documentElement.lang === 'en' ? 'All-time' : 'التراكمي')}</th><th>${esc(t('colAtt'))}</th><th>${esc(t('colQuiet'))}</th><th>${esc(t('colRecite'))}</th><th>${esc(t('colRead'))}</th><th>${esc(t('colMushaf'))}</th><th>${esc(t('colSeat'))}</th>`;
     }
     document.title = t('title');
     try {
@@ -5944,11 +5957,11 @@ html[dir="ltr"] .app-select-btn{direction:ltr;text-align:left;justify-content:sp
     appId: "1:350720582259:web:b038e888c4b85d4a3bc006"
   };
 
-  const APP_VERSION = '1.9.10';
+  const APP_VERSION = '1.9.14';
 
-  const APP_VERSION_CODE = 191000;
+  const APP_VERSION_CODE = 191400;
 
-  const APP_BUILD_ID = '20261229-1.9.10';
+  const APP_BUILD_ID = '20261229-1.9.14';
 
   const PENDING_CLOUD_SYNC_KEY = 'mosque_pending_cloud_sync_v1';
 
@@ -6044,7 +6057,7 @@ html[dir="ltr"] .app-select-btn{direction:ltr;text-align:left;justify-content:sp
     search: '',
     statusFilter: 'all',
     page: 1,
-    honorRange: 'day',
+    honorRange: 'month',
     attRange: 'all',
     attSearch: '',
     attExpandAll: null
@@ -6689,18 +6702,22 @@ html[dir="ltr"] .app-select-btn{direction:ltr;text-align:left;justify-content:sp
     const curH = currentHalaqa();
     const students = db.students.filter(s => s.halaqaId === state.activeHalaqa);
     const totals = {};
-    students.forEach(s => { totals[s.id] = 0; });
+    const allTotals = {};
+  students.forEach(s => { totals[s.id] = 0; allTotals[s.id] = 0; });
     for (const k of Object.keys(db.records || {})) {
       const parsed = parseRecKey(k);
-      if (!parsed || !(parsed.sid in totals) || !inRange(parsed.date, state.honorRange)) continue;
+      if (!parsed || !(parsed.sid in totals)) continue;
+    allTotals[parsed.sid] += calcPoints(db.records[k]);
+    if (!inRange(parsed.date, state.honorRange)) continue;
       if (!isAttLocked(db.records[k])) totals[parsed.sid] += calcPoints(db.records[k]);
     }
     const sorted = students.map(s => ({
       name: s.name,
       code: s.code || '',
-      total: Math.round((totals[s.id] || 0) * 10) / 10
+      total: Math.round((totals[s.id] || 0) * 10) / 10,
+    all: Math.round((allTotals[s.id] || 0) * 10) / 10
     })).sort((a, b) => (b.total - a.total) || String(a.name || '').localeCompare(String(b.name || ''), 'ar'));
-    const rows = [['الاسم', 'الرقم', 'المجموع'], ...sorted.map(x => [x.name, x.code, x.total])];
+    const rows = [['الاسم', 'الرقم', 'المجموع', 'التراكمي'], ...sorted.map(x => [x.name, x.code, x.total, x.all])];
     const csv = '\uFEFF' + rows.map(r => r.map(csvSafeCell).join(',')).join('\n');
     downloadBlob(`honor_${curH ? curH.name : 'halaqa'}_${todayStr()}.csv`, new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
   });
@@ -7013,7 +7030,7 @@ html[dir="ltr"] .app-select-btn{direction:ltr;text-align:left;justify-content:sp
       honorSubPrefix: 'Current halaqa only • ',
       honorRangeDay: 'Selected Day',
       honorRangeWeek: 'Last 7 Days',
-      honorRangeMonth: 'Last 30 Days',
+      honorRangeMonth: 'Monthly',
       honorRangeAll: 'All Time',
       exportCsv: 'Export CSV',
       printBtn: 'Print',
@@ -7169,7 +7186,7 @@ html[dir="ltr"] .app-select-btn{direction:ltr;text-align:left;justify-content:sp
       honorSubPrefix: 'الحلقة الحالية فقط • ',
       honorRangeDay: 'اليوم المحدد',
       honorRangeWeek: 'آخر 7 أيام',
-      honorRangeMonth: 'آخر 30 يوماً',
+      honorRangeMonth: 'شهري',
       honorRangeAll: 'التراكمي الكامل',
       exportCsv: 'تصدير CSV',
       printBtn: 'طباعة',
@@ -7248,7 +7265,7 @@ html[dir="ltr"] .app-select-btn{direction:ltr;text-align:left;justify-content:sp
       noRecords: 'لا توجد بيانات',
       allRecorded: 'التراكمي الكامل',
       last7: 'آخر 7 أيام حتى ',
-      last30: 'آخر 30 يوماً حتى ',
+      last30: 'شهري حتى ',
       selectedDay: 'اليوم المحدد ',
       totalPresent: 'إجمالي الحضور',
       totalAbsent: 'إجمالي الغياب',
@@ -7417,9 +7434,9 @@ html[dir="ltr"] .app-select-btn{direction:ltr;text-align:left;justify-content:sp
 </script>
 <script>
 (function () {
-  const CURRENT_VERSION = '1.9.10';
-  const CURRENT_VERSION_CODE = 191000;
-  const CURRENT_BUILD_ID = '20261229-1.9.10';
+  const CURRENT_VERSION = '1.9.14';
+  const CURRENT_VERSION_CODE = 191400;
+  const CURRENT_BUILD_ID = '20261229-1.9.14';
 
   const ATTEMPT_KEY = 'mosque_upd_attempt_v1';
   const DISMISSED_KEY = 'mosque_upd_dismissed_v1';
@@ -7565,13 +7582,29 @@ html[dir="ltr"] .app-select-btn{direction:ltr;text-align:left;justify-content:sp
     if (sizeEl && total > 0) sizeEl.textContent = txt().progressLbl(done, total);
   }
 
+  const MUST_KEY = 'mosque_must_update';
+  const readMust = () => {
+    try { const m = JSON.parse(localStorage.getItem(MUST_KEY)); return m && m.versionCode > CURRENT_VERSION_CODE ? m : null; } catch (_) { return null; }
+  };
+  const clearMust = () => { try { localStorage.removeItem(MUST_KEY); } catch (_) {} };
+
   function showUpdateUI(info, mode) {
+    if (info && info.buildId === CURRENT_BUILD_ID) { // الصفحة محدّثة أصلاً: زامن الذاكرة بصمت
+      if (mode === 'staged-cache') navigator.serviceWorker?.controller?.postMessage({ type: 'APPLY_UPDATE' });
+      clearMust(); hideAllUpdateUI(); return;
+    }
     const d = txt();
     pendingInfo = Object.assign({}, pendingInfo, info || {});
     if (mode) pendingMode = mode;
     const targetVer = pendingInfo.version || '';
     const targetBuild = pendingInfo.buildId || '';
-    const mandatory = pendingInfo.mandatory !== false;
+    const must = readMust();
+    if (must && !(Number(info && info.versionCode) >= must.versionCode)) Object.assign(pendingInfo, must);
+    const mandatory = !!must || pendingInfo.mandatory !== false;
+    if (mandatory && Number(pendingInfo.versionCode) > CURRENT_VERSION_CODE) {
+      const { version, versionCode, buildId, notesAr, notesEn } = pendingInfo;
+      try { localStorage.setItem(MUST_KEY, JSON.stringify({ version, versionCode, buildId, notesAr, notesEn })); } catch (_) {}
+    }
 
     if (!mandatory) {
       const dismissed = (() => { try { return localStorage.getItem(DISMISSED_KEY); } catch (_) { return ''; } })();
@@ -7727,7 +7760,13 @@ html[dir="ltr"] .app-select-btn{direction:ltr;text-align:left;justify-content:sp
     });
     el('updateLockError')?.classList.add('hidden');
 
+    const offlineMsg = isEn() ? 'no internet connection' : 'لا يوجد اتصال بالإنترنت';
     try {
+      const ctl = navigator.serviceWorker && navigator.serviceWorker.controller;
+      if (ctl && pendingMode !== 'staged-cache' && !(swReg && swReg.waiting)) {
+        const r = await sendSwRequest(ctl, { type: 'CHECK_UPDATE' }, 30000);
+        if (r && r.status === 'update-available') pendingMode = 'staged-cache';
+      }
       if (pendingMode === 'staged-cache' && navigator.serviceWorker && navigator.serviceWorker.controller) {
         const res = await sendSwRequest(navigator.serviceWorker.controller, { type: 'APPLY_UPDATE' }, 18000);
         if (!res || !res.ok) throw new Error((res && res.error) || 'APPLY_FAILED');
@@ -7753,6 +7792,7 @@ html[dir="ltr"] .app-select-btn{direction:ltr;text-align:left;justify-content:sp
         return;
       }
 
+      if (!navigator.onLine) throw new Error(offlineMsg);
       flushAndReload(true);
     } catch (err) {
       showApplyError(String((err && err.message) || err || 'UNKNOWN'));
@@ -7760,6 +7800,7 @@ html[dir="ltr"] .app-select-btn{direction:ltr;text-align:left;justify-content:sp
   }
 
   async function forcePurgeAndReload() {
+    if (!navigator.onLine) return showApplyError(isEn() ? 'no internet connection' : 'لا يوجد اتصال بالإنترنت');
     try {
       if (navigator.serviceWorker && navigator.serviceWorker.controller) {
         await sendSwRequest(navigator.serviceWorker.controller, { type: 'PURGE_CACHES' }, 6000).catch(() => {});
@@ -7786,7 +7827,7 @@ html[dir="ltr"] .app-select-btn{direction:ltr;text-align:left;justify-content:sp
         version: String(data.version || `1.0.0`),
         versionCode: remoteCode,
         buildId: remoteBuild,
-        mandatory: data.mandatory !== false || (Number(data.minVersionCode || 0) > CURRENT_VERSION_CODE),
+        mandatory: data.mandatory === true || (Number(data.minVersionCode || 0) > CURRENT_VERSION_CODE),
         notesAr: data.notesAr || '',
         notesEn: data.notesEn || '',
         bytes: Number(data.totalSize || 0),
@@ -7797,6 +7838,22 @@ html[dir="ltr"] .app-select-btn{direction:ltr;text-align:left;justify-content:sp
     setStatusLine(txt().upToDate(CURRENT_VERSION, nowStr), false);
     if (manual) hideAllUpdateUI();
     return { ok: true, status: 'up-to-date' };
+  }
+
+  async function showWaiting(force) {
+    let d = {};
+    try { d = await (await fetch(`./version.json?_u=${Date.now()}`, { cache: 'no-store' })).json(); } catch (_) {}
+    const code = Number(d.versionCode || 0);
+    // الصفحة محدّثة أصلاً: فعّل العامل الجديد بصمت
+    if (code && code <= CURRENT_VERSION_CODE && d.buildId === CURRENT_BUILD_ID) {
+      swReg?.waiting?.postMessage({ type: 'SKIP_WAITING' });
+      return;
+    }
+    showUpdateUI({
+      version: d.version || '', versionCode: code, buildId: d.buildId || '',
+      mandatory: d.mandatory === true || Number(d.minVersionCode || 0) > CURRENT_VERSION_CODE,
+      notesAr: d.notesAr || '', notesEn: d.notesEn || '', forceShow: !!force
+    }, 'waiting-sw');
   }
 
   function scheduleBackoff() {
@@ -7823,7 +7880,7 @@ html[dir="ltr"] .app-select-btn{direction:ltr;text-align:left;justify-content:sp
       if (swReg) {
         swReg.update().catch(() => {});
         if (swReg.waiting) {
-          showUpdateUI({ version: pendingInfo.version || '', mandatory: true, forceShow: !!manual }, 'waiting-sw');
+          await showWaiting(manual);
           failCount = 0;
           return;
         }
@@ -7838,6 +7895,7 @@ html[dir="ltr"] .app-select-btn{direction:ltr;text-align:left;justify-content:sp
           if (result.status === 'update-available') {
             showUpdateUI(Object.assign({}, result, { forceShow: !!manual }), 'staged-cache');
           } else {
+            clearMust();
             hideAllUpdateUI();
             setStatusLine(txt().upToDate(CURRENT_VERSION, timeStr), false);
           }
@@ -7871,6 +7929,22 @@ html[dir="ltr"] .app-select-btn{direction:ltr;text-align:left;justify-content:sp
   });
   el('manualCheckUpdateBtn')?.addEventListener('click', () => triggerCheck(true));
 
+  if (readMust()) (async () => {
+    try {
+      swReg = (await navigator.serviceWorker?.getRegistration()) || swReg;
+      const staged = await caches.match('./__mosque_pending_meta__.json');
+      showUpdateUI({ mandatory: true }, swReg?.waiting ? 'waiting-sw' : staged ? 'staged-cache' : '');
+    } catch (_) { showUpdateUI({ mandatory: true }); }
+  })();
+
+  setInterval(async () => {
+    if (document.hidden || applyingUpdate || !navigator.onLine) return;
+    try {
+      const v = await (await fetch(`./version.json?_u=${Date.now()}`, { cache: 'no-store' })).json();
+      if (v.buildId !== CURRENT_BUILD_ID && v.buildId !== pendingInfo.buildId) { lastCheckAt = 0; triggerCheck(false); }
+    } catch (_) {}
+  }, 5 * 60 * 1000);
+
   document.addEventListener('click', (e) => {
     if (!updatePending || !pendingMandatory || loopBlocked) return;
     const t = e.target;
@@ -7889,6 +7963,7 @@ html[dir="ltr"] .app-select-btn{direction:ltr;text-align:left;justify-content:sp
       } else if (data.type === 'UPDATE_AVAILABLE') {
         showUpdateUI(data, 'staged-cache');
       } else if (data.type === 'UPDATE_CLEARED') {
+        clearMust();
         hideAllUpdateUI();
       } else if (data.type === 'UPDATE_APPLIED') {
         if (applyingUpdate) flushAndReload(false);
@@ -7903,13 +7978,13 @@ html[dir="ltr"] .app-select-btn{direction:ltr;text-align:left;justify-content:sp
       navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
         .then((reg) => {
           swReg = reg;
-          if (reg.waiting) showUpdateUI({ mandatory: true }, 'waiting-sw');
+          if (reg.waiting) showWaiting();
           reg.addEventListener('updatefound', () => {
             const nw = reg.installing;
             if (!nw) return;
             nw.addEventListener('statechange', () => {
               if (nw.state === 'installed' && navigator.serviceWorker.controller) {
-                showUpdateUI({ mandatory: true }, 'waiting-sw');
+                showWaiting();
               }
             });
           });
@@ -7989,7 +8064,7 @@ html[dir="ltr"] .app-select-btn{direction:ltr;text-align:left;justify-content:sp
 // ترجمة شاملة: كل نص في الواجهة يتبع اللغة المختارة
 (function(){
 const D={},P=[];
-`حدد عدد الصفحات أولاً=Set page count first|نقل لحلقة=Move|إجمالي الحضور=Total present|إجمالي الغياب=Total absent|أيام مرصودة=Recorded days|غياب=Absent|تواريخ الحضور=Attendance dates|تواريخ الغياب=Absence dates|لا يوجد سجل غياب في هذه الفترة=No absences in this period|لا توجد حسابات أخرى مسجلة.=No other accounts yet.|المدرس: رفع وجلب • المدير/مشرف: رفع وجلب + تصدير • إعدادات الربط لـ owner فقط=Teacher: push & pull • Manager/supervisor: push, pull & export • Connection settings: owner only|هذه الإعدادات خاصة بحساب owner فقط ومفصولة عن إعدادات المشرفين والمدراء والمدرسين.=These settings are for the owner account only.|سجّل الدخول=Sign in|بوابة المشرف والكادر في مسجد الكسوة الكبير=Staff portal · Al-Kiswah Grand Mosque|مسجد الكسوة الكبير © 2026. جميع الحقوق محفوظة.=Al-Kiswah Grand Mosque © 2026. All rights reserved.|سجّل الدخول بحسابك=Sign in to your account|تسجيل الدخول=Sign in|البريد الإلكتروني=Email|كلمة المرور=Password|إظهار كلمة المرور=Show password|التحقق من البريد الإلكتروني مطلوب=Email verification required|تحققت الآن=I've verified|إعادة الإرسال=Resend|^أهلاً بك=Welcome|محفوظ=Saved|✅ محفوظ=✅ Saved|بحث بالاسم أو الرقم=Search by name or number|الكل=All|لم يُسجَّل=Unmarked|حاضر=Present|غائب=Absent|متأخر=Late|بعذر=Excused|حاضر اليوم=Present today|طلاب الحلقة=Circle students|لا يوجد طلاب في هذه الحلقة.=No students in this circle.|تحضير الباقين=Mark rest present|إرسال تقرير واتساب=Send WhatsApp report|لائحة الشرف=Honor board|اليوم المحدد=Selected day|آخر 7 أيام=Last 7 days|آخر 30 يوماً=Last 30 days|التراكمي الكامل=All time|الطالب=Student|حضور=Attendance|هدوء=Behavior|تسميع=Recitation|تلاوة=Reading|مصحف=Mushaf|مشاركة=Participation|المجموع=Total|قائمة طلاب الحلقة=Circle students|اكتب اسم كل طالب في سطر...=One student name per line...|سجل الحضور والغياب=Attendance log|بحث باسم الطالب أو رقمه...=Search name or number...|توسيع / طي الكل=Expand / collapse all|الوضع النهاري=Light mode|الوضع الليلي=Dark mode|وضع العرض=Display mode|اسم الحلقة الجديدة=New circle name|اسم المستخدم=Username|كلمة مرور 16 خانة=16-character password|توليد=Generate|حفظ الإعدادات=Save settings|مفتاح/رمز اختياري (اتركه فارغاً)=Optional key (leave empty)|إعدادات المالك المستقلة (owner)=Owner settings|الاسم التعريفي للمالك=Owner display name|النسخ الاحتياطي الأسبوعي التلقائي=Weekly auto backup|مفعّل=Enabled|معطّل=Disabled|حفظ إعدادات المالك=Save owner settings|تحديثات التطبيق=App updates|الإصدار الحالي:=Current version:|^الإصدار:=Version:|التحقق من التحديثات=Check for updates|^أنت على أحدث إصدار=You're up to date|إضافة طالب=Add student|تعديل طالب=Edit student|الأستاذ=Teacher|الشرف=Honor|الطلاب=Students|السجل=Log|الإعدادات=Settings|الحساب=Account|معلومات الحساب=Account info|المستخدم:=User:|البريد الإلكتروني:=Email:|الصلاحية:=Role:|الحلقة الحالية:=Current circle:|إدارة الجلسة=Session|تسجيل الخروج=Sign out|سيتم طلب تأكيد قبل تسجيل الخروج من هذا الجهاز.=You'll be asked to confirm before signing out.|تأكيد تسجيل الخروج=Confirm sign out|هل أنت متأكد أنك تريد تسجيل الخروج من الحساب؟=Are you sure you want to sign out?|نعم، خروج=Yes, sign out|اسم الطالب=Student name|الرقم / الكود=Number / code|الحلقة=Circle|إلغاء=Cancel|حفظ=Save|حذف=Delete|إغلاق=Close|تم=Done|تأكيد=Confirm|اليوم=Today|اختيار=Select|اختيار الحلقة=Choose circle|اختيار التاريخ=Choose date|تأكيد الإجراء=Confirm action|نقل الطالب إلى حلقة أخرى=Move student|اختر الحلقة الجديدة=Choose new circle|تأكيد النقل=Confirm move|تقرير الحلقة الكامل=Circle report|تقرير طالب محدد=Student report|تقرير المشرف=Supervisor report|ترويسة التقرير (من كتابة المدرس)=Report header|اسم الأستاذ (اختياري)=Teacher name (optional)|مثال: أ. محمد=e.g. Mr. Mohammed|رقم واتساب (اختياري)=WhatsApp number (optional)|معاينة الرسالة (يمكنك التعديل قبل الإرسال)=Message preview (editable)|نسخ التقرير=Copy report|إرسال عبر واتساب=Send via WhatsApp|اختيار الصفحة والسورة=Choose page & surah|مسح الاختيار=Clear|اعتماد المدى=Apply range|تعديل الحساب=Edit account|الصلاحية=Role|مدرس=Teacher|مشرف=Supervisor|مدير=Manager|الحلقة المسندة=Assigned circle|إرسال رابط تغيير كلمة المرور=Send password reset link|حفظ التعديلات=Save changes|تحديث جديد متوفر=Update available|لاحقاً=Later|تحديث الآن=Update now|تحديث إلزامي=Required update|مسح الذاكرة المؤقتة وإعادة التحميل=Clear cache & reload|المتابعة مؤقتاً=Continue for now|المزامنة التلقائية (كل دقيقة)=Auto sync (every minute)|جلب الآن=Pull now|رفع الآن=Push now|تحميل Excel (CSV)=Download Excel (CSV)|تحميل JSON=Download JSON|إعدادات النقاط والسعة=Points & capacity|السعة القصوى=Max capacity|نقاط الهدوء=Behavior points|تنزيل نسخة تلقائية سابقة=Download an auto backup|تم الحفظ=Saved|تم حذف الطالب=Student deleted|اكتب اسم الطالب=Enter student name|تم تحديث الحساب=Account updated|تم حفظ الإعدادات=Settings saved|تمت المزامنة من السحابة=Synced from cloud|تعذر الجلب من السحابة=Cloud fetch failed|تم رفع البيانات إلى السحابة=Uploaded to cloud|فشل الرفع - البيانات محفوظة محلياً=Upload failed; saved on device|سجّل الدخول أولاً=Sign in first|تمت الاستعادة=Restored|ملف غير صالح=Invalid file|استعادة=Restore|استعادة نسخة=Restore backup|تمت إضافة الحلقة=Circle added|حذف حلقة=Delete circle|حذف طالب=Delete student|حذف حساب=Delete account|منح=Grant|رفض=Deny|منح صلاحية=Grant access|أدخل البريد الإلكتروني وكلمة المرور.=Enter email and password.|تعذر تسجيل الدخول=Sign-in failed|فشل الاتصال. تحقق من الإنترنت.=Connection failed. Check your internet.|محاولات كثيرة. حاول لاحقاً.=Too many attempts. Try later.`
+`حدد عدد الصفحات أولاً=Set page count first|نقل لحلقة=Move|إجمالي الحضور=Total present|إجمالي الغياب=Total absent|أيام مرصودة=Recorded days|غياب=Absent|تواريخ الحضور=Attendance dates|تواريخ الغياب=Absence dates|لا يوجد سجل غياب في هذه الفترة=No absences in this period|لا توجد حسابات أخرى مسجلة.=No other accounts yet.|المدرس: رفع وجلب • المدير/مشرف: رفع وجلب + تصدير • إعدادات الربط لـ owner فقط=Teacher: push & pull • Manager/supervisor: push, pull & export • Connection settings: owner only|هذه الإعدادات خاصة بحساب owner فقط ومفصولة عن إعدادات المشرفين والمدراء والمدرسين.=These settings are for the owner account only.|سجّل الدخول=Sign in|بوابة المشرف والكادر في مسجد الكسوة الكبير=Staff portal · Al-Kiswah Grand Mosque|مسجد الكسوة الكبير © 2026. جميع الحقوق محفوظة.=Al-Kiswah Grand Mosque © 2026. All rights reserved.|سجّل الدخول بحسابك=Sign in to your account|تسجيل الدخول=Sign in|البريد الإلكتروني=Email|كلمة المرور=Password|إظهار كلمة المرور=Show password|التحقق من البريد الإلكتروني مطلوب=Email verification required|تحققت الآن=I've verified|إعادة الإرسال=Resend|^أهلاً بك=Welcome|محفوظ=Saved|✅ محفوظ=✅ Saved|بحث بالاسم أو الرقم=Search by name or number|الكل=All|لم يُسجَّل=Unmarked|حاضر=Present|غائب=Absent|متأخر=Late|بعذر=Excused|حاضر اليوم=Present today|طلاب الحلقة=Circle students|لا يوجد طلاب في هذه الحلقة.=No students in this circle.|تحضير الباقين=Mark rest present|إرسال تقرير واتساب=Send WhatsApp report|لائحة الشرف=Honor board|اليوم المحدد=Selected day|آخر 7 أيام=Last 7 days|شهري=Last 30 days|التراكمي الكامل=All time|الطالب=Student|حضور=Attendance|هدوء=Behavior|تسميع=Recitation|تلاوة=Reading|مصحف=Mushaf|مشاركة=Participation|المجموع=Total|قائمة طلاب الحلقة=Circle students|اكتب اسم كل طالب في سطر...=One student name per line...|سجل الحضور والغياب=Attendance log|بحث باسم الطالب أو رقمه...=Search name or number...|توسيع / طي الكل=Expand / collapse all|الوضع النهاري=Light mode|الوضع الليلي=Dark mode|وضع العرض=Display mode|اسم الحلقة الجديدة=New circle name|اسم المستخدم=Username|كلمة مرور 16 خانة=16-character password|توليد=Generate|حفظ الإعدادات=Save settings|مفتاح/رمز اختياري (اتركه فارغاً)=Optional key (leave empty)|إعدادات المالك المستقلة (owner)=Owner settings|الاسم التعريفي للمالك=Owner display name|النسخ الاحتياطي الأسبوعي التلقائي=Weekly auto backup|مفعّل=Enabled|معطّل=Disabled|حفظ إعدادات المالك=Save owner settings|تحديثات التطبيق=App updates|الإصدار الحالي:=Current version:|^الإصدار:=Version:|التحقق من التحديثات=Check for updates|^أنت على أحدث إصدار=You're up to date|إضافة طالب=Add student|تعديل طالب=Edit student|الأستاذ=Teacher|الشرف=Honor|الطلاب=Students|السجل=Log|الإعدادات=Settings|الحساب=Account|معلومات الحساب=Account info|المستخدم:=User:|البريد الإلكتروني:=Email:|الصلاحية:=Role:|الحلقة الحالية:=Current circle:|إدارة الجلسة=Session|تسجيل الخروج=Sign out|سيتم طلب تأكيد قبل تسجيل الخروج من هذا الجهاز.=You'll be asked to confirm before signing out.|تأكيد تسجيل الخروج=Confirm sign out|هل أنت متأكد أنك تريد تسجيل الخروج من الحساب؟=Are you sure you want to sign out?|نعم، خروج=Yes, sign out|اسم الطالب=Student name|الرقم / الكود=Number / code|الحلقة=Circle|إلغاء=Cancel|حفظ=Save|حذف=Delete|إغلاق=Close|تم=Done|تأكيد=Confirm|اليوم=Today|اختيار=Select|اختيار الحلقة=Choose circle|اختيار التاريخ=Choose date|تأكيد الإجراء=Confirm action|نقل الطالب إلى حلقة أخرى=Move student|اختر الحلقة الجديدة=Choose new circle|تأكيد النقل=Confirm move|تقرير الحلقة الكامل=Circle report|تقرير طالب محدد=Student report|تقرير المشرف=Supervisor report|ترويسة التقرير (من كتابة المدرس)=Report header|اسم الأستاذ (اختياري)=Teacher name (optional)|مثال: أ. محمد=e.g. Mr. Mohammed|رقم واتساب (اختياري)=WhatsApp number (optional)|معاينة الرسالة (يمكنك التعديل قبل الإرسال)=Message preview (editable)|نسخ التقرير=Copy report|إرسال عبر واتساب=Send via WhatsApp|اختيار الصفحة والسورة=Choose page & surah|مسح الاختيار=Clear|اعتماد المدى=Apply range|تعديل الحساب=Edit account|الصلاحية=Role|مدرس=Teacher|مشرف=Supervisor|مدير=Manager|الحلقة المسندة=Assigned circle|إرسال رابط تغيير كلمة المرور=Send password reset link|حفظ التعديلات=Save changes|تحديث جديد متوفر=Update available|لاحقاً=Later|تحديث الآن=Update now|تحديث إلزامي=Required update|مسح الذاكرة المؤقتة وإعادة التحميل=Clear cache & reload|المتابعة مؤقتاً=Continue for now|المزامنة التلقائية (كل دقيقة)=Auto sync (every minute)|جلب الآن=Pull now|رفع الآن=Push now|تحميل Excel (CSV)=Download Excel (CSV)|تحميل JSON=Download JSON|إعدادات النقاط والسعة=Points & capacity|السعة القصوى=Max capacity|نقاط الهدوء=Behavior points|تنزيل نسخة تلقائية سابقة=Download an auto backup|تم الحفظ=Saved|تم حذف الطالب=Student deleted|اكتب اسم الطالب=Enter student name|تم تحديث الحساب=Account updated|تم حفظ الإعدادات=Settings saved|تمت المزامنة من السحابة=Synced from cloud|تعذر الجلب من السحابة=Cloud fetch failed|تم رفع البيانات إلى السحابة=Uploaded to cloud|فشل الرفع - البيانات محفوظة محلياً=Upload failed; saved on device|سجّل الدخول أولاً=Sign in first|تمت الاستعادة=Restored|ملف غير صالح=Invalid file|استعادة=Restore|استعادة نسخة=Restore backup|تمت إضافة الحلقة=Circle added|حذف حلقة=Delete circle|حذف طالب=Delete student|حذف حساب=Delete account|منح=Grant|رفض=Deny|منح صلاحية=Grant access|أدخل البريد الإلكتروني وكلمة المرور.=Enter email and password.|تعذر تسجيل الدخول=Sign-in failed|فشل الاتصال. تحقق من الإنترنت.=Connection failed. Check your internet.|محاولات كثيرة. حاول لاحقاً.=Too many attempts. Try later.`
 .split('|').forEach(l=>{const i=l.indexOf('=');let k=l.slice(0,i);if(k[0]==='^'){k=k.slice(1);P.push(k);}D[k]=l.slice(i+1);});
 const W={'الأحد':'Sunday','الإثنين':'Monday','الاثنين':'Monday','الثلاثاء':'Tuesday','الأربعاء':'Wednesday','الخميس':'Thursday','الجمعة':'Friday','السبت':'Saturday'};
 const M='كانون الثاني,شباط,آذار,نيسان,أيار,حزيران,تموز,آب,أيلول,تشرين الأول,تشرين الثاني,كانون الأول'.split(',');

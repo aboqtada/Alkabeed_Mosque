@@ -1,28 +1,28 @@
 {
-  "version": "1.9.10",
-  "versionCode": 191000,
-  "minVersionCode": 100000,
-  "buildId": "20261229-1.9.10",
+  "version": "1.9.14",
+  "versionCode": 191400,
+  "minVersionCode": 191400,
+  "buildId": "20261229-1.9.14",
   "mandatory": true,
-  "notesAr": "1.9.10: إكمال الترجمة الإنكليزية",
-  "notesEn": "1.9.10: complete English translation",
-  "totalSize": 382153,
+  "notesAr": "1.9.14: عداد نقاط شهري مع مجموع تراكمي",
+  "notesEn": "1.9.14: monthly points with all-time total",
+  "totalSize": 387729,
   "assets": {
     "index.html": {
-      "sha256": "7e4ded4cb9adbe87706960d855a8f5ac1bdeff1286690ae7fe80c27dd8eee667",
-      "size": 364103
+      "sha256": "21caae83155fe6a0db833e10b0b8d77be53a44f608d0bc3fc554159def7b25ad",
+      "size": 368887
     },
     "manifest.json": {
-      "sha256": "7ac1f7f2a6132f84d9b5da0954ad5885222e5236ca1f377818c7d8246c33c7c2",
+      "sha256": "350ec510a41a0939b153ff0feab55806cd3df2201c77064fe9baa75e9d5bea78",
       "size": 1048
     },
     "cloud-config.json": {
-      "sha256": "2ab4828727dc29e70011c3d67a5a53f40e47da9cfef8efcb2de7ad260a51dbfa",
+      "sha256": "2ff005075dd137cf576783a9625c602e273cdb3ba71748ea742446c28ef0ddd7",
       "size": 319
     },
     "sw.js": {
-      "sha256": "69c74b5b772102ef0e0a6735dc6d36737efaf0a1905ee12848b4d92b0e98263d",
-      "size": 16683
+      "sha256": "b002ea409f26a011bdb5147eeec9fc048e63f5fec2741c4e0e501a3b1a5243a6",
+      "size": 17475
     }
   }
 }
