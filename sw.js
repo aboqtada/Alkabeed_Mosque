@@ -1,9 +1,10 @@
-const APP_VERSION = '1.9.14';
-const APP_VERSION_CODE = 191400;
-const APP_BUILD_ID = '20261229-1.9.14';
+const APP_VERSION = '1.9.16';
+const APP_VERSION_CODE = 191600;
+const APP_BUILD_ID = '20261229-1.9.16';
 
 const CACHE_PREFIX = 'mosque-attendance-';
-const CACHE_NAME = `${CACHE_PREFIX}${APP_VERSION}`;
+// مخزن ثابت: ملفات التطبيق لا تتغير إلا بكبسة "تحديث الآن"
+const CACHE_NAME = `${CACHE_PREFIX}shell`;
 const PENDING_CACHE = `${CACHE_PREFIX}pending`;
 
 const META_KEY = './__mosque_meta__.json';
@@ -112,8 +113,17 @@ async function copyIconFallback(targetCache, iconPath) {
   return false;
 }
 
-self.addEventListener('install', (event) => {
-  event.waitUntil((async () => {
+async function installedCaches() {
+  const out = [];
+  for (const k of await caches.keys()) {
+    if (!k.startsWith(CACHE_PREFIX) || k === PENDING_CACHE) continue;
+    const c = await caches.open(k);
+    if (await c.match('./index.html')) out.push({ k, c, meta: await readJsonFromCache(c, META_KEY) });
+  }
+  return out;
+}
+
+async function freshInstall() {
     const cache = await caches.open(CACHE_NAME);
     const assetHashes = {};
     const release = await (await fetchNoStore('./version.json', 10000)).json();
@@ -164,13 +174,31 @@ self.addEventListener('install', (event) => {
       version: installedVersion, versionCode: installedVersionCode, buildId: installedBuildId,
       assets: assetHashes, installedAt: Date.now()
     });
+}
+
+self.addEventListener('install', (event) => {
+  event.waitUntil((async () => {
+    // تطبيق مثبّت سابقاً: لا نجلب ملفاته هنا، التحديث بالزر فقط
+    if (!(await installedCaches()).length) await freshInstall();
+    await self.skipWaiting();
   })());
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
+    const found = await installedCaches();
+    if (!found.some((x) => x.k === CACHE_NAME)) {
+      // انتقال من النظام السابق: انسخ النسخة الحالية كما هي
+      const code = (x) => (x.meta && x.meta.versionCode) || 0;
+      const src = found.sort((x, y) => code(y) - code(x))[0];
+      if (src) {
+        const dst = await caches.open(CACHE_NAME);
+        for (const req of await src.c.keys()) await dst.put(req, await src.c.match(req));
+        if (!src.meta) await writeJsonToCache(dst, META_KEY, { version: '0', versionCode: 0, buildId: '', assets: {} });
+      }
+    }
     const keys = await caches.keys();
-    await Promise.all(keys.filter((k) => k.startsWith(CACHE_PREFIX) && k !== CACHE_NAME).map((k) => caches.delete(k)));
+    await Promise.all(keys.filter((k) => k.startsWith(CACHE_PREFIX) && k !== CACHE_NAME && k !== PENDING_CACHE).map((k) => caches.delete(k)));
     await self.clients.claim();
   })());
 });

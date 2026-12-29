@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#f4f9f8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://*.googleapis.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self';">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="app-version" content="1.9.14">
+<meta name="app-version" content="1.9.16">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="نظام إدارة المسجد">
@@ -1841,7 +1841,7 @@ button:active{opacity:.65;transform:scale(.97);transition-duration:.05s;}
 html[dir="ltr"] .app-select-btn{direction:ltr;text-align:left;justify-content:space-between;}
 
 
-/* === v1.9.14: أزرار النماذج + المفاتيح بالوضع الليلي === */
+/* === v1.9.16: أزرار النماذج + المفاتيح بالوضع الليلي === */
 #saveOwnerCfgBtn,#saveCfgBtn,#addAccBtn,#addHalaqaBtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;flex:1 1 100%;min-height:48px;padding:12px 18px;border-radius:999px;font-size:15px;}
 #saveOwnerCfgBtn::before,#saveCfgBtn::before,#addAccBtn::before,#addHalaqaBtn::before{content:"";width:19px;height:19px;flex:none;background:currentColor;-webkit-mask:var(--ico) center/contain no-repeat;mask:var(--ico) center/contain no-repeat;}
 #saveOwnerCfgBtn,#saveCfgBtn{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");}
@@ -2193,7 +2193,7 @@ html[data-theme="dark"] #autoSyncToggle:checked{background:#1ca898;}
       </div>
       <div class="card">
         <h3 id="updateCenterTitle" style="margin:0 0 8px;">تحديثات التطبيق</h3>
-        <div id="updateStatusLine" style="font-size:13px;color:var(--muted);margin-bottom:10px;">الإصدار الحالي: <b dir="ltr">1.9.14</b></div>
+        <div id="updateStatusLine" style="font-size:13px;color:var(--muted);margin-bottom:10px;">الإصدار الحالي: <b dir="ltr">1.9.16</b></div>
         <button id="manualCheckUpdateBtn" type="button" class="btn-soft" style="width:100%;">التحقق من التحديثات</button>
       </div>
       <div class="card">
@@ -5044,7 +5044,7 @@ html[data-theme="dark"] #autoSyncToggle:checked{background:#1ca898;}
       cells.push(`<button type="button" class="${cls.join(' ')}" data-iso="${iso}">${d}</button>`);
     }
     let nextD = 1;
-    while (cells.length % 7 !== 0) {
+    while (cells.length < 42) { // 6 أسطر دائماً حتى لا تتحرك الأسهم
       cells.push(`<button type="button" class="dp-day muted" disabled>${nextD++}</button>`);
     }
     grid.innerHTML = cells.join('');
@@ -5957,11 +5957,11 @@ html[data-theme="dark"] #autoSyncToggle:checked{background:#1ca898;}
     appId: "1:350720582259:web:b038e888c4b85d4a3bc006"
   };
 
-  const APP_VERSION = '1.9.14';
+  const APP_VERSION = '1.9.16';
 
-  const APP_VERSION_CODE = 191400;
+  const APP_VERSION_CODE = 191600;
 
-  const APP_BUILD_ID = '20261229-1.9.14';
+  const APP_BUILD_ID = '20261229-1.9.16';
 
   const PENDING_CLOUD_SYNC_KEY = 'mosque_pending_cloud_sync_v1';
 
@@ -7434,9 +7434,9 @@ html[data-theme="dark"] #autoSyncToggle:checked{background:#1ca898;}
 </script>
 <script>
 (function () {
-  const CURRENT_VERSION = '1.9.14';
-  const CURRENT_VERSION_CODE = 191400;
-  const CURRENT_BUILD_ID = '20261229-1.9.14';
+  const CURRENT_VERSION = '1.9.16';
+  const CURRENT_VERSION_CODE = 191600;
+  const CURRENT_BUILD_ID = '20261229-1.9.16';
 
   const ATTEMPT_KEY = 'mosque_upd_attempt_v1';
   const DISMISSED_KEY = 'mosque_upd_dismissed_v1';

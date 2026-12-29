@@ -1,28 +1,28 @@
 {
-  "version": "1.9.14",
-  "versionCode": 191400,
-  "minVersionCode": 191400,
-  "buildId": "20261229-1.9.14",
+  "version": "1.9.16",
+  "versionCode": 191600,
+  "minVersionCode": 191600,
+  "buildId": "20261229-1.9.16",
   "mandatory": true,
-  "notesAr": "1.9.14: عداد نقاط شهري مع مجموع تراكمي",
-  "notesEn": "1.9.14: monthly points with all-time total",
-  "totalSize": 387729,
+  "notesAr": "1.9.16: تثبيت حجم نافذة اختيار التاريخ عند التنقل بين الأشهر",
+  "notesEn": "1.9.16: date picker no longer jumps between months",
+  "totalSize": 389085,
   "assets": {
     "index.html": {
-      "sha256": "21caae83155fe6a0db833e10b0b8d77be53a44f608d0bc3fc554159def7b25ad",
-      "size": 368887
+      "sha256": "5e343a71eda4aa4c9b5fec872f838737c5114f43b63eeb8d567aae637bb1c9b3",
+      "size": 368945
     },
     "manifest.json": {
-      "sha256": "350ec510a41a0939b153ff0feab55806cd3df2201c77064fe9baa75e9d5bea78",
+      "sha256": "a306b61f897fa19666e62731dc4c58fa7a3f3934c83afde57212447ec5e69b0c",
       "size": 1048
     },
     "cloud-config.json": {
-      "sha256": "2ff005075dd137cf576783a9625c602e273cdb3ba71748ea742446c28ef0ddd7",
+      "sha256": "fb824fbecaf5bce24fc5db8075fdfde6e8d2d286e28ca15b458cacdd5fe5a429",
       "size": 319
     },
     "sw.js": {
-      "sha256": "b002ea409f26a011bdb5147eeec9fc048e63f5fec2741c4e0e501a3b1a5243a6",
-      "size": 17475
+      "sha256": "05e7adc4162c531256570081b2a236345eb3993c0a1f07981983664c42e9a779",
+      "size": 18773
     }
   }
 }
