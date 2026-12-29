@@ -1,27 +1,27 @@
 {
-  "version": "1.9.20",
-  "versionCode": 192000,
-  "minVersionCode": 192000,
-  "buildId": "20261229-1.9.20",
+  "version": "1.9.21",
+  "versionCode": 192100,
+  "minVersionCode": 192100,
+  "buildId": "20261229-1.9.21",
   "mandatory": true,
-  "notesAr": "1.9.20: تصميم iOS عصري، إزالة استعادة كلمة المرور الذاتية، إصلاحات المزامنة والأمان وسورة ق وتوحيد أرقام الإصدارات",
-  "notesEn": "1.9.20: Modern iOS UI refresh, removed self-service password reset, sync/security/Surah Qaf fixes and unified versions",
-  "totalSize": 402181,
+  "notesAr": "1.9.21: نقطة بدل علامة الصح في قوائم الاختيار، ونوافذ سفلية أقرب لشكل الآيفون",
+  "notesEn": "1.9.21: Selection lists use an iOS radio dot instead of a checkmark, and sheets are closer to iPhone",
+  "totalSize": 409246,
   "assets": {
     "index.html": {
-      "sha256": "fa6ba4c2fb66b59cc622d222b10e2cf3dd0ac0adf0e310267b5051fdd82b36ee",
-      "size": 381923
+      "sha256": "d620b00d6a4f9e3b7c5342b829a29c6b9bb9486eacca4f0e2e1af425ec106898",
+      "size": 388988
     },
     "manifest.json": {
-      "sha256": "745624b80c8c11cf09e3f241175e23e8cff6a512ed9726267ac6b0f8cdd973c0",
+      "sha256": "8a7b5323471b5a5848c2e226b81e26fa4bb5ee4ed0facdbbe2069280dbfe2303",
       "size": 1048
     },
     "cloud-config.json": {
-      "sha256": "290f13fc0dcfe5cc67425fd8d5f66c37a78f542032ab7b4a83cfde167f492e5f",
+      "sha256": "1d899480d0c5382a897ffff540c0d974842fb996b3abae52af8ee70f212dea4f",
       "size": 342
     },
     "sw.js": {
-      "sha256": "ed06d61c7789aa0080e579aef1e0690aaca3841b83a94dc18bea2500a65c1fa4",
+      "sha256": "7d968e9ee43207569d7e4e8f39a05b1fe481e9f54c0b3ea3c53392cce2452e9f",
       "size": 18868
     }
   }

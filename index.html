@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#f4f9f8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://*.googleapis.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self';">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="app-version" content="1.9.20">
+<meta name="app-version" content="1.9.21">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="نظام إدارة المسجد">
@@ -1830,9 +1830,6 @@ button:active{opacity:.65;transform:scale(.97);transition-duration:.05s;}
 #appConfirmModal>.modal-card,#logoutModal>.modal-card{animation:iosPop .25s cubic-bezier(.32,.72,0,1);text-align:center;}
 #appSelectList .hp-item{margin:0 !important;min-height:52px;border:0 !important;border-bottom:.5px solid rgba(120,130,128,.3) !important;border-radius:0 !important;}
 #appSelectList .hp-item:last-child{border-bottom:0 !important;}
-#appSelectList .hp-radio{all:unset;}
-#appSelectList .hp-radio::before,#appSelectList .hp-radio::after{content:none !important;}
-#appSelectList .selected .hp-radio::after{all:unset;content:"✓" !important;color:#14897c;font-size:20px;font-weight:700;}
 .toast{top:calc(env(safe-area-inset-top,0px) + 12px) !important;bottom:auto !important;border-radius:999px !important;background:rgba(20,28,27,.88) !important;color:#fff !important;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);animation:iosDrop .45s cubic-bezier(.32,.72,0,1);}
 [id^="tab-"]:not(.hidden){animation:iosIn .25s ease-out;}
 @keyframes iosUp{from{translate:0 100%}}
@@ -2216,6 +2213,223 @@ html[data-theme="dark"] .quran-chip {
   background: #2c2c2e;
 }
 
+
+/* === v1.9.21: نقطة الاختيار بدل علامة الصح + ورقة iOS === */
+#appSelectCloseBtn.sheet-close,
+#hpCloseBtn.sheet-close,
+#dpCloseBtn.sheet-close{
+  width:30px;height:30px;min-width:30px;min-height:30px !important;
+  padding:0 !important;margin:0;border:0 !important;border-radius:50% !important;
+  background:rgba(120,120,128,0.16) !important;
+  box-shadow:none !important;
+  display:inline-grid;place-items:center;flex:0 0 30px;
+  position:relative;
+}
+#appSelectCloseBtn.sheet-close::before,
+#hpCloseBtn.sheet-close::before,
+#dpCloseBtn.sheet-close::before,
+#appSelectCloseBtn.sheet-close::after,
+#hpCloseBtn.sheet-close::after,
+#dpCloseBtn.sheet-close::after{
+  content:"" !important;
+  position:absolute;
+  width:12px;height:1.7px;
+  border-radius:1px;
+  background:rgba(60,60,67,0.78);
+  display:block !important;
+}
+#appSelectCloseBtn.sheet-close::before,
+#hpCloseBtn.sheet-close::before,
+#dpCloseBtn.sheet-close::before{transform:rotate(45deg);}
+#appSelectCloseBtn.sheet-close::after,
+#hpCloseBtn.sheet-close::after,
+#dpCloseBtn.sheet-close::after{transform:rotate(-45deg);}
+html[data-theme="dark"] #appSelectCloseBtn.sheet-close,
+html[data-theme="dark"] #hpCloseBtn.sheet-close,
+html[data-theme="dark"] #dpCloseBtn.sheet-close{
+  background:rgba(120,120,128,0.32) !important;
+}
+html[data-theme="dark"] #appSelectCloseBtn.sheet-close::before,
+html[data-theme="dark"] #hpCloseBtn.sheet-close::before,
+html[data-theme="dark"] #dpCloseBtn.sheet-close::before,
+html[data-theme="dark"] #appSelectCloseBtn.sheet-close::after,
+html[data-theme="dark"] #hpCloseBtn.sheet-close::after,
+html[data-theme="dark"] #dpCloseBtn.sheet-close::after{
+  background:rgba(235,235,245,0.88);
+}
+#appSelectModal .hp-header,
+#halaqaPickerModal .hp-header,
+#datePickerModal .dp-header{
+  border-bottom:0 !important;
+  margin-bottom:8px;
+  padding:0 2px 4px;
+  min-height:34px;
+}
+#appSelectModal .hp-header h3,
+#halaqaPickerModal .hp-header h3,
+#datePickerModal .dp-header h3{
+  font-size:17px;
+  font-weight:700;
+  letter-spacing:0;
+}
+#appSelectModal .app-select-sheet,
+#halaqaPickerModal .halaqa-picker-sheet,
+#datePickerModal .date-picker-sheet{
+  background:#f2f2f7 !important;
+  border-color:transparent !important;
+  box-shadow:0 24px 60px rgba(0,0,0,0.22) !important;
+}
+html[data-theme="dark"] #appSelectModal .app-select-sheet,
+html[data-theme="dark"] #halaqaPickerModal .halaqa-picker-sheet,
+html[data-theme="dark"] #datePickerModal .date-picker-sheet{
+  background:#1c1c1e !important;
+  border-color:rgba(255,255,255,0.08) !important;
+  box-shadow:0 24px 60px rgba(0,0,0,0.62) !important;
+}
+.modal-backdrop:not(#appConfirmModal):not(#logoutModal):not(#updateLock) > .modal-card::before{
+  width:36px;height:5px;
+  background:rgba(60,60,67,0.30);
+  margin:2px auto 12px;
+}
+html[data-theme="dark"] .modal-backdrop:not(#appConfirmModal):not(#logoutModal):not(#updateLock) > .modal-card::before{
+  background:rgba(255,255,255,0.28);
+}
+#appSelectList.hp-list,
+#hpList.hp-list{
+  gap:0 !important;
+  background:#fff;
+  border-radius:14px;
+  overflow:auto;
+  border:0.5px solid rgba(60,60,67,0.10);
+  padding:0;
+}
+html[data-theme="dark"] #appSelectList.hp-list,
+html[data-theme="dark"] #hpList.hp-list{
+  background:#2c2c2e;
+  border-color:rgba(255,255,255,0.08);
+}
+#appSelectList .hp-item,
+#hpList .hp-item,
+#appSelectModal .hp-item,
+#halaqaPickerModal .hp-item{
+  background:transparent !important;
+  border:0 !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+  margin:0 !important;
+  min-height:50px;
+  padding:13px 16px !important;
+  color:var(--text) !important;
+  font-weight:500 !important;
+  position:relative;
+}
+#appSelectList .hp-item:not(:last-child)::after,
+#hpList .hp-item:not(:last-child)::after{
+  content:"" !important;
+  position:absolute;
+  inset-inline:16px;
+  bottom:0;
+  height:0.5px;
+  background:rgba(60,60,67,0.16);
+  border-radius:0;
+}
+html[data-theme="dark"] #appSelectList .hp-item:not(:last-child)::after,
+html[data-theme="dark"] #hpList .hp-item:not(:last-child)::after{
+  background:rgba(255,255,255,0.12);
+}
+#appSelectModal .hp-item.selected,
+#halaqaPickerModal .hp-item.selected,
+#appSelectList .hp-item.selected,
+#hpList .hp-item.selected{
+  background:rgba(13,115,105,0.07) !important;
+  border-color:transparent !important;
+  color:#09544d !important;
+  font-weight:600 !important;
+}
+html[data-theme="dark"] #appSelectModal .hp-item.selected,
+html[data-theme="dark"] #halaqaPickerModal .hp-item.selected,
+html[data-theme="dark"] #appSelectList .hp-item.selected,
+html[data-theme="dark"] #hpList .hp-item.selected{
+  background:rgba(37,179,162,0.16) !important;
+  color:#5de0d0 !important;
+}
+/* نقطة الراديو بدل علامة الصح */
+#appSelectList .hp-radio,
+#hpList .hp-radio,
+.hp-item .hp-radio{
+  all:revert;
+  box-sizing:border-box !important;
+  width:22px !important;
+  height:22px !important;
+  min-width:22px !important;
+  min-height:22px !important;
+  border-radius:50% !important;
+  border:1.5px solid rgba(60,60,67,0.32) !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  display:inline-block !important;
+  flex:0 0 22px !important;
+  position:relative;
+  padding:0 !important;
+  margin:0 !important;
+}
+#appSelectList .hp-radio::before,
+#appSelectList .hp-radio::after,
+#hpList .hp-radio::before,
+#hpList .hp-radio::after,
+.hp-item .hp-radio::before,
+.hp-item .hp-radio::after{
+  content:none !important;
+  display:none !important;
+}
+#appSelectList .hp-item.selected .hp-radio,
+#hpList .hp-item.selected .hp-radio,
+.hp-item.selected .hp-radio{
+  border-color:#0d7369 !important;
+  background:radial-gradient(circle, #0d7369 0 4.25px, transparent 4.6px) !important;
+}
+html[data-theme="dark"] #appSelectList .hp-radio,
+html[data-theme="dark"] #hpList .hp-radio,
+html[data-theme="dark"] .hp-item .hp-radio{
+  border-color:rgba(235,235,245,0.36) !important;
+  background:transparent !important;
+}
+html[data-theme="dark"] #appSelectList .hp-item.selected .hp-radio,
+html[data-theme="dark"] #hpList .hp-item.selected .hp-radio,
+html[data-theme="dark"] .hp-item.selected .hp-radio{
+  border-color:#25b3a2 !important;
+  background:radial-gradient(circle, #25b3a2 0 4.25px, transparent 4.6px) !important;
+}
+.quran-opt{align-items:center;}
+.quran-opt .q-mark{
+  width:22px;height:22px;border-radius:50%;flex:0 0 22px;
+  border:1.5px solid rgba(60,60,67,0.32);
+  box-sizing:border-box;background:transparent;
+}
+.quran-opt.active .q-mark{
+  border-color:#0d7369;
+  background:radial-gradient(circle, #0d7369 0 4.25px, transparent 4.6px);
+}
+html[data-theme="dark"] .quran-opt .q-mark{border-color:rgba(235,235,245,0.36);}
+html[data-theme="dark"] .quran-opt.active .q-mark{
+  border-color:#25b3a2;
+  background:radial-gradient(circle, #25b3a2 0 4.25px, transparent 4.6px);
+}
+@media (max-width:600px){
+  #appConfirmModal{
+    align-items:center !important;
+    padding:22px !important;
+  }
+  #appConfirmModal > .modal-card{
+    width:min(320px,100%) !important;
+    max-width:320px !important;
+    border-radius:22px !important;
+    border-bottom:0.5px solid var(--border) !important;
+    animation:iosAlertPop .22s cubic-bezier(0.22,1,0.36,1) !important;
+    padding:22px 20px 18px !important;
+  }
+  #appConfirmModal > .modal-card::before{display:none !important;content:none !important;}
+}
 </style>
 
 
@@ -2559,7 +2773,7 @@ html[data-theme="dark"] .quran-chip {
 
       <div class="card">
         <h3 id="updateCenterTitle" style="margin:0 0 8px;">تحديثات التطبيق</h3>
-        <div id="updateStatusLine" style="font-size:13px;color:var(--muted);margin-bottom:10px;">الإصدار الحالي: <b dir="ltr">1.9.20</b></div>
+        <div id="updateStatusLine" style="font-size:13px;color:var(--muted);margin-bottom:10px;">الإصدار الحالي: <b dir="ltr">1.9.21</b></div>
         <button id="manualCheckUpdateBtn" type="button" class="btn-soft" style="width:100%;">التحقق من التحديثات</button>
       </div>
       <div class="card">
@@ -2815,7 +3029,7 @@ html[data-theme="dark"] .quran-chip {
   <div class="modal-card app-select-sheet">
     <div class="hp-header">
       <h3 id="appSelectTitle" style="margin:0;">اختيار</h3>
-      <button type="button" id="appSelectCloseBtn" class="btn-sm" aria-label="إغلاق">✕</button>
+      <button type="button" id="appSelectCloseBtn" class="sheet-close" aria-label="إغلاق"></button>
     </div>
     <div id="appSelectList" class="hp-list" role="listbox"></div>
   </div>
@@ -2824,7 +3038,7 @@ html[data-theme="dark"] .quran-chip {
   <div class="modal-card halaqa-picker-sheet">
     <div class="hp-header">
       <h3 id="hpTitle" style="margin:0;">اختيار الحلقة</h3>
-      <button type="button" id="hpCloseBtn" class="btn-sm" aria-label="إغلاق">✕</button>
+      <button type="button" id="hpCloseBtn" class="sheet-close" aria-label="إغلاق"></button>
     </div>
     <div id="hpList" class="hp-list" role="listbox"></div>
   </div>
@@ -2833,7 +3047,7 @@ html[data-theme="dark"] .quran-chip {
   <div class="modal-card date-picker-sheet">
     <div class="dp-header">
       <h3 id="dpTitle" style="margin:0;">اختيار التاريخ</h3>
-      <button type="button" id="dpCloseBtn" class="btn-sm" aria-label="إغلاق">✕</button>
+      <button type="button" id="dpCloseBtn" class="sheet-close" aria-label="إغلاق"></button>
     </div>
     <div class="dp-selected" id="dpSelectedLabel"></div>
     <div class="dp-nav">
@@ -4169,7 +4383,7 @@ html[data-theme="dark"] .quran-chip {
     const shown = filtered.slice(0, 120);
     box.innerHTML = shown.map(item => {
       const isAct = selSet.has(item);
-      return `<button type="button" class="quran-opt ${isAct ? 'active' : ''}" data-q-val="${esc(item)}"><span>${esc(item)}</span><span>${isAct ? '✓' : ''}</span></button>`;
+      return `<button type="button" class="quran-opt ${isAct ? 'active' : ''}" data-q-val="${esc(item)}"><span>${esc(item)}</span><span class="q-mark" aria-hidden="true"></span></button>`;
     }).join('') + (filtered.length > shown.length ? `<div style="padding:8px; text-align:center; font-size:12px; color:var(--muted);">اكتب رقم الصفحة أو اسم السورة لتضييق النتائج (${filtered.length} نتيجة)</div>` : '');
   }
 
@@ -6350,11 +6564,11 @@ html[data-theme="dark"] .quran-chip {
     appId: "1:350720582259:web:b038e888c4b85d4a3bc006"
   };
 
-  const APP_VERSION = '1.9.20';
+  const APP_VERSION = '1.9.21';
 
-  const APP_VERSION_CODE = 192000;
+  const APP_VERSION_CODE = 192100;
 
-  const APP_BUILD_ID = '20261229-1.9.20';
+  const APP_BUILD_ID = '20261229-1.9.21';
 
   const PENDING_CLOUD_SYNC_KEY = 'mosque_pending_cloud_sync_v1';
 
@@ -7846,9 +8060,9 @@ html[data-theme="dark"] .quran-chip {
 </script>
 <script>
 (function () {
-  const CURRENT_VERSION = '1.9.20';
-  const CURRENT_VERSION_CODE = 192000;
-  const CURRENT_BUILD_ID = '20261229-1.9.20';
+  const CURRENT_VERSION = '1.9.21';
+  const CURRENT_VERSION_CODE = 192100;
+  const CURRENT_BUILD_ID = '20261229-1.9.21';
 
   const ATTEMPT_KEY = 'mosque_upd_attempt_v1';
   const DISMISSED_KEY = 'mosque_upd_dismissed_v1';
