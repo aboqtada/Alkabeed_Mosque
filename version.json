@@ -1,28 +1,28 @@
 {
-  "version": "1.9.17",
-  "versionCode": 191700,
-  "minVersionCode": 191700,
-  "buildId": "20261229-1.9.17",
+  "version": "1.9.20",
+  "versionCode": 192000,
+  "minVersionCode": 192000,
+  "buildId": "20261229-1.9.20",
   "mandatory": true,
-  "notesAr": "1.9.17: دمج صفحة الحساب ضمن الإعدادات لكل المستخدمين",
-  "notesEn": "1.9.17: Account tab merged into Settings",
-  "totalSize": 388530,
+  "notesAr": "1.9.20: تصميم iOS عصري، إزالة استعادة كلمة المرور الذاتية، إصلاحات المزامنة والأمان وسورة ق وتوحيد أرقام الإصدارات",
+  "notesEn": "1.9.20: Modern iOS UI refresh, removed self-service password reset, sync/security/Surah Qaf fixes and unified versions",
+  "totalSize": 402181,
   "assets": {
     "index.html": {
-      "sha256": "1d7b65b28d097b1b5ee12324e30a4b05b41d83ad6784afcd339642ed5af49582",
-      "size": 368390
+      "sha256": "fa6ba4c2fb66b59cc622d222b10e2cf3dd0ac0adf0e310267b5051fdd82b36ee",
+      "size": 381923
     },
     "manifest.json": {
-      "sha256": "e34aed02810278d08e1d01db7078685da8436e7cac0c550822f77129e744066f",
+      "sha256": "745624b80c8c11cf09e3f241175e23e8cff6a512ed9726267ac6b0f8cdd973c0",
       "size": 1048
     },
     "cloud-config.json": {
-      "sha256": "10792a831a1a6a8e671861f6020327f3470e8ca7f4f980d92b8a8e15f59d62aa",
-      "size": 319
+      "sha256": "290f13fc0dcfe5cc67425fd8d5f66c37a78f542032ab7b4a83cfde167f492e5f",
+      "size": 342
     },
     "sw.js": {
-      "sha256": "ef70bfb3063ce386ac9e0f02913ac0e1728b5185e320922709d105ba1a672b77",
-      "size": 18773
+      "sha256": "ed06d61c7789aa0080e579aef1e0690aaca3841b83a94dc18bea2500a65c1fa4",
+      "size": 18868
     }
   }
 }

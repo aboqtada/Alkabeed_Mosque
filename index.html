@@ -2,11 +2,11 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#f4f9f8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://*.googleapis.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self';">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="app-version" content="1.9.17">
+<meta name="app-version" content="1.9.20">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="نظام إدارة المسجد">
@@ -35,7 +35,9 @@
   background:#fff;
   font-size:15px;
 }
-#loginUser{direction:ltr;text-align:left;}
+#loginUser{direction:ltr;text-align:left;display:block;margin:0;padding-left:44px !important;}
+.ico-wrap{position:relative;}
+.field-ico{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--muted);pointer-events:none;z-index:2;}
 .pass-wrap{position:relative;width:100%;}
 .pass-wrap input#loginPass{
   width:100%;
@@ -1604,7 +1606,7 @@ html[data-theme="dark"] .update-lock{
 
 /* 10) نقل أيقونة إظهار كلمة المرور لليمين في حقل #loginPass (LTR) */
 .pass-wrap input#loginPass{
-  padding:11px 52px 11px 14px !important;
+  padding:11px 52px 11px 44px !important;
 }
 .pass-toggle{
   right:7px !important;
@@ -1841,7 +1843,7 @@ button:active{opacity:.65;transform:scale(.97);transition-duration:.05s;}
 html[dir="ltr"] .app-select-btn{direction:ltr;text-align:left;justify-content:space-between;}
 
 
-/* === v1.9.17: أزرار النماذج + المفاتيح بالوضع الليلي === */
+/* === v1.9.18: أزرار النماذج + المفاتيح بالوضع الليلي === */
 #saveOwnerCfgBtn,#saveCfgBtn,#addAccBtn,#addHalaqaBtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;flex:1 1 100%;min-height:48px;padding:12px 18px;border-radius:999px;font-size:15px;}
 #saveOwnerCfgBtn::before,#saveCfgBtn::before,#addAccBtn::before,#addHalaqaBtn::before{content:"";width:19px;height:19px;flex:none;background:currentColor;-webkit-mask:var(--ico) center/contain no-repeat;mask:var(--ico) center/contain no-repeat;}
 #saveOwnerCfgBtn,#saveCfgBtn{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");}
@@ -1849,6 +1851,371 @@ html[dir="ltr"] .app-select-btn{direction:ltr;text-align:left;justify-content:sp
 #newHalaqaName{max-width:none !important;flex:1 1 100%;}
 html[data-theme="dark"] #cloudEnabled:checked,
 html[data-theme="dark"] #autoSyncToggle:checked{background:#1ca898;}
+/* === v1.9.20: iOS Grouped & Frosted Glass Design System === */
+:root {
+  --bg: #f2f2f7;
+  --bg-grad: linear-gradient(180deg, #e7f3f0 0%, #f2f2f7 190px, #f2f2f7 100%);
+  --card: #ffffff;
+  --text: #111817;
+  --muted: #636f6c;
+  --primary: #0d7369;
+  --primary-dark: #09544d;
+  --primary-soft: rgba(13, 115, 105, 0.11);
+  --border: rgba(60, 60, 67, 0.13);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 6px 20px rgba(9, 84, 77, 0.045);
+  --radius: 20px;
+}
+
+html[data-theme="dark"] {
+  --bg: #000000;
+  --bg-grad: linear-gradient(180deg, #0b1c19 0%, #000000 220px, #000000 100%);
+  --card: #1c1c1e;
+  --text: #f5f7f6;
+  --muted: #98a29f;
+  --primary: #25b3a2;
+  --primary-dark: #5de0d0;
+  --primary-soft: rgba(37, 179, 162, 0.16);
+  --border: rgba(255, 255, 255, 0.11);
+  --shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+}
+
+html, body {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "IBM Plex Sans Arabic", "Inter", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -0.01em;
+}
+
+/* Frosted Glass Top Navigation Bar */
+.topbar {
+  background: rgba(242, 242, 247, 0.78) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(22px);
+  backdrop-filter: saturate(180%) blur(22px);
+  border-bottom: 0.5px solid rgba(60, 60, 67, 0.18) !important;
+  padding: calc(10px + env(safe-area-inset-top, 0px)) 14px 10px;
+}
+html[data-theme="dark"] .topbar {
+  background: rgba(22, 22, 24, 0.78) !important;
+  border-bottom: 0.5px solid rgba(255, 255, 255, 0.12) !important;
+}
+.brand-badge {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(9, 84, 77, 0.22);
+}
+.brand h1 {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* iOS Grouped Inset Cards */
+.card, .student-card, .attlog-card, .stat, .podium-item {
+  border: 0.5px solid var(--border);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+}
+.card, .student-card, .attlog-card {
+  padding: 15px;
+  margin-bottom: 12px;
+}
+.stat {
+  border-radius: 16px;
+  padding: 12px 10px;
+}
+.stat b {
+  font-size: 22px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* iOS Login Card */
+.login-card {
+  border-radius: 28px;
+  padding: 30px 22px 24px;
+  border: 0.5px solid var(--border);
+  box-shadow: 0 18px 48px rgba(9, 84, 77, 0.10);
+}
+html[data-theme="dark"] .login-card {
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.6);
+}
+.login-card .brand-badge {
+  width: 60px;
+  height: 60px;
+  border-radius: 18px;
+  font-size: 28px;
+}
+.login-title {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* iOS Inputs & Filled Fields */
+input[type="text"],
+input[type="email"],
+input[type="url"],
+input[type="tel"],
+input[type="password"],
+input[type="date"],
+input[type="number"],
+input[type="search"],
+select,
+textarea,
+.login-card input[type="email"],
+.login-card input[type="text"],
+.login-card input[type="password"] {
+  border-radius: 12px;
+  min-height: 44px;
+  background: rgba(118, 118, 128, 0.10);
+  border: 0.5px solid transparent;
+  padding: 10px 13px;
+  transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+}
+html[data-theme="dark"] input[type="text"],
+html[data-theme="dark"] input[type="email"],
+html[data-theme="dark"] input[type="url"],
+html[data-theme="dark"] input[type="tel"],
+html[data-theme="dark"] input[type="password"],
+html[data-theme="dark"] input[type="date"],
+html[data-theme="dark"] input[type="number"],
+html[data-theme="dark"] input[type="search"],
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] .login-card input[type="email"],
+html[data-theme="dark"] .login-card input[type="text"],
+html[data-theme="dark"] .login-card input[type="password"] {
+  background: #2c2c2e;
+  border-color: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+}
+input:focus, select:focus, textarea:focus {
+  background: var(--card);
+  border-color: var(--primary) !important;
+  box-shadow: 0 0 0 3px var(--primary-soft);
+}
+html[data-theme="dark"] input:focus,
+html[data-theme="dark"] select:focus,
+html[data-theme="dark"] textarea:focus {
+  background: #2c2c2e;
+}
+
+/* iOS Tactile Buttons */
+button {
+  border-radius: 14px;
+  font-weight: 600;
+}
+.btn-primary {
+  background: var(--primary);
+  border-color: transparent;
+  border-radius: 14px;
+  min-height: 46px;
+  box-shadow: 0 4px 14px rgba(13, 115, 105, 0.24);
+}
+.btn-wa-solid {
+  background: linear-gradient(180deg, #34c759 0%, #28b14b 100%);
+  border-color: transparent;
+  border-radius: 14px;
+  min-height: 46px;
+  box-shadow: 0 4px 14px rgba(52, 199, 89, 0.25);
+}
+.btn-soft {
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+  border-color: transparent;
+}
+.btn-danger {
+  background: rgba(255, 59, 48, 0.12);
+  color: #d70015;
+  border-color: transparent;
+}
+html[data-theme="dark"] .btn-danger {
+  background: rgba(255, 69, 58, 0.18);
+  color: #ff6961;
+}
+.btn-warn {
+  background: rgba(255, 159, 10, 0.15);
+  color: #b25000;
+  border-color: transparent;
+}
+html[data-theme="dark"] .btn-warn {
+  background: rgba(255, 159, 10, 0.20);
+  color: #ffd426;
+}
+
+/* iOS Segmented Controls (Attendance & WA mode switcher) */
+.att-row, .wa-mode-row {
+  background: rgba(118, 118, 128, 0.12);
+  padding: 3px;
+  border-radius: 12px;
+  gap: 3px;
+}
+html[data-theme="dark"] .att-row,
+html[data-theme="dark"] .wa-mode-row {
+  background: #2c2c2e;
+}
+.att-row .att-btn,
+.wa-mode-row button {
+  background: transparent;
+  border: 0;
+  border-radius: 9px;
+  min-height: 36px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--muted);
+  box-shadow: none;
+}
+.att-row .att-btn.active-present {
+  background: var(--card);
+  color: #1c8a47;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.09);
+  font-weight: 700;
+}
+.att-row .att-btn.active-absent {
+  background: var(--card);
+  color: #d70015;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.09);
+  font-weight: 700;
+}
+.att-row .att-btn.active-late {
+  background: var(--card);
+  color: #b25000;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.09);
+  font-weight: 700;
+}
+.att-row .att-btn.active-excused {
+  background: var(--card);
+  color: #0066cc;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.09);
+  font-weight: 700;
+}
+html[data-theme="dark"] .att-row .att-btn.active-present { background: #3a3a3c; color: #30d158; }
+html[data-theme="dark"] .att-row .att-btn.active-absent { background: #3a3a3c; color: #ff453a; }
+html[data-theme="dark"] .att-row .att-btn.active-late { background: #3a3a3c; color: #ffd60a; }
+html[data-theme="dark"] .att-row .att-btn.active-excused { background: #3a3a3c; color: #64d2ff; }
+.wa-mode-row button.active {
+  background: var(--card);
+  color: #1c8a47;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.09);
+  font-weight: 700;
+}
+html[data-theme="dark"] .wa-mode-row button.active { background: #3a3a3c; color: #30d158; }
+
+/* iOS Stepper & Page Boxes */
+.page-box {
+  background: rgba(118, 118, 128, 0.07);
+  border: 0.5px solid var(--border);
+  border-radius: 14px;
+}
+html[data-theme="dark"] .page-box {
+  background: #2c2c2e;
+}
+.stepper button {
+  border-radius: 10px;
+  background: var(--card);
+  border: 0.5px solid var(--border);
+  min-width: 34px;
+  min-height: 34px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+/* iOS Floating Pill Bottom Tab Bar */
+.bottom-nav {
+  background: transparent !important;
+  border-top: 0 !important;
+  box-shadow: none !important;
+  padding: 0 14px calc(10px + env(safe-area-inset-bottom, 0px)) !important;
+  pointer-events: none;
+}
+.bottom-nav-inner {
+  pointer-events: auto;
+  max-width: 520px;
+  background: rgba(255, 255, 255, 0.80);
+  -webkit-backdrop-filter: saturate(180%) blur(24px);
+  backdrop-filter: saturate(180%) blur(24px);
+  border: 0.5px solid rgba(60, 60, 67, 0.16);
+  border-radius: 999px;
+  padding: 5px 8px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.10), 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+html[data-theme="dark"] .bottom-nav-inner {
+  background: rgba(34, 34, 36, 0.82);
+  border: 0.5px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.55);
+}
+.bottom-nav button {
+  min-height: 50px;
+  border-radius: 999px;
+  padding: 4px 2px;
+  font-size: 10.5px;
+  font-weight: 600;
+}
+.bottom-nav button.active .nav-icon-wrap {
+  background: var(--primary-soft);
+  width: 48px;
+  height: 29px;
+}
+
+/* iOS Sheets & Dialogs with top grabber bar */
+.modal-backdrop {
+  background: rgba(0, 0, 0, 0.38);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+.modal-card {
+  border-radius: 26px;
+  border: 0.5px solid var(--border);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
+  position: relative;
+}
+.modal-backdrop:not(#appConfirmModal):not(#logoutModal):not(#updateLock) > .modal-card::before {
+  content: "";
+  display: block;
+  width: 38px;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(60, 60, 67, 0.24);
+  margin: -4px auto 12px;
+}
+html[data-theme="dark"] .modal-backdrop:not(#appConfirmModal):not(#logoutModal):not(#updateLock) > .modal-card::before {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* iOS Picker Button & Date Button */
+.halaqa-select-btn, .date-picker-btn, .app-select-btn {
+  border-radius: 12px;
+  background: var(--card);
+  border: 0.5px solid var(--border);
+}
+
+/* iOS Floating Action Button lift above pill tab bar */
+.fab-layer {
+  bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+}
+.fab-add {
+  background: var(--primary);
+  box-shadow: 0 8px 22px rgba(13, 115, 105, 0.32);
+}
+
+/* Refined Table Header in iOS */
+th {
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+  font-weight: 700;
+}
+html[data-theme="dark"] th {
+  background: #2c2c2e;
+  color: var(--primary-dark);
+}
+html[data-theme="dark"] .attlog-badge,
+html[data-theme="dark"] .attlog-details,
+html[data-theme="dark"] .attlog-date-item,
+html[data-theme="dark"] .quran-results,
+html[data-theme="dark"] .quran-opt,
+html[data-theme="dark"] .quran-chip {
+  background: #2c2c2e;
+}
+
 </style>
 
 
@@ -1889,18 +2256,17 @@ html[data-theme="dark"] #autoSyncToggle:checked{background:#1ca898;}
     <div id="loginError" class="err-box hidden"></div>
     <div class="field">
       <label id="loginUserLbl" for="loginUser">البريد الإلكتروني</label>
-      <input id="loginUser" type="email" dir="ltr" autocomplete="username" autocapitalize="none" spellcheck="false" inputmode="email" style="width:100%;box-sizing:border-box;direction:ltr;text-align:left;">
+      <div class="ico-wrap"><input id="loginUser" type="email" dir="ltr" autocomplete="username" autocapitalize="none" spellcheck="false" inputmode="email" style="width:100%;box-sizing:border-box;direction:ltr;text-align:left;"><svg class="field-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7.5l8 6 8-6"/></svg></div>
     </div>
     <div class="field">
       <label id="loginPassLbl" for="loginPass">كلمة المرور</label>
       <div class="pass-wrap">
-        <input id="loginPass" type="password" autocomplete="current-password" dir="ltr">
+        <input id="loginPass" type="password" autocomplete="current-password" dir="ltr"><svg class="field-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>
         <button id="toggleLoginPass" type="button" class="pass-toggle" aria-label="إظهار كلمة المرور" data-visible="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg></button>
       </div>
     </div>
     <button id="loginBtn" type="button" class="btn-primary" style="width:100%;">تسجيل الدخول</button>
-    <div class="app-rights">مسجد الكسوة الكبير © 2026. جميع الحقوق محفوظة.</div>
-    <div id="verifyBox" class="hidden" style="background:var(--gold-soft);border:1px solid #f3d18a;border-radius:12px;padding:11px 12px;margin-bottom:12px;font-size:13px;line-height:1.5;">
+    <div id="verifyBox" class="hidden" style="background:var(--gold-soft);border:1px solid #f3d18a;border-radius:14px;padding:12px;margin-top:12px;font-size:13px;line-height:1.5;">
       <div style="font-weight:800;color:var(--gold);margin-bottom:4px;">التحقق من البريد الإلكتروني مطلوب</div>
       <div id="verifyDesc" style="color:var(--muted);margin-bottom:8px;">تم إرسال رابط التحقق إلى بريدك. افتح صندوق الوارد (أو الرسائل غير المرغوب فيها) واضغط على الرابط ثم اضغط «تحققت الآن».</div>
       <div class="row" style="gap:6px;">
@@ -1908,6 +2274,7 @@ html[data-theme="dark"] #autoSyncToggle:checked{background:#1ca898;}
         <button id="resendVerifyBtn" type="button" class="btn-sm btn-soft" style="flex:1;">إعادة الإرسال</button>
       </div>
     </div>
+    <div class="app-rights">مسجد الكسوة الكبير © 2026. جميع الحقوق محفوظة.</div>
     
   </div>
 </div>
@@ -2118,7 +2485,7 @@ html[data-theme="dark"] #autoSyncToggle:checked{background:#1ca898;}
           <input id="newAccEmail" type="email" inputmode="email" dir="ltr" lang="en" autocomplete="off" placeholder="name@email.com" style="direction:ltr;text-align:left;">
           <input id="newAccUser" type="text" autocomplete="off" placeholder="اسم المستخدم" required>
           <div class="row" style="gap:6px; flex-wrap:nowrap;">
-            <input id="newAccPass" type="text" readonly autocomplete="off" placeholder="كلمة مرور 16 خانة" style="flex:1 1 auto; direction:ltr; text-align:left;">
+            <input id="newAccPass" type="text" readonly autocomplete="off" placeholder="كلمة مرور 24 خانة" style="flex:1 1 auto; direction:ltr; text-align:left;">
             <button id="genAccPassBtn" type="button" class="btn-sm btn-soft" title="توليد كلمة مرور جديدة">توليد</button>
           </div>
           <select id="newAccRole" title="صلاحية الحساب">
@@ -2192,7 +2559,7 @@ html[data-theme="dark"] #autoSyncToggle:checked{background:#1ca898;}
 
       <div class="card">
         <h3 id="updateCenterTitle" style="margin:0 0 8px;">تحديثات التطبيق</h3>
-        <div id="updateStatusLine" style="font-size:13px;color:var(--muted);margin-bottom:10px;">الإصدار الحالي: <b dir="ltr">1.9.17</b></div>
+        <div id="updateStatusLine" style="font-size:13px;color:var(--muted);margin-bottom:10px;">الإصدار الحالي: <b dir="ltr">1.9.20</b></div>
         <button id="manualCheckUpdateBtn" type="button" class="btn-soft" style="width:100%;">التحقق من التحديثات</button>
       </div>
       <div class="card">
@@ -2504,10 +2871,13 @@ html[data-theme="dark"] #autoSyncToggle:checked{background:#1ca898;}
 <script>
   function ensureAdminEmailLink() {
     try {
-      const adm = db.users.find(x => x.username === 'owner' || x.username === 'admin' || getUserRole(x) === 'admin');
-      if (adm) {
-        adm.email = ADMIN_EMAIL;
-        adm.role = 'admin';
+      const ownerAcc = db.users.find(x =>
+        String(x.username || '').trim().toLowerCase() === 'owner' ||
+        String(x.email || '').trim().toLowerCase() === ADMIN_EMAIL
+      ) || db.users.find(x => String(x.username || '').trim().toLowerCase() === 'admin');
+      if (ownerAcc) {
+        ownerAcc.email = ADMIN_EMAIL;
+        ownerAcc.role = 'owner';
       }
     } catch (_) {}
   }
@@ -2519,12 +2889,15 @@ html[data-theme="dark"] #autoSyncToggle:checked{background:#1ca898;}
     if (!email) return null;
     let found = db.users.find(x => String(x.email || '').trim().toLowerCase() === email);
     if (found) return found;
-    // Always map primary admin email to admin account
+    // Always map primary owner email strictly to owner account (never hijack another admin)
     if (email === ADMIN_EMAIL) {
-      found = db.users.find(x => x.username === 'owner' || x.username === 'admin' || getUserRole(x) === 'admin');
+      found = db.users.find(x =>
+        String(x.username || '').trim().toLowerCase() === 'owner' ||
+        String(x.email || '').trim().toLowerCase() === ADMIN_EMAIL
+      ) || db.users.find(x => String(x.username || '').trim().toLowerCase() === 'admin');
       if (found) {
         found.email = ADMIN_EMAIL;
-        found.role = 'admin';
+        found.role = 'owner';
       }
       return found || null;
     }
@@ -3775,7 +4148,7 @@ html[data-theme="dark"] #autoSyncToggle:checked{background:#1ca898;}
     const filtered = [];
     for (let i = 0; i < indexed.length; i++) {
       const row = indexed[i];
-      if (quranPickerState.surah && !row.item.includes('سورة ' + quranPickerState.surah)) continue;
+      if (quranPickerState.surah && !row.item.endsWith('سورة ' + quranPickerState.surah)) continue;
       if (qNorm) {
         if (isNum) {
           if (row.page !== numVal && !row.norm.includes(qNorm)) continue;
@@ -3996,7 +4369,7 @@ html[data-theme="dark"] #autoSyncToggle:checked{background:#1ca898;}
   }
 
 
-  function generatePass16() {
+  function generatePass24() {
     const upper = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
     const lower = 'abcdefghjkmnpqrstuvwxyz';
     const digits = '23456789';
@@ -4014,7 +4387,7 @@ html[data-theme="dark"] #autoSyncToggle:checked{background:#1ca898;}
     const pick = (set) => set[randInt(set.length)];
     // Ensure at least one of each type
     let chars = [pick(upper), pick(lower), pick(digits), pick(symbols)];
-    while (chars.length < 16) chars.push(pick(all));
+    while (chars.length < 24) chars.push(pick(all));
     // Fisher-Yates shuffle without modulo bias
     for (let i = chars.length - 1; i > 0; i--) {
       const j = randInt(i + 1);
@@ -4023,11 +4396,10 @@ html[data-theme="dark"] #autoSyncToggle:checked{background:#1ca898;}
     return chars.join('');
   }
 
-  function generatePass8() { return generatePass16(); }
 
   function refreshGeneratedAccPass() {
     const pEl = document.getElementById('newAccPass');
-    if (pEl) pEl.value = generatePass16();
+    if (pEl) pEl.value = generatePass24();
   }
 
 
@@ -4276,7 +4648,15 @@ html[data-theme="dark"] #autoSyncToggle:checked{background:#1ca898;}
       return k === 'owner' || k === 'admin' || String((u && u.email) || '').trim().toLowerCase() === ADMIN_EMAIL;
     }).map(u => Object.assign({}, u, { password: '' }));
     return {
-      config: Object.assign({}, remote.config || {}, (hasPendingLocal && canEditScoringConfig()) ? (localDb.config || {}) : {}),
+      config: (() => {
+        const rCfg = (remote.config && typeof remote.config === 'object') ? remote.config : {};
+        const lCfg = (localDb.config && typeof localDb.config === 'object') ? localDb.config : {};
+        const rTs = Number(rCfg.updatedAt || 0);
+        const lTs = Number(lCfg.updatedAt || 0);
+        if (canEditScoringConfig() && lTs > rTs) return Object.assign({}, rCfg, lCfg);
+        if (canEditScoringConfig() && hasPendingLocal && lTs === rTs && lTs > 0) return Object.assign({}, rCfg, lCfg);
+        return Object.assign({}, lCfg, rCfg);
+      })(),
       halaqas: halaqas,
       users: users,
       students: mergeById(localDb.students, remote.students, 'id', mergedDel.students, null),
@@ -4610,8 +4990,10 @@ html[data-theme="dark"] #autoSyncToggle:checked{background:#1ca898;}
           });
           await syncRequest(url, cfg, { method: 'PATCH', headers: json, body: JSON.stringify(patch) });
           saveSyncBase(url, sig);
-          // إن كان غيرنا قد عدّل، نُبقي الرقم القديم ليجلب الفحص التالي تعديلاته
-          if (remoteRev === Number(readStore(CLOUD_REV_KEY) || 0)) writeStore(CLOUD_REV_KEY, String(rev));
+          // نُحدّث الرقم المحلي فقط إذا كانت نسختنا فعلاً مطابقة لنسخة السحابة قبل الدلتا
+          if (!pulled && remoteRev === last && remoteRev === Number(readStore(CLOUD_REV_KEY) || 0)) {
+            writeStore(CLOUD_REV_KEY, String(rev));
+          }
         }
       } else {
         let done = false;
@@ -4621,6 +5003,8 @@ html[data-theme="dark"] #autoSyncToggle:checked{background:#1ca898;}
           writeStore(PRIMARY_KEY, JSON.stringify(db));
           const sent = stripSecrets(db);
           const headers = got.etag ? Object.assign({ 'if-match': got.etag }, json) : json;
+          const remoteNowRev = Number((got.body && got.body.updatedAt) || remoteRev || 0);
+          rev = Math.max(Date.now(), remoteNowRev + 1);
           const res = await syncRequest(url, cfg, { method: 'PUT', headers, body: JSON.stringify({ updatedAt: rev, fullAt: rev, logAt: rev, stamp: computeDbStamp(sent), by, db: sent }) });
           if (res.status !== 412) {
             done = true;
@@ -4645,7 +5029,13 @@ html[data-theme="dark"] #autoSyncToggle:checked{background:#1ca898;}
       setCloudStatus('السحابة: فشل الرفع (' + formatCloudErr(err) + ')', true);
       if (manual) toast('فشل الرفع - البيانات محفوظة محلياً');
       clearTimeout(pushTimer);
-      pushTimer = setTimeout(() => { cloudPush(false); }, Math.min(300000, 5000 * Math.pow(2, pushRetries++)));
+      // لا نستهلك محاولات متكررة أثناء انقطاع الشبكة؛ حدث online يعيد المحاولة.
+      if (navigator.onLine) {
+        pushTimer = setTimeout(() => { cloudPush(false); }, Math.min(300000, 5000 * Math.pow(2, pushRetries++)));
+      } else {
+        pushTimer = null;
+        updateSyncChip(true);
+      }
       return false;
     } finally {
       syncInFlight = false;
@@ -4835,15 +5225,7 @@ html[data-theme="dark"] #autoSyncToggle:checked{background:#1ca898;}
     const teacherPullBtn = document.getElementById('teacherPullBtn');
     if (teacherPullBtn) teacherPullBtn.addEventListener('click', () => { if (!session) return toast('سجّل الدخول أولاً'); cloudPull(true); });
 
-    window.addEventListener('offline', () => updateSyncChip());
-    document.getElementById('syncChip')?.addEventListener('click', () => { if (hasPendingLocal) cloudPush(true); else cloudPull(false); });
-
-    window.addEventListener('online', () => {
-      const cfg = loadCloudCfg();
-      if (!cfg.enabled || !cloudEndpoint(cfg)) return;
-      if (hasPendingLocal) cloudPush(false);
-      else cloudPull(false);
-    });
+    document.getElementById('syncChip')?.addEventListener('click', () => { if (hasPendingLocal) cloudPush(true); else cloudPull(true); });
 
     if (initialCfg.enabled && cloudEndpoint(initialCfg)) {
       if (hasCloudAuthReady(initialCfg)) {
@@ -4880,6 +5262,23 @@ html[data-theme="dark"] #autoSyncToggle:checked{background:#1ca898;}
       else if (hasPendingLocal) cloudPush(false);
       else if (readStore(AUTO_SYNC_KEY) !== '0') cloudPull(false);
     });
+
+    // استئناف المزامنة فور عودة الاتصال بدلاً من انتظار دورة الفحص الدورية.
+    window.addEventListener('online', () => {
+      updateSyncChip(false);
+      if (!session || readStore(AUTO_SYNC_KEY) === '0') return;
+      setTimeout(() => {
+        const cfg = loadCloudCfg();
+        if (!cfg.enabled || !cloudEndpoint(cfg) || !hasCloudAuthReady(cfg) || syncInFlight) return;
+        if (hasPendingLocal || readStore(PENDING_CLOUD_SYNC_KEY) === '1') cloudPush(false);
+        else cloudPull(false);
+      }, 800);
+    });
+    window.addEventListener('offline', () => {
+      updateSyncChip(false);
+      if (session) setCloudStatus('السحابة: لا يوجد اتصال بالإنترنت؛ ستُستأنف المزامنة عند عودته', false);
+    });
+    updateSyncChip(false);
 
     const autoEl = document.getElementById('autoSyncToggle');
     if (autoEl) {
@@ -5153,8 +5552,12 @@ html[data-theme="dark"] #autoSyncToggle:checked{background:#1ca898;}
       lines.push('📋 تقرير الطالب اليومي:');
       lines.push(`👤 الطالب: ${s.name}`);
       lines.push(`📌 الحالة: ${statusLabel(r.status)}`);
-      lines.push(`🤫 الهدوء بالحلقة: ${r.quiet ? 'نعم' : 'لا'}`);
-      lines.push(`📖 التسميع: ${r.recite} صفحة${r.recitePage ? ' (' + r.recitePage + ')' : ''}`);
+      if (!isAttLocked(r)) {
+        lines.push(`🤫 الهدوء بالحلقة: ${r.quiet ? 'نعم' : 'لا'}`);
+        lines.push(`📖 التسميع: ${r.recite} صفحة${r.recitePage ? ' (' + r.recitePage + ')' : ''}`);
+        lines.push(`📚 التلاوة: ${r.read} صفحة`);
+        lines.push(`⭐ النقاط: ${calcPoints(r)} نقطة`);
+      }
       if (r.note) lines.push(`📝 ملاحظة: ${r.note}`);
       lines.push('');
       lines.push('🤍 جزاكم الله خيرًا على حسن المتابعة');
@@ -5195,11 +5598,13 @@ html[data-theme="dark"] #autoSyncToggle:checked{background:#1ca898;}
         const { s, r, pts } = item;
         lines.push(`${idx + 1}. ${s.name}`);
         lines.push(`  • 📌 الحالة: ${statusLabel(r.status)}`);
-        lines.push(`  • 🤫 الهدوء بالحلقة: ${r.quiet ? 'نعم' : 'لا'}`);
-        lines.push(`  • 📖 التسميع: ${r.recite} صفحة${r.recitePage ? ' (' + r.recitePage + ')' : ''} | 📚 التلاوة: ${r.read} صفحة`);
-        lines.push(`  • 📕 إحضار المصحف: ${r.mushaf ? 'نعم' : 'لا'}`);
-        lines.push(`  • 🙋 المشاركة: ${r.seat ? 'نعم' : 'لا'}`);
-        lines.push(`  • ⭐ النقاط: ${pts} نقطة`);
+        if (!isAttLocked(r)) {
+          lines.push(`  • 🤫 الهدوء بالحلقة: ${r.quiet ? 'نعم' : 'لا'}`);
+          lines.push(`  • 📖 التسميع: ${r.recite} صفحة${r.recitePage ? ' (' + r.recitePage + ')' : ''} | 📚 التلاوة: ${r.read} صفحة`);
+          lines.push(`  • 📕 إحضار المصحف: ${r.mushaf ? 'نعم' : 'لا'}`);
+          lines.push(`  • 🙋 المشاركة: ${r.seat ? 'نعم' : 'لا'}`);
+          lines.push(`  • ⭐ النقاط: ${pts} نقطة`);
+        }
         if (r.note) lines.push(`  • ✏️ ملاحظة: ${r.note}`);
         if (idx < entries.length - 1) lines.push('');
       });
@@ -5240,7 +5645,7 @@ html[data-theme="dark"] #autoSyncToggle:checked{background:#1ca898;}
     const sel = document.getElementById('waStudentSelect');
     sel.innerHTML = students.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join('');
 
-    waState.mode = mode === 'single' ? 'single' : 'halaqa';
+    waState.mode = (mode === 'single' || mode === 'supervisor') ? mode : 'halaqa';
     if (studentId && students.some(s => s.id === studentId)) {
       waState.studentId = studentId;
       sel.value = studentId;
@@ -5928,7 +6333,7 @@ html[data-theme="dark"] #autoSyncToggle:checked{background:#1ca898;}
 
 </script>
 <script>
-  const STORAGE_KEYS = ['mosque_halaqa_db_1.0.0', 'mosque_halaqa_db_1.0.0'];
+  const STORAGE_KEYS = ['mosque_halaqa_db_1.0.0'];
 
   const PRIMARY_KEY = 'mosque_halaqa_db_1.0.0';
 
@@ -5945,11 +6350,11 @@ html[data-theme="dark"] #autoSyncToggle:checked{background:#1ca898;}
     appId: "1:350720582259:web:b038e888c4b85d4a3bc006"
   };
 
-  const APP_VERSION = '1.9.17';
+  const APP_VERSION = '1.9.20';
 
-  const APP_VERSION_CODE = 191700;
+  const APP_VERSION_CODE = 192000;
 
-  const APP_BUILD_ID = '20261229-1.9.17';
+  const APP_BUILD_ID = '20261229-1.9.20';
 
   const PENDING_CLOUD_SYNC_KEY = 'mosque_pending_cloud_sync_v1';
 
@@ -6164,27 +6569,6 @@ html[data-theme="dark"] #autoSyncToggle:checked{background:#1ca898;}
   });
 
 
-  document.getElementById('forgotPassBtn')?.addEventListener('click', async () => {
-    const email = String(document.getElementById('loginUser').value || '').trim().toLowerCase();
-    const err = document.getElementById('loginError');
-    if (!email || !email.includes('@')) {
-      err.textContent = 'اكتب بريدك الإلكتروني أولاً ثم اضغط «نسيت كلمة المرور؟».';
-      err.classList.remove('hidden');
-      return;
-    }
-    if (!fbAuth) return;
-    try {
-      await fbAuth.sendPasswordResetEmail(email, { url: window.location.href.split('#')[0] });
-      err.classList.add('hidden');
-      toast('تم إرسال رابط إعادة تعيين كلمة المرور إلى ' + email, 6000);
-    } catch (e) {
-      const code = String((e && e.code) || '');
-      err.textContent = code === 'auth/too-many-requests' ? 'محاولات كثيرة. حاول لاحقاً.' : 'تعذر إرسال رابط الاستعادة.';
-      err.classList.remove('hidden');
-    }
-  });
-
-
   document.getElementById('loginBtn').addEventListener('click', async () => {
     const uRaw = document.getElementById('loginUser').value.trim();
     const u = uRaw.toLowerCase();
@@ -6330,8 +6714,52 @@ html[data-theme="dark"] #autoSyncToggle:checked{background:#1ca898;}
     clearDeleted('records', recKey(state.date, sid));
     r.updatedAt = Date.now();
     if (act === 'att') {
-      r.status = r.status === btn.dataset.val ? 'none' : btn.dataset.val;
-      const locked = isAttLocked(r);
+      const nextStatus = r.status === btn.dataset.val ? 'none' : btn.dataset.val;
+      const willLock = nextStatus !== 'present' && nextStatus !== 'late';
+      const hasPts = !isAttLocked(r) && (r.quiet || Number(r.recite || 0) > 0 || Number(r.read || 0) > 0 || r.mushaf || r.seat || r.recitePage);
+      const applyAtt = () => {
+        r.status = nextStatus;
+        if (willLock) {
+          r.quiet = false; r.recite = 0; r.recitePage = ''; r.recitePages = [];
+          r.read = 0; r.mushaf = false; r.seat = false;
+        }
+        r.updatedAt = Date.now();
+        scheduleSave();
+        card.classList.toggle('is-locked-att', willLock);
+        card.classList.toggle('is-unlocked-att', !willLock);
+        let noteEl = card.querySelector('.att-lock-note');
+        if (willLock) {
+          const msg = r.status === 'excused'
+            ? 'الطالب بعذر — تم إغلاق خانات النقاط لتجنب الإضافة بالخطأ'
+            : (r.status === 'absent'
+              ? 'الطالب غائب — تم إغلاق خانات النقاط لتجنب الإضافة بالخطأ'
+              : 'اختر حالة الطالب أولاً (حاضر أو متأخر) لفتح خانات النقاط');
+          if (!noteEl) {
+            noteEl = document.createElement('div');
+            noteEl.className = 'att-lock-note';
+            const attRow = card.querySelector('.att-row');
+            if (attRow) attRow.insertAdjacentElement('afterend', noteEl);
+          }
+          noteEl.classList.remove('hidden');
+          noteEl.textContent = msg;
+        } else if (noteEl) {
+          noteEl.classList.add('hidden');
+        }
+        patchStudentCardDOM(card, targetStudent, r);
+        renderTeacherStats();
+      };
+      if (willLock && hasPts) {
+        appConfirm({
+          title: 'تغيير حالة الطالب',
+          message: 'لهذا الطالب نقاط أو تسميع مسجّل اليوم. تغيير الحالة سيصفّر نقاط اليوم فقط. متابعة؟',
+          okText: 'تأكيد التغيير',
+          cancelText: 'إلغاء',
+          danger: true
+        }).then(ok => { if (ok) applyAtt(); });
+        return;
+      }
+      r.status = nextStatus;
+      const locked = willLock;
       if (locked) {
         r.quiet = false; r.recite = 0; r.recitePage = ''; r.recitePages = [];
         r.read = 0; r.mushaf = false; r.seat = false;
@@ -6619,7 +7047,7 @@ html[data-theme="dark"] #autoSyncToggle:checked{background:#1ca898;}
 
 
   document.getElementById('backupJsonBtn').addEventListener('click', () => {
-    if (!isAdmin()) return toast('هذه الصلاحية لـ owner فقط');
+    if (!isAdmin()) return toast('هذه الصلاحية للمدير والمشرف و owner فقط');
     const safeDb = stripSecrets(db);
     downloadBlob(`mosque_backup_${todayStr()}.json`, new Blob([JSON.stringify(safeDb, null, 2)], { type: 'application/json' }));
     toast('تم تنزيل النسخة الاحتياطية');
@@ -6736,7 +7164,7 @@ html[data-theme="dark"] #autoSyncToggle:checked{background:#1ca898;}
 
   document.getElementById('genAccPassBtn').addEventListener('click', () => {
     refreshGeneratedAccPass();
-    toast('تم توليد كلمة مرور من 16 خانة');
+    toast('تم توليد كلمة مرور من 24 خانة');
   });
 
 
@@ -6744,7 +7172,7 @@ html[data-theme="dark"] #autoSyncToggle:checked{background:#1ca898;}
     if (!canManageAccounts()) return toast('إضافة الحسابات متاحة للمدير و owner فقط');
     const email = String(document.getElementById('newAccEmail')?.value || '').trim().toLowerCase();
     let username = document.getElementById('newAccUser').value.trim();
-    const password = document.getElementById('newAccPass').value || generatePass16();
+    const password = document.getElementById('newAccPass').value || generatePass24();
     const halaqaId = validHalaqaId(document.getElementById('newAccHalaqa').value);
     const roleRaw = document.getElementById('newAccRole').value;
     if (roleRaw === 'admin' && !isOwner()) return toast('إضافة حساب مدير لـ owner فقط');
@@ -6761,11 +7189,6 @@ html[data-theme="dark"] #autoSyncToggle:checked{background:#1ca898;}
     try {
       try {
         await createFirebaseAuthUser(email, password);
-        try {
-          if (fbAuth && fbAuth.currentUser && fbAuth.currentUser.email === email && !fbAuth.currentUser.emailVerified) {
-            await fbAuth.currentUser.sendEmailVerification({ url: window.location.href.split('#')[0] });
-          }
-        } catch (_) {}
       } catch (fe) {
         const m = String((fe && fe.message) || fe || '');
         if (m.indexOf('EMAIL_EXISTS') !== -1) {
@@ -6926,11 +7349,12 @@ html[data-theme="dark"] #autoSyncToggle:checked{background:#1ca898;}
   document.getElementById('saveCfgBtn').addEventListener('click', () => {
     if (!canEditScoringConfig()) return toast('هذه الصلاحية للمدير و owner فقط');
     db.config.capacity = Math.max(10, Number(document.getElementById('cfgCapacity').value) || 500);
-    db.config.quietPts = Number(document.getElementById('cfgQuiet').value) || 0;
-    db.config.recitePts = Number(document.getElementById('cfgRecite').value) || 0;
-    db.config.readPts = Number(document.getElementById('cfgRead').value) || 0;
-    db.config.mushafPts = Number(document.getElementById('cfgMushaf').value) || 0;
-    db.config.seatPts = Number(document.getElementById('cfgSeat').value) || 0;
+    db.config.quietPts = Math.max(0, Number(document.getElementById('cfgQuiet').value) || 0);
+    db.config.recitePts = Math.max(0, Number(document.getElementById('cfgRecite').value) || 0);
+    db.config.readPts = Math.max(0, Number(document.getElementById('cfgRead').value) || 0);
+    db.config.mushafPts = Math.max(0, Number(document.getElementById('cfgMushaf').value) || 0);
+    db.config.seatPts = Math.max(0, Number(document.getElementById('cfgSeat').value) || 0);
+    db.config.updatedAt = Date.now();
     saveNow(); renderAll(); toast('تم حفظ الإعدادات');
   });
 
@@ -7139,7 +7563,7 @@ html[data-theme="dark"] #autoSyncToggle:checked{background:#1ca898;}
       codeLbl: 'Code',
       newAccUserPh: 'Username',
       newAccEmailPh: 'Email (Firebase login)',
-      newAccPassPh: '16-char password',
+      newAccPassPh: '24-char password',
       roleTeacherOpt: 'Teacher',
       roleAdminOpt: 'Admin',
       roleSupervisorOpt: 'Supervisor',
@@ -7295,7 +7719,7 @@ html[data-theme="dark"] #autoSyncToggle:checked{background:#1ca898;}
       codeLbl: 'رقم',
       newAccUserPh: 'اسم المستخدم',
       newAccEmailPh: 'البريد الإلكتروني (دخول Firebase)',
-      newAccPassPh: 'كلمة مرور 16 خانة',
+      newAccPassPh: 'كلمة مرور 24 خانة',
       roleTeacherOpt: 'مدرس',
       roleAdminOpt: 'مدير',
       roleSupervisorOpt: 'مشرف',
@@ -7422,9 +7846,9 @@ html[data-theme="dark"] #autoSyncToggle:checked{background:#1ca898;}
 </script>
 <script>
 (function () {
-  const CURRENT_VERSION = '1.9.17';
-  const CURRENT_VERSION_CODE = 191700;
-  const CURRENT_BUILD_ID = '20261229-1.9.17';
+  const CURRENT_VERSION = '1.9.20';
+  const CURRENT_VERSION_CODE = 192000;
+  const CURRENT_BUILD_ID = '20261229-1.9.20';
 
   const ATTEMPT_KEY = 'mosque_upd_attempt_v1';
   const DISMISSED_KEY = 'mosque_upd_dismissed_v1';
@@ -8052,7 +8476,7 @@ html[data-theme="dark"] #autoSyncToggle:checked{background:#1ca898;}
 // ترجمة شاملة: كل نص في الواجهة يتبع اللغة المختارة
 (function(){
 const D={},P=[];
-`حدد عدد الصفحات أولاً=Set page count first|نقل لحلقة=Move|إجمالي الحضور=Total present|إجمالي الغياب=Total absent|أيام مرصودة=Recorded days|غياب=Absent|تواريخ الحضور=Attendance dates|تواريخ الغياب=Absence dates|لا يوجد سجل غياب في هذه الفترة=No absences in this period|لا توجد حسابات أخرى مسجلة.=No other accounts yet.|المدرس: رفع وجلب • المدير/مشرف: رفع وجلب + تصدير • إعدادات الربط لـ owner فقط=Teacher: push & pull • Manager/supervisor: push, pull & export • Connection settings: owner only|هذه الإعدادات خاصة بحساب owner فقط ومفصولة عن إعدادات المشرفين والمدراء والمدرسين.=These settings are for the owner account only.|سجّل الدخول=Sign in|بوابة المشرف والكادر في مسجد الكسوة الكبير=Staff portal · Al-Kiswah Grand Mosque|مسجد الكسوة الكبير © 2026. جميع الحقوق محفوظة.=Al-Kiswah Grand Mosque © 2026. All rights reserved.|سجّل الدخول بحسابك=Sign in to your account|تسجيل الدخول=Sign in|البريد الإلكتروني=Email|كلمة المرور=Password|إظهار كلمة المرور=Show password|التحقق من البريد الإلكتروني مطلوب=Email verification required|تحققت الآن=I've verified|إعادة الإرسال=Resend|^أهلاً بك=Welcome|محفوظ=Saved|✅ محفوظ=✅ Saved|بحث بالاسم أو الرقم=Search by name or number|الكل=All|لم يُسجَّل=Unmarked|حاضر=Present|غائب=Absent|متأخر=Late|بعذر=Excused|حاضر اليوم=Present today|طلاب الحلقة=Circle students|لا يوجد طلاب في هذه الحلقة.=No students in this circle.|تحضير الباقين=Mark rest present|إرسال تقرير واتساب=Send WhatsApp report|لائحة الشرف=Honor board|اليوم المحدد=Selected day|آخر 7 أيام=Last 7 days|شهري=Last 30 days|التراكمي الكامل=All time|الطالب=Student|حضور=Attendance|هدوء=Behavior|تسميع=Recitation|تلاوة=Reading|مصحف=Mushaf|مشاركة=Participation|المجموع=Total|قائمة طلاب الحلقة=Circle students|اكتب اسم كل طالب في سطر...=One student name per line...|سجل الحضور والغياب=Attendance log|بحث باسم الطالب أو رقمه...=Search name or number...|توسيع / طي الكل=Expand / collapse all|الوضع النهاري=Light mode|الوضع الليلي=Dark mode|وضع العرض=Display mode|اسم الحلقة الجديدة=New circle name|اسم المستخدم=Username|كلمة مرور 16 خانة=16-character password|توليد=Generate|حفظ الإعدادات=Save settings|مفتاح/رمز اختياري (اتركه فارغاً)=Optional key (leave empty)|إعدادات المالك المستقلة (owner)=Owner settings|الاسم التعريفي للمالك=Owner display name|النسخ الاحتياطي الأسبوعي التلقائي=Weekly auto backup|مفعّل=Enabled|معطّل=Disabled|حفظ إعدادات المالك=Save owner settings|تحديثات التطبيق=App updates|الإصدار الحالي:=Current version:|^الإصدار:=Version:|التحقق من التحديثات=Check for updates|^أنت على أحدث إصدار=You're up to date|إضافة طالب=Add student|تعديل طالب=Edit student|الأستاذ=Teacher|الشرف=Honor|الطلاب=Students|السجل=Log|الإعدادات=Settings|الحساب=Account|معلومات الحساب=Account info|المستخدم:=User:|البريد الإلكتروني:=Email:|الصلاحية:=Role:|الحلقة الحالية:=Current circle:|إدارة الجلسة=Session|تسجيل الخروج=Sign out|سيتم طلب تأكيد قبل تسجيل الخروج من هذا الجهاز.=You'll be asked to confirm before signing out.|تأكيد تسجيل الخروج=Confirm sign out|هل أنت متأكد أنك تريد تسجيل الخروج من الحساب؟=Are you sure you want to sign out?|نعم، خروج=Yes, sign out|اسم الطالب=Student name|الرقم / الكود=Number / code|الحلقة=Circle|إلغاء=Cancel|حفظ=Save|حذف=Delete|إغلاق=Close|تم=Done|تأكيد=Confirm|اليوم=Today|اختيار=Select|اختيار الحلقة=Choose circle|اختيار التاريخ=Choose date|تأكيد الإجراء=Confirm action|نقل الطالب إلى حلقة أخرى=Move student|اختر الحلقة الجديدة=Choose new circle|تأكيد النقل=Confirm move|تقرير الحلقة الكامل=Circle report|تقرير طالب محدد=Student report|تقرير المشرف=Supervisor report|ترويسة التقرير (من كتابة المدرس)=Report header|اسم الأستاذ (اختياري)=Teacher name (optional)|مثال: أ. محمد=e.g. Mr. Mohammed|رقم واتساب (اختياري)=WhatsApp number (optional)|معاينة الرسالة (يمكنك التعديل قبل الإرسال)=Message preview (editable)|نسخ التقرير=Copy report|إرسال عبر واتساب=Send via WhatsApp|اختيار الصفحة والسورة=Choose page & surah|مسح الاختيار=Clear|اعتماد المدى=Apply range|تعديل الحساب=Edit account|الصلاحية=Role|مدرس=Teacher|مشرف=Supervisor|مدير=Manager|الحلقة المسندة=Assigned circle|إرسال رابط تغيير كلمة المرور=Send password reset link|حفظ التعديلات=Save changes|تحديث جديد متوفر=Update available|لاحقاً=Later|تحديث الآن=Update now|تحديث إلزامي=Required update|مسح الذاكرة المؤقتة وإعادة التحميل=Clear cache & reload|المتابعة مؤقتاً=Continue for now|المزامنة التلقائية (كل دقيقة)=Auto sync (every minute)|جلب الآن=Pull now|رفع الآن=Push now|تحميل Excel (CSV)=Download Excel (CSV)|تحميل JSON=Download JSON|إعدادات النقاط والسعة=Points & capacity|السعة القصوى=Max capacity|نقاط الهدوء=Behavior points|تنزيل نسخة تلقائية سابقة=Download an auto backup|تم الحفظ=Saved|تم حذف الطالب=Student deleted|اكتب اسم الطالب=Enter student name|تم تحديث الحساب=Account updated|تم حفظ الإعدادات=Settings saved|تمت المزامنة من السحابة=Synced from cloud|تعذر الجلب من السحابة=Cloud fetch failed|تم رفع البيانات إلى السحابة=Uploaded to cloud|فشل الرفع - البيانات محفوظة محلياً=Upload failed; saved on device|سجّل الدخول أولاً=Sign in first|تمت الاستعادة=Restored|ملف غير صالح=Invalid file|استعادة=Restore|استعادة نسخة=Restore backup|تمت إضافة الحلقة=Circle added|حذف حلقة=Delete circle|حذف طالب=Delete student|حذف حساب=Delete account|منح=Grant|رفض=Deny|منح صلاحية=Grant access|أدخل البريد الإلكتروني وكلمة المرور.=Enter email and password.|تعذر تسجيل الدخول=Sign-in failed|فشل الاتصال. تحقق من الإنترنت.=Connection failed. Check your internet.|محاولات كثيرة. حاول لاحقاً.=Too many attempts. Try later.`
+`حدد عدد الصفحات أولاً=Set page count first|نقل لحلقة=Move|إجمالي الحضور=Total present|إجمالي الغياب=Total absent|أيام مرصودة=Recorded days|غياب=Absent|تواريخ الحضور=Attendance dates|تواريخ الغياب=Absence dates|لا يوجد سجل غياب في هذه الفترة=No absences in this period|لا توجد حسابات أخرى مسجلة.=No other accounts yet.|المدرس: رفع وجلب • المدير/مشرف: رفع وجلب + تصدير • إعدادات الربط لـ owner فقط=Teacher: push & pull • Manager/supervisor: push, pull & export • Connection settings: owner only|هذه الإعدادات خاصة بحساب owner فقط ومفصولة عن إعدادات المشرفين والمدراء والمدرسين.=These settings are for the owner account only.|سجّل الدخول=Sign in|بوابة المشرف والكادر في مسجد الكسوة الكبير=Staff portal · Al-Kiswah Grand Mosque|مسجد الكسوة الكبير © 2026. جميع الحقوق محفوظة.=Al-Kiswah Grand Mosque © 2026. All rights reserved.|سجّل الدخول بحسابك=Sign in to your account|تسجيل الدخول=Sign in|البريد الإلكتروني=Email|كلمة المرور=Password|إظهار كلمة المرور=Show password|التحقق من البريد الإلكتروني مطلوب=Email verification required|تحققت الآن=I've verified|إعادة الإرسال=Resend|^أهلاً بك=Welcome|محفوظ=Saved|✅ محفوظ=✅ Saved|بحث بالاسم أو الرقم=Search by name or number|الكل=All|لم يُسجَّل=Unmarked|حاضر=Present|غائب=Absent|متأخر=Late|بعذر=Excused|حاضر اليوم=Present today|طلاب الحلقة=Circle students|لا يوجد طلاب في هذه الحلقة.=No students in this circle.|تحضير الباقين=Mark rest present|إرسال تقرير واتساب=Send WhatsApp report|لائحة الشرف=Honor board|اليوم المحدد=Selected day|آخر 7 أيام=Last 7 days|شهري=Monthly|التراكمي الكامل=All time|الطالب=Student|حضور=Attendance|هدوء=Behavior|تسميع=Recitation|تلاوة=Reading|مصحف=Mushaf|مشاركة=Participation|المجموع=Total|قائمة طلاب الحلقة=Circle students|اكتب اسم كل طالب في سطر...=One student name per line...|سجل الحضور والغياب=Attendance log|بحث باسم الطالب أو رقمه...=Search name or number...|توسيع / طي الكل=Expand / collapse all|الوضع النهاري=Light mode|الوضع الليلي=Dark mode|وضع العرض=Display mode|اسم الحلقة الجديدة=New circle name|اسم المستخدم=Username|كلمة مرور 24 خانة=24-character password|توليد=Generate|حفظ الإعدادات=Save settings|مفتاح/رمز اختياري (اتركه فارغاً)=Optional key (leave empty)|إعدادات المالك المستقلة (owner)=Owner settings|الاسم التعريفي للمالك=Owner display name|النسخ الاحتياطي الأسبوعي التلقائي=Weekly auto backup|مفعّل=Enabled|معطّل=Disabled|حفظ إعدادات المالك=Save owner settings|تحديثات التطبيق=App updates|الإصدار الحالي:=Current version:|^الإصدار:=Version:|التحقق من التحديثات=Check for updates|^أنت على أحدث إصدار=You're up to date|إضافة طالب=Add student|تعديل طالب=Edit student|الأستاذ=Teacher|الشرف=Honor|الطلاب=Students|السجل=Log|الإعدادات=Settings|الحساب=Account|معلومات الحساب=Account info|المستخدم:=User:|البريد الإلكتروني:=Email:|الصلاحية:=Role:|الحلقة الحالية:=Current circle:|إدارة الجلسة=Session|تسجيل الخروج=Sign out|سيتم طلب تأكيد قبل تسجيل الخروج من هذا الجهاز.=You'll be asked to confirm before signing out.|تأكيد تسجيل الخروج=Confirm sign out|هل أنت متأكد أنك تريد تسجيل الخروج من الحساب؟=Are you sure you want to sign out?|نعم، خروج=Yes, sign out|اسم الطالب=Student name|الرقم / الكود=Number / code|الحلقة=Circle|إلغاء=Cancel|حفظ=Save|حذف=Delete|إغلاق=Close|تم=Done|تأكيد=Confirm|اليوم=Today|اختيار=Select|اختيار الحلقة=Choose circle|اختيار التاريخ=Choose date|تأكيد الإجراء=Confirm action|نقل الطالب إلى حلقة أخرى=Move student|اختر الحلقة الجديدة=Choose new circle|تأكيد النقل=Confirm move|تقرير الحلقة الكامل=Circle report|تقرير طالب محدد=Student report|تقرير المشرف=Supervisor report|ترويسة التقرير (من كتابة المدرس)=Report header|اسم الأستاذ (اختياري)=Teacher name (optional)|مثال: أ. محمد=e.g. Mr. Mohammed|رقم واتساب (اختياري)=WhatsApp number (optional)|معاينة الرسالة (يمكنك التعديل قبل الإرسال)=Message preview (editable)|نسخ التقرير=Copy report|إرسال عبر واتساب=Send via WhatsApp|اختيار الصفحة والسورة=Choose page & surah|مسح الاختيار=Clear|اعتماد المدى=Apply range|تعديل الحساب=Edit account|الصلاحية=Role|مدرس=Teacher|مشرف=Supervisor|مدير=Manager|الحلقة المسندة=Assigned circle|إرسال رابط تغيير كلمة المرور=Send password reset link|حفظ التعديلات=Save changes|تحديث جديد متوفر=Update available|لاحقاً=Later|تحديث الآن=Update now|تحديث إلزامي=Required update|مسح الذاكرة المؤقتة وإعادة التحميل=Clear cache & reload|المتابعة مؤقتاً=Continue for now|المزامنة التلقائية (كل دقيقة)=Auto sync (every minute)|جلب الآن=Pull now|رفع الآن=Push now|تحميل Excel (CSV)=Download Excel (CSV)|تحميل JSON=Download JSON|إعدادات النقاط والسعة=Points & capacity|السعة القصوى=Max capacity|نقاط الهدوء=Behavior points|تنزيل نسخة تلقائية سابقة=Download an auto backup|تم الحفظ=Saved|تم حذف الطالب=Student deleted|اكتب اسم الطالب=Enter student name|تم تحديث الحساب=Account updated|تم حفظ الإعدادات=Settings saved|تمت المزامنة من السحابة=Synced from cloud|تعذر الجلب من السحابة=Cloud fetch failed|تم رفع البيانات إلى السحابة=Uploaded to cloud|فشل الرفع - البيانات محفوظة محلياً=Upload failed; saved on device|سجّل الدخول أولاً=Sign in first|تمت الاستعادة=Restored|ملف غير صالح=Invalid file|استعادة=Restore|استعادة نسخة=Restore backup|تمت إضافة الحلقة=Circle added|حذف حلقة=Delete circle|حذف طالب=Delete student|حذف حساب=Delete account|منح=Grant|رفض=Deny|منح صلاحية=Grant access|أدخل البريد الإلكتروني وكلمة المرور.=Enter email and password.|تعذر تسجيل الدخول=Sign-in failed|فشل الاتصال. تحقق من الإنترنت.=Connection failed. Check your internet.|محاولات كثيرة. حاول لاحقاً.=Too many attempts. Try later.`
 .split('|').forEach(l=>{const i=l.indexOf('=');let k=l.slice(0,i);if(k[0]==='^'){k=k.slice(1);P.push(k);}D[k]=l.slice(i+1);});
 const W={'الأحد':'Sunday','الإثنين':'Monday','الاثنين':'Monday','الثلاثاء':'Tuesday','الأربعاء':'Wednesday','الخميس':'Thursday','الجمعة':'Friday','السبت':'Saturday'};
 const M='كانون الثاني,شباط,آذار,نيسان,أيار,حزيران,تموز,آب,أيلول,تشرين الأول,تشرين الثاني,كانون الأول'.split(',');

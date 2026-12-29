@@ -1,6 +1,6 @@
-const APP_VERSION = '1.9.17';
-const APP_VERSION_CODE = 191700;
-const APP_BUILD_ID = '20261229-1.9.17';
+const APP_VERSION = '1.9.20';
+const APP_VERSION_CODE = 192000;
+const APP_BUILD_ID = '20261229-1.9.20';
 
 const CACHE_PREFIX = 'mosque-attendance-';
 // مخزن ثابت: ملفات التطبيق لا تتغير إلا بكبسة "تحديث الآن"
@@ -377,8 +377,12 @@ self.addEventListener('fetch', e => {
   e.respondWith(caches.open('mosque-fonts-v1').then(async c => {
     const hit = await c.match(e.request.url);
     if (hit) return hit;
-    const res = await fetch(e.request.url, { mode: 'cors' });
-    if (res.ok) c.put(e.request.url, res.clone());
-    return res;
+    try {
+      const res = await fetch(e.request.url, { mode: 'cors' });
+      if (res && res.ok) c.put(e.request.url, res.clone());
+      return res;
+    } catch (_) {
+      return new Response('', { status: 503 });
+    }
   }));
 });
