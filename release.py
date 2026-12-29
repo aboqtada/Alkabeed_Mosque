@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """شغّله قبل كل رفع:  python release.py "وصف التعديل" """
-import datetime, hashlib, json, os, re, sys, zipfile
+import base64, datetime, hashlib, json, os, re, sys, zipfile
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 FILES = ['index.html', 'sw.js', 'manifest.json', 'cloud-config.json', 'version.json']
 read = lambda f: open(f, encoding='utf-8', newline='').read()
@@ -22,6 +22,14 @@ for f in FILES:
     s = re.sub(r'("version_name"\s*:\s*")[^"]+(")', rf'\g<1>{new}\2', s)
     s = re.sub(r'(<meta name="app-version" content=")[^"]+(")', rf'\g<1>{new}\2', s)
     write(f, re.sub(rf'\b{code}\b', str(code + 100), s))
+
+# CSP: لا يعمل إلا كود index.html الأصلي، فأي كود محقون يرفضه المتصفح
+html = read('index.html')
+hashes = ' '.join("'sha256-%s'" % base64.b64encode(hashlib.sha256(m.replace('\r\n', '\n').encode()).digest()).decode()
+                  for m in re.findall(r'<script>(.*?)</script>', html, re.S))
+html, n = re.subn(r"script-src [^;]*;", f"script-src 'self' https://www.gstatic.com {hashes};", html, count=1)
+assert n == 1, 'لم أجد script-src في index.html'
+write('index.html', html)
 
 d = json.loads(read('version.json'))
 note = args[0] if args else 'تحسينات وإصلاحات'

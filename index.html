@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#f4f9f8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://*.googleapis.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com 'sha256-/+uEaB3zHsN7FYQjAzGhgJttLiAGrzxQHU1ILde/lSU=' 'sha256-dWlzioxdsNkyz1eTrYLBGkrCpKlTcg07QJhB23z26KA=' 'sha256-BxsLCI5SRAZCkyLIB+oJdR3Oew6e3YWXQa8jIQKE3tk=' 'sha256-D1nGT8/b5SvEUKeAtZNcD7RRjr2QJIEDqItokinAX74=' 'sha256-QLC41utc6qxsJWAZ16qCWRO28hDPJkqW1bsYG8GVX/g=' 'sha256-6NWrreAzDpB+Gh9IK2T0ZcddpkP5qE6CNG/E6zry4JQ=' 'sha256-bY4K6CsYL33vEDdo+fXptU3Pb7+ruoLCg+SocrktlQY=' 'sha256-IxFW7ZM/QrbO0sYAXZmXeY7aqu18uyCwriKqba3/nyc=' 'sha256-PhvXM3TAIi75UGbHWpIfFKH3la+HGXv9/87pKOzcN1U='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://*.googleapis.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self';">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="app-version" content="1.9.21">
+<meta name="app-version" content="1.9.22">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="نظام إدارة المسجد">
@@ -16,7 +16,7 @@
 <title>نظام حضور ونقاط طلاب المسجد</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<script>(function(){var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap';document.head.appendChild(l);})();</script>
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap"></noscript>
 
 <style>
@@ -2214,7 +2214,7 @@ html[data-theme="dark"] .quran-chip {
 }
 
 
-/* === v1.9.21: نقطة الاختيار بدل علامة الصح + ورقة iOS === */
+/* === v1.9.22: نقطة الاختيار بدل علامة الصح + ورقة iOS === */
 #appSelectCloseBtn.sheet-close,
 #hpCloseBtn.sheet-close,
 #dpCloseBtn.sheet-close{
@@ -2604,6 +2604,7 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
             <span id="restoreJsonTxt">استعادة JSON</span>
             <input id="restoreJsonInput" type="file" accept=".json" class="hidden">
           </label>
+          <button id="cloudRestoreBtn" type="button" class="bulk-action btn-soft restore-only hidden">استعادة من السحابة</button>
         </div>
       </div>
     </section>
@@ -2755,7 +2756,7 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
         <div style="font-size:12px;color:var(--muted);margin-bottom:10px;">هذه الإعدادات خاصة بحساب owner فقط ومفصولة عن إعدادات المشرفين والمدراء والمدرسين.</div>
         <div class="grid-2">
           <div class="field"><label id="ownerAliasLbl" for="ownerDisplayAlias">الاسم التعريفي للمالك</label><input id="ownerDisplayAlias" type="text" placeholder="owner"></div>
-          <div class="field"><label id="ownerWeeklyBackupLbl" for="ownerAutoBackupToggle">النسخ الاحتياطي الأسبوعي التلقائي</label><select id="ownerAutoBackupToggle"><option value="1">مفعّل</option><option value="0">معطّل</option></select></div>
+          <div class="field"><label id="ownerWeeklyBackupLbl" for="ownerAutoBackupToggle">تنزيل نسخة أسبوعية على الجهاز</label><select id="ownerAutoBackupToggle"><option value="1">مفعّل</option><option value="0">معطّل</option></select></div>
         </div>
         <button id="saveOwnerCfgBtn" type="button" class="btn-primary" style="margin-bottom:14px;">حفظ إعدادات المالك</button>
         <hr style="border:0;border-top:1px dashed var(--border);margin:0 0 12px;">
@@ -2773,7 +2774,7 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
 
       <div class="card">
         <h3 id="updateCenterTitle" style="margin:0 0 8px;">تحديثات التطبيق</h3>
-        <div id="updateStatusLine" style="font-size:13px;color:var(--muted);margin-bottom:10px;">الإصدار الحالي: <b dir="ltr">1.9.21</b></div>
+        <div id="updateStatusLine" style="font-size:13px;color:var(--muted);margin-bottom:10px;">الإصدار الحالي: <b dir="ltr">1.9.22</b></div>
         <button id="manualCheckUpdateBtn" type="button" class="btn-soft" style="width:100%;">التحقق من التحديثات</button>
       </div>
       <div class="card">
@@ -2991,6 +2992,14 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
 </div>
 
 <!-- نافذة تأكيد تسجيل الخروج -->
+<div id="cloudBackupModal" class="modal-backdrop hidden">
+  <div class="modal-card" style="max-width:360px; text-align:center;">
+    <h3 style="margin:0 0 10px;">اختر نسخة للاستعادة</h3>
+    <div id="cloudBackupList" style="display:flex; flex-direction:column; gap:6px; max-height:50vh; overflow:auto; margin-bottom:10px;"></div>
+    <button id="cancelCloudBackupBtn" type="button">إلغاء</button>
+  </div>
+</div>
+
 <div id="logoutModal" class="modal-backdrop hidden">
   <div class="modal-card" style="max-width:360px; text-align:center;">
     <h3 id="logoutModalTitle" style="margin:0 0 8px;">تأكيد تسجيل الخروج</h3>
@@ -3464,6 +3473,26 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
   }
 
 
+  const sidOf = k => k.slice(k.indexOf('__') + 2);
+
+  // كل سجل يصل من السحابة أو من ملف يُعاد بناؤه بأنواع ثابتة، ولا تمر أي حقول أخرى
+  function sanitizeRecord(k, v) {
+    const r = (v && typeof v === 'object') ? v : {};
+    const num = x => Math.min(1000, Math.max(0, Number(x) || 0));
+    const str = (x, max) => (typeof x === 'string' || typeof x === 'number') ? String(x).slice(0, max) : '';
+    const out = {
+      status: ['present', 'absent', 'late', 'excused'].includes(r.status) ? r.status : 'none',
+      quiet: !!r.quiet, recite: num(r.recite), recitePage: str(r.recitePage, 3000),
+      read: num(r.read), mushaf: !!r.mushaf, seat: !!r.seat, note: str(r.note, 1000)
+    };
+    if (Array.isArray(r.recitePages)) out.recitePages = r.recitePages.map(x => str(x, 200)).filter(Boolean);
+    const at = Number(r.updatedAt);
+    if (at > 0 && Number.isFinite(at)) out.updatedAt = Math.min(at, Date.now() + 3600000);
+    if (k.includes('__')) out.sid = sidOf(k);
+    return out;
+  }
+
+
   function normalizeDb(rawDb) {
     const base = defaultDB();
     const src = (rawDb && typeof rawDb === 'object' && !Array.isArray(rawDb)) ? rawDb : {};
@@ -3482,7 +3511,14 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
           halaqaId: validHalaqaId(s.halaqaId, p.halaqas)
         }))
       : [];
-    p.records = (src.records && typeof src.records === 'object' && !Array.isArray(src.records)) ? src.records : {};
+    p.records = {};
+    if (src.records && typeof src.records === 'object' && !Array.isArray(src.records)) {
+      Object.keys(src.records).forEach(k => { if (k !== '__proto__') p.records[k] = sanitizeRecord(k, src.records[k]); });
+    }
+    Object.keys(base.config).forEach(k => {
+      const n = Number(p.config[k]);
+      p.config[k] = Number.isFinite(n) && n >= 0 ? n : base.config[k];
+    });
     p._deleted = normalizeDeletedMap(src._deleted);
     return p;
   }
@@ -3709,7 +3745,7 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
     document.getElementById('appView').classList.remove('hidden');
     syncDatePickerUI();
     renderAll();
-    if (canRunWeeklyBackup() && fbAuth && fbAuth.currentUser) setTimeout(() => { runWeeklyBackupOnAdminLogin(); }, 2500);
+    if (fbAuth && fbAuth.currentUser) setTimeout(() => { runAutoBackup(); }, 2500);
   }
 
 
@@ -3838,7 +3874,7 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
               <label>${esc(t('reciteLabel'))}</label>
               <div class="stepper">
                 <button type="button" class="btn-sm" data-act="step" data-field="recite" data-d="-0.5">-</button>
-                <span class="val-recite">${r.recite}</span>
+                <span class="val-recite">${Number(r.recite) || 0}</span>
                 <button type="button" class="btn-sm" data-act="step" data-field="recite" data-d="0.5">+</button>
               </div>
               ${(() => {
@@ -3853,7 +3889,7 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
               <label>${esc(t('readLabel'))}</label>
               <div class="stepper">
                 <button type="button" class="btn-sm" data-act="step" data-field="read" data-d="-0.5">-</button>
-                <span class="val-read">${r.read}</span>
+                <span class="val-read">${Number(r.read) || 0}</span>
                 <button type="button" class="btn-sm" data-act="step" data-field="read" data-d="0.5">+</button>
               </div>
             </div>
@@ -4156,7 +4192,13 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
   }
 
   async function completeVerifiedFirebaseLogin(fbUser, email) {
-    const found = resolveLocalUserFromFirebase(fbUser);
+    let found = resolveLocalUserFromFirebase(fbUser);
+    if (!found) {
+      // جهاز جديد: الحسابات لم تُجلب بعد، نجلبها قبل الرفض
+      for (let i = 0; i < 100 && syncInFlight; i++) await new Promise(r => setTimeout(r, 200));
+      if (!resolveLocalUserFromFirebase(fbUser)) await cloudPull(false);
+      found = resolveLocalUserFromFirebase(fbUser);
+    }
     if (!found) {
       try { await fbAuth.signOut(); } catch (_) {}
       const err = document.getElementById('loginError');
@@ -5012,7 +5054,7 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
     Object.keys(log).sort().forEach(key => {
       const e = log[key] || {};
       Object.keys(e.r || {}).forEach(k => {
-        const v = e.r[k], cur = db.records[k];
+        const v = sanitizeRecord(k, e.r[k]), cur = db.records[k];
         if (cur && Number(cur.updatedAt || 0) > Number(v.updatedAt || 0)) return;
         db.records[k] = v;
         base.rec[k] = hashStr(stableStr(v));
@@ -5150,6 +5192,107 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
   }
 
 
+  // ===== الصلاحية الفعلية كما يراها السيرفر =====
+  const emailKey = e => String(e || '').toLowerCase().split('.').join(',');
+  let _access = null;
+  let schemaOk = false;
+
+  async function serverAccess(cfg) {
+    const user = fbAuth && fbAuth.currentUser;
+    if (!user) return { rank: 4, key: '' }; // مفتاح القاعدة السري يتجاوز القواعد
+    const email = String(user.email || '').toLowerCase();
+    const key = emailKey(email);
+    if (email === ADMIN_EMAIL) return { rank: 4, key };
+    if (_access && _access.key === key && Date.now() - _access.at < 60000) return _access;
+    const read = async path => {
+      try { return (await syncRequest(cfg.dbUrl + path + '.json', cfg)).body; }
+      catch (e) { if (e.message === 'HTTP 401') return undefined; throw e; }
+    };
+    const enc = encodeURIComponent(key);
+    const global = await read('/roles/' + enc);
+    let role = (global === 'owner' || global === 'admin') ? global
+      : await read('/rooms/' + encodeURIComponent(sanitizeRoom(cfg.room)) + '/members/' + enc);
+    if (role === undefined) role = session ? getUserRole(session) : 'teacher'; // القواعد القديمة ما زالت منشورة
+    return (_access = { rank: ROLE_RANK[role] || 0, key, at: Date.now() });
+  }
+
+  // المدرّس يرفع فقط سجلات طلاب حلقته (نفس شرط القواعد)
+  async function recordFilter(url, cfg, access) {
+    if (access.rank >= 2) return () => true;
+    const node = url.replace(/\.json$/, '');
+    const sidx = (await syncRequest(node + '/sidx.json', cfg)).body;
+    if (!sidx) return () => true;
+    const mine = (await syncRequest(node + '/tidx/' + encodeURIComponent(access.key) + '.json', cfg)).body;
+    return k => !!mine && sidx[sidOf(k)] === mine;
+  }
+
+  const sameNode = v => { const x = stableStr(v); return x === '{}' ? '' : x; };
+  const noSid = v => { const c = Object.assign({}, v); delete c.sid; return stableStr(c); };
+
+  // يبني التعديلات المسموحة لهذه الرتبة مقارنةً بما على السيرفر
+  function buildPatch(body, access, allowed, rev, by) {
+    const remote = body.db || {};
+    const out = stripSecrets(db);
+    const rank = access.rank;
+    const patch = {};
+    const skipped = [];
+    const entry = { at: rev, r: {}, d: {} };
+    const diff = (path, a, b) => { if (sameNode(a) !== sameNode(b)) patch[path] = a; };
+
+    if (rank >= 2) {
+      diff('db/students', out.students, remote.students);
+      diff('db/halaqas', out.halaqas, remote.halaqas);
+      ['students', 'halaqas'].forEach(b => diff('db/_deleted/' + b, out._deleted[b], (remote._deleted || {})[b]));
+      const sidx = {};
+      out.students.forEach(s => { sidx[s.id] = s.halaqaId; });
+      if (rank >= 3) diff('sidx', sidx, body.sidx);
+      else Object.keys(sidx).forEach(id => { if (!(body.sidx || {})[id]) patch['sidx/' + id] = sidx[id]; });
+    }
+    if (rank >= 3) {
+      diff('db/users', out.users, remote.users);
+      diff('db/config', out.config, remote.config);
+      diff('db/_deleted/users', out._deleted.users, (remote._deleted || {}).users);
+      const tidx = {};
+      out.users.forEach(u => { if (u.email && getUserRole(u) === 'teacher') tidx[emailKey(u.email)] = u.halaqaId; });
+      diff('tidx', tidx, body.tidx);
+      if (body.schema !== 2) patch.schema = 2;
+    }
+    const structural = Object.keys(patch).length > 0;
+
+    const rr = remote.records || {};
+    Object.keys(out.records).forEach(k => {
+      const v = sanitizeRecord(k, out.records[k]), old = rr[k];
+      if (!old && !v.updatedAt) return;
+      if (rank < 2) {
+        if (old && (noSid(v) === noSid(sanitizeRecord(k, old)) || Number(old.updatedAt || 0) > Number(v.updatedAt || 0))) return;
+      } else if (old && stableStr(v) === stableStr(old)) return;
+      if (!allowed(k)) { skipped.push(k); return; }
+      patch['db/records/' + k] = entry.r[k] = v;
+    });
+    if (rank >= 2) {
+      const dead = out._deleted.records || {};
+      Object.keys(dead).forEach(k => {
+        if (k in out.records) return;
+        if (rr[k]) { patch['db/records/' + k] = null; entry.d[k] = dead[k]; }
+        if (((remote._deleted || {}).records || {})[k] !== dead[k]) patch['db/_deleted/records/' + k] = dead[k];
+      });
+    }
+    if (!Object.keys(patch).length) return { patch: null, skipped };
+
+    patch.updatedAt = patch.logAt = rev;
+    patch.by = by;
+    if (body.updatedAt) patch.prev = Number(body.updatedAt);
+    if (rank >= 2 && (structural || !body.db || Date.now() - Number(body.fullAt || 0) > 86400000)) {
+      patch.fullAt = rev;
+      patch.stamp = computeDbStamp(out);
+      patch.log = { [rev]: { at: rev } };
+    } else {
+      patch['log/' + rev] = entry;
+    }
+    return { patch, skipped };
+  }
+
+
   async function cloudPush(manual) {
     if (!recordsReady) return false;
     if (applyingRemote) return false;
@@ -5174,69 +5317,96 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
     syncInFlight = true;
     syncMembers(cfg);
     let rev = Date.now();
-    const by = (session && (session.email || session.username)) || 'unknown';
-    const json = { 'Content-Type': 'application/json' };
+    const by = String((fbAuth && fbAuth.currentUser && fbAuth.currentUser.email) || 'unknown').toLowerCase();
+    const send = patch => syncRequest(url, cfg, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(patch) });
+    let skipped = [];
+    let repaint = false;
     try {
       setCloudStatus('السحابة: جاري الرفع...', false);
+      const access = await serverAccess(cfg);
+      if (!access.rank) throw new Error('HTTP 403');
+      const teacher = access.rank < 2;
       // فشل الفحص يوقف الرفع، حتى لا تُكتب البيانات المحلية فوق بيانات الآخرين
       const meta = await fetchRemoteMeta(url, cfg);
       const remoteRev = Number(meta.updatedAt || 0);
       rev = Math.max(Date.now(), remoteRev + 1);
       // لو جهاز آخر رفع تعديلات نجلبها أولاً، حتى لا يمحو سجل قديم سجلاً أحدث
       const last = Number(readStore(CLOUD_REV_KEY) || 0);
-      let upToDate = remoteRev === last, pulled = false;
+      let upToDate = remoteRev === last;
       if (!upToDate && last && meta.logAt === remoteRev && meta.fullAt && meta.fullAt <= last) {
-        upToDate = pulled = await pullChanges(url, cfg, last, remoteRev);
+        upToDate = repaint = await pullChanges(url, cfg, last, remoteRev);
       }
+      const allowed = await recordFilter(url, cfg, access);
       const base = loadSyncBase(url);
       const sig = syncSig(db);
-      if (upToDate && base && remoteRev && sig.rest === base.rest && Date.now() - Number(meta.fullAt || 0) < 86400000) {
+      let sent = false;
+      const structureSame = teacher || (base && sig.rest === base.rest && (access.rank < 3 || schemaOk) && Date.now() - Number(meta.fullAt || 0) < 86400000);
+      if (upToDate && base && remoteRev && structureSame) {
         const dead = (db._deleted && db._deleted.records) || {};
         const changed = Object.keys(sig.rec).filter(k => sig.rec[k] !== base.rec[k] && db.records[k].updatedAt);
-        const removed = Object.keys(base.rec).filter(k => !(k in sig.rec) && dead[k]);
-        if (changed.length || removed.length) {
-          const entry = { r: {}, d: {} };
-          const patch = { updatedAt: rev, logAt: rev, by, ['log/' + rev]: entry };
-          changed.forEach(k => { patch['db/records/' + k] = entry.r[k] = db.records[k]; });
+        const removed = teacher ? [] : Object.keys(base.rec).filter(k => !(k in sig.rec) && dead[k]);
+        skipped = changed.filter(k => !allowed(k));
+        const ok = changed.filter(k => allowed(k));
+        if (!ok.length && !removed.length) sent = true;
+        else {
+          const entry = { at: rev, r: {}, d: {} };
+          const patch = { updatedAt: rev, prev: remoteRev, logAt: rev, by, ['log/' + rev]: entry };
+          ok.forEach(k => { patch['db/records/' + k] = entry.r[k] = sanitizeRecord(k, db.records[k]); });
           removed.forEach(k => {
             patch['db/records/' + k] = null;
             patch['db/_deleted/records/' + k] = entry.d[k] = dead[k];
           });
-          await syncRequest(url, cfg, { method: 'PATCH', headers: json, body: JSON.stringify(patch) });
-          saveSyncBase(url, sig);
-          // نُحدّث الرقم المحلي فقط إذا كانت نسختنا فعلاً مطابقة لنسخة السحابة قبل الدلتا
-          if (!pulled && remoteRev === last && remoteRev === Number(readStore(CLOUD_REV_KEY) || 0)) {
+          try {
+            await send(patch);
+            ok.forEach(k => { base.rec[k] = sig.rec[k]; });
+            removed.forEach(k => { delete base.rec[k]; });
+            saveSyncBase(url, { rec: base.rec, rest: sig.rest });
             writeStore(CLOUD_REV_KEY, String(rev));
-          }
+            sent = true;
+          } catch (e) { if (e.message !== 'HTTP 401') throw e; } // سبقنا جهاز آخر: ندمج ونعيد
         }
-      } else {
-        let done = false;
-        for (let n = 0; n < 3 && !done; n++) {
-          const got = await syncRequest(url, cfg, { headers: { 'X-Firebase-ETag': 'true' } });
-          if (got.body && got.body.db) db = normalizeDb(mergeDbs(db, got.body.db));
-          writeStore(PRIMARY_KEY, JSON.stringify(db));
-          const sent = stripSecrets(db);
-          const headers = got.etag ? Object.assign({ 'if-match': got.etag }, json) : json;
-          const remoteNowRev = Number((got.body && got.body.updatedAt) || remoteRev || 0);
-          rev = Math.max(Date.now(), remoteNowRev + 1);
-          const res = await syncRequest(url, cfg, { method: 'PUT', headers, body: JSON.stringify({ updatedAt: rev, fullAt: rev, logAt: rev, stamp: computeDbStamp(sent), by, db: sent }) });
-          if (res.status !== 412) {
-            done = true;
-            saveSyncBase(url, syncSig(sent));
-            writeStore(CLOUD_REV_KEY, String(rev));
-          }
-        }
-        if (!done) throw new Error('تعارض مع جهاز آخر');
-        const ae = document.activeElement;
-        if (session && syncSessionWithDb() && !(ae && ae.classList && ae.classList.contains('student-note'))) renderAll();
       }
-      if (pulled && session && !document.activeElement?.classList?.contains('student-note')) renderAll();
+      let refusedAt = null;
+      for (let n = 0; n < 3 && !sent; n++) {
+        const body = (await syncRequest(url, cfg)).body || {};
+        if (body.db) db = normalizeDb(mergeDbs(db, body.db));
+        writeStore(PRIMARY_KEY, JSON.stringify(db));
+        repaint = true;
+        const prev = Number(body.updatedAt || 0);
+        rev = Math.max(Date.now(), prev + 1);
+        const built = buildPatch(body, access, allowed, rev, by);
+        skipped = built.skipped;
+        if (built.patch) {
+          try { await send(built.patch); }
+          catch (e) {
+            // الرفض مع نفس رقم النسخة يعني رفض صلاحية لا تعارض
+            if (e.message !== 'HTTP 401' || refusedAt === prev) throw e;
+            refusedAt = prev;
+            continue;
+          }
+          if (built.patch.schema) schemaOk = true;
+        } else rev = prev;
+        if (body.schema === 2) schemaOk = true;
+        sent = true;
+        const done = syncSig(db);
+        skipped.forEach(k => { delete done.rec[k]; });
+        saveSyncBase(url, done);
+        writeStore(CLOUD_REV_KEY, String(rev));
+      }
+      if (!sent) throw new Error('تعارض مع جهاز آخر');
+      const ae = document.activeElement;
+      if (repaint && session && !(ae && ae.classList && ae.classList.contains('student-note')) && syncSessionWithDb()) renderAll();
       pushRetries = 0;
       hasPendingLocal = pushTimer !== null || saveTimer !== null;
       if (!hasPendingLocal) writeStore(PENDING_CLOUD_SYNC_KEY, '0');
       const t = new Date(rev).toLocaleTimeString('ar-SY', { hour: '2-digit', minute: '2-digit' });
-      setCloudStatus('السحابة: تم الحفظ (' + t + ')', false);
-      if (manual) toast('تم رفع البيانات إلى السحابة');
+      if (skipped.length) {
+        setCloudStatus('السحابة: لم يُرفع ' + skipped.length + ' سجل لطلاب خارج حلقتك (محفوظة على الجهاز)', true);
+        if (manual) toast('بعض السجلات لطلاب ليسوا في حلقتك، راجع المشرف', 6000);
+      } else {
+        setCloudStatus('السحابة: تم الحفظ (' + t + ')', false);
+        if (manual) toast('تم رفع البيانات إلى السحابة');
+      }
       return true;
     } catch (err) {
       hasPendingLocal = true;
@@ -5254,6 +5424,18 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
     } finally {
       syncInFlight = false;
     }
+  }
+
+  // أول دخول لمدير بعد الترقية: يبني فهارس الصلاحيات على السيرفر
+  async function ensureSchema() {
+    if (schemaOk || !session) return;
+    const cfg = loadCloudCfg();
+    const url = cloudEndpoint(cfg);
+    if (!cfg.enabled || !url || !hasCloudAuthReady(cfg)) return;
+    try {
+      if ((await syncRequest(url.replace(/\.json$/, '/schema.json'), cfg)).body === 2) { schemaOk = true; return; }
+      if ((await serverAccess(cfg)).rank >= 3) scheduleCloudPush();
+    } catch (_) {}
   }
 
 
@@ -5282,64 +5464,72 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
     }
   }
 
-  async function runWeeklyBackupOnAdminLogin() {
-    if (!canRunWeeklyBackup() || _weeklyBackupRunning) return;
+  // نسخة يومية من بيانات السيرفر نفسه، مع الاحتفاظ بآخر 30
+  async function runAutoBackup() {
+    if (_backupRunning || !session) return;
     const cfg = loadCloudCfg();
     const base = weeklyBackupBase(cfg);
-    if (!cfg.enabled || !base) {
-      setCloudStatus('النسخ الاحتياطي: تعذر التنفيذ لأن المزامنة السحابية غير مفعلة', true);
-      return;
-    }
-    if (!hasCloudAuthReady(cfg)) return;
-    _weeklyBackupRunning = true;
+    const url = cloudEndpoint(cfg);
+    if (!cfg.enabled || !base || !hasCloudAuthReady(cfg)) return;
+    _backupRunning = true;
     try {
-      const metaUrl = base + '/meta.json';
-      const metaRes = await cloudFetch(metaUrl, cfg, { cache: 'no-store' });
-      if (!metaRes.ok) throw new Error('HTTP ' + metaRes.status);
-      const meta = await metaRes.json();
-      const lastAt = Number((meta && meta.lastBackupAt) || readStore(WEEKLY_BACKUP_LOCAL_KEY) || 0);
-      if (lastAt && Date.now() - lastAt < WEEK_MS) {
-        const d = new Date(lastAt).toLocaleDateString('ar-SY');
-        setCloudStatus('السحابة متصلة • آخر نسخة احتياطية: ' + d, false);
-        return;
-      }
-
-      // Refresh from the shared database before taking the snapshot.
-      if (!syncInFlight && !hasPendingLocal) await cloudPull(false);
+      const access = await serverAccess(cfg);
+      if (access.rank < 2) return;
+      const meta = (await syncRequest(base + '/meta.json', cfg)).body || {};
       const createdAt = Date.now();
-      const payload = {
-        app: 'mosque-attendance',
-        version: APP_VERSION,
-        createdAt,
-        createdBy: (session && (session.email || session.username)) || 'owner',
-        db: stripSecrets(db)
-      };
-      const dateKey = new Date(createdAt).toISOString().slice(0, 10);
-      const backupUrl = base + '/' + dateKey + '.json';
-      const backupRes = await cloudFetch(silentUrl(backupUrl), cfg, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      });
-      if (!backupRes.ok) throw new Error('HTTP ' + backupRes.status);
-
-      const metaWrite = await cloudFetch(silentUrl(metaUrl), cfg, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ lastBackupAt: createdAt, file: dateKey + '.json', createdBy: (session && (session.email || session.username)) || 'admin' })
-      });
-      if (!metaWrite.ok) throw new Error('HTTP ' + metaWrite.status);
-
-      writeStore(WEEKLY_BACKUP_LOCAL_KEY, String(createdAt));
-      downloadWeeklyBackupFile(payload);
-      setCloudStatus('السحابة متصلة • تم إنشاء نسخة أسبوعية بتاريخ ' + new Date(createdAt).toLocaleDateString('ar-SY'), false);
-      toast('تم إنشاء النسخة الاحتياطية الأسبوعية');
+      const due = createdAt - Number(meta.lastBackupAt || 0) >= DAY_MS;
+      const wantFile = access.rank >= 3 && loadOwnerPrefs().autoBackup && createdAt - Number(readStore(WEEKLY_BACKUP_LOCAL_KEY) || 0) >= WEEK_MS;
+      if (!due && !wantFile) return;
+      const data = (await syncRequest(url.replace(/\.json$/, '/db.json'), cfg)).body;
+      if (!data || !data.halaqas) return;
+      const by = (session.email || session.username) || 'unknown';
+      const payload = { app: 'mosque-attendance', version: APP_VERSION, createdAt, createdBy: by, db: stripSecrets(data) };
+      const json = { 'Content-Type': 'application/json' };
+      if (due) {
+        // اسم فريد بالوقت: لا تُكتب نسخة فوق أخرى أبداً
+        const name = new Date(createdAt).toISOString().slice(0, 19).replace(/:/g, '-');
+        await syncRequest(base + '/' + name + '.json', cfg, { method: 'PUT', headers: json, body: JSON.stringify(payload) });
+        await syncRequest(base + '/meta.json', cfg, { method: 'PUT', headers: json, body: JSON.stringify({ lastBackupAt: createdAt, file: name + '.json', createdBy: by }) });
+        if (access.rank >= 4) {
+          const old = (await listCloudBackups(cfg)).slice(BACKUP_KEEP);
+          for (const n of old) await syncRequest(base + '/' + n + '.json', cfg, { method: 'DELETE' });
+        }
+      }
+      if (wantFile && downloadWeeklyBackupFile(payload)) writeStore(WEEKLY_BACKUP_LOCAL_KEY, String(createdAt));
+      setCloudStatus('السحابة متصلة • آخر نسخة احتياطية: ' + new Date(due ? createdAt : meta.lastBackupAt).toLocaleDateString('ar-SY'), false);
     } catch (err) {
       setCloudStatus('تعذر إنشاء النسخة الاحتياطية (' + formatCloudErr(err) + ')', true);
-      toast('تعذر إنشاء النسخة الأسبوعية؛ تحقق من صلاحيات Firebase Rules');
     } finally {
-      _weeklyBackupRunning = false;
+      _backupRunning = false;
     }
+  }
+
+  async function listCloudBackups(cfg) {
+    const keys = (await syncRequest(weeklyBackupBase(cfg) + '.json?shallow=true', cfg)).body || {};
+    return Object.keys(keys).filter(k => k !== 'meta').sort().reverse();
+  }
+
+  async function openCloudRestore() {
+    if (!canRestoreBackup()) return toast('استعادة النسخة متاحة للمدير و owner فقط');
+    const cfg = loadCloudCfg();
+    if (!cfg.enabled || !weeklyBackupBase(cfg) || !hasCloudAuthReady(cfg)) return toast('سجّل الدخول وفعّل المزامنة أولاً');
+    try {
+      const names = (await listCloudBackups(cfg)).slice(0, BACKUP_KEEP);
+      if (!names.length) return toast('لا توجد نسخ سحابية بعد');
+      document.getElementById('cloudBackupList').innerHTML = names.map(n =>
+        `<button type="button" data-backup="${esc(n)}" dir="ltr">${esc(n.replace(/T(\d\d)-(\d\d).*/, '  $1:$2') + (n.length > 10 ? ' UTC' : ''))}</button>`).join('');
+      document.getElementById('cloudBackupModal').classList.remove('hidden');
+    } catch (err) { toast('تعذر جلب قائمة النسخ (' + formatCloudErr(err) + ')'); }
+  }
+
+  async function restoreCloudBackup(name) {
+    document.getElementById('cloudBackupModal').classList.add('hidden');
+    const cfg = loadCloudCfg();
+    try {
+      const p = (await syncRequest(weeklyBackupBase(cfg) + '/' + encodeURIComponent(name) + '.json', cfg)).body;
+      if (!p || !p.db || !p.db.halaqas) return toast('النسخة غير صالحة');
+      confirmRestore(p.db);
+    } catch (err) { toast('تعذر تنزيل النسخة (' + formatCloudErr(err) + ')'); }
   }
 
 
@@ -5452,21 +5642,17 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
     }
 
     if (typeof fbAuth !== 'undefined' && fbAuth && typeof fbAuth.onAuthStateChanged === 'function') {
-      let _backupCheckedUid = '';
       fbAuth.onAuthStateChanged((user) => {
         const cfg = loadCloudCfg();
         if (!cfg.enabled || !cloudEndpoint(cfg)) return;
         if (!user || !user.emailVerified) {
-          _backupCheckedUid = '';
           if (!cfg.secret) setCloudStatus('السحابة: بانتظار تسجيل الدخول وتفعيل البريد', false);
           return;
         }
-        if (!hasPendingLocal && !syncInFlight) cloudPull(false);
+        _access = null;
+        if (!hasPendingLocal && !syncInFlight) cloudPull(false).then(ensureSchema);
         else if (hasPendingLocal && !syncInFlight) cloudPush(false);
-        if (canRunWeeklyBackup() && _backupCheckedUid !== user.uid) {
-          _backupCheckedUid = user.uid;
-          setTimeout(() => { runWeeklyBackupOnAdminLogin(); }, 2500);
-        }
+        setTimeout(() => { runAutoBackup(); }, 4000);
       });
     }
 
@@ -5502,6 +5688,9 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
         if (autoEl.checked && session) { if (hasPendingLocal) cloudPush(false); else cloudPull(false); }
       });
     }
+
+    // تطبيق مفتوح لأيام: نفحص استحقاق النسخة كل ساعة
+    setInterval(() => { if (!document.hidden) runAutoBackup(); }, 3600000);
 
     setInterval(() => {
       const cfg = loadCloudCfg();
@@ -5857,7 +6046,7 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
 
     const students = db.students.filter(s => s.halaqaId === state.activeHalaqa);
     const sel = document.getElementById('waStudentSelect');
-    sel.innerHTML = students.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join('');
+    sel.innerHTML = students.map(s => `<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('');
 
     waState.mode = (mode === 'single' || mode === 'supervisor') ? mode : 'halaqa';
     if (studentId && students.some(s => s.id === studentId)) {
@@ -6564,11 +6753,11 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
     appId: "1:350720582259:web:b038e888c4b85d4a3bc006"
   };
 
-  const APP_VERSION = '1.9.21';
+  const APP_VERSION = '1.9.22';
 
-  const APP_VERSION_CODE = 192100;
+  const APP_VERSION_CODE = 192200;
 
-  const APP_BUILD_ID = '20261229-1.9.21';
+  const APP_BUILD_ID = '20261230-1.9.22';
 
   const PENDING_CLOUD_SYNC_KEY = 'mosque_pending_cloud_sync_v1';
 
@@ -7289,8 +7478,35 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
     next._deleted = del;
     // الحسابات يغيّرها المالك فقط؛ استعادة المدير تبقيها كما هي
     if (!isOwner()) next.users = db.users.map(u => Object.assign({}, u));
+    else next.users.forEach(u => stamp('users', u.username, u, db.users.find(x => x.username === u.username)));
+    next.config.updatedAt = now;
     return next;
   }
+
+
+  function confirmRestore(candidate) {
+    const denied = 'استعادة النسخة متاحة للمدير و owner فقط';
+    appConfirm({ title: 'استعادة نسخة', message: 'ستُسترجع بيانات النسخة فوق البيانات الحالية. متابعة؟', okText: 'استعادة', cancelText: 'إلغاء', danger: true }).then(ok => {
+      if (!ok) return;
+      if (!canRestoreBackup()) return toast(denied);
+      // نسخة أمان من الوضع الحالي قبل الاستبدال
+      downloadBlob(`before_restore_${Date.now()}.json`, new Blob([JSON.stringify({ db: stripSecrets(db) })], { type: 'application/json' }));
+      db = buildRestoredDb(candidate);
+      if (syncSessionWithDb()) {
+        state.activeHalaqa = validHalaqaId(state.activeHalaqa);
+        saveNow();
+        renderAll();
+        toast('تمت الاستعادة');
+      }
+    });
+  }
+
+  document.getElementById('cloudRestoreBtn')?.addEventListener('click', openCloudRestore);
+  document.getElementById('cloudBackupModal')?.addEventListener('click', e => {
+    const b = e.target.closest('button[data-backup]');
+    if (b) return restoreCloudBackup(b.dataset.backup);
+    if (e.target.id === 'cloudBackupModal' || e.target.id === 'cancelCloudBackupBtn') e.currentTarget.classList.add('hidden');
+  });
 
 
   document.getElementById('restoreJsonInput').addEventListener('change', e => {
@@ -7308,19 +7524,7 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
         candidate = (p && p.db && Array.isArray(p.db.students)) ? p.db : p;
       } catch (_) { return toast('ملف غير صالح'); }
       if (!candidate || !Array.isArray(candidate.students)) return toast('بنية الملف غير صالحة');
-      appConfirm({ title: 'استعادة نسخة', message: 'ستحل بيانات النسخة محل البيانات الحالية. متابعة؟', okText: 'استعادة', cancelText: 'إلغاء', danger: true }).then(ok => {
-        if (!ok) return;
-        if (!canRestoreBackup()) return toast(denied);
-        // نسخة أمان من الوضع الحالي قبل الاستبدال
-        downloadBlob(`before_restore_${Date.now()}.json`, new Blob([JSON.stringify({ db: stripSecrets(db) })], { type: 'application/json' }));
-        db = buildRestoredDb(candidate);
-        if (syncSessionWithDb()) {
-          state.activeHalaqa = validHalaqaId(state.activeHalaqa);
-          saveNow();
-          renderAll();
-          toast('تمت الاستعادة');
-        }
-      });
+      confirmRestore(candidate);
     };
     r.readAsText(f);
   });
@@ -7602,7 +7806,9 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
   const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
 
 
-  let _weeklyBackupRunning = false;
+  const DAY_MS = 24 * 60 * 60 * 1000;
+  const BACKUP_KEEP = 30;
+  let _backupRunning = false;
 
 
   // --- WhatsApp Daily Report (Student & Halaqa) ---
@@ -7962,7 +8168,7 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
   let _appSelectTarget = null;
 
   const APP_SELECT_TITLES = {
-    ownerAutoBackupToggle: { ar: 'النسخ الاحتياطي التلقائي', en: 'Automatic backup' },
+    ownerAutoBackupToggle: { ar: 'تنزيل نسخة أسبوعية على الجهاز', en: 'Weekly backup file download' },
     transferTargetHalaqa: { ar: 'نقل إلى حلقة', en: 'Move to circle' },
     prefThemeSelect: { ar: 'وضع العرض', en: 'Display mode' },
     teacherThemeSelect: { ar: 'وضع العرض', en: 'Display mode' },
@@ -8060,9 +8266,9 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
 </script>
 <script>
 (function () {
-  const CURRENT_VERSION = '1.9.21';
-  const CURRENT_VERSION_CODE = 192100;
-  const CURRENT_BUILD_ID = '20261229-1.9.21';
+  const CURRENT_VERSION = '1.9.22';
+  const CURRENT_VERSION_CODE = 192200;
+  const CURRENT_BUILD_ID = '20261230-1.9.22';
 
   const ATTEMPT_KEY = 'mosque_upd_attempt_v1';
   const DISMISSED_KEY = 'mosque_upd_dismissed_v1';
@@ -8690,7 +8896,7 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
 // ترجمة شاملة: كل نص في الواجهة يتبع اللغة المختارة
 (function(){
 const D={},P=[];
-`حدد عدد الصفحات أولاً=Set page count first|نقل لحلقة=Move|إجمالي الحضور=Total present|إجمالي الغياب=Total absent|أيام مرصودة=Recorded days|غياب=Absent|تواريخ الحضور=Attendance dates|تواريخ الغياب=Absence dates|لا يوجد سجل غياب في هذه الفترة=No absences in this period|لا توجد حسابات أخرى مسجلة.=No other accounts yet.|المدرس: رفع وجلب • المدير/مشرف: رفع وجلب + تصدير • إعدادات الربط لـ owner فقط=Teacher: push & pull • Manager/supervisor: push, pull & export • Connection settings: owner only|هذه الإعدادات خاصة بحساب owner فقط ومفصولة عن إعدادات المشرفين والمدراء والمدرسين.=These settings are for the owner account only.|سجّل الدخول=Sign in|بوابة المشرف والكادر في مسجد الكسوة الكبير=Staff portal · Al-Kiswah Grand Mosque|مسجد الكسوة الكبير © 2026. جميع الحقوق محفوظة.=Al-Kiswah Grand Mosque © 2026. All rights reserved.|سجّل الدخول بحسابك=Sign in to your account|تسجيل الدخول=Sign in|البريد الإلكتروني=Email|كلمة المرور=Password|إظهار كلمة المرور=Show password|التحقق من البريد الإلكتروني مطلوب=Email verification required|تحققت الآن=I've verified|إعادة الإرسال=Resend|^أهلاً بك=Welcome|محفوظ=Saved|✅ محفوظ=✅ Saved|بحث بالاسم أو الرقم=Search by name or number|الكل=All|لم يُسجَّل=Unmarked|حاضر=Present|غائب=Absent|متأخر=Late|بعذر=Excused|حاضر اليوم=Present today|طلاب الحلقة=Circle students|لا يوجد طلاب في هذه الحلقة.=No students in this circle.|تحضير الباقين=Mark rest present|إرسال تقرير واتساب=Send WhatsApp report|لائحة الشرف=Honor board|اليوم المحدد=Selected day|آخر 7 أيام=Last 7 days|شهري=Monthly|التراكمي الكامل=All time|الطالب=Student|حضور=Attendance|هدوء=Behavior|تسميع=Recitation|تلاوة=Reading|مصحف=Mushaf|مشاركة=Participation|المجموع=Total|قائمة طلاب الحلقة=Circle students|اكتب اسم كل طالب في سطر...=One student name per line...|سجل الحضور والغياب=Attendance log|بحث باسم الطالب أو رقمه...=Search name or number...|توسيع / طي الكل=Expand / collapse all|الوضع النهاري=Light mode|الوضع الليلي=Dark mode|وضع العرض=Display mode|اسم الحلقة الجديدة=New circle name|اسم المستخدم=Username|كلمة مرور 24 خانة=24-character password|توليد=Generate|حفظ الإعدادات=Save settings|مفتاح/رمز اختياري (اتركه فارغاً)=Optional key (leave empty)|إعدادات المالك المستقلة (owner)=Owner settings|الاسم التعريفي للمالك=Owner display name|النسخ الاحتياطي الأسبوعي التلقائي=Weekly auto backup|مفعّل=Enabled|معطّل=Disabled|حفظ إعدادات المالك=Save owner settings|تحديثات التطبيق=App updates|الإصدار الحالي:=Current version:|^الإصدار:=Version:|التحقق من التحديثات=Check for updates|^أنت على أحدث إصدار=You're up to date|إضافة طالب=Add student|تعديل طالب=Edit student|الأستاذ=Teacher|الشرف=Honor|الطلاب=Students|السجل=Log|الإعدادات=Settings|الحساب=Account|معلومات الحساب=Account info|المستخدم:=User:|البريد الإلكتروني:=Email:|الصلاحية:=Role:|الحلقة الحالية:=Current circle:|إدارة الجلسة=Session|تسجيل الخروج=Sign out|سيتم طلب تأكيد قبل تسجيل الخروج من هذا الجهاز.=You'll be asked to confirm before signing out.|تأكيد تسجيل الخروج=Confirm sign out|هل أنت متأكد أنك تريد تسجيل الخروج من الحساب؟=Are you sure you want to sign out?|نعم، خروج=Yes, sign out|اسم الطالب=Student name|الرقم / الكود=Number / code|الحلقة=Circle|إلغاء=Cancel|حفظ=Save|حذف=Delete|إغلاق=Close|تم=Done|تأكيد=Confirm|اليوم=Today|اختيار=Select|اختيار الحلقة=Choose circle|اختيار التاريخ=Choose date|تأكيد الإجراء=Confirm action|نقل الطالب إلى حلقة أخرى=Move student|اختر الحلقة الجديدة=Choose new circle|تأكيد النقل=Confirm move|تقرير الحلقة الكامل=Circle report|تقرير طالب محدد=Student report|تقرير المشرف=Supervisor report|ترويسة التقرير (من كتابة المدرس)=Report header|اسم الأستاذ (اختياري)=Teacher name (optional)|مثال: أ. محمد=e.g. Mr. Mohammed|رقم واتساب (اختياري)=WhatsApp number (optional)|معاينة الرسالة (يمكنك التعديل قبل الإرسال)=Message preview (editable)|نسخ التقرير=Copy report|إرسال عبر واتساب=Send via WhatsApp|اختيار الصفحة والسورة=Choose page & surah|مسح الاختيار=Clear|اعتماد المدى=Apply range|تعديل الحساب=Edit account|الصلاحية=Role|مدرس=Teacher|مشرف=Supervisor|مدير=Manager|الحلقة المسندة=Assigned circle|إرسال رابط تغيير كلمة المرور=Send password reset link|حفظ التعديلات=Save changes|تحديث جديد متوفر=Update available|لاحقاً=Later|تحديث الآن=Update now|تحديث إلزامي=Required update|مسح الذاكرة المؤقتة وإعادة التحميل=Clear cache & reload|المتابعة مؤقتاً=Continue for now|المزامنة التلقائية (كل دقيقة)=Auto sync (every minute)|جلب الآن=Pull now|رفع الآن=Push now|تحميل Excel (CSV)=Download Excel (CSV)|تحميل JSON=Download JSON|إعدادات النقاط والسعة=Points & capacity|السعة القصوى=Max capacity|نقاط الهدوء=Behavior points|تنزيل نسخة تلقائية سابقة=Download an auto backup|تم الحفظ=Saved|تم حذف الطالب=Student deleted|اكتب اسم الطالب=Enter student name|تم تحديث الحساب=Account updated|تم حفظ الإعدادات=Settings saved|تمت المزامنة من السحابة=Synced from cloud|تعذر الجلب من السحابة=Cloud fetch failed|تم رفع البيانات إلى السحابة=Uploaded to cloud|فشل الرفع - البيانات محفوظة محلياً=Upload failed; saved on device|سجّل الدخول أولاً=Sign in first|تمت الاستعادة=Restored|ملف غير صالح=Invalid file|استعادة=Restore|استعادة نسخة=Restore backup|تمت إضافة الحلقة=Circle added|حذف حلقة=Delete circle|حذف طالب=Delete student|حذف حساب=Delete account|منح=Grant|رفض=Deny|منح صلاحية=Grant access|أدخل البريد الإلكتروني وكلمة المرور.=Enter email and password.|تعذر تسجيل الدخول=Sign-in failed|فشل الاتصال. تحقق من الإنترنت.=Connection failed. Check your internet.|محاولات كثيرة. حاول لاحقاً.=Too many attempts. Try later.`
+`حدد عدد الصفحات أولاً=Set page count first|نقل لحلقة=Move|إجمالي الحضور=Total present|إجمالي الغياب=Total absent|أيام مرصودة=Recorded days|غياب=Absent|تواريخ الحضور=Attendance dates|تواريخ الغياب=Absence dates|لا يوجد سجل غياب في هذه الفترة=No absences in this period|لا توجد حسابات أخرى مسجلة.=No other accounts yet.|المدرس: رفع وجلب • المدير/مشرف: رفع وجلب + تصدير • إعدادات الربط لـ owner فقط=Teacher: push & pull • Manager/supervisor: push, pull & export • Connection settings: owner only|هذه الإعدادات خاصة بحساب owner فقط ومفصولة عن إعدادات المشرفين والمدراء والمدرسين.=These settings are for the owner account only.|سجّل الدخول=Sign in|بوابة المشرف والكادر في مسجد الكسوة الكبير=Staff portal · Al-Kiswah Grand Mosque|مسجد الكسوة الكبير © 2026. جميع الحقوق محفوظة.=Al-Kiswah Grand Mosque © 2026. All rights reserved.|سجّل الدخول بحسابك=Sign in to your account|تسجيل الدخول=Sign in|البريد الإلكتروني=Email|كلمة المرور=Password|إظهار كلمة المرور=Show password|التحقق من البريد الإلكتروني مطلوب=Email verification required|تحققت الآن=I've verified|إعادة الإرسال=Resend|^أهلاً بك=Welcome|محفوظ=Saved|✅ محفوظ=✅ Saved|بحث بالاسم أو الرقم=Search by name or number|الكل=All|لم يُسجَّل=Unmarked|حاضر=Present|غائب=Absent|متأخر=Late|بعذر=Excused|حاضر اليوم=Present today|طلاب الحلقة=Circle students|لا يوجد طلاب في هذه الحلقة.=No students in this circle.|تحضير الباقين=Mark rest present|إرسال تقرير واتساب=Send WhatsApp report|لائحة الشرف=Honor board|اليوم المحدد=Selected day|آخر 7 أيام=Last 7 days|شهري=Monthly|التراكمي الكامل=All time|الطالب=Student|حضور=Attendance|هدوء=Behavior|تسميع=Recitation|تلاوة=Reading|مصحف=Mushaf|مشاركة=Participation|المجموع=Total|قائمة طلاب الحلقة=Circle students|اكتب اسم كل طالب في سطر...=One student name per line...|سجل الحضور والغياب=Attendance log|بحث باسم الطالب أو رقمه...=Search name or number...|توسيع / طي الكل=Expand / collapse all|الوضع النهاري=Light mode|الوضع الليلي=Dark mode|وضع العرض=Display mode|اسم الحلقة الجديدة=New circle name|اسم المستخدم=Username|كلمة مرور 24 خانة=24-character password|توليد=Generate|حفظ الإعدادات=Save settings|مفتاح/رمز اختياري (اتركه فارغاً)=Optional key (leave empty)|إعدادات المالك المستقلة (owner)=Owner settings|الاسم التعريفي للمالك=Owner display name|تنزيل نسخة أسبوعية على الجهاز=Weekly auto backup|مفعّل=Enabled|معطّل=Disabled|حفظ إعدادات المالك=Save owner settings|تحديثات التطبيق=App updates|الإصدار الحالي:=Current version:|^الإصدار:=Version:|التحقق من التحديثات=Check for updates|^أنت على أحدث إصدار=You're up to date|إضافة طالب=Add student|تعديل طالب=Edit student|الأستاذ=Teacher|الشرف=Honor|الطلاب=Students|السجل=Log|الإعدادات=Settings|الحساب=Account|معلومات الحساب=Account info|المستخدم:=User:|البريد الإلكتروني:=Email:|الصلاحية:=Role:|الحلقة الحالية:=Current circle:|إدارة الجلسة=Session|تسجيل الخروج=Sign out|سيتم طلب تأكيد قبل تسجيل الخروج من هذا الجهاز.=You'll be asked to confirm before signing out.|تأكيد تسجيل الخروج=Confirm sign out|هل أنت متأكد أنك تريد تسجيل الخروج من الحساب؟=Are you sure you want to sign out?|نعم، خروج=Yes, sign out|اسم الطالب=Student name|الرقم / الكود=Number / code|الحلقة=Circle|إلغاء=Cancel|حفظ=Save|حذف=Delete|إغلاق=Close|تم=Done|تأكيد=Confirm|اليوم=Today|اختيار=Select|اختيار الحلقة=Choose circle|اختيار التاريخ=Choose date|تأكيد الإجراء=Confirm action|نقل الطالب إلى حلقة أخرى=Move student|اختر الحلقة الجديدة=Choose new circle|تأكيد النقل=Confirm move|تقرير الحلقة الكامل=Circle report|تقرير طالب محدد=Student report|تقرير المشرف=Supervisor report|ترويسة التقرير (من كتابة المدرس)=Report header|اسم الأستاذ (اختياري)=Teacher name (optional)|مثال: أ. محمد=e.g. Mr. Mohammed|رقم واتساب (اختياري)=WhatsApp number (optional)|معاينة الرسالة (يمكنك التعديل قبل الإرسال)=Message preview (editable)|نسخ التقرير=Copy report|إرسال عبر واتساب=Send via WhatsApp|اختيار الصفحة والسورة=Choose page & surah|مسح الاختيار=Clear|اعتماد المدى=Apply range|تعديل الحساب=Edit account|الصلاحية=Role|مدرس=Teacher|مشرف=Supervisor|مدير=Manager|الحلقة المسندة=Assigned circle|إرسال رابط تغيير كلمة المرور=Send password reset link|حفظ التعديلات=Save changes|تحديث جديد متوفر=Update available|لاحقاً=Later|تحديث الآن=Update now|تحديث إلزامي=Required update|مسح الذاكرة المؤقتة وإعادة التحميل=Clear cache & reload|المتابعة مؤقتاً=Continue for now|المزامنة التلقائية (كل دقيقة)=Auto sync (every minute)|جلب الآن=Pull now|رفع الآن=Push now|تحميل Excel (CSV)=Download Excel (CSV)|تحميل JSON=Download JSON|إعدادات النقاط والسعة=Points & capacity|السعة القصوى=Max capacity|نقاط الهدوء=Behavior points|تنزيل نسخة تلقائية سابقة=Download an auto backup|تم الحفظ=Saved|تم حذف الطالب=Student deleted|اكتب اسم الطالب=Enter student name|تم تحديث الحساب=Account updated|تم حفظ الإعدادات=Settings saved|تمت المزامنة من السحابة=Synced from cloud|تعذر الجلب من السحابة=Cloud fetch failed|تم رفع البيانات إلى السحابة=Uploaded to cloud|فشل الرفع - البيانات محفوظة محلياً=Upload failed; saved on device|سجّل الدخول أولاً=Sign in first|تمت الاستعادة=Restored|ملف غير صالح=Invalid file|استعادة=Restore|استعادة نسخة=Restore backup|تمت إضافة الحلقة=Circle added|حذف حلقة=Delete circle|حذف طالب=Delete student|حذف حساب=Delete account|منح=Grant|رفض=Deny|منح صلاحية=Grant access|أدخل البريد الإلكتروني وكلمة المرور.=Enter email and password.|تعذر تسجيل الدخول=Sign-in failed|فشل الاتصال. تحقق من الإنترنت.=Connection failed. Check your internet.|محاولات كثيرة. حاول لاحقاً.=Too many attempts. Try later.`
 .split('|').forEach(l=>{const i=l.indexOf('=');let k=l.slice(0,i);if(k[0]==='^'){k=k.slice(1);P.push(k);}D[k]=l.slice(i+1);});
 const W={'الأحد':'Sunday','الإثنين':'Monday','الاثنين':'Monday','الثلاثاء':'Tuesday','الأربعاء':'Wednesday','الخميس':'Thursday','الجمعة':'Friday','السبت':'Saturday'};
 const M='كانون الثاني,شباط,آذار,نيسان,أيار,حزيران,تموز,آب,أيلول,تشرين الأول,تشرين الثاني,كانون الأول'.split(',');

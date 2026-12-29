@@ -1,27 +1,27 @@
 {
-  "version": "1.9.21",
-  "versionCode": 192100,
-  "minVersionCode": 192100,
-  "buildId": "20261229-1.9.21",
+  "version": "1.9.22",
+  "versionCode": 192200,
+  "minVersionCode": 192200,
+  "buildId": "20261230-1.9.22",
   "mandatory": true,
-  "notesAr": "1.9.21: نقطة بدل علامة الصح في قوائم الاختيار، ونوافذ سفلية أقرب لشكل الآيفون",
-  "notesEn": "1.9.21: Selection lists use an iOS radio dot instead of a checkmark, and sheets are closer to iPhone",
-  "totalSize": 409246,
+  "notesAr": "1.9.22: حماية من حقن الأكواد، صلاحيات من السيرفر، ونسخ احتياطي يومي",
+  "notesEn": "1.9.22: XSS fix, server-side permissions, daily backups",
+  "totalSize": 420321,
   "assets": {
     "index.html": {
-      "sha256": "d620b00d6a4f9e3b7c5342b829a29c6b9bb9486eacca4f0e2e1af425ec106898",
-      "size": 388988
+      "sha256": "73b0fba9e63759d9c5210d536406d049353d41973af91c3f40a83e1a4c9c96d9",
+      "size": 400063
     },
     "manifest.json": {
-      "sha256": "8a7b5323471b5a5848c2e226b81e26fa4bb5ee4ed0facdbbe2069280dbfe2303",
+      "sha256": "b7781e8af97818775461787485d9ec0353aeb40cb0d299727c324449452e1e1b",
       "size": 1048
     },
     "cloud-config.json": {
-      "sha256": "1d899480d0c5382a897ffff540c0d974842fb996b3abae52af8ee70f212dea4f",
+      "sha256": "2d43ad605f132a79ecf865e888b789e511bfa6278484bc035f5d3c269e78a085",
       "size": 342
     },
     "sw.js": {
-      "sha256": "7d968e9ee43207569d7e4e8f39a05b1fe481e9f54c0b3ea3c53392cce2452e9f",
+      "sha256": "4b9b49df9d5b25bdafe3d5e14f40162e5617b70674b125bd75163c9d1a662e69",
       "size": 18868
     }
   }
