@@ -1,27 +1,27 @@
 {
-  "version": "1.9.31",
-  "versionCode": 193200,
-  "minVersionCode": 193200,
-  "buildId": "20261230-1.9.31",
+  "version": "1.9.32",
+  "versionCode": 193300,
+  "minVersionCode": 193300,
+  "buildId": "20261230-1.9.32",
   "mandatory": true,
-  "notesAr": "1.9.31: رقم ولي الأمر وإرسال تقرير الطالب له، المحفوظ السابق، استيراد Excel",
-  "notesEn": "1.9.31: guardian numbers, prior memorization, Excel import",
-  "totalSize": 491812,
+  "notesAr": "1.9.32: رقم ولي الأمر إلزامي، فتح واتساب مباشرة، توحيد صيغة التقارير",
+  "notesEn": "1.9.32: guardian number required, direct WhatsApp, unified reports",
+  "totalSize": 491348,
   "assets": {
     "index.html": {
-      "sha256": "23954bb9afe4bfba9f085d8c1c308dcad935718d4d0c6c0af3d480abb37b0861",
-      "size": 471554
+      "sha256": "2709d2207b653d404fdc7235517ae8fdfb3971f22671525b1b1dc9b4731d1bba",
+      "size": 471090
     },
     "manifest.json": {
-      "sha256": "caa32deb1f3bc2277e3dd3759fe4cd52bdb21d5c73149dc52581900e2b0ff7b4",
+      "sha256": "3170e482b09d6fe4b16bfcc3af2f633bd3835c027741861acf58ea030dd2b9fb",
       "size": 1048
     },
     "cloud-config.json": {
-      "sha256": "27f38362c6d9ab374b5b123f67b636bdd8401b5a1aa07337b6645aacd2651c56",
+      "sha256": "d899422deae76c2ef5b6090cbe3ea1de9e840f37491a5c1837a3bf1fff9ac7e3",
       "size": 342
     },
     "sw.js": {
-      "sha256": "adb8dfaa306d31ab67fc46421edb38ed56c359b5997be43217c26455e046dd28",
+      "sha256": "26384d33a22d1b287676a32576e05a91b84cd3798ab2cc566323fdf4db389f8c",
       "size": 18868
     }
   }
