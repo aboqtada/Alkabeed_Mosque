@@ -1,27 +1,27 @@
 {
-  "version": "1.9.27",
-  "versionCode": 192800,
-  "minVersionCode": 192800,
-  "buildId": "20261230-1.9.27",
+  "version": "1.9.31",
+  "versionCode": 193200,
+  "minVersionCode": 193200,
+  "buildId": "20261230-1.9.31",
   "mandatory": true,
-  "notesAr": "1.9.27: لا يضيع تسجيل الأستاذ غير المرفوع عند تغيير حلقته",
-  "notesEn": "1.9.27: keep unsynced records when a teacher changes halaqa",
-  "totalSize": 469100,
+  "notesAr": "1.9.31: رقم ولي الأمر وإرسال تقرير الطالب له، المحفوظ السابق، استيراد Excel",
+  "notesEn": "1.9.31: guardian numbers, prior memorization, Excel import",
+  "totalSize": 491812,
   "assets": {
     "index.html": {
-      "sha256": "9643b8c065adb4e286ed16676a86fb17aaeb51900c09a9bb3b05e649ca3918f1",
-      "size": 448842
+      "sha256": "23954bb9afe4bfba9f085d8c1c308dcad935718d4d0c6c0af3d480abb37b0861",
+      "size": 471554
     },
     "manifest.json": {
-      "sha256": "fc20d1a8b4eae9e1a5791472c2170ee96433421e86a7ee5227fecba467c76f13",
+      "sha256": "caa32deb1f3bc2277e3dd3759fe4cd52bdb21d5c73149dc52581900e2b0ff7b4",
       "size": 1048
     },
     "cloud-config.json": {
-      "sha256": "e43a2d7c1a1e7cc151482abb6212d477e8362f25a091cb5c9489d9395a7baa5f",
+      "sha256": "27f38362c6d9ab374b5b123f67b636bdd8401b5a1aa07337b6645aacd2651c56",
       "size": 342
     },
     "sw.js": {
-      "sha256": "130fde4df1afb94144b7d3764ecf3efea4267d3a3f211eb975750d8eab8da5be",
+      "sha256": "adb8dfaa306d31ab67fc46421edb38ed56c359b5997be43217c26455e046dd28",
       "size": 18868
     }
   }

@@ -1,4 +1,24 @@
 #!/usr/bin/env python3
+# فحص: لا يصدر إصدار فيه نص عربي بلا ترجمة إنكليزية
+def _check_lang(allow):
+    import re, json, os, sys
+    h = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'index.html'), encoding='utf-8').read().replace('\r\n', '\n')
+    m = re.search(r"<script>\n\(function \(\) \{\n  const EN = (\{.*?\});\n", h, re.S)
+    en = json.loads(m.group(1).replace('<\\/', '</'))
+    h = h[:m.start()]
+    h = re.sub(r'<style>.*?</style>|<!--.*?-->|/\*.*?\*/|QURAN_SURAHS\s*=\s*\[.*?\];|\bI18N\s*=\s*\{.*?\n\s*\};', '', h, flags=re.S)
+    h = re.sub(r'(?m)^\s*//.*$|(?<=[;{}),]) +//.*$', '', h)
+    h = re.sub(r"""\bL\(\s*(['"`])(?:\\.|(?!\1).)*?\1\s*,""", 'L(', h)
+    a = r'[\u0621-\u065F\u0670\u0671]+'
+    missing = sorted(set(re.findall(a + r'(?:[ \u00a0]+' + a + r')*', h)) - set(en) - set(allow))
+    if missing and allow:
+        sys.exit('نصوص بلا ترجمة إنكليزية: ' + ' | '.join(missing[:20]))
+    return missing
+# الأسطر التالية كلمات يُتعرّف بها على أعمدة Excel، وليست نصوص واجهة
+_check_lang(['أإآ', 'ا', 'الحلقة الأولى', 'ة', 'محمد', 'ه', 'ى', 'ي',
+             'اجزاء', 'اسم', 'الاب', 'الام', 'تلفون', 'جوال', 'حلقه', 'رقم الاب', 'رقم الام', 'رقم الاهل',
+             'رقم ولي', 'موبايل', 'هاتف', 'و', 'واتس', 'ولي'])
+
 """شغّله قبل كل رفع:  python release.py "وصف التعديل" """
 import base64, datetime, hashlib, json, os, re, sys, zipfile
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
