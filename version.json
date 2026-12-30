@@ -1,27 +1,27 @@
 {
-  "version": "1.9.32",
-  "versionCode": 193300,
-  "minVersionCode": 193300,
-  "buildId": "20261230-1.9.32",
+  "version": "1.9.33",
+  "versionCode": 193400,
+  "minVersionCode": 193400,
+  "buildId": "20261230-1.9.33",
   "mandatory": true,
-  "notesAr": "1.9.32: رقم ولي الأمر إلزامي، فتح واتساب مباشرة، توحيد صيغة التقارير",
-  "notesEn": "1.9.32: guardian number required, direct WhatsApp, unified reports",
-  "totalSize": 491348,
+  "notesAr": "1.9.33: حد إعادة إرسال رابط التحقق: 3 مرات بفاصل 60 ثانية",
+  "notesEn": "1.9.33: verification resend limited to 3, 60s apart",
+  "totalSize": 493994,
   "assets": {
     "index.html": {
-      "sha256": "2709d2207b653d404fdc7235517ae8fdfb3971f22671525b1b1dc9b4731d1bba",
-      "size": 471090
+      "sha256": "2890405b1edde786e0ecf8d03fefb79f3f5d455c281aa1043aad0d9d1a3df770",
+      "size": 473736
     },
     "manifest.json": {
-      "sha256": "3170e482b09d6fe4b16bfcc3af2f633bd3835c027741861acf58ea030dd2b9fb",
+      "sha256": "6f49f29c05f3bfa1e93c8f45cd2740be8bd79d1477c4c3872f190ca55e93c732",
       "size": 1048
     },
     "cloud-config.json": {
-      "sha256": "d899422deae76c2ef5b6090cbe3ea1de9e840f37491a5c1837a3bf1fff9ac7e3",
+      "sha256": "b000ae9c9453dbe10a5c9502834a452a47d5402c151c015058fa161391e3f2f1",
       "size": 342
     },
     "sw.js": {
-      "sha256": "26384d33a22d1b287676a32576e05a91b84cd3798ab2cc566323fdf4db389f8c",
+      "sha256": "94a954202833ae6b85af07e0d80b228db2f21471989619461125275d5fa1d676",
       "size": 18868
     }
   }

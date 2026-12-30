@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#f4f9f8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com 'sha256-/+uEaB3zHsN7FYQjAzGhgJttLiAGrzxQHU1ILde/lSU=' 'sha256-4IV5tIi5m6djymdr0OUnc3/c7tkLX8zUZbMoy+fpUL4=' 'sha256-ukzJdyJeI1rCzg5vnGEOrv+zxST/AOQA1cSgPJjR5Ss=' 'sha256-z9iN5WGfBo87jeOFaWXRcT+GQvm/njYLZ7oYa2DcUFE=' 'sha256-hG6aQ7NYu2yb41aJKBUys4+3HJxhY/OXG6Sk/ZVm1gU=' 'sha256-6NWrreAzDpB+Gh9IK2T0ZcddpkP5qE6CNG/E6zry4JQ=' 'sha256-LPDsDxGEBklDizrgmNwHbc5nmXvDw6KH+eiE7csa4Vw=' 'sha256-dO/e+8saDj5Aws9Ov+YWjsclxr9/jRwJGmur1EVq0bc=' 'sha256-PhvXM3TAIi75UGbHWpIfFKH3la+HGXv9/87pKOzcN1U=' 'sha256-d3EmU7+xzrlSc2Eu5XmYr6/rVZhpMX+jwXgiIzswcOg='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://*.googleapis.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com 'sha256-/+uEaB3zHsN7FYQjAzGhgJttLiAGrzxQHU1ILde/lSU=' 'sha256-4IV5tIi5m6djymdr0OUnc3/c7tkLX8zUZbMoy+fpUL4=' 'sha256-tUKM3NVppR0yTCjTm4LaeGpTFCM06O2VJte7d2HY/Ls=' 'sha256-z9iN5WGfBo87jeOFaWXRcT+GQvm/njYLZ7oYa2DcUFE=' 'sha256-hG6aQ7NYu2yb41aJKBUys4+3HJxhY/OXG6Sk/ZVm1gU=' 'sha256-6NWrreAzDpB+Gh9IK2T0ZcddpkP5qE6CNG/E6zry4JQ=' 'sha256-r058B6fYllrodXUu3l8i/IVNp45U2eqiI1MN/1hx+KI=' 'sha256-kVWxSNP1tx1Ptcyl9ghjZqGOe/TQVLOpqXa6Ye/Pd6Q=' 'sha256-PhvXM3TAIi75UGbHWpIfFKH3la+HGXv9/87pKOzcN1U=' 'sha256-d3EmU7+xzrlSc2Eu5XmYr6/rVZhpMX+jwXgiIzswcOg='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://*.googleapis.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self';">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="app-version" content="1.9.32">
+<meta name="app-version" content="1.9.33">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="نظام إدارة المسجد">
@@ -2214,7 +2214,7 @@ html[data-theme="dark"] .quran-chip {
 }
 
 
-/* === v1.9.32: نقطة الاختيار بدل علامة الصح + ورقة iOS === */
+/* === v1.9.33: نقطة الاختيار بدل علامة الصح + ورقة iOS === */
 #appSelectCloseBtn.sheet-close,
 #hpCloseBtn.sheet-close,
 #dpCloseBtn.sheet-close{
@@ -2430,7 +2430,7 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
   }
   #appConfirmModal > .modal-card::before{display:none !important;content:none !important;}
 }
-/* === v1.9.32: آخر تسميع + الغياب المتكرر + متابعة الحفظ === */
+/* === v1.9.33: آخر تسميع + الغياب المتكرر + متابعة الحفظ === */
 .hifz-line{display:flex;width:100%;justify-content:space-between;align-items:center;gap:8px;margin:0 0 10px;padding:8px 12px;border:1px solid var(--border);border-radius:12px;background:var(--primary-soft);color:var(--text);font:inherit;font-size:12.5px;text-align:start;}
 .hifz-line b{color:var(--primary);}
 .hifz-line small{color:var(--muted);white-space:nowrap;font-weight:700;}
@@ -2801,7 +2801,7 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
 
       <div class="card">
         <h3 id="updateCenterTitle" style="margin:0 0 8px;">تحديثات التطبيق</h3>
-        <div id="updateStatusLine" style="font-size:13px;color:var(--muted);margin-bottom:10px;">الإصدار الحالي: <b dir="ltr">1.9.32</b></div>
+        <div id="updateStatusLine" style="font-size:13px;color:var(--muted);margin-bottom:10px;">الإصدار الحالي: <b dir="ltr">1.9.33</b></div>
         <button id="manualCheckUpdateBtn" type="button" class="btn-soft" style="width:100%;">التحقق من التحديثات</button>
       </div>
       <div class="card">
@@ -4367,7 +4367,48 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
     } catch (_) {}
   }
 
+  // رابط التحقق: إرسال تلقائي واحد، ثم 3 إعادات يفصل بينها 60 ثانية، ويتجدد العدد بعد ساعة
+  const VERIFY_KEY = 'mosque_verify_v1';
+  const VERIFY_MAX = 3, VERIFY_GAP = 60000, VERIFY_RESET = 3600000;
+  let verifyTimer = null;
+
+  function verifyAll() {
+    try { return JSON.parse(readStore(VERIFY_KEY) || '{}') || {}; } catch (_) { return {}; }
+  }
+
+  function verifyState(email) {
+    const s = verifyAll()[email];
+    return s && Date.now() - s.at < VERIFY_RESET ? s : { sent: false, r: 0, at: 0 };
+  }
+
+  const verifyWait = s => Math.min(VERIFY_GAP, Math.max(0, s.at + VERIFY_GAP - Date.now()));
+
+  async function sendVerifyLink(fbUser, email, isResend) {
+    const s = verifyState(email);
+    s.at = Date.now(); // يبدأ العدّ قبل الإرسال حتى لا تمر ضغطتان معاً
+    const save = () => writeStore(VERIFY_KEY, JSON.stringify(Object.assign(verifyAll(), { [email]: s })));
+    save();
+    await fbUser.sendEmailVerification({ url: window.location.href.split('#')[0] });
+    s.sent = true;
+    if (isResend) s.r++;
+    save();
+  }
+
+  function paintResendBtn() {
+    const b = document.getElementById('resendVerifyBtn');
+    if (!b) return;
+    const s = verifyState(pendingVerifyEmail);
+    const left = VERIFY_MAX - s.r;
+    const sec = Math.ceil(verifyWait(s) / 1000);
+    b.disabled = left <= 0 || sec > 0;
+    const text = left <= 0 ? L('انتهت المحاولات', 'No attempts left')
+      : sec > 0 ? L(`إعادة الإرسال (${sec} ث)`, `Resend (${sec}s)`)
+      : L(`إعادة الإرسال (باقي ${left})`, `Resend (${left} left)`);
+    if (b.textContent !== text) b.textContent = text;
+  }
+
   function hideVerifyBox() {
+    clearInterval(verifyTimer);
     pendingVerifyUser = null;
     pendingVerifyEmail = '';
     document.getElementById('verifyBox')?.classList.add('hidden');
@@ -4379,6 +4420,9 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
     const desc = document.getElementById('verifyDesc');
     if (desc) desc.textContent = `تم إرسال/تأكيد طلب التحقق للبريد ${email}. افتح بريدك (أو الرسائل غير المرغوب فيها) واضغط على رابط التفعيل ثم اضغط «تحققت الآن».`;
     document.getElementById('verifyBox')?.classList.remove('hidden');
+    clearInterval(verifyTimer);
+    paintResendBtn();
+    verifyTimer = setInterval(paintResendBtn, 1000);
   }
 
   async function completeVerifiedFirebaseLogin(fbUser, email) {
@@ -7025,11 +7069,11 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
     appId: "1:350720582259:web:b038e888c4b85d4a3bc006"
   };
 
-  const APP_VERSION = '1.9.32';
+  const APP_VERSION = '1.9.33';
 
-  const APP_VERSION_CODE = 193300;
+  const APP_VERSION_CODE = 193400;
 
-  const APP_BUILD_ID = '20261230-1.9.32';
+  const APP_BUILD_ID = '20261230-1.9.33';
 
   const PENDING_CLOUD_SYNC_KEY = 'mosque_pending_cloud_sync_v1';
 
@@ -7233,14 +7277,21 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
       toast('أدخل البريد وكلمة المرور أولاً لإرسال رابط التحقق');
       return;
     }
+    const user = fbAuth.currentUser;
+    const email = pendingVerifyEmail || String(user.email || '').toLowerCase();
+    const s = verifyState(email);
+    if (s.r >= VERIFY_MAX || verifyWait(s) > 0) return paintResendBtn();
     try {
-      await fbAuth.currentUser.sendEmailVerification({ url: window.location.href.split('#')[0] });
+      const sending = sendVerifyLink(user, email, true);
+      paintResendBtn();
+      await sending;
       err.classList.add('hidden');
       toast('تمت إعادة إرسال رابط التحقق');
     } catch (e) {
       const code = String((e && e.code) || '');
       toast(code === 'auth/too-many-requests' ? 'تم إرسال طلبات كثيرة، انتظر قليلاً' : 'تعذر إعادة الإرسال');
     }
+    paintResendBtn();
   });
 
 
@@ -7287,9 +7338,15 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
         const cred = await fbAuth.signInWithEmailAndPassword(u, p);
         const fbUser = cred.user;
         if (!fbUser.emailVerified) {
-          try { await fbUser.sendEmailVerification({ url: window.location.href.split('#')[0] }); } catch (_) {}
+          // تكرار تسجيل الدخول لا يرسل رابطاً جديداً
+          const s = verifyState(u);
+          let note = L('اضغط على الرابط المرسل إليك سابقاً.', 'Open the link sent to you earlier.');
+          if (!s.sent && !verifyWait(s)) {
+            try { await sendVerifyLink(fbUser, u, false); note = L('تم إرسال رابط التحقق.', 'Verification link sent.'); }
+            catch (_) { note = L('تعذر إرسال الرابط الآن، جرّب «إعادة الإرسال» بعد دقيقة.', 'Could not send the link, try Resend in a minute.'); }
+          }
           showVerifyBox(fbUser, u);
-          err.textContent = 'بريدك الإلكتروني غير مفعّل بعد. تم إرسال رابط التحقق.';
+          err.textContent = L('بريدك الإلكتروني غير مفعّل بعد. ', 'Your email is not verified yet. ') + note;
           err.classList.remove('hidden');
           return;
         }
@@ -8744,9 +8801,9 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
 </script>
 <script>
 (function () {
-  const CURRENT_VERSION = '1.9.32';
-  const CURRENT_VERSION_CODE = 193300;
-  const CURRENT_BUILD_ID = '20261230-1.9.32';
+  const CURRENT_VERSION = '1.9.33';
+  const CURRENT_VERSION_CODE = 193400;
+  const CURRENT_BUILD_ID = '20261230-1.9.33';
 
   const ATTEMPT_KEY = 'mosque_upd_attempt_v1';
   const DISMISSED_KEY = 'mosque_upd_dismissed_v1';
