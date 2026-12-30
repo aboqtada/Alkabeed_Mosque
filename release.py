@@ -44,7 +44,7 @@ d['totalSize'] = sum(a['size'] for a in d['assets'].values())
 write('version.json', json.dumps(d, ensure_ascii=False, indent=2))
 out = f"../mosque-app-v{new.replace('.', '_')}.zip"
 with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED) as z:
-    extra = [x for x in ['database.rules.json', 'icon-192.png', 'icon-512.png'] if os.path.exists(x)]
+    extra = [x for x in ['icon-192.png', 'icon-512.png'] if os.path.exists(x)]
     for f in FILES + ['release.py'] + extra:
         z.write(f)
 print('جاهز:', new, out)

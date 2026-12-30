@@ -1,27 +1,27 @@
 {
-  "version": "1.9.22",
-  "versionCode": 192200,
-  "minVersionCode": 192200,
-  "buildId": "20261230-1.9.22",
+  "version": "1.9.25",
+  "versionCode": 192600,
+  "minVersionCode": 192600,
+  "buildId": "20261230-1.9.25",
   "mandatory": true,
-  "notesAr": "1.9.22: حماية من حقن الأكواد، صلاحيات من السيرفر، ونسخ احتياطي يومي",
-  "notesEn": "1.9.22: XSS fix, server-side permissions, daily backups",
-  "totalSize": 420321,
+  "notesAr": "1.9.25: كل الواجهة تتبع اللغة المختارة",
+  "notesEn": "1.9.25: the whole interface follows the selected language",
+  "totalSize": 466114,
   "assets": {
     "index.html": {
-      "sha256": "73b0fba9e63759d9c5210d536406d049353d41973af91c3f40a83e1a4c9c96d9",
-      "size": 400063
+      "sha256": "8d6609e79c9b982c750de375c66683a9a3416c27719ec3bb7939d784f3a2d24d",
+      "size": 445856
     },
     "manifest.json": {
-      "sha256": "b7781e8af97818775461787485d9ec0353aeb40cb0d299727c324449452e1e1b",
+      "sha256": "2098b7f801cbd51ffec840cc79f3f888824c3b4b92fa2f5eb6cc1287249558cd",
       "size": 1048
     },
     "cloud-config.json": {
-      "sha256": "2d43ad605f132a79ecf865e888b789e511bfa6278484bc035f5d3c269e78a085",
+      "sha256": "d8dd3e8fbc80af72ca240337184bbb215b33dc110571b8712738dccb9998d18e",
       "size": 342
     },
     "sw.js": {
-      "sha256": "4b9b49df9d5b25bdafe3d5e14f40162e5617b70674b125bd75163c9d1a662e69",
+      "sha256": "950f51e8e791f6a9c4e12ac102123b6d2d49c3262a0a589d44f44e4d15b29548",
       "size": 18868
     }
   }
