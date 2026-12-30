@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#f4f9f8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com 'sha256-/+uEaB3zHsN7FYQjAzGhgJttLiAGrzxQHU1ILde/lSU=' 'sha256-0arQJrt6fcoZ9D0KcoCeEGwSvbO4mhGSSJwqEXoBQMQ=' 'sha256-Y3VTwJSYTC1j3GSe2JDw1uElTzwYID5rNOPyKUsH/fw=' 'sha256-D1nGT8/b5SvEUKeAtZNcD7RRjr2QJIEDqItokinAX74=' 'sha256-QLC41utc6qxsJWAZ16qCWRO28hDPJkqW1bsYG8GVX/g=' 'sha256-6NWrreAzDpB+Gh9IK2T0ZcddpkP5qE6CNG/E6zry4JQ=' 'sha256-92KhLqNBy3uSadTmShspSHyZsXazz6+ofHUrMbv4beg=' 'sha256-KkM3mHtdcgCIwg6YsrJh8lFMmbLprepRGVPDFrnr6Do=' 'sha256-PhvXM3TAIi75UGbHWpIfFKH3la+HGXv9/87pKOzcN1U=' 'sha256-TI0aSzYGBNsLxZthSvJRrXu+a2MDAPtjXO1fEHppuUs='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://*.googleapis.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com 'sha256-/+uEaB3zHsN7FYQjAzGhgJttLiAGrzxQHU1ILde/lSU=' 'sha256-0arQJrt6fcoZ9D0KcoCeEGwSvbO4mhGSSJwqEXoBQMQ=' 'sha256-Y3VTwJSYTC1j3GSe2JDw1uElTzwYID5rNOPyKUsH/fw=' 'sha256-vPxH7EiZxMn/cmWjNF6hGlzJVSmQDEE7QUBc7w7ESQQ=' 'sha256-QLC41utc6qxsJWAZ16qCWRO28hDPJkqW1bsYG8GVX/g=' 'sha256-6NWrreAzDpB+Gh9IK2T0ZcddpkP5qE6CNG/E6zry4JQ=' 'sha256-L2OLAboMqsblRICrHYXaZCgxXnc5QBEDE9cOnkLuh4M=' 'sha256-b9pMj/vXVmLPF4c60npMTQ9DqqhE4sub5CP6DQx8aIE=' 'sha256-PhvXM3TAIi75UGbHWpIfFKH3la+HGXv9/87pKOzcN1U=' 'sha256-TI0aSzYGBNsLxZthSvJRrXu+a2MDAPtjXO1fEHppuUs='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://*.googleapis.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self';">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="app-version" content="1.9.25">
+<meta name="app-version" content="1.9.27">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="نظام إدارة المسجد">
@@ -2214,7 +2214,7 @@ html[data-theme="dark"] .quran-chip {
 }
 
 
-/* === v1.9.25: نقطة الاختيار بدل علامة الصح + ورقة iOS === */
+/* === v1.9.27: نقطة الاختيار بدل علامة الصح + ورقة iOS === */
 #appSelectCloseBtn.sheet-close,
 #hpCloseBtn.sheet-close,
 #dpCloseBtn.sheet-close{
@@ -2430,7 +2430,7 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
   }
   #appConfirmModal > .modal-card::before{display:none !important;content:none !important;}
 }
-/* === v1.9.25: آخر تسميع + الغياب المتكرر + متابعة الحفظ === */
+/* === v1.9.27: آخر تسميع + الغياب المتكرر + متابعة الحفظ === */
 .hifz-line{display:flex;width:100%;justify-content:space-between;align-items:center;gap:8px;margin:0 0 10px;padding:8px 12px;border:1px solid var(--border);border-radius:12px;background:var(--primary-soft);color:var(--text);font:inherit;font-size:12.5px;text-align:start;}
 .hifz-line b{color:var(--primary);}
 .hifz-line small{color:var(--muted);white-space:nowrap;font-weight:700;}
@@ -2792,7 +2792,7 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
 
       <div class="card">
         <h3 id="updateCenterTitle" style="margin:0 0 8px;">تحديثات التطبيق</h3>
-        <div id="updateStatusLine" style="font-size:13px;color:var(--muted);margin-bottom:10px;">الإصدار الحالي: <b dir="ltr">1.9.25</b></div>
+        <div id="updateStatusLine" style="font-size:13px;color:var(--muted);margin-bottom:10px;">الإصدار الحالي: <b dir="ltr">1.9.27</b></div>
         <button id="manualCheckUpdateBtn" type="button" class="btn-soft" style="width:100%;">التحقق من التحديثات</button>
       </div>
       <div class="card">
@@ -5276,18 +5276,21 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
     syncMembers(cfg);
     try {
       setCloudStatus('السحابة: جاري الجلب...', false);
-      if (!manual) {
+      const access = await serverAccess(cfg);
+      const teacher = access.rank < 2;
+      if (!teacher && readStore(SCOPED_KEY) === '1') { writeStore(CLOUD_REV_KEY, '0'); writeStore(SCOPED_KEY, '0'); }
+      if (!manual && !(teacher && readStore(SCOPED_KEY) !== '1')) {
         const last = Number(readStore(CLOUD_REV_KEY) || 0);
         const meta = await fetchRemoteMeta(url, cfg, last);
         const rev = meta.updatedAt;
         const same = rev && rev === last;
-        if (same || (rev && last && meta.logAt === rev && meta.fullAt && meta.fullAt <= last && await pullChanges(url, cfg, last, rev))) {
+        if (same || (!teacher && rev && last && meta.logAt === rev && meta.fullAt && meta.fullAt <= last && await pullChanges(url, cfg, last, rev))) {
           if (!same && session && syncSessionWithDb()) { applyingRemote = true; renderAll(); applyingRemote = false; }
           setCloudStatus('السحابة: متصلة ومحدثة', false);
           return true;
         }
       }
-      const payload = (await syncRequest(url, cfg)).body;
+      const payload = await fetchPayload(url, cfg, access);
       if (!payload || !payload.db) {
         setCloudStatus('السحابة: متصلة (لا توجد بيانات بعد)', false);
         if (manual) toast('لا توجد بيانات مرفوعة على السحابة بعد');
@@ -5295,13 +5298,14 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
       }
       const remoteRev = Number(payload.updatedAt || 0);
       const localRev = Number(readStore(CLOUD_REV_KEY) || 0);
-      if (remoteRev !== localRev || manual) {
+      if (remoteRev !== localRev || manual || teacher) {
         const hadPending = hasPendingLocal || saveTimer !== null || readStore(PENDING_CLOUD_SYNC_KEY) === '1';
         const remoteSig = syncSig(normalizeDb(JSON.parse(JSON.stringify(payload.db))));
         applyingRemote = true;
         clearTimeout(pushTimer);
         pushTimer = null;
         db = normalizeDb(mergeDbs(db, payload.db));
+        if (teacher) pruneToHalaqa(payload.db, url);
         if (!db.halaqas.some(h => h.id === state.activeHalaqa)) {
           state.activeHalaqa = db.halaqas[0].id;
         }
@@ -5352,13 +5356,47 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
   }
 
   // المدرّس يرفع فقط سجلات طلاب حلقته (نفس شرط القواعد)
+  // ===== الأستاذ يجلب حلقته فقط، والقواعد تمنع قراءة غيرها =====
+  const SCOPED_KEY = 'mosque_scoped_v1';
+
+  async function fetchPayload(url, cfg, access) {
+    if (access.rank >= 2) return (await syncRequest(url, cfg)).body;
+    if (!access.rank) throw new Error('HTTP 403');
+    const node = url.replace(/\.json$/, '');
+    const get = async (path, field, value) => (await syncRequest(node + path + '.json' + (field ? '?orderBy=%22' + field + '%22&equalTo=' + encodeURIComponent(JSON.stringify(value)) : ''), cfg)).body;
+    const updatedAt = await get('/updatedAt'); // أولاً: أي تعديل أثناء الجلب يعيد الجلب لاحقاً
+    if (!updatedAt) return null;
+    const [logAt, fullAt, schema, mine] = await Promise.all(['/logAt', '/fullAt', '/schema', '/tidx/' + encodeURIComponent(access.key)].map(x => get(x)));
+    if (!mine) throw new Error(L('حسابك غير مربوط بحلقة بعد، اطلب من المشرف «رفع الآن»', 'Your account is not linked to a halaqa yet. Ask the supervisor to push'));
+    const [halaqas, config, students, users] = await Promise.all([get('/db/halaqas'), get('/db/config'),
+      get('/db/students', 'halaqaId', mine), get('/db/users', 'email', access.key.split(',').join('.'))]);
+    const list = v => Object.values(v || {}).filter(Boolean);
+    const records = {};
+    await Promise.all(list(students).map(async st => Object.assign(records, await get('/db/records', 'sid', st.id))));
+    return { updatedAt, logAt, fullAt, schema, db: { halaqas, config, students: list(students), users: list(users), records } };
+  }
+
+  // يمسح من الجهاز بيانات الحلقات الأخرى، ويُبقي تسجيلات الأستاذ التي لم تُرفع بعد
+  function pruneToHalaqa(remote, url) {
+    const sids = new Set(remote.students.map(x => x.id));
+    const base = loadSyncBase(url);
+    db.students = db.students.filter(x => sids.has(x.id));
+    Object.keys(db.records).forEach(k => {
+      const r = db.records[k];
+      if (sids.has(sidOf(k))) { if (!(k in remote.records) && base && k in base.rec) delete db.records[k]; return; }
+      // حلقة لم تعد له: يُمسح المرفوع، ويبقى ما سجّله ولم يُرفع حتى لا يضيع
+      if (!base || !r.updatedAt || base.rec[k] === hashStr(stableStr(r))) delete db.records[k];
+    });
+    const emails = new Set(remote.users.map(u => String(u.email || '').toLowerCase()));
+    if (emails.size) db.users = db.users.filter(u => emails.has(String(u.email || '').toLowerCase()));
+    writeStore(SCOPED_KEY, '1');
+  }
+
   async function recordFilter(url, cfg, access) {
     if (access.rank >= 2) return () => true;
     const node = url.replace(/\.json$/, '');
-    const sidx = (await syncRequest(node + '/sidx.json', cfg)).body;
-    if (!sidx) return () => true;
     const mine = (await syncRequest(node + '/tidx/' + encodeURIComponent(access.key) + '.json', cfg)).body;
-    return k => !!mine && sidx[sidOf(k)] === mine;
+    return k => !!mine && db.students.some(x => x.id === sidOf(k) && x.halaqaId === mine);
   }
 
   const sameNode = v => { const x = stableStr(v); return x === '{}' ? '' : x; };
@@ -5468,7 +5506,7 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
       // لو جهاز آخر رفع تعديلات نجلبها أولاً، حتى لا يمحو سجل قديم سجلاً أحدث
       const last = Number(readStore(CLOUD_REV_KEY) || 0);
       let upToDate = remoteRev === last;
-      if (!upToDate && last && meta.logAt === remoteRev && meta.fullAt && meta.fullAt <= last) {
+      if (!teacher && !upToDate && last && meta.logAt === remoteRev && meta.fullAt && meta.fullAt <= last) {
         upToDate = repaint = await pullChanges(url, cfg, last, remoteRev);
       }
       const allowed = await recordFilter(url, cfg, access);
@@ -5503,8 +5541,9 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
       }
       let refusedAt = null;
       for (let n = 0; n < 3 && !sent; n++) {
-        const body = (await syncRequest(url, cfg)).body || {};
+        const body = (await fetchPayload(url, cfg, access)) || {};
         if (body.db) db = normalizeDb(mergeDbs(db, body.db));
+        if (teacher && body.db) pruneToHalaqa(body.db, url);
         writeStore(PRIMARY_KEY, JSON.stringify(db));
         repaint = true;
         const prev = Number(body.updatedAt || 0);
@@ -6888,11 +6927,11 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
     appId: "1:350720582259:web:b038e888c4b85d4a3bc006"
   };
 
-  const APP_VERSION = '1.9.25';
+  const APP_VERSION = '1.9.27';
 
-  const APP_VERSION_CODE = 192600;
+  const APP_VERSION_CODE = 192800;
 
-  const APP_BUILD_ID = '20261230-1.9.25';
+  const APP_BUILD_ID = '20261230-1.9.27';
 
   const PENDING_CLOUD_SYNC_KEY = 'mosque_pending_cloud_sync_v1';
 
@@ -8401,9 +8440,9 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
 </script>
 <script>
 (function () {
-  const CURRENT_VERSION = '1.9.25';
-  const CURRENT_VERSION_CODE = 192600;
-  const CURRENT_BUILD_ID = '20261230-1.9.25';
+  const CURRENT_VERSION = '1.9.27';
+  const CURRENT_VERSION_CODE = 192800;
+  const CURRENT_BUILD_ID = '20261230-1.9.27';
 
   const ATTEMPT_KEY = 'mosque_upd_attempt_v1';
   const DISMISSED_KEY = 'mosque_upd_dismissed_v1';

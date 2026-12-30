@@ -1,27 +1,27 @@
 {
-  "version": "1.9.25",
-  "versionCode": 192600,
-  "minVersionCode": 192600,
-  "buildId": "20261230-1.9.25",
+  "version": "1.9.27",
+  "versionCode": 192800,
+  "minVersionCode": 192800,
+  "buildId": "20261230-1.9.27",
   "mandatory": true,
-  "notesAr": "1.9.25: كل الواجهة تتبع اللغة المختارة",
-  "notesEn": "1.9.25: the whole interface follows the selected language",
-  "totalSize": 466114,
+  "notesAr": "1.9.27: لا يضيع تسجيل الأستاذ غير المرفوع عند تغيير حلقته",
+  "notesEn": "1.9.27: keep unsynced records when a teacher changes halaqa",
+  "totalSize": 469100,
   "assets": {
     "index.html": {
-      "sha256": "8d6609e79c9b982c750de375c66683a9a3416c27719ec3bb7939d784f3a2d24d",
-      "size": 445856
+      "sha256": "9643b8c065adb4e286ed16676a86fb17aaeb51900c09a9bb3b05e649ca3918f1",
+      "size": 448842
     },
     "manifest.json": {
-      "sha256": "2098b7f801cbd51ffec840cc79f3f888824c3b4b92fa2f5eb6cc1287249558cd",
+      "sha256": "fc20d1a8b4eae9e1a5791472c2170ee96433421e86a7ee5227fecba467c76f13",
       "size": 1048
     },
     "cloud-config.json": {
-      "sha256": "d8dd3e8fbc80af72ca240337184bbb215b33dc110571b8712738dccb9998d18e",
+      "sha256": "e43a2d7c1a1e7cc151482abb6212d477e8362f25a091cb5c9489d9395a7baa5f",
       "size": 342
     },
     "sw.js": {
-      "sha256": "950f51e8e791f6a9c4e12ac102123b6d2d49c3262a0a589d44f44e4d15b29548",
+      "sha256": "130fde4df1afb94144b7d3764ecf3efea4267d3a3f211eb975750d8eab8da5be",
       "size": 18868
     }
   }
