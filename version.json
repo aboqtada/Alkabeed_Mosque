@@ -1,27 +1,27 @@
 {
-  "version": "1.9.34",
-  "versionCode": 193500,
-  "minVersionCode": 193500,
-  "buildId": "20261230-1.9.34",
+  "version": "1.9.38",
+  "versionCode": 193900,
+  "minVersionCode": 193900,
+  "buildId": "20261230-1.9.38",
   "mandatory": true,
-  "notesAr": "1.9.34: سجل تسجيل الدخول للمالك (الحساب، التاريخ والوقت، الصلاحيات)",
-  "notesEn": "1.9.34: owner-only sign-in log",
-  "totalSize": 501591,
+  "notesAr": "1.9.38: منع المشرف من الحذف، وتخزين كل طالب وحلقة منفرداً",
+  "notesEn": "1.9.38: supervisors can no longer delete; students and halaqas stored per id",
+  "totalSize": 520577,
   "assets": {
     "index.html": {
-      "sha256": "48471608348aaecf293ba80c1e9cecc8a593105f099584c22796ce75c7b08ba0",
-      "size": 481333
+      "sha256": "2c2283913ea7a33a46f787ccc97ad17a09b8d283f67c0fd76bc28673d4995691",
+      "size": 500319
     },
     "manifest.json": {
-      "sha256": "60f9a9c5a608e1c75a63d0fb45e1713a5aca8c07a35e4c0e89e600c3d297e8de",
+      "sha256": "1c94b474d3f5f5d9bb21f83e968b75a1b9a7a600cd55bf173a01654906438475",
       "size": 1048
     },
     "cloud-config.json": {
-      "sha256": "98caea4f5367ac0f2eb416f45748faaa7e997f180eb6e5c07c7c6d280c153711",
+      "sha256": "364b16083d2b2ca6e2969be3b8454008965786c9f5a21cf8af0ebd0d92672716",
       "size": 342
     },
     "sw.js": {
-      "sha256": "580be0544ff55f7d5e76bff9c13b626d01e393f6cd3a6aa817dc3226f6c15962",
+      "sha256": "bad77b8e1a6e9894f0ca81e1c234d05714fc994eb2a6f050e9f5c89373cdccdb",
       "size": 18868
     }
   }

@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#f4f9f8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com 'sha256-/+uEaB3zHsN7FYQjAzGhgJttLiAGrzxQHU1ILde/lSU=' 'sha256-4IV5tIi5m6djymdr0OUnc3/c7tkLX8zUZbMoy+fpUL4=' 'sha256-wf03esxLUDq3OnGNZm1CAO8siiUQKWj0m1/NBCvLbwo=' 'sha256-QfHXK1ZnTPunR+aZvJbqgofhaorC/hKwE1t/mi9JEwg=' 'sha256-hG6aQ7NYu2yb41aJKBUys4+3HJxhY/OXG6Sk/ZVm1gU=' 'sha256-6NWrreAzDpB+Gh9IK2T0ZcddpkP5qE6CNG/E6zry4JQ=' 'sha256-or1KLYIrStxjGLhemGHO1sr6BBXHHZY3DfoGNd2zQas=' 'sha256-deYBfQpD2oWlyFYlV+qDsTtyiZp6kQL2oGBk9ZhSiLQ=' 'sha256-PhvXM3TAIi75UGbHWpIfFKH3la+HGXv9/87pKOzcN1U=' 'sha256-QE4nwDSniyg++OUKCQwyERLy4CRdyspdh4aQazH3hEE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://*.googleapis.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com 'sha256-/+uEaB3zHsN7FYQjAzGhgJttLiAGrzxQHU1ILde/lSU=' 'sha256-iHsd1E76BlY3BEr8i1L3oV6+nWAhpoOP3ScRQSsL1c8=' 'sha256-fWGNzN7L1ThB5tE0maqjg4XOMnZRqoMvicV6Ql64UJU=' 'sha256-KyHuwnsHhIMn6GpUidLMmNJMPnXkvUwLw3JqWAjk+Tg=' 'sha256-hG6aQ7NYu2yb41aJKBUys4+3HJxhY/OXG6Sk/ZVm1gU=' 'sha256-6NWrreAzDpB+Gh9IK2T0ZcddpkP5qE6CNG/E6zry4JQ=' 'sha256-PP0dGK/hY4XLcIkAB5TFtMgo7UVG0WP2hh2WsHMgHdg=' 'sha256-AMop1UgC0FCW6d8g6Ex4xII2YSQLYr94ef/ey9JQ1M4=' 'sha256-0b4Eu+Nf8EnJf7Dimcb0wCDr3Q4tnnQZbwkX5Vv0Olg=' 'sha256-HqAGtl5UNBxmMe30yqiEpVNIEB3exvOiiM82U57s4KU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://*.googleapis.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self';">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="app-version" content="1.9.34">
+<meta name="app-version" content="1.9.38">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="نظام إدارة المسجد">
@@ -2214,7 +2214,7 @@ html[data-theme="dark"] .quran-chip {
 }
 
 
-/* === v1.9.34: نقطة الاختيار بدل علامة الصح + ورقة iOS === */
+/* === v1.9.38: نقطة الاختيار بدل علامة الصح + ورقة iOS === */
 #appSelectCloseBtn.sheet-close,
 #hpCloseBtn.sheet-close,
 #dpCloseBtn.sheet-close{
@@ -2430,7 +2430,7 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
   }
   #appConfirmModal > .modal-card::before{display:none !important;content:none !important;}
 }
-/* === v1.9.34: آخر تسميع + الغياب المتكرر + متابعة الحفظ === */
+/* === v1.9.38: آخر تسميع + الغياب المتكرر + متابعة الحفظ === */
 .hifz-line{display:flex;width:100%;justify-content:space-between;align-items:center;gap:8px;margin:0 0 10px;padding:8px 12px;border:1px solid var(--border);border-radius:12px;background:var(--primary-soft);color:var(--text);font:inherit;font-size:12.5px;text-align:start;}
 .hifz-line b{color:var(--primary);}
 .hifz-line small{color:var(--muted);white-space:nowrap;font-weight:700;}
@@ -2455,7 +2455,6 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
 .memo-grid button[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--card);}
 .memo-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;}
 .memo-foot small{color:var(--muted);flex:1;}
-.wa-kid{width:100%;margin-top:8px;}
 </style>
 
 
@@ -2756,7 +2755,7 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
           <div style="display:grid; gap:8px;">
             <input type="url" id="cloudDbUrl" dir="ltr" autocomplete="off" placeholder="https://PROJECT-default-rtdb.firebaseio.com">
             <input type="text" id="cloudRoom" dir="ltr" autocomplete="off" placeholder="alkabeer-mosque-9xK2mP7qL4">
-            <input type="password" id="cloudSecret" autocomplete="off" placeholder="مفتاح/رمز اختياري (اتركه فارغاً)">
+            <input type="password" hidden style="display:none" id="cloudSecret" autocomplete="off" placeholder="مفتاح/رمز اختياري (اتركه فارغاً)">
             <button type="button" class="btn-sm btn-primary" id="cloudSaveBtn">حفظ الإعدادات</button>
           </div>
         </div>
@@ -2811,7 +2810,7 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
 
       <div class="card">
         <h3 id="updateCenterTitle" style="margin:0 0 8px;">تحديثات التطبيق</h3>
-        <div id="updateStatusLine" style="font-size:13px;color:var(--muted);margin-bottom:10px;">الإصدار الحالي: <b dir="ltr">1.9.34</b></div>
+        <div id="updateStatusLine" style="font-size:13px;color:var(--muted);margin-bottom:10px;">الإصدار الحالي: <b dir="ltr">1.9.38</b></div>
         <button id="manualCheckUpdateBtn" type="button" class="btn-soft" style="width:100%;">التحقق من التحديثات</button>
       </div>
       <div class="card">
@@ -3572,6 +3571,7 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
       ? src.halaqas.filter(h => h && h.id && h.name).map(h => Object.assign({}, h, { id: String(h.id), name: String(h.name) }))
       : base.halaqas;
     if (!p.halaqas.length) p.halaqas = base.halaqas;
+    ['students', 'halaqas'].forEach(b => { if (src[b] && !Array.isArray(src[b])) p[b] = src[b] = Object.values(src[b]); });
     p.users = normalizeUsersList(src.users, p.halaqas, base.users);
     p.students = Array.isArray(src.students)
       ? src.students.filter(s => s && s.id && s.name).map(s => {
@@ -4103,7 +4103,6 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
             <input type="text" class="student-note" data-act="note" placeholder="${esc(t('notePh'))}" value="${esc(r.note || '')}">
           </div>
         </div>
-        <button type="button" class="btn-sm btn-soft wa-kid no-print" data-act="wa">📲 ${s.phone ? L('تقرير لولي الأمر', 'Send to guardian') : L('تقرير الطالب', 'Student report')}</button>
         <div class="student-foot">
           <span class="student-meta">${esc(t('dayTotalLabel'))}</span>
           <span class="score-badge">${esc(t('totalPrefix'))} ${pts}</span>
@@ -5159,8 +5158,7 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
 
   function hasCloudAuthReady(cfg) {
     return !!(
-      (typeof fbAuth !== 'undefined' && fbAuth && fbAuth.currentUser) ||
-      (cfg && cfg.secret)
+      (typeof fbAuth !== 'undefined' && fbAuth && fbAuth.currentUser) 
     );
   }
 
@@ -5182,7 +5180,7 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
     } catch (_) {}
     const q = [];
     if (token) q.push('auth=' + encodeURIComponent(token));
-    else if (cfg && cfg.secret) q.push('auth=' + encodeURIComponent(cfg.secret));
+    
     if (!q.length) return url;
     return url + (url.indexOf('?') >= 0 ? '&' : '?') + q.join('&');
   }
@@ -5255,7 +5253,7 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
   }
 
 
-  function mergeRecords(localRec, remoteRec, deletedMap) {
+  function mergeRecords(localRec, remoteRec, deletedMap, base) {
     const del = deletedMap || {};
     const out = {};
     const rem = (remoteRec && typeof remoteRec === 'object' && !Array.isArray(remoteRec)) ? remoteRec : {};
@@ -5265,6 +5263,7 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
       if (!(k in out)) {
         out[k] = loc[k];
       } else {
+        if (base && base[k]) { out[k] = merge3(loc[k], out[k], base[k]); return; }
         const rTs = Number((out[k] && out[k].updatedAt) || 0);
         const lTs = Number((loc[k] && loc[k].updatedAt) || 0);
         if (lTs > rTs || (lTs === rTs && hasPendingLocal)) {
@@ -5281,7 +5280,10 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
   }
 
 
-  function mergeDbs(localDb, remoteDb) {
+  const asList = v => Array.isArray(v) ? v.filter(Boolean) : Object.values(v || {});
+  function mergeDbs(localDb, remoteDb, server) {
+    if (remoteDb) remoteDb = Object.assign({}, remoteDb, { students: asList(remoteDb.students), halaqas: asList(remoteDb.halaqas) });
+    const base = server ? (loadSyncBase(cloudEndpoint(loadCloudCfg())) || {}).rec : null;
     const remote = remoteDb || {};
     const mergedDel = mergeDeletedMaps(localDb._deleted, remote._deleted);
     const mergedHalaqas = mergeById(localDb.halaqas, remote.halaqas, 'id', mergedDel.halaqas, null);
@@ -5302,7 +5304,7 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
       halaqas: halaqas,
       users: users,
       students: mergeById(localDb.students, remote.students, 'id', mergedDel.students, null),
-      records: mergeRecords(localDb.records, remote.records, mergedDel.records),
+      records: mergeRecords(localDb.records, remote.records, mergedDel.records, base),
       _deleted: mergedDel
     };
   }
@@ -5387,20 +5389,61 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
     return (h >>> 0).toString(36) + '.' + str.length.toString(36);
   }
 
+  const REC_F = ['status','quiet','recite','recitePage','read','mushaf','seat','note','recitePages'];
+  function packRec(v) { const x = sanitizeRecord('', v); return JSON.stringify(REC_F.map(f => x[f] === undefined ? null : x[f])); }
+  // three-way merge per field: whoever changed a field since the last sync keeps it
+  function merge3(l, r, base) {
+    const b = JSON.parse(base), L = JSON.parse(packRec(l)), R = JSON.parse(packRec(r));
+    const lt = Number(l.updatedAt || 0), rt = Number(r.updatedAt || 0);
+    const lNew = lt > rt || (lt === rt && hasPendingLocal);
+    const out = Object.assign({}, lNew ? r : l, lNew ? l : r);
+    const same = (x, y) => JSON.stringify(x) === JSON.stringify(y);
+    REC_F.forEach((f, i) => {
+      const src = same(L[i], b[i]) ? r : same(R[i], b[i]) ? l : (lNew ? l : r);
+      if (src[f] === undefined) delete out[f]; else out[f] = src[f];
+    });
+    out.updatedAt = packRec(out) === packRec(r) ? rt : Math.max(lt, rt) + 1;
+    return out;
+  }
+  let revStream = null, revBusy = false, revTimer = null, revSeen = 0, revPulledAt = 0;
+  // listens to the revision number only, so changes arrive within seconds
+  async function watchRev() {
+    const cfg = loadCloudCfg();
+    const on = window.EventSource && session && !document.hidden && navigator.onLine && cfg.enabled && cloudEndpoint(cfg) && hasCloudAuthReady(cfg) && readStore(AUTO_SYNC_KEY) !== '0';
+    if (!on) { if (revStream) revStream.close(); revStream = null; return; }
+    if (revBusy || (revStream && revStream.readyState !== 2)) return;
+    revBusy = true;
+    try {
+      const es = new EventSource(await withCloudAuth(cloudEndpoint(cfg).replace(/\.json$/, '/updatedAt.json'), cfg));
+      es.addEventListener('put', e => {
+        revSeen = Number(JSON.parse(e.data).data || 0);
+        if (revTimer || revSeen <= Number(readStore(CLOUD_REV_KEY) || 0)) return;
+        revTimer = setTimeout(() => {
+          revTimer = null;
+          const busy = hasPendingLocal || syncInFlight || document.querySelector('.modal-backdrop:not(.hidden)') || (document.activeElement && document.activeElement.classList.contains('student-note'));
+          if (!busy) { revPulledAt = Date.now(); cloudPull(false); }
+        }, Math.max(1500, 15000 - (Date.now() - revPulledAt)));
+      });
+      es.addEventListener('auth_revoked', () => { es.close(); });
+      revStream = es;
+    } finally { revBusy = false; }
+  }
+  document.addEventListener('visibilitychange', () => { watchRev(); });
+
   function syncSig(data) {
     const c = stripSecrets(data);
     const rec = {};
-    Object.keys(c.records || {}).forEach(k => { rec[k] = hashStr(stableStr(c.records[k])); });
+    Object.keys(c.records || {}).forEach(k => { rec[k] = packRec(c.records[k]); });
     delete c.records;
     if (c._deleted) delete c._deleted.records;
     return { rec, rest: hashStr(stableStr(c)) };
   }
 
   function loadSyncBase(url) {
-    try { const b = JSON.parse(readStore(SYNC_BASE_KEY) || 'null'); return b && b.url === url ? b : null; } catch (_) { return null; }
+    try { const b = JSON.parse(readStore(SYNC_BASE_KEY) || 'null'); return b && b.v === 2 && b.url === url ? b : null; } catch (_) { return null; }
   }
 
-  function saveSyncBase(url, sig) { writeStore(SYNC_BASE_KEY, JSON.stringify({ url, rec: sig.rec, rest: sig.rest })); }
+  function saveSyncBase(url, sig) { writeStore(SYNC_BASE_KEY, JSON.stringify({ v: 2, url, rec: sig.rec, rest: sig.rest })); }
 
 
   function silentUrl(url) { return url + (url.indexOf('?') >= 0 ? '&' : '?') + 'print=silent'; }
@@ -5441,9 +5484,9 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
       const e = log[key] || {};
       Object.keys(e.r || {}).forEach(k => {
         const v = sanitizeRecord(k, e.r[k]), cur = db.records[k];
-        if (cur && Number(cur.updatedAt || 0) > Number(v.updatedAt || 0)) return;
-        db.records[k] = v;
-        base.rec[k] = hashStr(stableStr(v));
+        if (cur && !base.rec[k] && Number(cur.updatedAt || 0) > Number(v.updatedAt || 0)) return;
+        db.records[k] = cur && base.rec[k] ? merge3(cur, v, base.rec[k]) : v;
+        base.rec[k] = packRec(v);
       });
       Object.keys(e.d || {}).forEach(k => {
         const cur = db.records[k];
@@ -5488,7 +5531,8 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
         if (!ok) { refusedGrants.add(key + w.r); continue; }
         try { await send(key, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(w.r) }); done[key] = w; } catch (_) {}
       }
-      if (isOwner()) for (const key of Object.keys(done)) {
+      for (const key of Object.keys(done)) {
+        if (!isOwner() && !['teacher', 'supervisor'].includes(done[key].r)) continue;
         const name = done[key].u;
         // لا نسحب الصلاحية إلا لحساب حُذف أو تغيّر بريده فعلاً
         if (want[key] || !(db.users.some(x => x.username === name) || (db._deleted && db._deleted.users[name]))) continue;
@@ -5555,7 +5599,7 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
         applyingRemote = true;
         clearTimeout(pushTimer);
         pushTimer = null;
-        db = normalizeDb(mergeDbs(db, payload.db));
+        db = normalizeDb(mergeDbs(db, payload.db, true));
         if (teacher) pruneToHalaqa(payload.db, url);
         if (!db.halaqas.some(h => h.id === state.activeHalaqa)) {
           state.activeHalaqa = db.halaqas[0].id;
@@ -5565,6 +5609,7 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
         hasPendingLocal = false;
         if (session && syncSessionWithDb()) renderAll();
         applyingRemote = false;
+        if (payload.db.partial) remoteSig.rec = Object.assign({}, (loadSyncBase(url) || {}).rec, remoteSig.rec);
         saveSyncBase(url, remoteSig);
         if (hadPending) scheduleCloudPush();
         if (manual) toast('تمت المزامنة من السحابة');
@@ -5614,7 +5659,7 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
     if (access.rank >= 2) return (await syncRequest(url, cfg)).body;
     if (!access.rank) throw new Error('HTTP 403');
     const node = url.replace(/\.json$/, '');
-    const get = async (path, field, value) => (await syncRequest(node + path + '.json' + (field ? '?orderBy=%22' + field + '%22&equalTo=' + encodeURIComponent(JSON.stringify(value)) : ''), cfg)).body;
+    const get = async (path, field, value, extra) => (await syncRequest(node + path + '.json' + (field ? '?orderBy=%22' + field + '%22&equalTo=' + encodeURIComponent(JSON.stringify(value)) + (extra || '') : ''), cfg)).body;
     const updatedAt = await get('/updatedAt'); // أولاً: أي تعديل أثناء الجلب يعيد الجلب لاحقاً
     if (!updatedAt) return null;
     const [logAt, fullAt, schema, mine] = await Promise.all(['/logAt', '/fullAt', '/schema', '/tidx/' + encodeURIComponent(access.key)].map(x => get(x)));
@@ -5623,8 +5668,16 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
       get('/db/students', 'halaqaId', mine), get('/db/users', 'email', access.key.split(',').join('.'))]);
     const list = v => Object.values(v || {}).filter(Boolean);
     const records = {};
-    await Promise.all(list(students).map(async st => Object.assign(records, await get('/db/records', 'sid', st.id))));
-    return { updatedAt, logAt, fullAt, schema, db: { halaqas, config, students: list(students), users: list(users), records } };
+    const base = loadSyncBase(url), tag = url + '|' + mine + '|' + todayStr();
+    const full = !base || readStore('mosque_tfull_v1') !== tag;
+    const cut = new Date(Date.now() - 10 * 864e5).toISOString().slice(0, 10);
+    const known = new Set(Object.keys((base && base.rec) || {}).map(sidOf));
+    // an unsent edit on an old date needs that student's full history
+    const old = new Set(full ? [] : Object.keys(db.records).filter(k => k < cut && base.rec[k] !== packRec(db.records[k])).map(sidOf));
+    await Promise.all(list(students).map(async st => Object.assign(records, await get('/db/records', 'sid', st.id,
+      full || !known.has(st.id) || old.has(st.id) ? '' : '&limitToLast=14'))));
+    if (full) writeStore('mosque_tfull_v1', tag);
+    return { updatedAt, logAt, fullAt, schema, db: { halaqas, config, students: list(students), users: list(users), records, partial: !full } };
   }
 
   // يمسح من الجهاز بيانات الحلقات الأخرى، ويُبقي تسجيلات الأستاذ التي لم تُرفع بعد
@@ -5634,9 +5687,9 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
     db.students = db.students.filter(x => sids.has(x.id));
     Object.keys(db.records).forEach(k => {
       const r = db.records[k];
-      if (sids.has(sidOf(k))) { if (!(k in remote.records) && base && k in base.rec) delete db.records[k]; return; }
+      if (sids.has(sidOf(k))) { if (!remote.partial && !(k in remote.records) && base && k in base.rec) delete db.records[k]; return; }
       // حلقة لم تعد له: يُمسح المرفوع، ويبقى ما سجّله ولم يُرفع حتى لا يضيع
-      if (!base || !r.updatedAt || base.rec[k] === hashStr(stableStr(r))) delete db.records[k];
+      if (!base || !r.updatedAt || base.rec[k] === packRec(r)) delete db.records[k];
     });
     const emails = new Set(remote.users.map(u => String(u.email || '').toLowerCase()));
     if (emails.size) db.users = db.users.filter(u => emails.has(String(u.email || '').toLowerCase()));
@@ -5664,9 +5717,18 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
     const diff = (path, a, b) => { if (sameNode(a) !== sameNode(b)) patch[path] = a; };
 
     if (rank >= 2) {
-      diff('db/students', out.students, remote.students);
-      diff('db/halaqas', out.halaqas, remote.halaqas);
-      ['students', 'halaqas'].forEach(b => diff('db/_deleted/' + b, out._deleted[b], (remote._deleted || {})[b]));
+      ['students', 'halaqas'].forEach(b => {
+        const srv = remote[b] || {}, mine = {};
+        out[b].forEach(x => { mine[x.id] = x; });
+        // old array layout: an admin converts it to one node per id
+        if (Object.keys(srv).some(k => srv[k] && String(srv[k].id) !== k)) {
+          if (rank >= 3) patch['db/' + b] = mine; else diff('db/' + b, out[b], srv);
+          return;
+        }
+        Object.keys(mine).forEach(id => diff('db/' + b + '/' + id, mine[id], srv[id]));
+        if (rank >= 3) Object.keys(srv).forEach(id => { if (!mine[id] && out._deleted[b][id]) patch['db/' + b + '/' + id] = null; });
+      });
+      if (rank >= 3) ['students', 'halaqas'].forEach(b => diff('db/_deleted/' + b, out._deleted[b], (remote._deleted || {})[b]));
       const sidx = {};
       out.students.forEach(s => { sidx[s.id] = s.halaqaId; });
       if (rank >= 3) diff('sidx', sidx, body.sidx);
@@ -5679,7 +5741,7 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
       const tidx = {};
       out.users.forEach(u => { if (u.email && getUserRole(u) === 'teacher') tidx[emailKey(u.email)] = u.halaqaId; });
       diff('tidx', tidx, body.tidx);
-      if (body.schema !== 2) patch.schema = 2;
+      if (body.schema !== 3) patch.schema = 3;
     }
     const structural = Object.keys(patch).length > 0;
 
@@ -5687,13 +5749,14 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
     Object.keys(out.records).forEach(k => {
       const v = sanitizeRecord(k, out.records[k]), old = rr[k];
       if (!old && !v.updatedAt) return;
+      if (!old && remote.partial && ((loadSyncBase(cloudEndpoint(loadCloudCfg())) || {}).rec || {})[k] === packRec(v)) return;
       if (rank < 2) {
         if (old && (noSid(v) === noSid(sanitizeRecord(k, old)) || Number(old.updatedAt || 0) > Number(v.updatedAt || 0))) return;
       } else if (old && stableStr(v) === stableStr(old)) return;
       if (!allowed(k)) { skipped.push(k); return; }
       patch['db/records/' + k] = entry.r[k] = v;
     });
-    if (rank >= 2) {
+    if (rank >= 3) {
       const dead = out._deleted.records || {};
       Object.keys(dead).forEach(k => {
         if (k in out.records) return;
@@ -5768,7 +5831,7 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
       if (upToDate && base && remoteRev && structureSame) {
         const dead = (db._deleted && db._deleted.records) || {};
         const changed = Object.keys(sig.rec).filter(k => sig.rec[k] !== base.rec[k] && db.records[k].updatedAt);
-        const removed = teacher ? [] : Object.keys(base.rec).filter(k => !(k in sig.rec) && dead[k]);
+        const removed = access.rank < 3 ? [] : Object.keys(base.rec).filter(k => !(k in sig.rec) && dead[k]);
         skipped = changed.filter(k => !allowed(k));
         const ok = changed.filter(k => allowed(k));
         if (!ok.length && !removed.length) sent = true;
@@ -5793,7 +5856,7 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
       let refusedAt = null;
       for (let n = 0; n < 3 && !sent; n++) {
         const body = (await fetchPayload(url, cfg, access)) || {};
-        if (body.db) db = normalizeDb(mergeDbs(db, body.db));
+        if (body.db) db = normalizeDb(mergeDbs(db, body.db, true));
         if (teacher && body.db) pruneToHalaqa(body.db, url);
         writeStore(PRIMARY_KEY, JSON.stringify(db));
         repaint = true;
@@ -5811,7 +5874,7 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
           }
           if (built.patch.schema) schemaOk = true;
         } else rev = prev;
-        if (body.schema === 2) schemaOk = true;
+        if (body.schema === 3) schemaOk = true;
         sent = true;
         const done = syncSig(db);
         skipped.forEach(k => { delete done.rec[k]; });
@@ -5858,7 +5921,7 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
     const url = cloudEndpoint(cfg);
     if (!cfg.enabled || !url || !hasCloudAuthReady(cfg)) return;
     try {
-      if ((await syncRequest(url.replace(/\.json$/, '/schema.json'), cfg)).body === 2) { schemaOk = true; return; }
+      if ((await syncRequest(url.replace(/\.json$/, '/schema.json'), cfg)).body === 3) { schemaOk = true; return; }
       if ((await serverAccess(cfg)).rank >= 3) scheduleCloudPush();
     } catch (_) {}
   }
@@ -5907,6 +5970,7 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
       if (!due && !wantFile) return;
       const data = (await syncRequest(url.replace(/\.json$/, '/db.json'), cfg)).body;
       if (!data || !data.halaqas) return;
+      data.students = asList(data.students); data.halaqas = asList(data.halaqas);
       const by = (session.email || session.username) || 'unknown';
       const payload = { app: 'mosque-attendance', version: APP_VERSION, createdAt, createdBy: by, db: stripSecrets(data) };
       const json = { 'Content-Type': 'application/json' };
@@ -6003,7 +6067,8 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
     enabledEl.checked = initialCfg.enabled;
     urlEl.value = initialCfg.dbUrl;
     roomEl.value = initialCfg.room;
-    secretEl.value = initialCfg.secret;
+    secretEl.value = '';
+    if (initialCfg.secret) saveCloudCfg(Object.assign({}, initialCfg, { secret: '' }));
 
     saveBtn.addEventListener('click', async () => {
       if (!isOwner()) return toast('هذه الصلاحية لـ owner فقط');
@@ -6120,6 +6185,7 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
     setInterval(() => { if (!document.hidden) runAutoBackup(); }, 3600000);
 
     setInterval(() => {
+      watchRev();
       const cfg = loadCloudCfg();
       if (!cfg.enabled || !cloudEndpoint(cfg) || !hasCloudAuthReady(cfg)) return;
       if (!session || readStore(AUTO_SYNC_KEY) === '0') return;
@@ -6128,6 +6194,9 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
       const editingNote = ae && ae.classList && ae.classList.contains('student-note');
       const anyModalOpen = !!document.querySelector('.modal-backdrop:not(.hidden)');
       if (!document.hidden && !hasPendingLocal && !syncInFlight && !editingNote && !anyModalOpen) {
+        // with a live stream, poll only every 5 minutes as a safety net
+        if (revStream && revStream.readyState === 1 && Date.now() - revPulledAt < 300000 && revSeen <= Number(readStore(CLOUD_REV_KEY) || 0)) return;
+        revPulledAt = Date.now();
         cloudPull(false);
       }
     }, 60000);
@@ -7191,11 +7260,11 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
     appId: "1:350720582259:web:b038e888c4b85d4a3bc006"
   };
 
-  const APP_VERSION = '1.9.34';
+  const APP_VERSION = '1.9.38';
 
-  const APP_VERSION_CODE = 193500;
+  const APP_VERSION_CODE = 193900;
 
-  const APP_BUILD_ID = '20261230-1.9.34';
+  const APP_BUILD_ID = '20261230-1.9.38';
 
   const PENDING_CLOUD_SYNC_KEY = 'mosque_pending_cloud_sync_v1';
 
@@ -7560,7 +7629,6 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
       openModal(targetStudent);
       return;
     }
-    if (act === 'wa') return openWaModal('single', sid); // قبل ختم السجل: الإرسال لا يعدّل شيئاً
     if (act === 'del') {
       appConfirm({ title: 'حذف طالب', message: L('هل أنت متأكد من حذف الطالب «' + (targetStudent.name || '') + '» وجميع سجلاته؟', 'Delete student "' + (targetStudent.name || '') + '" and all their records?'), okText: 'حذف', cancelText: 'إلغاء', danger: true }).then(ok => { if (ok) deleteStudentById(sid); });
       return;
@@ -7766,7 +7834,7 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
   document.getElementById('clearDayBtn')?.addEventListener('click', () => {
     db.students.filter(s => s.halaqaId === state.activeHalaqa).forEach(s => {
       const rk = recKey(state.date, s.id);
-      if (db.records[rk]) { delete db.records[rk]; markDeleted('records', rk); }
+      if (db.records[rk]) db.records[rk] = sanitizeRecord(rk, { updatedAt: Date.now() });
     });
     saveNow(); renderTeacher(); toast('تم مسح اليوم');
   });
@@ -8464,7 +8532,7 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
 
 
   const DAY_MS = 24 * 60 * 60 * 1000;
-  const BACKUP_KEEP = 30;
+  const BACKUP_KEEP = 14;
   let _backupRunning = false;
 
 
@@ -8923,9 +8991,9 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
 </script>
 <script>
 (function () {
-  const CURRENT_VERSION = '1.9.34';
-  const CURRENT_VERSION_CODE = 193500;
-  const CURRENT_BUILD_ID = '20261230-1.9.34';
+  const CURRENT_VERSION = '1.9.38';
+  const CURRENT_VERSION_CODE = 193900;
+  const CURRENT_BUILD_ID = '20261230-1.9.38';
 
   const ATTEMPT_KEY = 'mosque_upd_attempt_v1';
   const DISMISSED_KEY = 'mosque_upd_dismissed_v1';
@@ -9536,6 +9604,14 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
   b.type = 'button'; b.className = 'btn-soft'; b.style.cssText = 'width:100%;margin-top:8px';
   b.textContent = 'تنزيل نسخة تلقائية سابقة';
   (bak.closest('.bulk-row') || bak).after(b);
+  const t = document.createElement('button');
+  t.type = 'button'; t.className = 'btn-soft'; t.style.cssText = b.style.cssText;
+  t.textContent = 'تحميل قالب Excel فارغ';
+  b.before(t);
+  t.addEventListener('click', () => {
+    const bin = atob(L('UEsDBBQAAAAIAFiJnl1Gx01IlQAAAM0AAAAQAAAAZG9jUHJvcHMvYXBwLnhtbE3PTQvCMAwG4L9SdreZih6kDkQ9ip68zy51hbYpbYT67+0EP255ecgboi6JIia2mEXxLuRtMzLHDUDWI/o+y8qhiqHke64x3YGMsRoPpB8eA8OibdeAhTEMOMzit7Dp1C5GZ3XPlkJ3sjpRJsPiWDQ6sScfq9wcChDneiU+ixNLOZcrBf+LU8sVU57mym/8ZAW/B7oXUEsDBBQAAAAIAFiJnl2gXzOs7wAAACsCAAARAAAAZG9jUHJvcHMvY29yZS54bWzNklFLwzAQx7+K5L29ppUpocuLY08KggPFt5DctmCThuSk3bc3rVuH6AfwMXf//O53cK0OQvcRn2MfMJLFdDO6ziehw5odiYIASPqITqUyJ3xu7vvoFOVnPEBQ+kMdEOqqWoFDUkaRgglYhIXIZGu00BEV9fGMN3rBh8/YzTCjATt06CkBLzkwOU0Mp7Fr4QqYYITRpe8CmoU4V//Ezh1g5+SY7JIahqEcmjmXd+Dw9vT4Mq9bWJ9IeY35V7KCTgHX7DL5tXnY7LZM1lW9KnhdNNWO3wleidv798n1h99V2PXG7u0/Nr4IyhZ+3YX8AlBLAwQUAAAACABYiZ5dmVycIxAGAACcJwAAEwAAAHhsL3RoZW1lL3RoZW1lMS54bWztWltz2jgUfu+v0Hhn9m0LxjaBtrQTc2l227SZhO1OH4URWI1seWSRhH+/RzYQy5YN7ZJNups8BCzp+85FR+foOHnz7i5i6IaIlPJ4YNkv29a7ty/e4FcyJBFBMBmnr/DACqVMXrVaaQDDOH3JExLD3IKLCEt4FMvWXOBbGi8j1uq0291WhGlsoRhHZGB9XixoQNBUUVpvXyC05R8z+BXLVI1lowETV0EmuYi08vlsxfza3j5lz+k6HTKBbjAbWCB/zm+n5E5aiOFUwsTAamc/VmvH0dJIgILJfZQFukn2o9MVCDINOzqdWM52fPbE7Z+Mytp0NG0a4OPxeDi2y9KLcBwE4FG7nsKd9Gy/pEEJtKNp0GTY9tqukaaqjVNP0/d93+ubaJwKjVtP02t33dOOicat0HgNvvFPh8Ouicar0HTraSYn/a5rpOkWaEJG4+t6EhW15UDTIABYcHbWzNIDll4p+nWUGtkdu91BXPBY7jmJEf7GxQTWadIZljRGcp2QBQ4AN8TRTFB8r0G2iuDCktJckNbPKbVQGgiayIH1R4Ihxdyv/fWXu8mkM3qdfTrOa5R/aasBp+27m8+T/HPo5J+nk9dNQs5wvCwJ8fsjW2GHJ247E3I6HGdCfM/29pGlJTLP7/kK6048Zx9WlrBdz8/knoxyI7vd9lh99k9HbiPXqcCzIteURiRFn8gtuuQROLVJDTITPwidhphqUBwCpAkxlqGG+LTGrBHgE323vgjI342I96tvmj1XoVhJ2oT4EEYa4pxz5nPRbPsHpUbR9lW83KOXWBUBlxjfNKo1LMXWeJXA8a2cPB0TEs2UCwZBhpckJhKpOX5NSBP+K6Xa/pzTQPCULyT6SpGPabMjp3QmzegzGsFGrxt1h2jSPHr+BfmcNQockRsdAmcbs0YhhGm78B6vJI6arcIRK0I+Yhk2GnK1FoG2camEYFoSxtF4TtK0EfxZrDWTPmDI7M2Rdc7WkQ4Rkl43Qj5izouQEb8ehjhKmu2icVgE/Z5ew0nB6ILLZv24fobVM2wsjvdH1BdK5A8mpz/pMjQHo5pZCb2EVmqfqoc0PqgeMgoF8bkePuV6eAo3lsa8UK6CewH/0do3wqv4gsA5fy59z6XvufQ9odK3NyN9Z8HTi1veRm5bxPuuMdrXNC4oY1dyzcjHVK+TKdg5n8Ds/Wg+nvHt+tkkhK+aWS0jFpBLgbNBJLj8i8rwKsQJ6GRbJQnLVNNlN4oSnkIbbulT9UqV1+WvuSi4PFvk6a+hdD4sz/k8X+e0zQszQ7dyS+q2lL61JjhK9LHMcE4eyww7ZzySHbZ3oB01+/ZdduQjpTBTl0O4GkK+A226ndw6OJ6YkbkK01KQb8P56cV4GuI52QS5fZhXbefY0dH758FRsKPvPJYdx4jyoiHuoYaYz8NDh3l7X5hnlcZQNBRtbKwkLEa3YLjX8SwU4GRgLaAHg69RAvJSVWAxW8YDK5CifEyMRehw55dcX+PRkuPbpmW1bq8pdxltIlI5wmmYE2eryt5lscFVHc9VW/Kwvmo9tBVOz/5ZrcifDBFOFgsSSGOUF6ZKovMZU77nK0nEVTi/RTO2EpcYvOPmx3FOU7gSdrYPAjK5uzmpemUxZ6by3y0MCSxbiFkS4k1d7dXnm5yueiJ2+pd3wWDy/XDJRw/lO+df9F1Drn723eP6bpM7SEycecURAXRFAiOVHAYWFzLkUO6SkAYTAc2UyUTwAoJkphyAmPoLvfIMuSkVzq0+OX9FLIOGTl7SJRIUirAMBSEXcuPv75Nqd4zX+iyBbYRUMmTVF8pDicE9M3JD2FQl867aJguF2+JUzbsaviZgS8N6bp0tJ//bXtQ9tBc9RvOjmeAes4dzm3q4wkWs/1jWHvky3zlw2zreA17mEyxDpH7BfYqKgBGrYr66r0/5JZw7tHvxgSCb/NbbpPbd4Ax81KtapWQrET9LB3wfkgZjjFv0NF+PFGKtprGtxtoxDHmAWPMMoWY434dFmhoz1YusOY0Kb0HVQOU/29QNaPYNNByRBV4xmbY2o+ROCjzc/u8NsMLEjuHti78BUEsDBBQAAAAIAFiJnl2BFz9LFwIAABoFAAAYAAAAeGwvd29ya3NoZWV0cy9zaGVldDEueG1slVTbbtswDP0VQQOG7aW+JL60vgBrgmEDNiBodnlWEjoWKkuepCxtv36SLKdGGyDriymRPIeHlKXyKOS9agE0eugYVxVute5vgkBtW+iIuhI9cBNphOyINlu5D1QvgewcqGNBHIZp0BHKcV0630rWpThoRjmsJFKHriPy8RaYOFY4wqPjju5bbR1BXfZkD2vQP/uVNLvgxLKjHXBFBUcSmgp/im6WLt8l/KJwVJM1kpbxh/gGjeNFtrONEPc2+HVX4RDbShzQ47pndMjRorf5C2DM8McYka2mf2Fl0iq8EVqLzsaNak20cTVSPAF3GoCByTXa+lfJA4kntS3/8frxqT0raroeO/ns5mzmtiEKFoL9pjvdVjjHaAcNOTB9J45fwM8usXxbwZT7ouOQOwsx2h6UUePBVoF+ZOBWHeWDJQ9++hNofBkae2j8EhpfhM48dPZ26NxD526CQ8tuXkuiSV1KYY7fZhteu3BDd1rNmCi3v+JaSxOlBqfr9++iJEsKa/LMmjRMCvTsTcO5C15HxWtnlhZloI0KyxVsfcXbyxVzTxNPK6ZhPiFPo/CcjiwaIZ7njIDF/7Y8lhrZPLc3+dB4XKAPz5WTPBxMOplHkl4XH88IWb5RyEnBfDKeJMteNBmYMx4vzHDo9tX4TuSecoWYu/ThVZbg4R0YN+aCu79ouJ5u2ZrHC6RNMPFGCD1u7K91eg7rf1BLAwQUAAAACABYiZ5dP8PIq68CAABvCwAADQAAAHhsL3N0eWxlcy54bWzdVtuOmzAQ/RXEB5QQWhSqJFKLGqlSW620+9BXJxhiyRdqzIrs19djE8jFs9pW6kuJEuw5PmfGM2PIujMnTh+PlJpoEFx2m/hoTPsxSbrDkQrSvVMtlRaplRbE2Klukq7VlFQdkARPlotFngjCZLxdy17shOmig+ql2cSLONmuayVnyzL2BruUCBo9E76JS8LZXjO3lgjGT968BMNBcaUjY0OhmzgFS/fi4dTPIMpRRzCpNBgT78H/7sfls5pu9ja0xc5dF+vdrbM8xvkUcBZ7w3bdEmOoljs7cRxnvIOicfx0am3EjSandPkhfjOhU5xV4LIpL2Nd7PIvee5kLqiTqLvZyPdKV1RPsafx2bRdc1obS9esOcLdqDYB0Bgl7KBipFGSuI2dGePAyh4o54/QJz/rK+2hjnzBv1ZQ6wjydx7agMahl/ET0L9U89oXstlfyUYte1bmc293I938V68MfdC0ZoObD/Xk/0r9ffFP5S+CT2f15Y06aVt++sRZIwX1qX2zw+2anHnRUWn2Yr1Btx+sgfqzMNRjzqd0u+RfFXKyRnAqN/EPOOx8dhPte8YNk+PsyKqKyrt6WnlD9vZpcqVv11e0Jj03TxO4iefxd1qxXhTTqgfY+rhqHn+Dvk3z6RBbX0xWdKBVOU7tSbk+Mu4Cwi0yH/x7BON4LIwAhvnBIsA4noX5+Z/2s0L34zEstlUQWaGcFcrxrBBSug/mJ8wp7BXeaVFkmX94hzJalsEISixveQ7fsBoWGzAwP+Dpz3KNVxvvkNf7AKvpax2C7RTvRGyneK4BCecNGEURrjbmBxhYFbDeAf9hP9BTYU6WQVWx2LATjCNFgSHQi+EezXMkOzl8wvXBTkmWFUUYASwcQZZhCJxGHMEigBgwJMvce/DmfZSc31PJ/Bd7+xtQSwMEFAAAAAgAWImeXZeKuxzAAAAAEwIAAAsAAABfcmVscy8ucmVsc52SuW7DMAxAf8XQnjAH0CGIM2XxFgT5AVaiD9gSBYpFnb+v2qVxkAsZeT08EtweaUDtOKS2i6kY/RBSaVrVuAFItiWPac6RQq7ULB41h9JARNtjQ7BaLD5ALhlmt71kFqdzpFeIXNedpT3bL09Bb4CvOkxxQmlISzMO8M3SfzL38ww1ReVKI5VbGnjT5f524EnRoSJYFppFydOiHaV/Hcf2kNPpr2MitHpb6PlxaFQKjtxjJYxxYrT+NYLJD+x+AFBLAwQUAAAACABYiZ5dX4n5A0MBAAApAgAADwAAAHhsL3dvcmtib29rLnhtbI1RS07DQAy9SjQHICmCSlRNN1RAJQQVRd1PEqexOp/I47TQNXcpN+Aq5TY4iSIqsWEx8vjZevPem+ne0zbzfhu9WeNCqirmehLHIa/A6nDha3AyKT1ZzdLSJg41gS5CBcDWxJdJMo6tRqdm04FrSfF54xlyRu8EbIE1wj78zts22mHADA3ye6q6uwEVWXRo8QBFqhIVhcrvHzzhwTvWZpWTNyZVo36wBmLM/8CrVuSrzkKHsM5etAhJ1TgRwhIpcLfR8WvRuANZ7ruG/R0aBpprhnvyTY1u09KIi/jMRpfDUPsQJ/SfGH1ZYg5znzcWHPc5EphWoAsV1kFFTltI1en4/XH6knM8fba25J1F0Vtk0XYWGE1QBrQoepWDtAJKdFA8CVsQXGLKlxS1peO5vLoe3UgcjTG3gj27R6+LwenwS7MfUEsDBBQAAAAIAFiJnl0kHpuirQAAAPgBAAAaAAAAeGwvX3JlbHMvd29ya2Jvb2sueG1sLnJlbHO1kT0OgzAMha8S5QA1UKlDBUxdWCsuEAXzIxISxa4Kty+FAZA6dGGyni1/78lOn2gUd26gtvMkRmsGymTL7O8ApFu0ii7O4zBPahes4lmGBrzSvWoQkii6QdgzZJ7umaKcPP5DdHXdaXw4/bI48A8wvF3oqUVkKUoVGuRMwmi2NsFS4stMlqKoMhmKKpZwWiDiySBtaVZ9sE9OtOd5Fzf3Ra7N4wmu3wxweHT+AVBLAwQUAAAACABYiZ5dZZB5khkBAADPAwAAEwAAAFtDb250ZW50X1R5cGVzXS54bWytk01OwzAQha8SZVslLixYoKYbYAtdcAFjTxqr/pNnWtLbM07aSqASFYVNrHjevM+el6zejxGw6J312JQdUXwUAlUHTmIdIniutCE5SfyatiJKtZNbEPfL5YNQwRN4qih7lOvVM7Ryb6l46XkbTfBNmcBiWTyNwsxqShmjNUoS18XB6x+U6kSouXPQYGciLlhQiquEXPkdcOp7O0BKRkOxkYlepWOV6K1AOlrAetriyhlD2xoFOqi945YaYwKpsQMgZ+vRdDFNJp4wjM+72fzBZgrIyk0KETmxBH/HnSPJ3VVkI0hkpq94IbL17PtBTluDvpHN4/0MaTfkgWJY5s/4e8YX/xvO8RHC7r8/sbzWThp/5ovhP15/AVBLAQIUAxQAAAAIAFiJnl1Gx01IlQAAAM0AAAAQAAAAAAAAAAAAAACAAQAAAABkb2NQcm9wcy9hcHAueG1sUEsBAhQDFAAAAAgAWImeXaBfM6zvAAAAKwIAABEAAAAAAAAAAAAAAIABwwAAAGRvY1Byb3BzL2NvcmUueG1sUEsBAhQDFAAAAAgAWImeXZlcnCMQBgAAnCcAABMAAAAAAAAAAAAAAIAB4QEAAHhsL3RoZW1lL3RoZW1lMS54bWxQSwECFAMUAAAACABYiZ5dgRc/SxcCAAAaBQAAGAAAAAAAAAAAAAAAgIEiCAAAeGwvd29ya3NoZWV0cy9zaGVldDEueG1sUEsBAhQDFAAAAAgAWImeXT/DyKuvAgAAbwsAAA0AAAAAAAAAAAAAAIABbwoAAHhsL3N0eWxlcy54bWxQSwECFAMUAAAACABYiZ5dl4q7HMAAAAATAgAACwAAAAAAAAAAAAAAgAFJDQAAX3JlbHMvLnJlbHNQSwECFAMUAAAACABYiZ5dX4n5A0MBAAApAgAADwAAAAAAAAAAAAAAgAEyDgAAeGwvd29ya2Jvb2sueG1sUEsBAhQDFAAAAAgAWImeXSQem6KtAAAA+AEAABoAAAAAAAAAAAAAAIABog8AAHhsL19yZWxzL3dvcmtib29rLnhtbC5yZWxzUEsBAhQDFAAAAAgAWImeXWWQeZIZAQAAzwMAABMAAAAAAAAAAAAAAIABhxAAAFtDb250ZW50X1R5cGVzXS54bWxQSwUGAAAAAAkACQA+AgAA0REAAAAA', 'UEsDBBQAAAAIAFiJnl1Gx01IlQAAAM0AAAAQAAAAZG9jUHJvcHMvYXBwLnhtbE3PTQvCMAwG4L9SdreZih6kDkQ9ip68zy51hbYpbYT67+0EP255ecgboi6JIia2mEXxLuRtMzLHDUDWI/o+y8qhiqHke64x3YGMsRoPpB8eA8OibdeAhTEMOMzit7Dp1C5GZ3XPlkJ3sjpRJsPiWDQ6sScfq9wcChDneiU+ixNLOZcrBf+LU8sVU57mym/8ZAW/B7oXUEsDBBQAAAAIAFiJnl2gXzOs7wAAACsCAAARAAAAZG9jUHJvcHMvY29yZS54bWzNklFLwzAQx7+K5L29ppUpocuLY08KggPFt5DctmCThuSk3bc3rVuH6AfwMXf//O53cK0OQvcRn2MfMJLFdDO6ziehw5odiYIASPqITqUyJ3xu7vvoFOVnPEBQ+kMdEOqqWoFDUkaRgglYhIXIZGu00BEV9fGMN3rBh8/YzTCjATt06CkBLzkwOU0Mp7Fr4QqYYITRpe8CmoU4V//Ezh1g5+SY7JIahqEcmjmXd+Dw9vT4Mq9bWJ9IeY35V7KCTgHX7DL5tXnY7LZM1lW9KnhdNNWO3wleidv798n1h99V2PXG7u0/Nr4IyhZ+3YX8AlBLAwQUAAAACABYiZ5dmVycIxAGAACcJwAAEwAAAHhsL3RoZW1lL3RoZW1lMS54bWztWltz2jgUfu+v0Hhn9m0LxjaBtrQTc2l227SZhO1OH4URWI1seWSRhH+/RzYQy5YN7ZJNups8BCzp+85FR+foOHnz7i5i6IaIlPJ4YNkv29a7ty/e4FcyJBFBMBmnr/DACqVMXrVaaQDDOH3JExLD3IKLCEt4FMvWXOBbGi8j1uq0291WhGlsoRhHZGB9XixoQNBUUVpvXyC05R8z+BXLVI1lowETV0EmuYi08vlsxfza3j5lz+k6HTKBbjAbWCB/zm+n5E5aiOFUwsTAamc/VmvH0dJIgILJfZQFukn2o9MVCDINOzqdWM52fPbE7Z+Mytp0NG0a4OPxeDi2y9KLcBwE4FG7nsKd9Gy/pEEJtKNp0GTY9tqukaaqjVNP0/d93+ubaJwKjVtP02t33dOOicat0HgNvvFPh8Ouicar0HTraSYn/a5rpOkWaEJG4+t6EhW15UDTIABYcHbWzNIDll4p+nWUGtkdu91BXPBY7jmJEf7GxQTWadIZljRGcp2QBQ4AN8TRTFB8r0G2iuDCktJckNbPKbVQGgiayIH1R4Ihxdyv/fWXu8mkM3qdfTrOa5R/aasBp+27m8+T/HPo5J+nk9dNQs5wvCwJ8fsjW2GHJ247E3I6HGdCfM/29pGlJTLP7/kK6048Zx9WlrBdz8/knoxyI7vd9lh99k9HbiPXqcCzIteURiRFn8gtuuQROLVJDTITPwidhphqUBwCpAkxlqGG+LTGrBHgE323vgjI342I96tvmj1XoVhJ2oT4EEYa4pxz5nPRbPsHpUbR9lW83KOXWBUBlxjfNKo1LMXWeJXA8a2cPB0TEs2UCwZBhpckJhKpOX5NSBP+K6Xa/pzTQPCULyT6SpGPabMjp3QmzegzGsFGrxt1h2jSPHr+BfmcNQockRsdAmcbs0YhhGm78B6vJI6arcIRK0I+Yhk2GnK1FoG2camEYFoSxtF4TtK0EfxZrDWTPmDI7M2Rdc7WkQ4Rkl43Qj5izouQEb8ehjhKmu2icVgE/Z5ew0nB6ILLZv24fobVM2wsjvdH1BdK5A8mpz/pMjQHo5pZCb2EVmqfqoc0PqgeMgoF8bkePuV6eAo3lsa8UK6CewH/0do3wqv4gsA5fy59z6XvufQ9odK3NyN9Z8HTi1veRm5bxPuuMdrXNC4oY1dyzcjHVK+TKdg5n8Ds/Wg+nvHt+tkkhK+aWS0jFpBLgbNBJLj8i8rwKsQJ6GRbJQnLVNNlN4oSnkIbbulT9UqV1+WvuSi4PFvk6a+hdD4sz/k8X+e0zQszQ7dyS+q2lL61JjhK9LHMcE4eyww7ZzySHbZ3oB01+/ZdduQjpTBTl0O4GkK+A226ndw6OJ6YkbkK01KQb8P56cV4GuI52QS5fZhXbefY0dH758FRsKPvPJYdx4jyoiHuoYaYz8NDh3l7X5hnlcZQNBRtbKwkLEa3YLjX8SwU4GRgLaAHg69RAvJSVWAxW8YDK5CifEyMRehw55dcX+PRkuPbpmW1bq8pdxltIlI5wmmYE2eryt5lscFVHc9VW/Kwvmo9tBVOz/5ZrcifDBFOFgsSSGOUF6ZKovMZU77nK0nEVTi/RTO2EpcYvOPmx3FOU7gSdrYPAjK5uzmpemUxZ6by3y0MCSxbiFkS4k1d7dXnm5yueiJ2+pd3wWDy/XDJRw/lO+df9F1Drn723eP6bpM7SEycecURAXRFAiOVHAYWFzLkUO6SkAYTAc2UyUTwAoJkphyAmPoLvfIMuSkVzq0+OX9FLIOGTl7SJRIUirAMBSEXcuPv75Nqd4zX+iyBbYRUMmTVF8pDicE9M3JD2FQl867aJguF2+JUzbsaviZgS8N6bp0tJ//bXtQ9tBc9RvOjmeAes4dzm3q4wkWs/1jWHvky3zlw2zreA17mEyxDpH7BfYqKgBGrYr66r0/5JZw7tHvxgSCb/NbbpPbd4Ax81KtapWQrET9LB3wfkgZjjFv0NF+PFGKtprGtxtoxDHmAWPMMoWY434dFmhoz1YusOY0Kb0HVQOU/29QNaPYNNByRBV4xmbY2o+ROCjzc/u8NsMLEjuHti78BUEsDBBQAAAAIAFiJnl2dkXOJ4AEAADkEAAAYAAAAeGwvd29ya3NoZWV0cy9zaGVldDEueG1slVTBbtswDP0VQaftUqdOuw2FY2BNsHXACgRNt52VmI61SqIr0UuTrx8lO0G2Fil6sSnyvSfyWXKxQf8QGgAST9a4MJENUXuVZWHVgFXhDFtwXKnRW0W89OsstB5UlUjWZPlo9CGzSjtZFik392WBHRntYO5F6KxVfnsNBjcTeS73iTu9bigmsrJo1RoWQD/auedVdlCptAUXNDrhoZ7Iz+dXs4RPgJ8aNuEoFj4q3uN3qFl3JEWcbIn4EIvfqpiKOzkQ20VrdNpbELYRPwVjWD+XQq1I/4E5wyZyiURoY527JkWcqj3uwKUewABjubf2GbgXGUTjyI9D//IwXmzqON5P8iX5zL4tVYApml+6omYiP0lRQa06Q3e4uYHBu8uot0IT0lNseuyYZ191gbsZyLED2hpIkdWuf6unwf0jav46NR+o+f/U/FXqeKCO3069GKgXycF+5OTXTJEqC4/8+SOadWOQTE+9sk3axaO4IM9VzTwqF9RV4Eg4ZaHIiBVjPlsN7OvT7K+d8pVW/OEbdC/xp6f5t2DR6x1U4t3vbvf+BYHZaYEbZdSj+peXsQX789R7Ei/VrfJr7YIw/Z04+3gp+2uyX/D5Tyb3pzeFDd9t8BHA9RqR9ovo/OFvUf4FUEsDBBQAAAAIAFiJnl0/w8irrwIAAG8LAAANAAAAeGwvc3R5bGVzLnhtbN1W246bMBD9FcQHlBBaFKokUosaqVJbrbT70FcnGGLJF2rMiuzX12MTyMWz2lbqS4kS7Dk+Z8YzY8i6MydOH4+UmmgQXHab+GhM+zFJusORCtK9Uy2VFqmVFsTYqW6SrtWUVB2QBE+Wi0WeCMJkvF3LXuyE6aKD6qXZxIs42a5rJWfLMvYGu5QIGj0TvolLwtleM7eWCMZP3rwEw0FxpSNjQ6GbOAVL9+Lh1M8gylFHMKk0GBPvwf/ux+Wzmm72NrTFzl0X692tszzG+RRwFnvDdt0SY6iWOztxHGe8g6Jx/HRqbcSNJqd0+SF+M6FTnFXgsikvY13s8i957mQuqJOou9nI90pXVE+xp/HZtF1zWhtL16w5wt2oNgHQGCXsoGKkUZK4jZ0Z48DKHijnj9AnP+sr7aGOfMG/VlDrCPJ3HtqAxqGX8RPQv1Tz2hey2V/JRi17VuZzb3cj3fxXrwx90LRmg5sP9eT/Sv198U/lL4JPZ/XljTppW376xFkjBfWpfbPD7ZqcedFRafZivUG3H6yB+rMw1GPOp3S75F8VcrJGcCo38Q847Hx2E+17xg2T4+zIqorKu3paeUP29mlypW/XV7QmPTdPE7iJ5/F3WrFeFNOqB9j6uGoef4O+TfPpEFtfTFZ0oFU5Tu1JuT4y7gLCLTIf/HsE43gsjACG+cEiwDiehfn5n/azQvfjMSy2VRBZoZwVyvGsEFK6D+YnzCnsFd5pUWSZf3iHMlqWwQhKLG95Dt+wGhYbMDA/4OnPco1XG++Q1/sAq+lrHYLtFO9EbKd4rgEJ5w0YRRGuNuYHGFgVsN4B/2E/0FNhTpZBVbHYsBOMI0WBIdCL4R7NcyQ7OXzC9cFOSZYVRRgBLBxBlmEInEYcwSKAGDAky9x78OZ9lJzfU8n8F3v7G1BLAwQUAAAACABYiZ5dl4q7HMAAAAATAgAACwAAAF9yZWxzLy5yZWxznZK5bsMwDEB/xdCeMAfQIYgzZfEWBPkBVqIP2BIFikWdv6/apXGQCxl5PTwS3B5pQO04pLaLqRj9EFJpWtW4AUi2JY9pzpFCrtQsHjWH0kBE22NDsFosPkAuGWa3vWQWp3OkV4hc152lPdsvT0FvgK86THFCaUhLMw7wzdJ/MvfzDDVF5UojlVsaeNPl/nbgSdGhIlgWmkXJ06IdpX8dx/aQ0+mvYyK0elvo+XFoVAqO3GMljHFitP41gskP7H4AUEsDBBQAAAAIAFiJnl3v1FUbNQEAACUCAAAPAAAAeGwvd29ya2Jvb2sueG1sjVHRTsMwDPyVKh9AOwSTmNa9MAGTEEwM7T1t3dVaEleOu8G+HrdVxSReeErubF3uLssz8bEgOiZf3oWYm0akXaRpLBvwNt5QC0EnNbG3opAPaWwZbBUbAPEuvc2yeeotBrNaTlpbTq8BCZSCFJTsiT3COf7Oe5icMGKBDuU7N8PdgUk8BvR4gSo3mUliQ+cXYrxQEOt2JZNzuZmNgz2wYPmH3vUmP20RB0Zs8WHVSG7mmQrWyFGGjUHfqscT6PKIOqEndAK8tgLPTF2L4dDLaIr0KsbQw3SOJS74PzVSXWMJayo7D0HGHhlcbzDEBttokmA95GYnXaUbsY+kb2yqMZ6or6uyeIE64E01OpxsVVBjgOpNlaLyWlG55aQ/Bp3bu/vZg1bROfeo3Ht4JVtNKacfWv0AUEsDBBQAAAAIAFiJnl0kHpuirQAAAPgBAAAaAAAAeGwvX3JlbHMvd29ya2Jvb2sueG1sLnJlbHO1kT0OgzAMha8S5QA1UKlDBUxdWCsuEAXzIxISxa4Kty+FAZA6dGGyni1/78lOn2gUd26gtvMkRmsGymTL7O8ApFu0ii7O4zBPahes4lmGBrzSvWoQkii6QdgzZJ7umaKcPP5DdHXdaXw4/bI48A8wvF3oqUVkKUoVGuRMwmi2NsFS4stMlqKoMhmKKpZwWiDiySBtaVZ9sE9OtOd5Fzf3Ra7N4wmu3wxweHT+AVBLAwQUAAAACABYiZ5dZZB5khkBAADPAwAAEwAAAFtDb250ZW50X1R5cGVzXS54bWytk01OwzAQha8SZVslLixYoKYbYAtdcAFjTxqr/pNnWtLbM07aSqASFYVNrHjevM+el6zejxGw6J312JQdUXwUAlUHTmIdIniutCE5SfyatiJKtZNbEPfL5YNQwRN4qih7lOvVM7Ryb6l46XkbTfBNmcBiWTyNwsxqShmjNUoS18XB6x+U6kSouXPQYGciLlhQiquEXPkdcOp7O0BKRkOxkYlepWOV6K1AOlrAetriyhlD2xoFOqi945YaYwKpsQMgZ+vRdDFNJp4wjM+72fzBZgrIyk0KETmxBH/HnSPJ3VVkI0hkpq94IbL17PtBTluDvpHN4/0MaTfkgWJY5s/4e8YX/xvO8RHC7r8/sbzWThp/5ovhP15/AVBLAQIUAxQAAAAIAFiJnl1Gx01IlQAAAM0AAAAQAAAAAAAAAAAAAACAAQAAAABkb2NQcm9wcy9hcHAueG1sUEsBAhQDFAAAAAgAWImeXaBfM6zvAAAAKwIAABEAAAAAAAAAAAAAAIABwwAAAGRvY1Byb3BzL2NvcmUueG1sUEsBAhQDFAAAAAgAWImeXZlcnCMQBgAAnCcAABMAAAAAAAAAAAAAAIAB4QEAAHhsL3RoZW1lL3RoZW1lMS54bWxQSwECFAMUAAAACABYiZ5dnZFzieABAAA5BAAAGAAAAAAAAAAAAAAAgIEiCAAAeGwvd29ya3NoZWV0cy9zaGVldDEueG1sUEsBAhQDFAAAAAgAWImeXT/DyKuvAgAAbwsAAA0AAAAAAAAAAAAAAIABOAoAAHhsL3N0eWxlcy54bWxQSwECFAMUAAAACABYiZ5dl4q7HMAAAAATAgAACwAAAAAAAAAAAAAAgAESDQAAX3JlbHMvLnJlbHNQSwECFAMUAAAACABYiZ5d79RVGzUBAAAlAgAADwAAAAAAAAAAAAAAgAH7DQAAeGwvd29ya2Jvb2sueG1sUEsBAhQDFAAAAAgAWImeXSQem6KtAAAA+AEAABoAAAAAAAAAAAAAAIABXQ8AAHhsL19yZWxzL3dvcmtib29rLnhtbC5yZWxzUEsBAhQDFAAAAAgAWImeXWWQeZIZAQAAzwMAABMAAAAAAAAAAAAAAIABQhAAAFtDb250ZW50X1R5cGVzXS54bWxQSwUGAAAAAAkACQA+AgAAjBEAAAAA'));
+    downloadBlob(L('students_template_ar.xlsx', 'students_template_en.xlsx'), new Blob([Uint8Array.from(bin, c => c.charCodeAt(0))], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
+  });
   const mirror = () => b.classList.toggle('hidden', bak.classList.contains('hidden'));
   new MutationObserver(mirror).observe(bak, { attributes: true }); mirror();
   b.addEventListener('click', async () => {
@@ -9594,12 +9670,12 @@ document.addEventListener('click',e=>{if(e.target.closest('.bottom-nav button,.s
 </script>
 <script>
 (function () {
-  const EN = {"سجل تسجيل الدخول":"Sign-in log","تحديث":"Refresh","عملية دخول لكل الحسابات":"sign-ins across all accounts","عرض المزيد":"Show more","إلزامي":"required","التقرير اليومي":"Daily report","إضافة جماعية أو استيراد من":"Bulk add or import from","اختر الأجزاء":"pick juz","الأجزاء المحفوظة":"Memorized juz","المحفوظ السابق":"Memorized before","رقم واتساب ولي الأمر":"Guardian WhatsApp number","رقم ولي الأمر":"Guardian number","كل طالب في سطر":"One student per line","مسح":"Clear","نظام حضور ونقاط طلاب المسجد":"Mosque student attendance & points","سجّل الدخول بحسابك":"Sign in to your account","البريد الإلكتروني":"Email","كلمة المرور":"Password","إظهار كلمة المرور":"Show password","تسجيل الدخول":"Sign in","التحقق من البريد الإلكتروني مطلوب":"Email verification required","تم إرسال رابط التحقق إلى بريدك":"A verification link was sent to your email","افتح صندوق الوارد":"Open your inbox","أو الرسائل غير المرغوب فيها":"or spam folder","واضغط على الرابط ثم اضغط":"and tap the link, then tap","تحققت الآن":"I've verified","إعادة الإرسال":"Resend","مسجد الكسوة الكبير":"Al-Kiswah Grand Mosque","جميع الحقوق محفوظة":"All rights reserved","أهلاً بك":"Welcome","اختيار التاريخ":"Pick a date","إرسال تقرير واتساب":"Send WhatsApp report","بحث بالاسم أو الرقم":"Search by name or number","الكل":"All","لم يُسجَّل":"Not marked","حاضر":"Present","غائب":"Absent","متأخر":"Late","بعذر":"Excused","تحضير الباقين":"Mark the rest present","لائحة الشرف":"Honor board","اليوم المحدد":"Selected day","آخر":"Last","أيام":"days","شهري":"Monthly","التراكمي الكامل":"All-time","تصدير":"Export","طباعة":"Print","الطالب":"Student","المجموع":"Total","التراكمي":"Cumulative","حضور":"Attendance","هدوء":"Quietness","تسميع":"Memorization","تلاوة":"Reading","مصحف":"Mushaf","مشاركة":"Participation","قائمة طلاب الحلقة":"Halaqa students","إضافة طالب":"Add student","إضافة جماعية أو استيراد":"Bulk add or import","للحلقة الحالية":"to the current halaqa","اكتب اسم كل طالب في سطر":"Write one student name per line","إضافة القائمة":"Add list","استيراد":"Import","نسخة":"Copy","استعادة":"Restore","استعادة من السحابة":"Restore from cloud","سجل الحضور والغياب":"Attendance log","بحث باسم الطالب أو رقمه":"Search by student name or number","توسيع":"Expand","طي الكل":"Collapse all","معلومات الحساب":"Account info","المظهر واللغة":"Appearance & language","وضع العرض":"Display mode","الوضع النهاري":"Light mode","الوضع الليلي":"Dark mode","اللغة":"Language","العربية":"Arabic","جلب الآن":"Pull now","إدارة الحلقات":"Manage halaqas","اسم الحلقة الجديدة":"New halaqa name","إضافة حلقة":"Add halaqa","الحسابات":"Accounts","اسم المستخدم":"Username","كلمة مرور":"Password","خانة":"characters","توليد كلمة مرور جديدة":"Generate a new password","توليد":"Generate","صلاحية الحساب":"Account role","مدرس":"Teacher","مشرف":"Supervisor","مدير":"Admin","الحلقة المسندة":"Assigned halaqa","إضافة حساب":"Add account","المزامنة السحابية":"Cloud sync","السحابة":"Cloud","جاري التحقق من الاتصال":"Checking connection","تفعيل المزامنة بين جوالات المدرسين والمدير":"Enable sync between teacher and admin phones","مفتاح":"Key","رمز اختياري":"Optional code","اتركه فارغاً":"Leave empty","حفظ الإعدادات":"Save settings","المزامنة التلقائية":"Auto sync","كل دقيقة":"Every minute","رفع الآن":"Push now","تحميل":"Pull","المدرس":"Teacher","رفع وجلب":"Push & pull","المدير":"Admin","إعدادات الربط لـ":"Connection settings for","فقط":"only","إعدادات المالك المستقلة":"Separate owner settings","هذه الإعدادات خاصة بحساب":"These settings belong to the account","فقط ومفصولة عن إعدادات المشرفين والمدراء والمدرسين":"only, separate from supervisor, admin and teacher settings","الاسم التعريفي للمالك":"Owner display name","تنزيل نسخة أسبوعية على الجهاز":"Download a weekly copy to this device","مفعّل":"Enabled","معطّل":"Disabled","حفظ إعدادات المالك":"Save owner settings","إعدادات النقاط والسعة":"Points & capacity settings","السعة القصوى":"Maximum capacity","نقاط الهدوء":"Quietness points","نقاط صفحة التسميع":"Memorization page points","نقاط صفحة التلاوة":"Reading page points","نقاط إحضار المصحف":"Mushaf points","نقاط المشاركة في الدرس":"Lesson participation points","تحديثات التطبيق":"App updates","الإصدار الحالي":"Current version","التحقق من التحديثات":"Check for updates","إدارة الجلسة":"Session","سيتم طلب تأكيد قبل تسجيل الخروج من هذا الجهاز":"You will be asked to confirm before signing out of this device","تسجيل الخروج":"Sign out","التنقل الرئيسي":"Main navigation","واجهة الأستاذ":"Teacher view","الأستاذ":"Teacher","الشرف":"Honor","إدارة الطلاب":"Manage students","الطلاب":"Students","السجل":"Log","الحلقات والإعدادات":"Halaqas & settings","الإعدادات":"Settings","اسم الطالب":"Student name","الرقم":"Number","الكود":"Code","الحلقة":"Halaqa","إلغاء":"Cancel","حفظ":"Save","نقل الطالب إلى حلقة أخرى":"Move student to another halaqa","اختر الحلقة الجديدة":"Choose the new halaqa","سيتم الاحتفاظ بجميع بيانات الطالب وسجلات حضوره ونقاطه وملاحظاته كما هي":"All the student's data, attendance, points and notes are kept","تأكيد النقل":"Confirm move","تقرير الحلقة الكامل":"Full halaqa report","تقرير طالب محدد":"Single student report","تقرير المشرف":"Supervisor report","ترويسة التقرير":"Report header","من كتابة المدرس":"written by the teacher","مثال":"Example","التقرير اليومي للحلقة":"Daily halaqa report","اسم الأستاذ":"Teacher name","اختياري":"Optional","أ":"Mr","رقم واتساب":"WhatsApp number","اترك رقم الواتساب فارغاً لاختيار أي جهة اتصال أو مجموعة عند فتح واتساب":"Leave the number empty to choose any contact or group when WhatsApp opens","تُحفظ الترويسة واسم الأستاذ تلقائياً":"The header and teacher name are saved automatically","معاينة الرسالة":"Message preview","يمكنك التعديل قبل الإرسال":"You can edit before sending","إغلاق":"Close","نسخ التقرير":"Copy report","إرسال عبر واتساب":"Send via WhatsApp","اختيار الصفحة والسورة":"Choose page and surah","مسح الاختيار":"Clear selection","ابحث باسم السورة أو رقم الصفحة":"Search by surah name or page number","البقرة أو":"Al-Baqarah or","اعتماد المدى":"Apply range","تعديل الحساب":"Edit account","الصلاحية":"Role","لـ":"for","لأسباب أمنية لا تُحفظ كلمات المرور داخل التطبيق ولا يمكن تعديلها إلا من قِبل مدير عبر إرسال رابط إعادة تعيين كلمة المرور":"For security, passwords are not stored in the app and can only be changed by an admin sending a password reset link","إرسال رابط تغيير كلمة المرور":"Send password change link","حفظ التعديلات":"Save changes","اختر نسخة للاستعادة":"Choose a backup to restore","تأكيد تسجيل الخروج":"Confirm sign out","هل أنت متأكد أنك تريد تسجيل الخروج من الحساب":"Are you sure you want to sign out of the account","نعم":"Yes","خروج":"Sign out","تحديث جديد متوفر":"New update available","لاحقاً":"Later","تحديث الآن":"Update now","تحديث إلزامي":"Required update","يتوفر تحديث جديد للتطبيق":"A new app update is available","يجب التحديث للمتابعة":"Update to continue","مسح الذاكرة المؤقتة وإعادة التحميل":"Clear cache and reload","المتابعة مؤقتاً":"Continue temporarily","اختيار":"Choose","اختيار الحلقة":"Choose halaqa","الشهر السابق":"Previous month","الشهر التالي":"Next month","اليوم":"Today","تم":"Done","تأكيد الإجراء":"Confirm action","تأكيد":"Confirm","صفحة":"Page","سورة":"Surah","تعذر الحفظ على الجهاز":"Could not save on this device","ارفع البيانات للسحابة أو صدّر نسخة":"Upload the data to the cloud or export a copy","مالك":"Owner","تم إنهاء الجلسة لأن هذا الحساب لم يعد موجوداً":"Session ended because this account no longer exists","صفحات":"Pages","لا يوجد بعد":"None yet","آخر تسميع":"Last recitation","الحفظ":"Memorized","من":"of","غياب متكرر":"Repeated absence","دوامين":"two sessions","دوامات":"sessions","دواماً":"sessions","ورا بعض":"in a row","آخر حضور":"Last attended","متابعة حفظ":"Memorization of","سمّع":"Recited","صفحات الجزء":"Pages of juz","الطالب بعذر":"Student is excused","تم إغلاق خانات النقاط لتجنب الإضافة بالخطأ":"Point fields are locked to avoid adding by mistake","الطالب غائب":"Student is absent","اختر حالة الطالب أولاً":"Choose the student's status first","حاضر أو متأخر":"present or late","لفتح خانات النقاط":"to unlock points","اختر الصفحة أو السورة":"Choose page or surah","حدد عدد الصفحات أولاً":"Set the number of pages first","لا يوجد طلاب في هذه الحلقة":"No students in this halaqa","السابق":"Previous","التالي":"Next","لا توجد بيانات":"No data","طالب":"Student","كل الحلقات":"All halaqas","لا توجد حسابات أخرى مسجلة":"No other accounts registered","الإصدار":"Version","تم إرسال":"Sent","تأكيد طلب التحقق للبريد":"Confirm email verification","افتح بريدك":"Open your email","واضغط على رابط التفعيل ثم اضغط":"tap the activation link, then tap","الحساب غير مرتبط بصلاحية في التطبيق":"This account has no role in the app","لا توجد حلقات":"No halaqas","اعتماد الاختيار":"Apply selection","المطلوب":"Required","اختر الصفحات يدوياً":"Choose pages manually","قد تكون متفرقة":"may be non-consecutive","المحدد":"Selected","لا توجد نتائج مطابقة":"No matching results","اكتب رقم الصفحة أو اسم السورة لتضييق النتائج":"Type a page number or surah name to narrow the results","نتيجة":"results","حدد عدد صفحات التسميع أولاً":"Set the number of memorization pages first","تعديل طالب":"Edit student","نقل لحلقة":"Move halaqa","حذف الطلاب متاح للمدير و":"Deleting students is available to admin and","تم حذف الطالب":"Student deleted","نقل الطلاب متاح لحساب المدير و":"Moving students is available to admin and","لا توجد حلقة أخرى لنقل الطالب إليها":"There is no other halaqa to move to","الحلقة الحالية":"Current halaqa","هذه الصلاحية للمدير والمشرف و":"This permission is for admin, supervisor and","الاسم":"Name","تم تحميل":"Downloaded","تعديل الحسابات لـ":"Editing accounts is for","رابط قاعدة البيانات غير صالح":"Invalid database URL","دون إنترنت":"Offline","تعذرت المزامنة":"Sync failed","بانتظار الرفع":"Waiting to upload","محفوظ":"Saved","خطأ":"Error","تحقق من صلاحيات":"Check permissions of","منح صلاحية":"Grant permission","للبريد":"to email","وافق فقط إذا كان الحساب معروفاً لك":"Approve only if you know this account","منح":"Grant","رفض":"Deny","غير مفعلة":"Not enabled","محلي فقط":"Local only","فعّل المزامنة وضع رابطاً صحيحاً أولاً":"Enable sync and set a valid URL first","جاري مزامنة حالية":"A sync is in progress","انتظر لحظة":"Wait a moment","بانتظار تسجيل الدخول":"Waiting for sign in","سجّل الدخول بحساب":"Sign in with an account","أولاً":"first","جاري الجلب":"Fetching","متصلة ومحدثة":"Connected and up to date","متصلة":"Connected","لا توجد بيانات بعد":"No data yet","لا توجد بيانات مرفوعة على السحابة بعد":"No data uploaded to the cloud yet","تمت المزامنة من السحابة":"Synced from the cloud","تعذر الاتصال":"Could not connect","تعذر الجلب من السحابة":"Could not fetch from the cloud","جاري الرفع":"Uploading","تعارض مع جهاز آخر":"Conflict with another device","لم يُرفع":"Not uploaded","سجل لطلاب خارج حلقتك":"records of students outside your halaqa","محفوظة على الجهاز":"saved on this device","بعض السجلات لطلاب ليسوا في حلقتك":"Some records are for students not in your halaqa","راجع المشرف":"Ask the supervisor","تم الحفظ":"Saved","تم رفع البيانات إلى السحابة":"Data uploaded to the cloud","فشل الرفع":"Upload failed","البيانات محفوظة محلياً":"Data saved locally","السحابة متصلة":"Cloud connected","آخر نسخة احتياطية":"Last backup","تعذر إنشاء النسخة الاحتياطية":"Could not create backup","استعادة النسخة متاحة للمدير و":"Restoring is available to admin and","سجّل الدخول وفعّل المزامنة أولاً":"Sign in and enable sync first","لا توجد نسخ سحابية بعد":"No cloud backups yet","تعذر جلب قائمة النسخ":"Could not list backups","النسخة غير صالحة":"Invalid backup","تعذر تنزيل النسخة":"Could not download backup","هذه الصلاحية لـ":"This permission is for","أدخل رابطاً صحيحاً يبدأ بـ":"Enter a valid URL starting with","أدخل رابط قاعدة بيانات صحيحاً يبدأ بـ":"Enter a valid database URL starting with","لكن تعذر حفظ نسخة إعدادات الربط في قاعدة البيانات":"but could not save a copy of the connection settings to the database","تعذر حفظ نسخة إعدادات الربط في قاعدة البيانات":"Could not save a copy of the connection settings to the database","تم حفظ إعدادات السحابة":"Cloud settings saved","تم إيقاف المزامنة السحابية":"Cloud sync stopped","سجّل الدخول أولاً":"Sign in first","بانتظار تسجيل الدخول وتفعيل البريد":"Waiting for sign in and email activation","لا يوجد اتصال بالإنترنت":"No internet connection","ستُستأنف المزامنة عند عودته":"Sync will resume when it returns","لم يُحضّر":"Not marked","التاريخ":"Date","لا يوجد طلاب في هذه الحلقة حالياً":"No students in this halaqa currently","تقرير الطالب اليومي":"Daily student report","الحالة":"Status","الهدوء بالحلقة":"Quietness in halaqa","لا":"No","التسميع":"Memorization","التلاوة":"Reading","النقاط":"Points","نقطة":"point","ملاحظة":"Note","جزاكم الله خيرًا على حسن المتابعة":"May God reward you for your follow-up","النقاط والملاحظات":"Points and notes","إحضار المصحف":"Bringing the mushaf","المشاركة":"Participation","طلاب متميزون اليوم":"Outstanding students today","لا يوجد":"None","التقرير فارغ":"The report is empty","تم نسخ التقرير":"Report copied","تعذر النسخ":"Could not copy","حدد النص يدوياً":"Select the text manually","التقرير طويل جداً":"The report is very long","استخدم":"Use","والصقه في واتساب":"and paste it into WhatsApp","أيام حتى":"days until","شهري حتى":"monthly until","أيام مرصودة":"recorded days","طلاب الحلقة":"Halaqa students","إجمالي الحضور":"Total attendance","إجمالي الغياب":"Total absence","لا توجد نتائج مطابقة للبحث":"No matching search results","لا يوجد رصد":"No records","الالتزام":"Commitment","تواريخ التأخر":"Late dates","تواريخ العذر":"Excused dates","رقم":"Number","غياب":"Absence","القائمة التفصيلية بالتواريخ":"Detailed list by date","تواريخ الحضور":"Attendance dates","لا يوجد سجل حضور في هذه الفترة":"No attendance in this period","تواريخ الغياب":"Absence dates","لا يوجد سجل غياب في هذه الفترة":"No absence in this period","عدد الحضور":"Attendance count","عدد الغياب":"Absence count","عدد التأخر":"Late count","عدد الأعذار":"Excuse count","الأيام المرصودة":"Recorded days","تواريخ الأعذار":"Excuse dates","إخفاء كلمة المرور":"Hide password","انتهت جلسة التحقق":"Verification session expired","أدخل البريد وكلمة المرور مجدداً":"Enter email and password again","لم يتم تأكيد البريد بعد":"Email not verified yet","اضغط على الرابط المرسل إلى بريدك ثم أعد المحاولة":"Tap the link sent to your email, then try again","تعذر التحقق من حالة البريد الآن":"Could not check email status now","أدخل البريد وكلمة المرور أولاً لإرسال رابط التحقق":"Enter email and password first to send the verification link","تمت إعادة إرسال رابط التحقق":"Verification link resent","تم إرسال طلبات كثيرة":"Too many requests were sent","انتظر قليلاً":"Wait a little","تعذر إعادة الإرسال":"Could not resend","أدخل البريد الإلكتروني وكلمة المرور":"Enter email and password","الحساب الافتراضي معطّل":"The default account is disabled","سجّل الدخول ببريدك الإلكتروني":"Sign in with your email","أدخل بريداً إلكترونياً صالحاً للدخول":"Enter a valid email to sign in","تم قفل المحاولات مؤقتاً لأمان الحساب":"Attempts temporarily locked for account security","حاول بعد":"Try after","ثانية":"seconds","تعذر تحميل خدمة الدخول":"Could not load the sign-in service","تحقق من الإنترنت ثم أعد المحاولة":"Check your internet and try again","بريدك الإلكتروني غير مفعّل بعد":"Your email is not verified yet","تم إرسال رابط التحقق":"Verification link sent","بيانات الدخول غير صحيحة":"Incorrect sign-in details","تم إيقاف المحاولات":"Attempts stopped","البريد أو كلمة المرور غير صحيحة":"Incorrect email or password","هذا النطاق غير مصرّح في":"This domain is not authorized in","فشل الاتصال":"Connection failed","تحقق من الإنترنت":"Check your internet","محاولات كثيرة":"Too many attempts","حاول لاحقاً":"Try later","تعذر تسجيل الدخول":"Could not sign in","تم تسجيل الخروج":"Signed out","حذف طالب":"Delete student","هل أنت متأكد من حذف الطالب":"Are you sure you want to delete student","وجميع سجلاته":"and all their records","حذف":"Delete","تغيير حالة الطالب":"Change student status","لهذا الطالب نقاط أو تسميع مسجّل اليوم":"This student has points or memorization recorded today","تغيير الحالة سيصفّر نقاط اليوم فقط":"Changing the status will reset today's points only","متابعة":"Continue","تأكيد التغيير":"Confirm change","الحد الأقصى":"Maximum","ألغِ اختيار صفحة أولاً":"Unselect a page first","لا يوجد طلاب دون تسجيل":"No unmarked students","تسجيل":"Mark","طالباً":"students","بتاريخ":"on date","تأكيد التحضير":"Confirm attendance","تم تحضير":"Marked present","تم مسح اليوم":"Today cleared","تم نقل الطالب":"Student moved","إلى":"to","الحلقة الجديدة":"New halaqa","إضافة الطلاب متاحة للمشرف والمدير و":"Adding students is available to supervisor, admin and","تعديل بيانات الطالب متاح للمشرف والمدير و":"Editing students is available to supervisor, admin and","إضافة وتعديل الطلاب متاح للمشرف والمدير و":"Adding and editing students is available to supervisor, admin and","اكتب اسم الطالب":"Write the student name","تم بلوغ السعة":"Capacity reached","تمت إضافة":"Added","تجاوز السعة":"Over capacity","استيراد الطلاب متاح للمشرف والمدير و":"Importing students is available to supervisor, admin and","تم استيراد":"Imported","تم تنزيل النسخة الاحتياطية":"Backup downloaded","استعادة نسخة":"Restore backup","ستُسترجع بيانات النسخة فوق البيانات الحالية":"Backup data will be restored over the current data","تمت الاستعادة":"Restored","ملف غير صالح":"Invalid file","بنية الملف غير صالحة":"Invalid file structure","إضافة الحلقات متاحة للمشرف والمدير و":"Adding halaqas is available to supervisor, admin and","تمت إضافة الحلقة":"Halaqa added","حذف الحلقات متاح للمدير و":"Deleting halaqas is available to admin and","حذف حلقة":"Delete halaqa","حذف الحلقة":"Delete the halaqa","سيُنقل طلابها وحساباتها إلى أول حلقة":"Its students and accounts move to the first halaqa","تم توليد كلمة مرور من":"A password was generated of","إضافة الحسابات متاحة للمدير و":"Adding accounts is available to admin and","إضافة حساب مدير لـ":"Adding an admin account is for","أدخل بريداً إلكترونياً صالحاً":"Enter a valid email","أدخل اسم المستخدم":"Enter a username","اسم المستخدم موجود":"Username exists","هذا البريد مرتبط بحساب آخر":"This email is linked to another account","البريد موجود مسبقاً في":"Email already exists in","سيتم ربطه محلياً":"It will be linked locally","صيغة البريد غير صحيحة":"Invalid email format","كلمة المرور ضعيفة حسب":"Weak password according to","تسجيل الإيميل غير مفعّل في":"Email sign-up is not enabled in","فشل إنشاء حساب":"Failed to create account","انسخها الآن":"Copy it now","ستُخفى تلقائياً بعد":"It will hide automatically after","ثانية ولن تُرفع للسحابة":"seconds and is not uploaded to the cloud","تم إنشاء الحساب":"Account created","كلمة المرور نُسخت":"Password copied","حذف الحسابات لـ":"Deleting accounts is for","لا يمكن حذف حساب المدير":"The admin account cannot be deleted","حذف حساب":"Delete account","حذف الحساب":"Delete account","من التطبيق":"from the app","سيبقى حساب":"The account will remain in","حتى يُعطّل من لوحة":"until disabled from the console of","تعديل كلمة المرور لـ":"Editing the password is for","أدخل بريداً إلكترونياً صالحاً أولاً":"Enter a valid email first","خدمة":"Service","غير متاحة حالياً":"is currently unavailable","جاري الإرسال":"Sending","تم إرسال رابط تغيير كلمة المرور إلى":"Password change link sent to","تعذر إرسال الرابط":"Could not send the link","اسم المستخدم مستخدم لحساب آخر":"Username is used by another account","تم تحديث الحساب":"Account updated","هذه الصلاحية للمالك فقط":"This permission is for the owner only","تم حفظ إعدادات المالك المستقلة":"Separate owner settings saved","هذه الصلاحية للمدير و":"This permission is for admin and","تم حفظ الإعدادات":"Settings saved","الأحد":"Sunday","الإثنين":"Monday","الثلاثاء":"Tuesday","الأربعاء":"Wednesday","الخميس":"Thursday","الجمعة":"Friday","السبت":"Saturday","كانون الثاني":"January","شباط":"February","آذار":"March","نيسان":"April","أيار":"May","حزيران":"June","تموز":"July","آب":"August","أيلول":"September","تشرين الأول":"October","تشرين الثاني":"November","كانون الأول":"December","أحد":"Sun","إثن":"Mon","ثلا":"Tue","أرب":"Wed","خمي":"Thu","جمع":"Fri","سبت":"Sat","نقل إلى حلقة":"Move to halaqa","فترة لائحة الشرف":"Honor board period","فترة السجل":"Log period","تصفية الحالة":"Status filter","تعذر تحميل السجلات المحلية":"Could not load local records","أعد فتح التطبيق":"Reopen the app","يتوفر تحديث جديد":"New update available","جاري التحديث":"Updating","جاري التحقق من التحديثات":"Checking for updates","أنت على أحدث إصدار":"You have the latest version","آخر فحص":"Last check","غير متصل":"Offline","سيتم الفحص تلقائياً عند عودة الإنترنت":"Will check automatically when the internet returns","تعذر التحقق الآن":"Could not check now","جاري تجهيز حزمة التحديث":"Preparing the update package","حجم التحديث":"Update size","ملف":"File","جاري تحميل التحديث":"Downloading update","فشل تطبيق التحديث":"Update failed","يمكنك إعادة المحاولة":"You can try again","أعدنا التحميل لكن الخادم ما زال يعرض النسخة القديمة بدلاً من":"We reloaded but the server still shows the old version instead of","اضغط":"Tap","أو حاول بعد قليل":"or try again shortly","بايت":"bytes","ك":"K","ب":"B","م":"M","صار خطأ غير متوقع":"An unexpected error occurred","أعد فتح التطبيق إذا تكرر":"Reopen the app if it repeats","تنزيل نسخة تلقائية سابقة":"Download a previous automatic copy","متاحة للمدير و":"available to admin and","لا توجد نسخة تلقائية بعد":"No automatic copy yet","تعذرت قراءة النسخة":"Could not read the copy","سجّل الدخول":"Sign in","بوابة المشرف والكادر في مسجد الكسوة الكبير":"Supervisor and staff portal of Al-Kiswah Grand Mosque","حاضر اليوم":"Present today","الحساب":"Account","المستخدم":"User","الاثنين":"Monday","سورة الفاتحة":"Surah Al-Fatihah","سورة البقرة":"Surah Al-Baqarah","سورة آل عمران":"Surah Aal Imran","سورة النساء":"Surah An-Nisa","سورة المائدة":"Surah Al-Maidah","سورة الأنعام":"Surah Al-Anam","سورة الأعراف":"Surah Al-Araf","سورة الأنفال":"Surah Al-Anfal","سورة التوبة":"Surah At-Tawbah","سورة يونس":"Surah Yunus","سورة هود":"Surah Hud","سورة يوسف":"Surah Yusuf","سورة الرعد":"Surah Ar-Rad","سورة إبراهيم":"Surah Ibrahim","سورة الحجر":"Surah Al-Hijr","سورة النحل":"Surah An-Nahl","سورة الإسراء":"Surah Al-Isra","سورة الكهف":"Surah Al-Kahf","سورة مريم":"Surah Maryam","سورة طه":"Surah Ta-Ha","سورة الأنبياء":"Surah Al-Anbiya","سورة الحج":"Surah Al-Hajj","سورة المؤمنون":"Surah Al-Muminun","سورة النور":"Surah An-Nur","سورة الفرقان":"Surah Al-Furqan","سورة الشعراء":"Surah Ash-Shuara","سورة النمل":"Surah An-Naml","سورة القصص":"Surah Al-Qasas","سورة العنكبوت":"Surah Al-Ankabut","سورة الروم":"Surah Ar-Rum","سورة لقمان":"Surah Luqman","سورة السجدة":"Surah As-Sajdah","سورة الأحزاب":"Surah Al-Ahzab","سورة سبأ":"Surah Saba","سورة فاطر":"Surah Fatir","سورة يس":"Surah Ya-Sin","سورة الصافات":"Surah As-Saffat","سورة ص":"Surah Sad","سورة الزمر":"Surah Az-Zumar","سورة غافر":"Surah Ghafir","سورة فصلت":"Surah Fussilat","سورة الشورى":"Surah Ash-Shura","سورة الزخرف":"Surah Az-Zukhruf","سورة الدخان":"Surah Ad-Dukhan","سورة الجاثية":"Surah Al-Jathiyah","سورة الأحقاف":"Surah Al-Ahqaf","سورة محمد":"Surah Muhammad","سورة الفتح":"Surah Al-Fath","سورة الحجرات":"Surah Al-Hujurat","سورة ق":"Surah Qaf","سورة الذاريات":"Surah Adh-Dhariyat","سورة الطور":"Surah At-Tur","سورة النجم":"Surah An-Najm","سورة القمر":"Surah Al-Qamar","سورة الرحمن":"Surah Ar-Rahman","سورة الواقعة":"Surah Al-Waqiah","سورة الحديد":"Surah Al-Hadid","سورة المجادلة":"Surah Al-Mujadilah","سورة الحشر":"Surah Al-Hashr","سورة الممتحنة":"Surah Al-Mumtahanah","سورة الصف":"Surah As-Saff","سورة الجمعة":"Surah Al-Jumuah","سورة المنافقون":"Surah Al-Munafiqun","سورة التغابن":"Surah At-Taghabun","سورة الطلاق":"Surah At-Talaq","سورة التحريم":"Surah At-Tahrim","سورة الملك":"Surah Al-Mulk","سورة القلم":"Surah Al-Qalam","سورة الحاقة":"Surah Al-Haqqah","سورة المعارج":"Surah Al-Maarij","سورة نوح":"Surah Nuh","سورة الجن":"Surah Al-Jinn","سورة المزمل":"Surah Al-Muzzammil","سورة المدثر":"Surah Al-Muddaththir","سورة القيامة":"Surah Al-Qiyamah","سورة الإنسان":"Surah Al-Insan","سورة المرسلات":"Surah Al-Mursalat","سورة النبأ":"Surah An-Naba","سورة النازعات":"Surah An-Naziat","سورة عبس":"Surah Abasa","سورة التكوير":"Surah At-Takwir","سورة الانفطار":"Surah Al-Infitar","سورة المطففين":"Surah Al-Mutaffifin","سورة الانشقاق":"Surah Al-Inshiqaq","سورة البروج":"Surah Al-Buruj","سورة الطارق":"Surah At-Tariq","سورة الأعلى":"Surah Al-Ala","سورة الغاشية":"Surah Al-Ghashiyah","سورة الفجر":"Surah Al-Fajr","سورة البلد":"Surah Al-Balad","سورة الشمس":"Surah Ash-Shams","سورة الليل":"Surah Al-Layl","سورة الضحى":"Surah Ad-Duha","سورة الشرح":"Surah Ash-Sharh","سورة التين":"Surah At-Tin","سورة العلق":"Surah Al-Alaq","سورة القدر":"Surah Al-Qadr","سورة البينة":"Surah Al-Bayyinah","سورة الزلزلة":"Surah Az-Zalzalah","سورة العاديات":"Surah Al-Adiyat","سورة القارعة":"Surah Al-Qariah","سورة التكاثر":"Surah At-Takathur","سورة العصر":"Surah Al-Asr","سورة الهمزة":"Surah Al-Humazah","سورة الفيل":"Surah Al-Fil","سورة قريش":"Surah Quraysh","سورة الماعون":"Surah Al-Maun","سورة الكوثر":"Surah Al-Kawthar","سورة الكافرون":"Surah Al-Kafirun","سورة النصر":"Surah An-Nasr","سورة المسد":"Surah Al-Masad","سورة الإخلاص":"Surah Al-Ikhlas","سورة الفلق":"Surah Al-Falaq","سورة الناس":"Surah An-Nas"};
+  const EN = {"تحميل قالب Excel فارغ":"Download empty Excel template","فارغ":"(empty)","تحميل قالب":"Download template","سجل تسجيل الدخول":"Sign-in log","تحديث":"Refresh","عملية دخول لكل الحسابات":"sign-ins across all accounts","عرض المزيد":"Show more","إلزامي":"required","التقرير اليومي":"Daily report","إضافة جماعية أو استيراد من":"Bulk add or import from","اختر الأجزاء":"pick juz","الأجزاء المحفوظة":"Memorized juz","المحفوظ السابق":"Memorized before","رقم واتساب ولي الأمر":"Guardian WhatsApp number","رقم ولي الأمر":"Guardian number","كل طالب في سطر":"One student per line","مسح":"Clear","نظام حضور ونقاط طلاب المسجد":"Mosque student attendance & points","سجّل الدخول بحسابك":"Sign in to your account","البريد الإلكتروني":"Email","كلمة المرور":"Password","إظهار كلمة المرور":"Show password","تسجيل الدخول":"Sign in","التحقق من البريد الإلكتروني مطلوب":"Email verification required","تم إرسال رابط التحقق إلى بريدك":"A verification link was sent to your email","افتح صندوق الوارد":"Open your inbox","أو الرسائل غير المرغوب فيها":"or spam folder","واضغط على الرابط ثم اضغط":"and tap the link, then tap","تحققت الآن":"I've verified","إعادة الإرسال":"Resend","مسجد الكسوة الكبير":"Al-Kiswah Grand Mosque","جميع الحقوق محفوظة":"All rights reserved","أهلاً بك":"Welcome","اختيار التاريخ":"Pick a date","إرسال تقرير واتساب":"Send WhatsApp report","بحث بالاسم أو الرقم":"Search by name or number","الكل":"All","لم يُسجَّل":"Not marked","حاضر":"Present","غائب":"Absent","متأخر":"Late","بعذر":"Excused","تحضير الباقين":"Mark the rest present","لائحة الشرف":"Honor board","اليوم المحدد":"Selected day","آخر":"Last","أيام":"days","شهري":"Monthly","التراكمي الكامل":"All-time","تصدير":"Export","طباعة":"Print","الطالب":"Student","المجموع":"Total","التراكمي":"Cumulative","حضور":"Attendance","هدوء":"Quietness","تسميع":"Memorization","تلاوة":"Reading","مصحف":"Mushaf","مشاركة":"Participation","قائمة طلاب الحلقة":"Halaqa students","إضافة طالب":"Add student","إضافة جماعية أو استيراد":"Bulk add or import","للحلقة الحالية":"to the current halaqa","اكتب اسم كل طالب في سطر":"Write one student name per line","إضافة القائمة":"Add list","استيراد":"Import","نسخة":"Copy","استعادة":"Restore","استعادة من السحابة":"Restore from cloud","سجل الحضور والغياب":"Attendance log","بحث باسم الطالب أو رقمه":"Search by student name or number","توسيع":"Expand","طي الكل":"Collapse all","معلومات الحساب":"Account info","المظهر واللغة":"Appearance & language","وضع العرض":"Display mode","الوضع النهاري":"Light mode","الوضع الليلي":"Dark mode","اللغة":"Language","العربية":"Arabic","جلب الآن":"Pull now","إدارة الحلقات":"Manage halaqas","اسم الحلقة الجديدة":"New halaqa name","إضافة حلقة":"Add halaqa","الحسابات":"Accounts","اسم المستخدم":"Username","كلمة مرور":"Password","خانة":"characters","توليد كلمة مرور جديدة":"Generate a new password","توليد":"Generate","صلاحية الحساب":"Account role","مدرس":"Teacher","مشرف":"Supervisor","مدير":"Admin","الحلقة المسندة":"Assigned halaqa","إضافة حساب":"Add account","المزامنة السحابية":"Cloud sync","السحابة":"Cloud","جاري التحقق من الاتصال":"Checking connection","تفعيل المزامنة بين جوالات المدرسين والمدير":"Enable sync between teacher and admin phones","مفتاح":"Key","رمز اختياري":"Optional code","اتركه فارغاً":"Leave empty","حفظ الإعدادات":"Save settings","المزامنة التلقائية":"Auto sync","كل دقيقة":"Every minute","رفع الآن":"Push now","تحميل":"Pull","المدرس":"Teacher","رفع وجلب":"Push & pull","المدير":"Admin","إعدادات الربط لـ":"Connection settings for","فقط":"only","إعدادات المالك المستقلة":"Separate owner settings","هذه الإعدادات خاصة بحساب":"These settings belong to the account","فقط ومفصولة عن إعدادات المشرفين والمدراء والمدرسين":"only, separate from supervisor, admin and teacher settings","الاسم التعريفي للمالك":"Owner display name","تنزيل نسخة أسبوعية على الجهاز":"Download a weekly copy to this device","مفعّل":"Enabled","معطّل":"Disabled","حفظ إعدادات المالك":"Save owner settings","إعدادات النقاط والسعة":"Points & capacity settings","السعة القصوى":"Maximum capacity","نقاط الهدوء":"Quietness points","نقاط صفحة التسميع":"Memorization page points","نقاط صفحة التلاوة":"Reading page points","نقاط إحضار المصحف":"Mushaf points","نقاط المشاركة في الدرس":"Lesson participation points","تحديثات التطبيق":"App updates","الإصدار الحالي":"Current version","التحقق من التحديثات":"Check for updates","إدارة الجلسة":"Session","سيتم طلب تأكيد قبل تسجيل الخروج من هذا الجهاز":"You will be asked to confirm before signing out of this device","تسجيل الخروج":"Sign out","التنقل الرئيسي":"Main navigation","واجهة الأستاذ":"Teacher view","الأستاذ":"Teacher","الشرف":"Honor","إدارة الطلاب":"Manage students","الطلاب":"Students","السجل":"Log","الحلقات والإعدادات":"Halaqas & settings","الإعدادات":"Settings","اسم الطالب":"Student name","الرقم":"Number","الكود":"Code","الحلقة":"Halaqa","إلغاء":"Cancel","حفظ":"Save","نقل الطالب إلى حلقة أخرى":"Move student to another halaqa","اختر الحلقة الجديدة":"Choose the new halaqa","سيتم الاحتفاظ بجميع بيانات الطالب وسجلات حضوره ونقاطه وملاحظاته كما هي":"All the student's data, attendance, points and notes are kept","تأكيد النقل":"Confirm move","تقرير الحلقة الكامل":"Full halaqa report","تقرير طالب محدد":"Single student report","تقرير المشرف":"Supervisor report","ترويسة التقرير":"Report header","من كتابة المدرس":"written by the teacher","مثال":"Example","التقرير اليومي للحلقة":"Daily halaqa report","اسم الأستاذ":"Teacher name","اختياري":"Optional","أ":"Mr","رقم واتساب":"WhatsApp number","اترك رقم الواتساب فارغاً لاختيار أي جهة اتصال أو مجموعة عند فتح واتساب":"Leave the number empty to choose any contact or group when WhatsApp opens","تُحفظ الترويسة واسم الأستاذ تلقائياً":"The header and teacher name are saved automatically","معاينة الرسالة":"Message preview","يمكنك التعديل قبل الإرسال":"You can edit before sending","إغلاق":"Close","نسخ التقرير":"Copy report","إرسال عبر واتساب":"Send via WhatsApp","اختيار الصفحة والسورة":"Choose page and surah","مسح الاختيار":"Clear selection","ابحث باسم السورة أو رقم الصفحة":"Search by surah name or page number","البقرة أو":"Al-Baqarah or","اعتماد المدى":"Apply range","تعديل الحساب":"Edit account","الصلاحية":"Role","لـ":"for","لأسباب أمنية لا تُحفظ كلمات المرور داخل التطبيق ولا يمكن تعديلها إلا من قِبل مدير عبر إرسال رابط إعادة تعيين كلمة المرور":"For security, passwords are not stored in the app and can only be changed by an admin sending a password reset link","إرسال رابط تغيير كلمة المرور":"Send password change link","حفظ التعديلات":"Save changes","اختر نسخة للاستعادة":"Choose a backup to restore","تأكيد تسجيل الخروج":"Confirm sign out","هل أنت متأكد أنك تريد تسجيل الخروج من الحساب":"Are you sure you want to sign out of the account","نعم":"Yes","خروج":"Sign out","تحديث جديد متوفر":"New update available","لاحقاً":"Later","تحديث الآن":"Update now","تحديث إلزامي":"Required update","يتوفر تحديث جديد للتطبيق":"A new app update is available","يجب التحديث للمتابعة":"Update to continue","مسح الذاكرة المؤقتة وإعادة التحميل":"Clear cache and reload","المتابعة مؤقتاً":"Continue temporarily","اختيار":"Choose","اختيار الحلقة":"Choose halaqa","الشهر السابق":"Previous month","الشهر التالي":"Next month","اليوم":"Today","تم":"Done","تأكيد الإجراء":"Confirm action","تأكيد":"Confirm","صفحة":"Page","سورة":"Surah","تعذر الحفظ على الجهاز":"Could not save on this device","ارفع البيانات للسحابة أو صدّر نسخة":"Upload the data to the cloud or export a copy","مالك":"Owner","تم إنهاء الجلسة لأن هذا الحساب لم يعد موجوداً":"Session ended because this account no longer exists","صفحات":"Pages","لا يوجد بعد":"None yet","آخر تسميع":"Last recitation","الحفظ":"Memorized","من":"of","غياب متكرر":"Repeated absence","دوامين":"two sessions","دوامات":"sessions","دواماً":"sessions","ورا بعض":"in a row","آخر حضور":"Last attended","متابعة حفظ":"Memorization of","سمّع":"Recited","صفحات الجزء":"Pages of juz","الطالب بعذر":"Student is excused","تم إغلاق خانات النقاط لتجنب الإضافة بالخطأ":"Point fields are locked to avoid adding by mistake","الطالب غائب":"Student is absent","اختر حالة الطالب أولاً":"Choose the student's status first","حاضر أو متأخر":"present or late","لفتح خانات النقاط":"to unlock points","اختر الصفحة أو السورة":"Choose page or surah","حدد عدد الصفحات أولاً":"Set the number of pages first","لا يوجد طلاب في هذه الحلقة":"No students in this halaqa","السابق":"Previous","التالي":"Next","لا توجد بيانات":"No data","طالب":"Student","كل الحلقات":"All halaqas","لا توجد حسابات أخرى مسجلة":"No other accounts registered","الإصدار":"Version","تم إرسال":"Sent","تأكيد طلب التحقق للبريد":"Confirm email verification","افتح بريدك":"Open your email","واضغط على رابط التفعيل ثم اضغط":"tap the activation link, then tap","الحساب غير مرتبط بصلاحية في التطبيق":"This account has no role in the app","لا توجد حلقات":"No halaqas","اعتماد الاختيار":"Apply selection","المطلوب":"Required","اختر الصفحات يدوياً":"Choose pages manually","قد تكون متفرقة":"may be non-consecutive","المحدد":"Selected","لا توجد نتائج مطابقة":"No matching results","اكتب رقم الصفحة أو اسم السورة لتضييق النتائج":"Type a page number or surah name to narrow the results","نتيجة":"results","حدد عدد صفحات التسميع أولاً":"Set the number of memorization pages first","تعديل طالب":"Edit student","نقل لحلقة":"Move halaqa","حذف الطلاب متاح للمدير و":"Deleting students is available to admin and","تم حذف الطالب":"Student deleted","نقل الطلاب متاح لحساب المدير و":"Moving students is available to admin and","لا توجد حلقة أخرى لنقل الطالب إليها":"There is no other halaqa to move to","الحلقة الحالية":"Current halaqa","هذه الصلاحية للمدير والمشرف و":"This permission is for admin, supervisor and","الاسم":"Name","تم تحميل":"Downloaded","تعديل الحسابات لـ":"Editing accounts is for","رابط قاعدة البيانات غير صالح":"Invalid database URL","دون إنترنت":"Offline","تعذرت المزامنة":"Sync failed","بانتظار الرفع":"Waiting to upload","محفوظ":"Saved","خطأ":"Error","تحقق من صلاحيات":"Check permissions of","منح صلاحية":"Grant permission","للبريد":"to email","وافق فقط إذا كان الحساب معروفاً لك":"Approve only if you know this account","منح":"Grant","رفض":"Deny","غير مفعلة":"Not enabled","محلي فقط":"Local only","فعّل المزامنة وضع رابطاً صحيحاً أولاً":"Enable sync and set a valid URL first","جاري مزامنة حالية":"A sync is in progress","انتظر لحظة":"Wait a moment","بانتظار تسجيل الدخول":"Waiting for sign in","سجّل الدخول بحساب":"Sign in with an account","أولاً":"first","جاري الجلب":"Fetching","متصلة ومحدثة":"Connected and up to date","متصلة":"Connected","لا توجد بيانات بعد":"No data yet","لا توجد بيانات مرفوعة على السحابة بعد":"No data uploaded to the cloud yet","تمت المزامنة من السحابة":"Synced from the cloud","تعذر الاتصال":"Could not connect","تعذر الجلب من السحابة":"Could not fetch from the cloud","جاري الرفع":"Uploading","تعارض مع جهاز آخر":"Conflict with another device","لم يُرفع":"Not uploaded","سجل لطلاب خارج حلقتك":"records of students outside your halaqa","محفوظة على الجهاز":"saved on this device","بعض السجلات لطلاب ليسوا في حلقتك":"Some records are for students not in your halaqa","راجع المشرف":"Ask the supervisor","تم الحفظ":"Saved","تم رفع البيانات إلى السحابة":"Data uploaded to the cloud","فشل الرفع":"Upload failed","البيانات محفوظة محلياً":"Data saved locally","السحابة متصلة":"Cloud connected","آخر نسخة احتياطية":"Last backup","تعذر إنشاء النسخة الاحتياطية":"Could not create backup","استعادة النسخة متاحة للمدير و":"Restoring is available to admin and","سجّل الدخول وفعّل المزامنة أولاً":"Sign in and enable sync first","لا توجد نسخ سحابية بعد":"No cloud backups yet","تعذر جلب قائمة النسخ":"Could not list backups","النسخة غير صالحة":"Invalid backup","تعذر تنزيل النسخة":"Could not download backup","هذه الصلاحية لـ":"This permission is for","أدخل رابطاً صحيحاً يبدأ بـ":"Enter a valid URL starting with","أدخل رابط قاعدة بيانات صحيحاً يبدأ بـ":"Enter a valid database URL starting with","لكن تعذر حفظ نسخة إعدادات الربط في قاعدة البيانات":"but could not save a copy of the connection settings to the database","تعذر حفظ نسخة إعدادات الربط في قاعدة البيانات":"Could not save a copy of the connection settings to the database","تم حفظ إعدادات السحابة":"Cloud settings saved","تم إيقاف المزامنة السحابية":"Cloud sync stopped","سجّل الدخول أولاً":"Sign in first","بانتظار تسجيل الدخول وتفعيل البريد":"Waiting for sign in and email activation","لا يوجد اتصال بالإنترنت":"No internet connection","ستُستأنف المزامنة عند عودته":"Sync will resume when it returns","لم يُحضّر":"Not marked","التاريخ":"Date","لا يوجد طلاب في هذه الحلقة حالياً":"No students in this halaqa currently","تقرير الطالب اليومي":"Daily student report","الحالة":"Status","الهدوء بالحلقة":"Quietness in halaqa","لا":"No","التسميع":"Memorization","التلاوة":"Reading","النقاط":"Points","نقطة":"point","ملاحظة":"Note","جزاكم الله خيرًا على حسن المتابعة":"May God reward you for your follow-up","النقاط والملاحظات":"Points and notes","إحضار المصحف":"Bringing the mushaf","المشاركة":"Participation","طلاب متميزون اليوم":"Outstanding students today","لا يوجد":"None","التقرير فارغ":"The report is empty","تم نسخ التقرير":"Report copied","تعذر النسخ":"Could not copy","حدد النص يدوياً":"Select the text manually","التقرير طويل جداً":"The report is very long","استخدم":"Use","والصقه في واتساب":"and paste it into WhatsApp","أيام حتى":"days until","شهري حتى":"monthly until","أيام مرصودة":"recorded days","طلاب الحلقة":"Halaqa students","إجمالي الحضور":"Total attendance","إجمالي الغياب":"Total absence","لا توجد نتائج مطابقة للبحث":"No matching search results","لا يوجد رصد":"No records","الالتزام":"Commitment","تواريخ التأخر":"Late dates","تواريخ العذر":"Excused dates","رقم":"Number","غياب":"Absence","القائمة التفصيلية بالتواريخ":"Detailed list by date","تواريخ الحضور":"Attendance dates","لا يوجد سجل حضور في هذه الفترة":"No attendance in this period","تواريخ الغياب":"Absence dates","لا يوجد سجل غياب في هذه الفترة":"No absence in this period","عدد الحضور":"Attendance count","عدد الغياب":"Absence count","عدد التأخر":"Late count","عدد الأعذار":"Excuse count","الأيام المرصودة":"Recorded days","تواريخ الأعذار":"Excuse dates","إخفاء كلمة المرور":"Hide password","انتهت جلسة التحقق":"Verification session expired","أدخل البريد وكلمة المرور مجدداً":"Enter email and password again","لم يتم تأكيد البريد بعد":"Email not verified yet","اضغط على الرابط المرسل إلى بريدك ثم أعد المحاولة":"Tap the link sent to your email, then try again","تعذر التحقق من حالة البريد الآن":"Could not check email status now","أدخل البريد وكلمة المرور أولاً لإرسال رابط التحقق":"Enter email and password first to send the verification link","تمت إعادة إرسال رابط التحقق":"Verification link resent","تم إرسال طلبات كثيرة":"Too many requests were sent","انتظر قليلاً":"Wait a little","تعذر إعادة الإرسال":"Could not resend","أدخل البريد الإلكتروني وكلمة المرور":"Enter email and password","الحساب الافتراضي معطّل":"The default account is disabled","سجّل الدخول ببريدك الإلكتروني":"Sign in with your email","أدخل بريداً إلكترونياً صالحاً للدخول":"Enter a valid email to sign in","تم قفل المحاولات مؤقتاً لأمان الحساب":"Attempts temporarily locked for account security","حاول بعد":"Try after","ثانية":"seconds","تعذر تحميل خدمة الدخول":"Could not load the sign-in service","تحقق من الإنترنت ثم أعد المحاولة":"Check your internet and try again","بريدك الإلكتروني غير مفعّل بعد":"Your email is not verified yet","تم إرسال رابط التحقق":"Verification link sent","بيانات الدخول غير صحيحة":"Incorrect sign-in details","تم إيقاف المحاولات":"Attempts stopped","البريد أو كلمة المرور غير صحيحة":"Incorrect email or password","هذا النطاق غير مصرّح في":"This domain is not authorized in","فشل الاتصال":"Connection failed","تحقق من الإنترنت":"Check your internet","محاولات كثيرة":"Too many attempts","حاول لاحقاً":"Try later","تعذر تسجيل الدخول":"Could not sign in","تم تسجيل الخروج":"Signed out","حذف طالب":"Delete student","هل أنت متأكد من حذف الطالب":"Are you sure you want to delete student","وجميع سجلاته":"and all their records","حذف":"Delete","تغيير حالة الطالب":"Change student status","لهذا الطالب نقاط أو تسميع مسجّل اليوم":"This student has points or memorization recorded today","تغيير الحالة سيصفّر نقاط اليوم فقط":"Changing the status will reset today's points only","متابعة":"Continue","تأكيد التغيير":"Confirm change","الحد الأقصى":"Maximum","ألغِ اختيار صفحة أولاً":"Unselect a page first","لا يوجد طلاب دون تسجيل":"No unmarked students","تسجيل":"Mark","طالباً":"students","بتاريخ":"on date","تأكيد التحضير":"Confirm attendance","تم تحضير":"Marked present","تم مسح اليوم":"Today cleared","تم نقل الطالب":"Student moved","إلى":"to","الحلقة الجديدة":"New halaqa","إضافة الطلاب متاحة للمشرف والمدير و":"Adding students is available to supervisor, admin and","تعديل بيانات الطالب متاح للمشرف والمدير و":"Editing students is available to supervisor, admin and","إضافة وتعديل الطلاب متاح للمشرف والمدير و":"Adding and editing students is available to supervisor, admin and","اكتب اسم الطالب":"Write the student name","تم بلوغ السعة":"Capacity reached","تمت إضافة":"Added","تجاوز السعة":"Over capacity","استيراد الطلاب متاح للمشرف والمدير و":"Importing students is available to supervisor, admin and","تم استيراد":"Imported","تم تنزيل النسخة الاحتياطية":"Backup downloaded","استعادة نسخة":"Restore backup","ستُسترجع بيانات النسخة فوق البيانات الحالية":"Backup data will be restored over the current data","تمت الاستعادة":"Restored","ملف غير صالح":"Invalid file","بنية الملف غير صالحة":"Invalid file structure","إضافة الحلقات متاحة للمشرف والمدير و":"Adding halaqas is available to supervisor, admin and","تمت إضافة الحلقة":"Halaqa added","حذف الحلقات متاح للمدير و":"Deleting halaqas is available to admin and","حذف حلقة":"Delete halaqa","حذف الحلقة":"Delete the halaqa","سيُنقل طلابها وحساباتها إلى أول حلقة":"Its students and accounts move to the first halaqa","تم توليد كلمة مرور من":"A password was generated of","إضافة الحسابات متاحة للمدير و":"Adding accounts is available to admin and","إضافة حساب مدير لـ":"Adding an admin account is for","أدخل بريداً إلكترونياً صالحاً":"Enter a valid email","أدخل اسم المستخدم":"Enter a username","اسم المستخدم موجود":"Username exists","هذا البريد مرتبط بحساب آخر":"This email is linked to another account","البريد موجود مسبقاً في":"Email already exists in","سيتم ربطه محلياً":"It will be linked locally","صيغة البريد غير صحيحة":"Invalid email format","كلمة المرور ضعيفة حسب":"Weak password according to","تسجيل الإيميل غير مفعّل في":"Email sign-up is not enabled in","فشل إنشاء حساب":"Failed to create account","انسخها الآن":"Copy it now","ستُخفى تلقائياً بعد":"It will hide automatically after","ثانية ولن تُرفع للسحابة":"seconds and is not uploaded to the cloud","تم إنشاء الحساب":"Account created","كلمة المرور نُسخت":"Password copied","حذف الحسابات لـ":"Deleting accounts is for","لا يمكن حذف حساب المدير":"The admin account cannot be deleted","حذف حساب":"Delete account","حذف الحساب":"Delete account","من التطبيق":"from the app","سيبقى حساب":"The account will remain in","حتى يُعطّل من لوحة":"until disabled from the console of","تعديل كلمة المرور لـ":"Editing the password is for","أدخل بريداً إلكترونياً صالحاً أولاً":"Enter a valid email first","خدمة":"Service","غير متاحة حالياً":"is currently unavailable","جاري الإرسال":"Sending","تم إرسال رابط تغيير كلمة المرور إلى":"Password change link sent to","تعذر إرسال الرابط":"Could not send the link","اسم المستخدم مستخدم لحساب آخر":"Username is used by another account","تم تحديث الحساب":"Account updated","هذه الصلاحية للمالك فقط":"This permission is for the owner only","تم حفظ إعدادات المالك المستقلة":"Separate owner settings saved","هذه الصلاحية للمدير و":"This permission is for admin and","تم حفظ الإعدادات":"Settings saved","الأحد":"Sunday","الإثنين":"Monday","الثلاثاء":"Tuesday","الأربعاء":"Wednesday","الخميس":"Thursday","الجمعة":"Friday","السبت":"Saturday","كانون الثاني":"January","شباط":"February","آذار":"March","نيسان":"April","أيار":"May","حزيران":"June","تموز":"July","آب":"August","أيلول":"September","تشرين الأول":"October","تشرين الثاني":"November","كانون الأول":"December","أحد":"Sun","إثن":"Mon","ثلا":"Tue","أرب":"Wed","خمي":"Thu","جمع":"Fri","سبت":"Sat","نقل إلى حلقة":"Move to halaqa","فترة لائحة الشرف":"Honor board period","فترة السجل":"Log period","تصفية الحالة":"Status filter","تعذر تحميل السجلات المحلية":"Could not load local records","أعد فتح التطبيق":"Reopen the app","يتوفر تحديث جديد":"New update available","جاري التحديث":"Updating","جاري التحقق من التحديثات":"Checking for updates","أنت على أحدث إصدار":"You have the latest version","آخر فحص":"Last check","غير متصل":"Offline","سيتم الفحص تلقائياً عند عودة الإنترنت":"Will check automatically when the internet returns","تعذر التحقق الآن":"Could not check now","جاري تجهيز حزمة التحديث":"Preparing the update package","حجم التحديث":"Update size","ملف":"File","جاري تحميل التحديث":"Downloading update","فشل تطبيق التحديث":"Update failed","يمكنك إعادة المحاولة":"You can try again","أعدنا التحميل لكن الخادم ما زال يعرض النسخة القديمة بدلاً من":"We reloaded but the server still shows the old version instead of","اضغط":"Tap","أو حاول بعد قليل":"or try again shortly","بايت":"bytes","ك":"K","ب":"B","م":"M","صار خطأ غير متوقع":"An unexpected error occurred","أعد فتح التطبيق إذا تكرر":"Reopen the app if it repeats","تنزيل نسخة تلقائية سابقة":"Download a previous automatic copy","متاحة للمدير و":"available to admin and","لا توجد نسخة تلقائية بعد":"No automatic copy yet","تعذرت قراءة النسخة":"Could not read the copy","سجّل الدخول":"Sign in","بوابة المشرف والكادر في مسجد الكسوة الكبير":"Supervisor and staff portal of Al-Kiswah Grand Mosque","حاضر اليوم":"Present today","الحساب":"Account","المستخدم":"User","الاثنين":"Monday","سورة الفاتحة":"Surah Al-Fatihah","سورة البقرة":"Surah Al-Baqarah","سورة آل عمران":"Surah Aal Imran","سورة النساء":"Surah An-Nisa","سورة المائدة":"Surah Al-Maidah","سورة الأنعام":"Surah Al-Anam","سورة الأعراف":"Surah Al-Araf","سورة الأنفال":"Surah Al-Anfal","سورة التوبة":"Surah At-Tawbah","سورة يونس":"Surah Yunus","سورة هود":"Surah Hud","سورة يوسف":"Surah Yusuf","سورة الرعد":"Surah Ar-Rad","سورة إبراهيم":"Surah Ibrahim","سورة الحجر":"Surah Al-Hijr","سورة النحل":"Surah An-Nahl","سورة الإسراء":"Surah Al-Isra","سورة الكهف":"Surah Al-Kahf","سورة مريم":"Surah Maryam","سورة طه":"Surah Ta-Ha","سورة الأنبياء":"Surah Al-Anbiya","سورة الحج":"Surah Al-Hajj","سورة المؤمنون":"Surah Al-Muminun","سورة النور":"Surah An-Nur","سورة الفرقان":"Surah Al-Furqan","سورة الشعراء":"Surah Ash-Shuara","سورة النمل":"Surah An-Naml","سورة القصص":"Surah Al-Qasas","سورة العنكبوت":"Surah Al-Ankabut","سورة الروم":"Surah Ar-Rum","سورة لقمان":"Surah Luqman","سورة السجدة":"Surah As-Sajdah","سورة الأحزاب":"Surah Al-Ahzab","سورة سبأ":"Surah Saba","سورة فاطر":"Surah Fatir","سورة يس":"Surah Ya-Sin","سورة الصافات":"Surah As-Saffat","سورة ص":"Surah Sad","سورة الزمر":"Surah Az-Zumar","سورة غافر":"Surah Ghafir","سورة فصلت":"Surah Fussilat","سورة الشورى":"Surah Ash-Shura","سورة الزخرف":"Surah Az-Zukhruf","سورة الدخان":"Surah Ad-Dukhan","سورة الجاثية":"Surah Al-Jathiyah","سورة الأحقاف":"Surah Al-Ahqaf","سورة محمد":"Surah Muhammad","سورة الفتح":"Surah Al-Fath","سورة الحجرات":"Surah Al-Hujurat","سورة ق":"Surah Qaf","سورة الذاريات":"Surah Adh-Dhariyat","سورة الطور":"Surah At-Tur","سورة النجم":"Surah An-Najm","سورة القمر":"Surah Al-Qamar","سورة الرحمن":"Surah Ar-Rahman","سورة الواقعة":"Surah Al-Waqiah","سورة الحديد":"Surah Al-Hadid","سورة المجادلة":"Surah Al-Mujadilah","سورة الحشر":"Surah Al-Hashr","سورة الممتحنة":"Surah Al-Mumtahanah","سورة الصف":"Surah As-Saff","سورة الجمعة":"Surah Al-Jumuah","سورة المنافقون":"Surah Al-Munafiqun","سورة التغابن":"Surah At-Taghabun","سورة الطلاق":"Surah At-Talaq","سورة التحريم":"Surah At-Tahrim","سورة الملك":"Surah Al-Mulk","سورة القلم":"Surah Al-Qalam","سورة الحاقة":"Surah Al-Haqqah","سورة المعارج":"Surah Al-Maarij","سورة نوح":"Surah Nuh","سورة الجن":"Surah Al-Jinn","سورة المزمل":"Surah Al-Muzzammil","سورة المدثر":"Surah Al-Muddaththir","سورة القيامة":"Surah Al-Qiyamah","سورة الإنسان":"Surah Al-Insan","سورة المرسلات":"Surah Al-Mursalat","سورة النبأ":"Surah An-Naba","سورة النازعات":"Surah An-Naziat","سورة عبس":"Surah Abasa","سورة التكوير":"Surah At-Takwir","سورة الانفطار":"Surah Al-Infitar","سورة المطففين":"Surah Al-Mutaffifin","سورة الانشقاق":"Surah Al-Inshiqaq","سورة البروج":"Surah Al-Buruj","سورة الطارق":"Surah At-Tariq","سورة الأعلى":"Surah Al-Ala","سورة الغاشية":"Surah Al-Ghashiyah","سورة الفجر":"Surah Al-Fajr","سورة البلد":"Surah Al-Balad","سورة الشمس":"Surah Ash-Shams","سورة الليل":"Surah Al-Layl","سورة الضحى":"Surah Ad-Duha","سورة الشرح":"Surah Ash-Sharh","سورة التين":"Surah At-Tin","سورة العلق":"Surah Al-Alaq","سورة القدر":"Surah Al-Qadr","سورة البينة":"Surah Al-Bayyinah","سورة الزلزلة":"Surah Az-Zalzalah","سورة العاديات":"Surah Al-Adiyat","سورة القارعة":"Surah Al-Qariah","سورة التكاثر":"Surah At-Takathur","سورة العصر":"Surah Al-Asr","سورة الهمزة":"Surah Al-Humazah","سورة الفيل":"Surah Al-Fil","سورة قريش":"Surah Quraysh","سورة الماعون":"Surah Al-Maun","سورة الكوثر":"Surah Al-Kawthar","سورة الكافرون":"Surah Al-Kafirun","سورة النصر":"Surah An-Nasr","سورة المسد":"Surah Al-Masad","سورة الإخلاص":"Surah Al-Ikhlas","سورة الفلق":"Surah Al-Falaq","سورة الناس":"Surah An-Nas"};
   const SUR = window.hzSurahEn = {"الفاتحة":"Al-Fatihah","البقرة":"Al-Baqarah","آل عمران":"Aal Imran","النساء":"An-Nisa","المائدة":"Al-Maidah","الأنعام":"Al-Anam","الأعراف":"Al-Araf","الأنفال":"Al-Anfal","التوبة":"At-Tawbah","يونس":"Yunus","هود":"Hud","يوسف":"Yusuf","الرعد":"Ar-Rad","إبراهيم":"Ibrahim","الحجر":"Al-Hijr","النحل":"An-Nahl","الإسراء":"Al-Isra","الكهف":"Al-Kahf","مريم":"Maryam","طه":"Ta-Ha","الأنبياء":"Al-Anbiya","الحج":"Al-Hajj","المؤمنون":"Al-Muminun","النور":"An-Nur","الفرقان":"Al-Furqan","الشعراء":"Ash-Shuara","النمل":"An-Naml","القصص":"Al-Qasas","العنكبوت":"Al-Ankabut","الروم":"Ar-Rum","لقمان":"Luqman","السجدة":"As-Sajdah","الأحزاب":"Al-Ahzab","سبأ":"Saba","فاطر":"Fatir","يس":"Ya-Sin","الصافات":"As-Saffat","ص":"Sad","الزمر":"Az-Zumar","غافر":"Ghafir","فصلت":"Fussilat","الشورى":"Ash-Shura","الزخرف":"Az-Zukhruf","الدخان":"Ad-Dukhan","الجاثية":"Al-Jathiyah","الأحقاف":"Al-Ahqaf","محمد":"Muhammad","الفتح":"Al-Fath","الحجرات":"Al-Hujurat","ق":"Qaf","الذاريات":"Adh-Dhariyat","الطور":"At-Tur","النجم":"An-Najm","القمر":"Al-Qamar","الرحمن":"Ar-Rahman","الواقعة":"Al-Waqiah","الحديد":"Al-Hadid","المجادلة":"Al-Mujadilah","الحشر":"Al-Hashr","الممتحنة":"Al-Mumtahanah","الصف":"As-Saff","الجمعة":"Al-Jumuah","المنافقون":"Al-Munafiqun","التغابن":"At-Taghabun","الطلاق":"At-Talaq","التحريم":"At-Tahrim","الملك":"Al-Mulk","القلم":"Al-Qalam","الحاقة":"Al-Haqqah","المعارج":"Al-Maarij","نوح":"Nuh","الجن":"Al-Jinn","المزمل":"Al-Muzzammil","المدثر":"Al-Muddaththir","القيامة":"Al-Qiyamah","الإنسان":"Al-Insan","المرسلات":"Al-Mursalat","النبأ":"An-Naba","النازعات":"An-Naziat","عبس":"Abasa","التكوير":"At-Takwir","الانفطار":"Al-Infitar","المطففين":"Al-Mutaffifin","الانشقاق":"Al-Inshiqaq","البروج":"Al-Buruj","الطارق":"At-Tariq","الأعلى":"Al-Ala","الغاشية":"Al-Ghashiyah","الفجر":"Al-Fajr","البلد":"Al-Balad","الشمس":"Ash-Shams","الليل":"Al-Layl","الضحى":"Ad-Duha","الشرح":"Ash-Sharh","التين":"At-Tin","العلق":"Al-Alaq","القدر":"Al-Qadr","البينة":"Al-Bayyinah","الزلزلة":"Az-Zalzalah","العاديات":"Al-Adiyat","القارعة":"Al-Qariah","التكاثر":"At-Takathur","العصر":"Al-Asr","الهمزة":"Al-Humazah","الفيل":"Al-Fil","قريش":"Quraysh","الماعون":"Al-Maun","الكوثر":"Al-Kawthar","الكافرون":"Al-Kafirun","النصر":"An-Nasr","المسد":"Al-Masad","الإخلاص":"Al-Ikhlas","الفلق":"Al-Falaq","الناس":"An-Nas"};
   const RUN = /[\u0621-\u065F\u0670\u0671]+(?:[ \u00a0]+[\u0621-\u065F\u0670\u0671]+)*/g;
   const USER = '.student-name,.absent-row b,[data-user],textarea,script,style';
   const saved = new WeakMap();
-  const tr = (v, q) => { const o = v.replace(RUN, r => EN[r] || (q && SUR[r]) || r); return o === v ? v : o.replace(/،/g, ',').replace(/؟/g, '?').replace(/؛/g, ';'); };
+  const tr = (v, q) => { const k = v.trim(); if (Object.prototype.hasOwnProperty.call(EN, k)) return v.replace(k, EN[k]); const o = v.replace(RUN, r => EN[r] || (q && SUR[r]) || r); return o === v ? v : o.replace(/،/g, ',').replace(/؟/g, '?').replace(/؛/g, ';'); };
   function apply(node, key, cur, set) {
     let m = saved.get(node);
     if (getLangPref() === 'en') {
