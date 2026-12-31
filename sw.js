@@ -1,6 +1,6 @@
-const APP_VERSION = '1.9.50';
-const APP_VERSION_CODE = 195001;
-const APP_BUILD_ID = '20261231-1.9.50';
+const APP_VERSION = '1.9.51';
+const APP_VERSION_CODE = 195101;
+const APP_BUILD_ID = '20261231-1.9.51';
 
 const CACHE_PREFIX = 'mosque-attendance-';
 // مخزن ثابت: ملفات التطبيق لا تتغير إلا بكبسة "تحديث الآن"
@@ -176,10 +176,26 @@ async function freshInstall() {
     });
 }
 
+// نسخة مخزنة معطوبة (بصمة CSP لا تطابق السكربتات) تُستبدل تلقائياً
+async function cachedShellBroken() {
+  try {
+    const res = await (await caches.open(CACHE_NAME)).match('./index.html');
+    if (!res) return false;
+    const html = (await res.text()).replace(/\r\n/g, '\n');
+    const csp = (html.match(/script-src [^;]*;/) || [''])[0];
+    if (!csp) return false;
+    for (const m of html.matchAll(/<script>([\s\S]*?)<\/script>/g)) {
+      const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(m[1]));
+      if (!csp.includes(`'sha256-${btoa(String.fromCharCode(...new Uint8Array(d)))}'`)) return true;
+    }
+  } catch (_) {}
+  return false;
+}
+
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
     // تطبيق مثبّت سابقاً: لا نجلب ملفاته هنا، التحديث بالزر فقط
-    if (!(await installedCaches()).length) await freshInstall();
+    if (!(await installedCaches()).length || await cachedShellBroken()) await freshInstall();
     await self.skipWaiting();
   })());
 });
