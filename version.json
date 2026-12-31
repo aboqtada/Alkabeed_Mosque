@@ -1,27 +1,27 @@
 {
-  "version": "1.9.60",
-  "versionCode": 196001,
-  "minVersionCode": 196001,
-  "buildId": "20261231-1.9.60",
+  "version": "1.9.64",
+  "versionCode": 196401,
+  "minVersionCode": 196401,
+  "buildId": "20261231-1.9.64",
   "mandatory": true,
-  "notesAr": "1.9.60: إصلاح ثبات زر إضافة طالب أثناء التنقل",
-  "notesEn": "1.9.60: Fix add-student button visibility during tab navigation",
-  "totalSize": 553163,
+  "notesAr": "1.9.64: إتاحة إضافة الطلاب للمشرفين مع حصر تعديل بياناتهم بالمدير والمالك، إضافة تعديل أسماء الحلقات للمدير والمالك، وإزالة زر الإضافة العائم",
+  "notesEn": "1.9.64: Allow supervisors to add students while restricting student edits to admins and owner, add halaqa renaming for admins and owner, and remove the floating add button",
+  "totalSize": 553359,
   "assets": {
     "index.html": {
-      "sha256": "b9e461b3627649c253e60d4d64de207438432e83503ede8f51f184b5edc42368",
-      "size": 532158
+      "sha256": "6ee18d164679a12f8833f047fb53679981f05112438a118296d38b62e31b1ec1",
+      "size": 532354
     },
     "manifest.json": {
-      "sha256": "e94d357dc8953e455ddce212b29370db9a685455e4b2a715bfec883a4b5f3603",
+      "sha256": "a8dcccfc9f5186d978525c46cfc84e8c656eab996654f3204ba2dbcdc78feb47",
       "size": 1048
     },
     "cloud-config.json": {
-      "sha256": "9a17ece3e3390a5bade5d7bce34d99f43f5a58b29b57a938d15a23f519b51fd6",
+      "sha256": "c0f2132d1275292544a21d9ce29af96eb02f96479bfd638a76d25608229d5dee",
       "size": 342
     },
     "sw.js": {
-      "sha256": "ad9ccae21ea1eb6e609b820302d1fef52fad747401f9fb0200fcba8125628240",
+      "sha256": "cea06f5c6f237887617d47643c5237d7afed95f46607f75b7b3797f5f73d5690",
       "size": 19615
     }
   }

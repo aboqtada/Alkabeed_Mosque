@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#f4f9f8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com 'sha256-/+uEaB3zHsN7FYQjAzGhgJttLiAGrzxQHU1ILde/lSU=' 'sha256-2Ebni2QNXxLKXCydl9/E2rD1DkId5XwmBg0tR4mmYcs=' 'sha256-SRTq1DtKneGanzSHYMAv/meiXi6nR2NWobjduY+OTCE=' 'sha256-Q65v+9I04TERb2CnWhT5YL8ZMKh2FinrAC1kClMx/+U=' 'sha256-xa1vOp/MGw4gygc4iW/ud2TpcWUBE6/8xSonjhs5JJ8=' 'sha256-FVzSEEvojmsowKsGuj+T9Yb/kdeQe1fp41ZzeQQHZW8=' 'sha256-y7A3WF5Z9X57xT77xFjvQR3xa27giAOPMH57MPLJkNE=' 'sha256-qMvIqL2cTr9RiEo6J7nF2DHyj/AO/4ghMyj3ZGylvFs=' 'sha256-L1dsgNOM28d2Mts00eMM6LSGXVBwPe7umTJwJ+4tZpg=' 'sha256-2MjTLm7k9tMRLk62QflR3Hu96qONAhXpFTC+Gqz1r1A='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://*.googleapis.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com 'sha256-/+uEaB3zHsN7FYQjAzGhgJttLiAGrzxQHU1ILde/lSU=' 'sha256-kW2P+PlKSPn6+k7hXDw3dvMjBQj+brUYTezR51DOzyc=' 'sha256-bi0VGj/6l1W5HwYAccmPfTb+DAHs8e+CUcqKW/BBqZ0=' 'sha256-Q65v+9I04TERb2CnWhT5YL8ZMKh2FinrAC1kClMx/+U=' 'sha256-xa1vOp/MGw4gygc4iW/ud2TpcWUBE6/8xSonjhs5JJ8=' 'sha256-XFVCVLfR6xTb+y0a8Xsb0Htq1Hp9YEV54/w0UM0iJO4=' 'sha256-B/8lyggHFELV4bmNEfUsTq+vEelDkD3oh7jg65QLTHQ=' 'sha256-ezLRyyuU8S7HuGUoueaRzOm06jlKu+vz5bUIhVlCoCk=' 'sha256-L1dsgNOM28d2Mts00eMM6LSGXVBwPe7umTJwJ+4tZpg=' 'sha256-2MjTLm7k9tMRLk62QflR3Hu96qONAhXpFTC+Gqz1r1A='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://*.googleapis.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self';">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="app-version" content="1.9.60">
+<meta name="app-version" content="1.9.64">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="نظام إدارة المسجد">
@@ -2214,7 +2214,7 @@ html[data-theme="dark"] .quran-chip {
 }
 
 
-/* === v1.9.60: نقطة الاختيار بدل علامة الصح + ورقة iOS === */
+/* === v1.9.64: نقطة الاختيار بدل علامة الصح + ورقة iOS === */
 #appSelectCloseBtn.sheet-close,
 #hpCloseBtn.sheet-close,
 #dpCloseBtn.sheet-close{
@@ -2430,7 +2430,7 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
   }
   #appConfirmModal > .modal-card::before{display:none !important;content:none !important;}
 }
-/* === v1.9.60: آخر تسميع + الغياب المتكرر + متابعة الحفظ === */
+/* === v1.9.64: آخر تسميع + الغياب المتكرر + متابعة الحفظ === */
 .hifz-line{display:flex;width:100%;justify-content:space-between;align-items:center;gap:8px;margin:0 0 10px;padding:8px 12px;border:1px solid var(--border);border-radius:12px;background:var(--primary-soft);color:var(--text);font:inherit;font-size:12.5px;text-align:start;}
 .hifz-line b{color:var(--primary);}
 .hifz-line small{color:var(--muted);white-space:nowrap;font-weight:700;}
@@ -2456,7 +2456,7 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
 .memo-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;}
 .memo-foot small{color:var(--muted);flex:1;}
 /* unified iOS controls: same radius, height and fill; same colors */
-#appView button:not([data-tab]):not(.app-select-btn):not(#stickyAddBtn), .modal-card button:not(.app-select-btn){border-radius:12px !important;}
+#appView button:not([data-tab]):not(.app-select-btn), .modal-card button:not(.app-select-btn){border-radius:12px !important;}
 #appView .btn-sm, .modal-card .btn-sm{min-height:40px;}
 #appView .btn-primary, .modal-card .btn-primary{min-height:46px;}
 .app-select-btn{background:rgba(118,118,128,.1) !important;border-color:transparent !important;box-shadow:none !important;border-radius:12px !important;min-height:44px;}
@@ -2468,7 +2468,7 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
 #bulkAddCard.add-only .bulk-actions > :not(#bulkAddBtn){display:none !important;}
 #datePickerBtn.not-today{background:var(--gold-soft) !important;box-shadow:inset 0 0 0 2px var(--gold) !important;}
 
-/* === v1.9.60: Unified iOS 18 Design System & Visual Harmony Pass === */
+/* === v1.9.64: Unified iOS 18 Design System & Visual Harmony Pass === */
 :root {
   --bg: #f2f2f7;
   --bg-grad: #f2f2f7;
@@ -3129,7 +3129,7 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
 
       <div class="card">
         <h3 id="updateCenterTitle" style="margin:0 0 8px;">تحديثات التطبيق</h3>
-        <div id="updateStatusLine" style="font-size:13px;color:var(--muted);margin-bottom:10px;">الإصدار الحالي: <b dir="ltr">1.9.60</b></div>
+        <div id="updateStatusLine" style="font-size:13px;color:var(--muted);margin-bottom:10px;">الإصدار الحالي: <b dir="ltr">1.9.64</b></div>
         <button id="manualCheckUpdateBtn" type="button" class="btn-soft" style="width:100%;">التحقق من التحديثات</button>
       </div>
       <div class="card">
@@ -3140,15 +3140,6 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
     </section>
     <div id="stickySummary" class="summary-foot no-print"></div>
   </main>
-
-  <div class="fab-layer no-print">
-    <div class="fab-inner">
-      <button id="stickyAddBtn" type="button" class="fab-add">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-        <span>إضافة طالب</span>
-      </button>
-    </div>
-  </div>
 
   <nav class="nav bottom-nav no-print" aria-label="التنقل الرئيسي">
     <div class="bottom-nav-inner">
@@ -3692,10 +3683,12 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
   function canManageAccounts() { return hasMinRole(RBAC_POLICY.minRankForAccountManage); }
 
   function canManageStudents() { return hasMinRole(RBAC_POLICY.minRankForStudentManage); }
+  function canEditStudents() { return hasMinRole(3); } // admin and owner only
 
   function canTransferStudents() { return hasMinRole(RBAC_POLICY.minRankForStudentTransfer); }
 
   function canManageHalaqas() { return hasMinRole(RBAC_POLICY.minRankForHalaqaManage); }
+  function canEditHalaqaNames() { return hasMinRole(3); } // admin and owner only
 
   function canDeleteStudents() { return hasMinRole(RBAC_POLICY.minRankForStudentDelete); }
   function canDeleteHalaqas() { return hasMinRole(RBAC_POLICY.minRankForHalaqaDelete); }
@@ -4254,13 +4247,6 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
       if (isAct) b.setAttribute('aria-current', 'page');
       else b.removeAttribute('aria-current');
     });
-    const fabBtn = document.getElementById('stickyAddBtn');
-    if (fabBtn) {
-      const showFab = state.tab === 'students' && canManageStudents();
-      fabBtn.classList.toggle('hidden', !showFab);
-      if (!showFab) fabBtn.style.visibility = 'hidden';
-      else if (!document.getElementById('bulkAddCard')?.getClientRects().length) fabBtn.style.visibility = 'visible';
-    }
     ['teacher', 'honor', 'students', 'attendance', 'settings'].forEach(t => {
       document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== state.tab);
     });
@@ -4703,7 +4689,10 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
       const cnt = db.students.filter(s => s.halaqaId === h.id).length;
       return `<div class="row" style="justify-content:space-between; padding:7px 0; border-bottom:1px solid var(--border);">
         <span><b data-user>${esc(h.name)}</b> (${cnt} طالب)</span>
-        ${db.halaqas.length > 1 && canDeleteHalaqas() ? `<button type="button" class="btn-sm btn-danger" data-del-h="${esc(h.id)}">${esc(t('deleteBtn'))}</button>` : ''}
+        <span style="display:flex;gap:6px;align-items:center;">
+          ${canEditHalaqaNames() ? `<button type="button" class="btn-sm" data-edit-h="${esc(h.id)}">${L('تعديل الاسم','Rename')}</button>` : ''}
+          ${db.halaqas.length > 1 && canDeleteHalaqas() ? `<button type="button" class="btn-sm btn-danger" data-del-h="${esc(h.id)}">${esc(t('deleteBtn'))}</button>` : ''}
+        </span>
       </div>`;
     }).join('');
     try { const p=document.getElementById('newAccPass'); if (p && !p.value) refreshGeneratedAccPass(); } catch(_){}
@@ -5253,6 +5242,7 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
 
 
   function openModal(s) {
+    if (s && !canEditStudents()) return toast(L('تعديل بيانات الطلاب متاح للمدير و owner فقط','Student editing is available to admin and owner only'));
     const admin = isAdmin();
     if (s && !admin && s.halaqaId !== state.activeHalaqa) return;
     const sel = document.getElementById('stHalaqa');
@@ -5328,7 +5318,7 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
         </div>
         <div class="row no-print">
           ${canTransferStudents() ? `<button type="button" class="btn-sm btn-soft" data-manage-act="transfer" data-sid="${esc(s.id)}">نقل لحلقة</button>` : ''}
-          ${canManageStudents() ? `<button type="button" class="btn-sm" data-manage-act="edit" data-sid="${esc(s.id)}">${esc(t('editBtn'))}</button>` : ''}
+          ${canEditStudents() ? `<button type="button" class="btn-sm" data-manage-act="edit" data-sid="${esc(s.id)}">${esc(t('editBtn'))}</button>` : ''}
           ${canDeleteStudents() ? `<button type="button" class="btn-sm btn-danger" data-manage-act="del" data-sid="${esc(s.id)}">${esc(t('deleteBtn'))}</button>` : ''}
         </div>
       </div>
@@ -7480,8 +7470,6 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
       const lbl = b.querySelector('.nav-label');
       if (lbl && navLabels[b.dataset.tab]) lbl.textContent = navLabels[b.dataset.tab];
     });
-    const fabSpan = document.querySelector('#stickyAddBtn span');
-    if (fabSpan) fabSpan.textContent = t('fabAdd');
     const attSearch = document.getElementById('attSearchInput');
     if (attSearch) attSearch.placeholder = t('attSearch');
     const bulkInp = document.getElementById('bulkNamesInput');
@@ -7697,11 +7685,11 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
     appId: "1:350720582259:web:b038e888c4b85d4a3bc006"
   };
 
-  const APP_VERSION = '1.9.60';
+  const APP_VERSION = '1.9.64';
 
-  const APP_VERSION_CODE = 196001;
+  const APP_VERSION_CODE = 196401;
 
-  const APP_BUILD_ID = '20261231-1.9.60';
+  const APP_BUILD_ID = '20261231-1.9.64';
 
   const PENDING_CLOUD_SYNC_KEY = 'mosque_pending_cloud_sync_v1';
 
@@ -7815,7 +7803,7 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
 
   const RBAC_POLICY = Object.freeze({
     minRankForHalaqaSwitch: 2, // supervisor, admin, owner
-    minRankForStudentManage: 2, // supervisor, admin, owner
+    minRankForStudentManage: 2, // supervisor, admin, owner (add students)
     minRankForStudentTransfer: 3, // admin, owner
     minRankForHalaqaManage: 2, // supervisor, admin, owner (add)
     minRankForHalaqaDelete: 3, // admin, owner
@@ -8350,7 +8338,7 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
       return;
     }
     if (btn.dataset.manageAct === 'edit') {
-      if (!canManageStudents()) return toast('تعديل بيانات الطالب متاح للمشرف والمدير و owner فقط');
+      if (!canEditStudents()) return toast(L('تعديل بيانات الطالب متاح للمدير و owner فقط','Student editing is available to admin and owner only'));
       openModal(targetStudent);
       return;
     }
@@ -8361,33 +8349,9 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
   });
 
 
-  { // Keep the floating add action stable during tab navigation.
-    const f = document.getElementById('stickyAddBtn');
-    const c = document.getElementById('bulkTitle');
-    if (f && c && window.IntersectionObserver) {
-      const observer = new IntersectionObserver(entries => {
-        const entry = entries[entries.length - 1];
-        // Ignore stale observer callbacks while another tab is active.
-        if (state.tab !== 'students' || !canManageStudents()) {
-          f.style.visibility = 'hidden';
-          return;
-        }
-        f.style.visibility = entry && entry.isIntersecting ? 'hidden' : 'visible';
-      }, { rootMargin: '0px 0px -40px 0px' });
-      observer.observe(c.parentElement);
-      // The callback can arrive after a tab switch; renderAll owns tab visibility.
-      f.style.visibility = state.tab === 'students' && canManageStudents() ? '' : 'hidden';
-    }
-  }
-  document.getElementById('stickyAddBtn').addEventListener('click', () => {
-    if (!canManageStudents()) return toast('إضافة الطلاب متاحة للمشرف والمدير و owner فقط');
-    openModal(null);
-  });
-
   document.getElementById('closeModalBtn').addEventListener('click', () => document.getElementById('studentModal').classList.add('hidden'));
 
   document.getElementById('saveStudentBtn').addEventListener('click', () => {
-    if (!canManageStudents()) return toast('إضافة وتعديل الطلاب متاح للمشرف والمدير و owner فقط');
     const val = i => document.getElementById(i).value.trim();
     const first = val('stName'), lastName = val('stLast'), guardian = val('stGuardian'), grade = val('stGrade');
     if (!first) return toast('اكتب اسم الطالب');
@@ -8396,6 +8360,8 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
     if (!guardian) return toast('اكتب اسم ولي الأمر');
     const name = first.endsWith(' ' + lastName) ? first : first + ' ' + lastName;
     const id = document.getElementById('editStudentId').value;
+    if (id && !canEditStudents()) return toast(L('تعديل بيانات الطلاب متاح للمدير و owner فقط','Student editing is available to admin and owner only'));
+    if (!id && !canManageStudents()) return toast('إضافة الطلاب متاحة للمشرف والمدير و owner فقط');
     if (!id && db.students.length >= db.config.capacity) return toast('تم بلوغ السعة');
     const code = document.getElementById('stCode').value.trim();
     const halaqaId = isAdmin() ? validHalaqaId(document.getElementById('stHalaqa').value) : state.activeHalaqa;
@@ -8809,6 +8775,23 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
   });
 
   document.getElementById('halaqasList').addEventListener('click', e => {
+    const editBtn = e.target.closest('button[data-edit-h]');
+    if (editBtn) {
+      if (!canEditHalaqaNames()) return toast(L('تعديل أسماء الحلقات متاح للمدير و owner فقط','Renaming halaqas is available to admin and owner only'));
+      const id = editBtn.dataset.editH;
+      const target = db.halaqas.find(h => h.id === id);
+      if (!target) return;
+      const nextName = window.prompt(L('اكتب اسم الحلقة الجديد','Enter the new halaqa name'), target.name || '');
+      if (nextName === null) return;
+      const cleanName = String(nextName).trim();
+      if (!cleanName) return toast(L('اسم الحلقة لا يمكن أن يكون فارغاً','Halaqa name cannot be empty'));
+      if (cleanName.length > 80) return toast(L('اسم الحلقة طويل جداً (الحد 80 حرفاً)','Halaqa name is too long (80 characters maximum)'));
+      if (db.halaqas.some(h => h.id !== id && String(h.name || '').trim().toLowerCase() === cleanName.toLowerCase())) return toast(L('اسم الحلقة مستخدم مسبقاً','This halaqa name is already in use'));
+      target.name = cleanName;
+      target.updatedAt = Date.now();
+      saveNow(); renderAll(); toast(L('تم تعديل اسم الحلقة','Halaqa name updated'));
+      return;
+    }
     const btn = e.target.closest('button[data-del-h]');
     if (!btn) return;
     if (!canDeleteHalaqas()) return toast('حذف الحلقات متاح للمدير و owner فقط');
@@ -9535,9 +9518,9 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
 </script>
 <script>
 (function () {
-  const CURRENT_VERSION = '1.9.60';
-  const CURRENT_VERSION_CODE = 196001;
-  const CURRENT_BUILD_ID = '20261231-1.9.60';
+  const CURRENT_VERSION = '1.9.64';
+  const CURRENT_VERSION_CODE = 196401;
+  const CURRENT_BUILD_ID = '20261231-1.9.64';
 
   const ATTEMPT_KEY = 'mosque_upd_attempt_v1';
   const DISMISSED_KEY = 'mosque_upd_dismissed_v1';
