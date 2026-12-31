@@ -1,27 +1,27 @@
 {
-  "version": "1.9.64",
-  "versionCode": 196401,
-  "minVersionCode": 196401,
-  "buildId": "20261231-1.9.64",
+  "version": "1.9.65",
+  "versionCode": 196501,
+  "minVersionCode": 196501,
+  "buildId": "20261231-1.9.65",
   "mandatory": true,
-  "notesAr": "1.9.64: إتاحة إضافة الطلاب للمشرفين مع حصر تعديل بياناتهم بالمدير والمالك، إضافة تعديل أسماء الحلقات للمدير والمالك، وإزالة زر الإضافة العائم",
-  "notesEn": "1.9.64: Allow supervisors to add students while restricting student edits to admins and owner, add halaqa renaming for admins and owner, and remove the floating add button",
-  "totalSize": 553359,
+  "notesAr": "1.9.65: نافذة تعديل اسم الحلقة بهوية التطبيق بدل prompt النظام، تثبيت ارتفاع زر التسميع مع الأسماء الطويلة، وتقليل رسالة إعادة تنزيل قالب Excel",
+  "notesEn": "1.9.65: Custom in-app halaqa rename dialog instead of system prompt, fixed recite picker height for long surah names, and reduced Excel template re-download prompt",
+  "totalSize": 557323,
   "assets": {
     "index.html": {
-      "sha256": "6ee18d164679a12f8833f047fb53679981f05112438a118296d38b62e31b1ec1",
-      "size": 532354
+      "sha256": "293690716b67817cd9654d1ed286b3b62eb8b5828e510a937e71cbf1af8e2589",
+      "size": 536318
     },
     "manifest.json": {
-      "sha256": "a8dcccfc9f5186d978525c46cfc84e8c656eab996654f3204ba2dbcdc78feb47",
+      "sha256": "b8a0a5952f960cb2b53fb77d08343f1cac04dfb5310e7fe273625e9ba8ddc6d2",
       "size": 1048
     },
     "cloud-config.json": {
-      "sha256": "c0f2132d1275292544a21d9ce29af96eb02f96479bfd638a76d25608229d5dee",
+      "sha256": "f1da54b31c9cc56b9058697893da073aed7d37f82997d2084568a09eda495fed",
       "size": 342
     },
     "sw.js": {
-      "sha256": "cea06f5c6f237887617d47643c5237d7afed95f46607f75b7b3797f5f73d5690",
+      "sha256": "ce9bc07bbef3fba3c2c7e8da2a82f3814a871200ed8109ad0881174b0e49a408",
       "size": 19615
     }
   }
