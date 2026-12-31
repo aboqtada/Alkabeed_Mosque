@@ -1,27 +1,27 @@
 {
-  "version": "1.9.51",
-  "versionCode": 195101,
-  "minVersionCode": 195101,
-  "buildId": "20261231-1.9.51",
+  "version": "1.9.52",
+  "versionCode": 195201,
+  "minVersionCode": 195201,
+  "buildId": "20261231-1.9.52",
   "mandatory": true,
-  "notesAr": "1.9.51: إصلاح تعطل تسجيل الدخول",
-  "notesEn": "1.9.51: fix sign-in not working",
-  "totalSize": 537663,
+  "notesAr": "1.9.52: توحيد مقاسات الأزرار والحقول وتحسين الشكل على طريقة iOS",
+  "notesEn": "1.9.52: Unified control sizes and iOS polish",
+  "totalSize": 541605,
   "assets": {
     "index.html": {
-      "sha256": "8844831587f18a57c0bd5cd7e5e07890f2f3f1e71674838572aeacef990ac7a5",
-      "size": 516658
+      "sha256": "fa1124f1cca19dc7e68da3304b81f15f282bd6e35ed3576d33a768f04aed5458",
+      "size": 520600
     },
     "manifest.json": {
-      "sha256": "03bc19912e6f3f627ebbbb7e6aabfe8cd40ad2d4d6a43e7d0bd902a3d02b8156",
+      "sha256": "af34e019e7b7f2eb68ad795d2e1873220e102f3c7a6a10acc278560fd14c3ebf",
       "size": 1048
     },
     "cloud-config.json": {
-      "sha256": "617c9e7981b25546bc9cc339a89c1a3096b6d263bdc5927cd3d7610e3cd6615b",
+      "sha256": "6d5dac31ae0b9e80636b2905dcd063404a1e466c8740e258d96a6cf45c95b65f",
       "size": 342
     },
     "sw.js": {
-      "sha256": "bc75b78470fedc911ee1dd445d2d3715c18a426684b8c6874d14f82193095d5b",
+      "sha256": "45d54c05d6074f4aab58a724d9f0bf4350c02be3d952007b3fe582841f3f8c22",
       "size": 19615
     }
   }

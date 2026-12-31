@@ -1,6 +1,6 @@
-const APP_VERSION = '1.9.51';
-const APP_VERSION_CODE = 195101;
-const APP_BUILD_ID = '20261231-1.9.51';
+const APP_VERSION = '1.9.52';
+const APP_VERSION_CODE = 195201;
+const APP_BUILD_ID = '20261231-1.9.52';
 
 const CACHE_PREFIX = 'mosque-attendance-';
 // مخزن ثابت: ملفات التطبيق لا تتغير إلا بكبسة "تحديث الآن"

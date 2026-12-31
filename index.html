@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#f4f9f8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com 'sha256-/+uEaB3zHsN7FYQjAzGhgJttLiAGrzxQHU1ILde/lSU=' 'sha256-/L380D2ZFgreFoUkyr608Z+3Nw4Y0is9eZsHLiA+GFc=' 'sha256-4zw054zAbpGGvr+iaSfc4Yd5w8Kv/a4C/U6oajBSIXU=' 'sha256-MnoAH43/sqbO0W3FwN9CHBIGy/Nvu7JDn3NETm3JNto=' 'sha256-9jIpQd+2jIaj3rpJsvnNut+Ps9O+8X3WgxrvcTTcoOo=' 'sha256-6NWrreAzDpB+Gh9IK2T0ZcddpkP5qE6CNG/E6zry4JQ=' 'sha256-p8bnA4JNPl1T76XBsejVpJqjgCdgF9UA8GRhbteP14E=' 'sha256-u7KlYaKH9Z3etY7h55z8wI6b39+X/1jDl2WmR06BTqs=' 'sha256-8hMQJsPWlLdEi+2rFbkl2RVjSWIOp78MGr3b+z4G7RE=' 'sha256-3zxEObuRV/gF+Ucc0NhaMGhasWsS7D2Fdi5J68Bzf2o='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://*.googleapis.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com 'sha256-/+uEaB3zHsN7FYQjAzGhgJttLiAGrzxQHU1ILde/lSU=' 'sha256-/L380D2ZFgreFoUkyr608Z+3Nw4Y0is9eZsHLiA+GFc=' 'sha256-4zw054zAbpGGvr+iaSfc4Yd5w8Kv/a4C/U6oajBSIXU=' 'sha256-MnoAH43/sqbO0W3FwN9CHBIGy/Nvu7JDn3NETm3JNto=' 'sha256-9jIpQd+2jIaj3rpJsvnNut+Ps9O+8X3WgxrvcTTcoOo=' 'sha256-6NWrreAzDpB+Gh9IK2T0ZcddpkP5qE6CNG/E6zry4JQ=' 'sha256-Ao3S30wE0vp0N7saCp1VPNUF2BZSDngzAf/XynwUIXU=' 'sha256-nYYSRQrqVd2SQfh3MPtXHpp3OMJENP85e4ODv3JUhVw=' 'sha256-8hMQJsPWlLdEi+2rFbkl2RVjSWIOp78MGr3b+z4G7RE=' 'sha256-3zxEObuRV/gF+Ucc0NhaMGhasWsS7D2Fdi5J68Bzf2o='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://*.googleapis.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self';">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="app-version" content="1.9.51">
+<meta name="app-version" content="1.9.52">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="نظام إدارة المسجد">
@@ -2214,7 +2214,7 @@ html[data-theme="dark"] .quran-chip {
 }
 
 
-/* === v1.9.51: نقطة الاختيار بدل علامة الصح + ورقة iOS === */
+/* === v1.9.52: نقطة الاختيار بدل علامة الصح + ورقة iOS === */
 #appSelectCloseBtn.sheet-close,
 #hpCloseBtn.sheet-close,
 #dpCloseBtn.sheet-close{
@@ -2430,7 +2430,7 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
   }
   #appConfirmModal > .modal-card::before{display:none !important;content:none !important;}
 }
-/* === v1.9.51: آخر تسميع + الغياب المتكرر + متابعة الحفظ === */
+/* === v1.9.52: آخر تسميع + الغياب المتكرر + متابعة الحفظ === */
 .hifz-line{display:flex;width:100%;justify-content:space-between;align-items:center;gap:8px;margin:0 0 10px;padding:8px 12px;border:1px solid var(--border);border-radius:12px;background:var(--primary-soft);color:var(--text);font:inherit;font-size:12.5px;text-align:start;}
 .hifz-line b{color:var(--primary);}
 .hifz-line small{color:var(--muted);white-space:nowrap;font-weight:700;}
@@ -2468,7 +2468,7 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
 #bulkAddCard.add-only .bulk-actions > :not(#bulkAddBtn){display:none !important;}
 #datePickerBtn.not-today{background:var(--gold-soft) !important;box-shadow:inset 0 0 0 2px var(--gold) !important;}
 
-/* === v1.9.51: Unified iOS 18 Design System & Visual Harmony Pass === */
+/* === v1.9.52: Unified iOS 18 Design System & Visual Harmony Pass === */
 :root {
   --bg: #f2f2f7;
   --bg-grad: #f2f2f7;
@@ -2625,6 +2625,64 @@ button:active {
 #studentsManageList > .row:last-child {
   border-bottom: 0 !important;
 }
+
+/* === مقاسات iOS موحّدة: ارتفاعان فقط للأزرار، بنفس الأشكال والألوان === */
+:root{--ctl-l:48px;--ctl-s:40px;--ctl-r:14px;--ctl-rs:12px;}
+
+/* 1) أزرار بعرض البطاقة (والأزواج المتجاورة): ارتفاع وخط وزاوية واحدة */
+#appView .bulk-actions{gap:8px;margin-top:12px;}
+#appView .bulk-row{gap:8px;}
+#appView .bulk-actions > button, #appView .bulk-actions > label, #appView .bulk-row > *,
+#appView #openWaReportBtn, #appView #markAllPresentBtn, #appView #addHalaqaBtn, #appView #addAccBtn,
+#appView #saveOwnerCfgBtn, #appView #saveCfgBtn, #appView #cloudSaveBtn, #appView #cloudPullBtn,
+#appView #cloudPushBtn, #appView #exportStudentsCsvBtn, #appView #exportStudentsJsonBtn,
+#appView #manualCheckUpdateBtn, #appView #logoutBtn{
+  height:var(--ctl-l);min-height:var(--ctl-l) !important;
+  margin-bottom:0;padding:0 12px;
+  border-radius:var(--ctl-r) !important;
+  font-size:15.5px;font-weight:600;line-height:1.25;
+}
+#appView .bulk-actions > label:not(.hidden), #appView .bulk-row > label:not(.hidden){display:flex;align-items:center;justify-content:center;text-align:center;}
+#appView .bulk-actions > *{margin-top:0 !important;}
+#appView #markAllPresentBtn, #appView #cloudSaveBtn, #appView #addHalaqaBtn, #appView #addAccBtn{margin-top:8px !important;}
+
+/* 2) أزرار صغيرة داخل السطور والترويسات */
+#appView .btn-sm, .modal-card .btn-sm{min-height:var(--ctl-s) !important;border-radius:var(--ctl-rs) !important;font-size:14px;}
+#appView #markAllPresentBtn, #appView #cloudSaveBtn, #appView #cloudPullBtn, #appView #cloudPushBtn,
+#appView #exportStudentsCsvBtn, #appView #exportStudentsJsonBtn{font-size:15.5px;min-height:var(--ctl-l) !important;border-radius:var(--ctl-r) !important;}
+#appView .app-select-btn.is-compact{min-height:var(--ctl-s);height:var(--ctl-s);font-size:14px;}
+#appView .halaqa-select-btn{min-height:var(--ctl-s);height:var(--ctl-s);font-size:14px;}
+
+/* سطر البحث: الحقل وما بجانبه بنفس الارتفاع */
+#appView #searchInput ~ .app-select-btn, #appView #searchInput ~ * .app-select-btn,
+#appView #statusFilter ~ .app-select-btn.is-compact, #appView #attToggleAllBtn{height:var(--ctl-l);min-height:var(--ctl-l) !important;}
+
+/* أزرار الطالب: ثلاثة أعمدة متساوية */
+#studentsManageList > .row > .row.no-print{width:100%;gap:8px;}
+#studentsManageList > .row > .row.no-print > button{flex:1 1 0;min-width:0;}
+
+/* 3) الحقول والقوائم */
+#appView input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+.modal-card input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+#appView .app-select-btn:not(.is-compact), .modal-card .app-select-btn, #appView .date-picker-btn{
+  min-height:var(--ctl-l) !important;border-radius:var(--ctl-rs) !important;
+}
+
+#appView input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), .modal-card input:not([type="checkbox"]):not([type="radio"]):not([type="file"]){height:var(--ctl-l);}
+
+/* 4) تسلسل الخطوط على طريقة iOS */
+#appView .card h3{font-size:18px;line-height:1.35;}
+#appView .card small{font-size:13px;line-height:1.45;}
+.bottom-nav button{font-size:11px;}
+
+/* 5) مفتاح التشغيل بمقاس iOS الأصلي 51×31 */
+#cloudEnabled, #autoSyncToggle{flex:0 0 51px !important;width:51px !important;height:31px !important;min-height:31px !important;}
+#cloudEnabled::after, #autoSyncToggle::after{width:27px !important;height:27px !important;top:2px !important;inset-inline-start:2px !important;}
+#appView label:has(> #cloudEnabled), #appView label:has(> #autoSyncToggle){min-height:44px;margin-top:8px;}
+
+/* 6) ظهور ناعم عند تبديل التبويب */
+#appView section[id^="tab-"]:not(.hidden){animation:iosIn .22s ease-out;}
+@media (prefers-reduced-motion:reduce){#appView section[id^="tab-"]{animation:none;}}
 
 </style>
 
@@ -2985,7 +3043,7 @@ button:active {
 
       <div class="card">
         <h3 id="updateCenterTitle" style="margin:0 0 8px;">تحديثات التطبيق</h3>
-        <div id="updateStatusLine" style="font-size:13px;color:var(--muted);margin-bottom:10px;">الإصدار الحالي: <b dir="ltr">1.9.51</b></div>
+        <div id="updateStatusLine" style="font-size:13px;color:var(--muted);margin-bottom:10px;">الإصدار الحالي: <b dir="ltr">1.9.52</b></div>
         <button id="manualCheckUpdateBtn" type="button" class="btn-soft" style="width:100%;">التحقق من التحديثات</button>
       </div>
       <div class="card">
@@ -7466,11 +7524,11 @@ button:active {
     appId: "1:350720582259:web:b038e888c4b85d4a3bc006"
   };
 
-  const APP_VERSION = '1.9.51';
+  const APP_VERSION = '1.9.52';
 
-  const APP_VERSION_CODE = 195101;
+  const APP_VERSION_CODE = 195201;
 
-  const APP_BUILD_ID = '20261231-1.9.51';
+  const APP_BUILD_ID = '20261231-1.9.52';
 
   const PENDING_CLOUD_SYNC_KEY = 'mosque_pending_cloud_sync_v1';
 
@@ -9271,9 +9329,9 @@ button:active {
 </script>
 <script>
 (function () {
-  const CURRENT_VERSION = '1.9.51';
-  const CURRENT_VERSION_CODE = 195101;
-  const CURRENT_BUILD_ID = '20261231-1.9.51';
+  const CURRENT_VERSION = '1.9.52';
+  const CURRENT_VERSION_CODE = 195201;
+  const CURRENT_BUILD_ID = '20261231-1.9.52';
 
   const ATTEMPT_KEY = 'mosque_upd_attempt_v1';
   const DISMISSED_KEY = 'mosque_upd_dismissed_v1';
