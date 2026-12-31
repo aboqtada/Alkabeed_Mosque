@@ -1,27 +1,27 @@
 {
-  "version": "1.9.63",
-  "versionCode": 196301,
-  "minVersionCode": 196301,
-  "buildId": "20261231-1.9.63",
+  "version": "1.9.60",
+  "versionCode": 196001,
+  "minVersionCode": 196001,
+  "buildId": "20261231-1.9.60",
   "mandatory": true,
-  "notesAr": "1.9.63: تحسينات الأمان والاستقرار وتجربة المستخدم (Escape لإغلاق النوافذ، إصلاح تسريب مؤقت cloudFetch، مهلة تحميل الخطوط، حماية XSS في صفحة الأوفلاين، ومطابقة theme-color)",
-  "notesEn": "1.9.63: Security, stability, and UX improvements (Escape key modal close, cloudFetch timer leak fix, font fetch timeout, offline HTML escaping, and theme-color alignment)",
+  "notesAr": "1.9.60: إصلاح ثبات زر إضافة طالب أثناء التنقل",
+  "notesEn": "1.9.60: Fix add-student button visibility during tab navigation",
   "totalSize": 553163,
   "assets": {
     "index.html": {
-      "sha256": "434bd00c20eda82e4b5580ba69f6772ae2679b6f94be787ece56fe5d483e4625",
+      "sha256": "b9e461b3627649c253e60d4d64de207438432e83503ede8f51f184b5edc42368",
       "size": 532158
     },
     "manifest.json": {
-      "sha256": "e63e3e289f577975df124f90918be96dce645cee21d70b5433023b673671c4e8",
+      "sha256": "e94d357dc8953e455ddce212b29370db9a685455e4b2a715bfec883a4b5f3603",
       "size": 1048
     },
     "cloud-config.json": {
-      "sha256": "5aa040765e601212f9f2cc02508eeb84ceab5076f366d79a7d9bf95a192cb8ae",
+      "sha256": "9a17ece3e3390a5bade5d7bce34d99f43f5a58b29b57a938d15a23f519b51fd6",
       "size": 342
     },
     "sw.js": {
-      "sha256": "cd7813df1820f1d75b501c126c8210d18e1cbd5f1c6fc1cfc76c14eecafc8070",
+      "sha256": "ad9ccae21ea1eb6e609b820302d1fef52fad747401f9fb0200fcba8125628240",
       "size": 19615
     }
   }
