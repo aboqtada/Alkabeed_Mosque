@@ -1,27 +1,27 @@
 {
-  "version": "1.9.52",
-  "versionCode": 195201,
-  "minVersionCode": 195201,
-  "buildId": "20261231-1.9.52",
+  "version": "1.9.53",
+  "versionCode": 195301,
+  "minVersionCode": 195301,
+  "buildId": "20261231-1.9.53",
   "mandatory": true,
-  "notesAr": "1.9.52: توحيد مقاسات الأزرار والحقول وتحسين الشكل على طريقة iOS",
-  "notesEn": "1.9.52: Unified control sizes and iOS polish",
-  "totalSize": 541605,
+  "notesAr": "1.9.53: تحسين تجربة iPhone ومناطق الشاشة الآمنة مع الحفاظ على الألوان والترتيب",
+  "notesEn": "1.9.53: iPhone safe-area and native-feel refinements; preserved colors and layout order",
+  "totalSize": 543572,
   "assets": {
     "index.html": {
-      "sha256": "fa1124f1cca19dc7e68da3304b81f15f282bd6e35ed3576d33a768f04aed5458",
-      "size": 520600
+      "sha256": "d3c090ce8ad03d27cfaf80364814b8f9006fb61eea0c5c6fd1bdac82ddf37d95",
+      "size": 522567
     },
     "manifest.json": {
-      "sha256": "af34e019e7b7f2eb68ad795d2e1873220e102f3c7a6a10acc278560fd14c3ebf",
+      "sha256": "50f97450084e60ddcffe4a5f40df74e13c85b5e9569bf3132148a7c8fb66055f",
       "size": 1048
     },
     "cloud-config.json": {
-      "sha256": "6d5dac31ae0b9e80636b2905dcd063404a1e466c8740e258d96a6cf45c95b65f",
+      "sha256": "6249bbcc26def5ee0c62a156627e051f1217e607f3443b9962d022cc69342619",
       "size": 342
     },
     "sw.js": {
-      "sha256": "45d54c05d6074f4aab58a724d9f0bf4350c02be3d952007b3fe582841f3f8c22",
+      "sha256": "158585bf1211e3a972883ed35e9af52033827213e3c168a98bfe6aac14d12256",
       "size": 19615
     }
   }

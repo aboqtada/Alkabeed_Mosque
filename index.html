@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#f4f9f8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com 'sha256-/+uEaB3zHsN7FYQjAzGhgJttLiAGrzxQHU1ILde/lSU=' 'sha256-/L380D2ZFgreFoUkyr608Z+3Nw4Y0is9eZsHLiA+GFc=' 'sha256-4zw054zAbpGGvr+iaSfc4Yd5w8Kv/a4C/U6oajBSIXU=' 'sha256-MnoAH43/sqbO0W3FwN9CHBIGy/Nvu7JDn3NETm3JNto=' 'sha256-9jIpQd+2jIaj3rpJsvnNut+Ps9O+8X3WgxrvcTTcoOo=' 'sha256-6NWrreAzDpB+Gh9IK2T0ZcddpkP5qE6CNG/E6zry4JQ=' 'sha256-Ao3S30wE0vp0N7saCp1VPNUF2BZSDngzAf/XynwUIXU=' 'sha256-nYYSRQrqVd2SQfh3MPtXHpp3OMJENP85e4ODv3JUhVw=' 'sha256-8hMQJsPWlLdEi+2rFbkl2RVjSWIOp78MGr3b+z4G7RE=' 'sha256-3zxEObuRV/gF+Ucc0NhaMGhasWsS7D2Fdi5J68Bzf2o='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://*.googleapis.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com 'sha256-/+uEaB3zHsN7FYQjAzGhgJttLiAGrzxQHU1ILde/lSU=' 'sha256-/L380D2ZFgreFoUkyr608Z+3Nw4Y0is9eZsHLiA+GFc=' 'sha256-4zw054zAbpGGvr+iaSfc4Yd5w8Kv/a4C/U6oajBSIXU=' 'sha256-MnoAH43/sqbO0W3FwN9CHBIGy/Nvu7JDn3NETm3JNto=' 'sha256-9jIpQd+2jIaj3rpJsvnNut+Ps9O+8X3WgxrvcTTcoOo=' 'sha256-6NWrreAzDpB+Gh9IK2T0ZcddpkP5qE6CNG/E6zry4JQ=' 'sha256-CjpumRp97YRi/OLq2q9Wr4LNd2wnqBSqdl2ngrqyNzM=' 'sha256-GR2XbYGSbqEjrJRRY+4EsoFKlwX9UpZ80stm5sYjRrQ=' 'sha256-8hMQJsPWlLdEi+2rFbkl2RVjSWIOp78MGr3b+z4G7RE=' 'sha256-3zxEObuRV/gF+Ucc0NhaMGhasWsS7D2Fdi5J68Bzf2o='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://*.googleapis.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self';">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="app-version" content="1.9.52">
+<meta name="app-version" content="1.9.53">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="نظام إدارة المسجد">
@@ -2214,7 +2214,7 @@ html[data-theme="dark"] .quran-chip {
 }
 
 
-/* === v1.9.52: نقطة الاختيار بدل علامة الصح + ورقة iOS === */
+/* === v1.9.53: نقطة الاختيار بدل علامة الصح + ورقة iOS === */
 #appSelectCloseBtn.sheet-close,
 #hpCloseBtn.sheet-close,
 #dpCloseBtn.sheet-close{
@@ -2430,7 +2430,7 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
   }
   #appConfirmModal > .modal-card::before{display:none !important;content:none !important;}
 }
-/* === v1.9.52: آخر تسميع + الغياب المتكرر + متابعة الحفظ === */
+/* === v1.9.53: آخر تسميع + الغياب المتكرر + متابعة الحفظ === */
 .hifz-line{display:flex;width:100%;justify-content:space-between;align-items:center;gap:8px;margin:0 0 10px;padding:8px 12px;border:1px solid var(--border);border-radius:12px;background:var(--primary-soft);color:var(--text);font:inherit;font-size:12.5px;text-align:start;}
 .hifz-line b{color:var(--primary);}
 .hifz-line small{color:var(--muted);white-space:nowrap;font-weight:700;}
@@ -2468,7 +2468,7 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
 #bulkAddCard.add-only .bulk-actions > :not(#bulkAddBtn){display:none !important;}
 #datePickerBtn.not-today{background:var(--gold-soft) !important;box-shadow:inset 0 0 0 2px var(--gold) !important;}
 
-/* === v1.9.52: Unified iOS 18 Design System & Visual Harmony Pass === */
+/* === v1.9.53: Unified iOS 18 Design System & Visual Harmony Pass === */
 :root {
   --bg: #f2f2f7;
   --bg-grad: #f2f2f7;
@@ -2683,6 +2683,78 @@ button:active {
 /* 6) ظهور ناعم عند تبديل التبويب */
 #appView section[id^="tab-"]:not(.hidden){animation:iosIn .22s ease-out;}
 @media (prefers-reduced-motion:reduce){#appView section[id^="tab-"]{animation:none;}}
+
+
+/* === v1.9.53: iPhone safe-area and native-feel refinement (no palette/layout reorder) === */
+html {
+  min-height: 100%;
+  min-height: 100dvh;
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior-y: contain;
+}
+body {
+  min-height: 100%;
+  min-height: 100dvh;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  overscroll-behavior-x: none;
+  -webkit-touch-callout: none;
+}
+input, textarea, select {
+  font-size: max(16px, 1em);
+  scroll-margin-block: 96px;
+}
+button, [role="button"], .bottom-nav button {
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: manipulation;
+}
+.topbar {
+  top: 0;
+  padding-top: max(10px, env(safe-area-inset-top, 0px));
+}
+.bottom-nav {
+  inset-inline: max(0px, env(safe-area-inset-left, 0px)) max(0px, env(safe-area-inset-right, 0px));
+  bottom: 0;
+  padding-bottom: max(8px, env(safe-area-inset-bottom, 0px));
+}
+.bottom-nav-inner {
+  width: min(100%, 640px);
+  margin-inline: auto;
+}
+.modal-backdrop {
+  padding-top: max(16px, env(safe-area-inset-top, 0px));
+  padding-bottom: max(16px, env(safe-area-inset-bottom, 0px));
+  overscroll-behavior: contain;
+}
+.modal-card {
+  max-height: min(88dvh, 900px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+@media (max-width: 600px) {
+  .container {
+    padding-inline: 12px;
+    padding-bottom: calc(132px + env(safe-area-inset-bottom, 0px));
+  }
+  .topbar-inner { gap: 8px; }
+  .modal-backdrop { align-items: flex-end; }
+  .modal-card {
+    width: 100%;
+    max-width: 100%;
+    border-bottom-left-radius: max(16px, env(safe-area-inset-bottom, 0px));
+    border-bottom-right-radius: max(16px, env(safe-area-inset-bottom, 0px));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
 
 </style>
 
@@ -3043,7 +3115,7 @@ button:active {
 
       <div class="card">
         <h3 id="updateCenterTitle" style="margin:0 0 8px;">تحديثات التطبيق</h3>
-        <div id="updateStatusLine" style="font-size:13px;color:var(--muted);margin-bottom:10px;">الإصدار الحالي: <b dir="ltr">1.9.52</b></div>
+        <div id="updateStatusLine" style="font-size:13px;color:var(--muted);margin-bottom:10px;">الإصدار الحالي: <b dir="ltr">1.9.53</b></div>
         <button id="manualCheckUpdateBtn" type="button" class="btn-soft" style="width:100%;">التحقق من التحديثات</button>
       </div>
       <div class="card">
@@ -7524,11 +7596,11 @@ button:active {
     appId: "1:350720582259:web:b038e888c4b85d4a3bc006"
   };
 
-  const APP_VERSION = '1.9.52';
+  const APP_VERSION = '1.9.53';
 
-  const APP_VERSION_CODE = 195201;
+  const APP_VERSION_CODE = 195301;
 
-  const APP_BUILD_ID = '20261231-1.9.52';
+  const APP_BUILD_ID = '20261231-1.9.53';
 
   const PENDING_CLOUD_SYNC_KEY = 'mosque_pending_cloud_sync_v1';
 
@@ -9329,9 +9401,9 @@ button:active {
 </script>
 <script>
 (function () {
-  const CURRENT_VERSION = '1.9.52';
-  const CURRENT_VERSION_CODE = 195201;
-  const CURRENT_BUILD_ID = '20261231-1.9.52';
+  const CURRENT_VERSION = '1.9.53';
+  const CURRENT_VERSION_CODE = 195301;
+  const CURRENT_BUILD_ID = '20261231-1.9.53';
 
   const ATTEMPT_KEY = 'mosque_upd_attempt_v1';
   const DISMISSED_KEY = 'mosque_upd_dismissed_v1';
