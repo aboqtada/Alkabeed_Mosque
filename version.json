@@ -1,27 +1,27 @@
 {
-  "version": "1.9.58",
-  "versionCode": 195801,
-  "minVersionCode": 195801,
-  "buildId": "20261231-1.9.58",
+  "version": "1.9.59",
+  "versionCode": 195901,
+  "minVersionCode": 195901,
+  "buildId": "20261231-1.9.59",
   "mandatory": true,
-  "notesAr": "1.9.58: نتيجة لكل صفحة مسمّعة، وتذكير بالصفحات التي بحاجة إعادة",
-  "notesEn": "1.9.58: Per-page recitation result and repeat reminder",
-  "totalSize": 550567,
+  "notesAr": "1.9.59: إصلاحات الأمان 1-7",
+  "notesEn": "1.9.59: Security fixes 1-7",
+  "totalSize": 552417,
   "assets": {
     "index.html": {
-      "sha256": "53611ef7e6aa5cbb0e876b08fc0f39a091b833530ccb148fb820abe4a4e013fe",
-      "size": 529562
+      "sha256": "2e27b12f3883386600446cef85c940a2817ee86ff093b8e908bdd9ddc06eb704",
+      "size": 531412
     },
     "manifest.json": {
-      "sha256": "804a13d99b0a16bf1dab1d33fc300dc393cdc1f9b1865a7a92f14d96d4dfde9f",
+      "sha256": "1bb627b4de4f731273ecad54b1d4712aaedbfcd6ff4b3eaf13622e9e0c30855d",
       "size": 1048
     },
     "cloud-config.json": {
-      "sha256": "d2f100e03bfb236bde5307581ba155b2bf374582f9e3f4cec02b8366be5ca740",
+      "sha256": "a65b13bdac8fbd79383f4280664edb43c3d46d8860b0b71fbeb52324ac1df71e",
       "size": 342
     },
     "sw.js": {
-      "sha256": "0a0ac2d97de8b40cb4d23f6793cb80391aeccb3c2f4fd26f3b210623b3309699",
+      "sha256": "a8d32fe4658b70c9adc823d679808393a15bdb8c43d5e850d1925f3bcb792166",
       "size": 19615
     }
   }
