@@ -1,27 +1,27 @@
 {
-  "version": "1.9.53",
-  "versionCode": 195301,
-  "minVersionCode": 195301,
-  "buildId": "20261231-1.9.53",
+  "version": "1.9.54",
+  "versionCode": 195401,
+  "minVersionCode": 195401,
+  "buildId": "20261231-1.9.54",
   "mandatory": true,
-  "notesAr": "1.9.53: تحسين بصري شامل بأسلوب iOS 18 مع الحفاظ على الألوان والترتيب والوظائف",
-  "notesEn": "1.9.53: iOS 18 visual refinement, preserving palette, layout and functionality",
-  "totalSize": 544676,
+  "notesAr": "1.9.54: إصلاح حركة عين إظهار كلمة المرور في شاشة الدخول",
+  "notesEn": "1.9.54: Fix login password eye animation",
+  "totalSize": 545686,
   "assets": {
     "index.html": {
-      "sha256": "8e049ee8ec9c040376ba775053f785c807f61adb17c5ab9c4871f73b5ff2bf76",
-      "size": 523671
+      "sha256": "81a0014e56a1e75140ffc63bfb2bc0d10f8bf592f2c6312962b86de8431e173d",
+      "size": 524681
     },
     "manifest.json": {
-      "sha256": "50f97450084e60ddcffe4a5f40df74e13c85b5e9569bf3132148a7c8fb66055f",
+      "sha256": "d0801059fa02003d3a8f7342212e61adbd4c314e54ebd83b86d7b29fbc6ead8e",
       "size": 1048
     },
     "cloud-config.json": {
-      "sha256": "6249bbcc26def5ee0c62a156627e051f1217e607f3443b9962d022cc69342619",
+      "sha256": "1c688f69ffe1f59d7edc6349943e73cb541f120a67656ca9903414362503a538",
       "size": 342
     },
     "sw.js": {
-      "sha256": "158585bf1211e3a972883ed35e9af52033827213e3c168a98bfe6aac14d12256",
+      "sha256": "62b666da6b6f6bb20bb5e53e601d1a68b6e9e067bf8ddd2faec1fb8958155499",
       "size": 19615
     }
   }
