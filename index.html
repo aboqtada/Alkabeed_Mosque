@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#f4f9f8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com 'sha256-/+uEaB3zHsN7FYQjAzGhgJttLiAGrzxQHU1ILde/lSU=' 'sha256-/L380D2ZFgreFoUkyr608Z+3Nw4Y0is9eZsHLiA+GFc=' 'sha256-4zw054zAbpGGvr+iaSfc4Yd5w8Kv/a4C/U6oajBSIXU=' 'sha256-MnoAH43/sqbO0W3FwN9CHBIGy/Nvu7JDn3NETm3JNto=' 'sha256-9jIpQd+2jIaj3rpJsvnNut+Ps9O+8X3WgxrvcTTcoOo=' 'sha256-6NWrreAzDpB+Gh9IK2T0ZcddpkP5qE6CNG/E6zry4JQ=' 'sha256-ESdgXL7PkfJOvA3HQ88cQbj35sqz3Uh1WKViO5Vk0nE=' 'sha256-Ao/SHEjP8monJSUKqjCRLruB9ypBn8hIrT8oOR73liY=' 'sha256-8hMQJsPWlLdEi+2rFbkl2RVjSWIOp78MGr3b+z4G7RE=' 'sha256-3zxEObuRV/gF+Ucc0NhaMGhasWsS7D2Fdi5J68Bzf2o='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://*.googleapis.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com 'sha256-/+uEaB3zHsN7FYQjAzGhgJttLiAGrzxQHU1ILde/lSU=' 'sha256-/L380D2ZFgreFoUkyr608Z+3Nw4Y0is9eZsHLiA+GFc=' 'sha256-4zw054zAbpGGvr+iaSfc4Yd5w8Kv/a4C/U6oajBSIXU=' 'sha256-MnoAH43/sqbO0W3FwN9CHBIGy/Nvu7JDn3NETm3JNto=' 'sha256-9jIpQd+2jIaj3rpJsvnNut+Ps9O+8X3WgxrvcTTcoOo=' 'sha256-6NWrreAzDpB+Gh9IK2T0ZcddpkP5qE6CNG/E6zry4JQ=' 'sha256-jJIbtz+zf/hgoCfbD09TfyaqkArElrdi9V3/iIRsCaQ=' 'sha256-Nof0UCexXiPej/BRaIocJY5biaCeQKmlGzOKYvP2TDs=' 'sha256-8hMQJsPWlLdEi+2rFbkl2RVjSWIOp78MGr3b+z4G7RE=' 'sha256-3zxEObuRV/gF+Ucc0NhaMGhasWsS7D2Fdi5J68Bzf2o='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://*.googleapis.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self';">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="app-version" content="1.9.54">
+<meta name="app-version" content="1.9.55">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="نظام إدارة المسجد">
@@ -2214,7 +2214,7 @@ html[data-theme="dark"] .quran-chip {
 }
 
 
-/* === v1.9.54: نقطة الاختيار بدل علامة الصح + ورقة iOS === */
+/* === v1.9.55: نقطة الاختيار بدل علامة الصح + ورقة iOS === */
 #appSelectCloseBtn.sheet-close,
 #hpCloseBtn.sheet-close,
 #dpCloseBtn.sheet-close{
@@ -2430,7 +2430,7 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
   }
   #appConfirmModal > .modal-card::before{display:none !important;content:none !important;}
 }
-/* === v1.9.54: آخر تسميع + الغياب المتكرر + متابعة الحفظ === */
+/* === v1.9.55: آخر تسميع + الغياب المتكرر + متابعة الحفظ === */
 .hifz-line{display:flex;width:100%;justify-content:space-between;align-items:center;gap:8px;margin:0 0 10px;padding:8px 12px;border:1px solid var(--border);border-radius:12px;background:var(--primary-soft);color:var(--text);font:inherit;font-size:12.5px;text-align:start;}
 .hifz-line b{color:var(--primary);}
 .hifz-line small{color:var(--muted);white-space:nowrap;font-weight:700;}
@@ -2468,7 +2468,7 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
 #bulkAddCard.add-only .bulk-actions > :not(#bulkAddBtn){display:none !important;}
 #datePickerBtn.not-today{background:var(--gold-soft) !important;box-shadow:inset 0 0 0 2px var(--gold) !important;}
 
-/* === v1.9.54: Unified iOS 18 Design System & Visual Harmony Pass === */
+/* === v1.9.55: Unified iOS 18 Design System & Visual Harmony Pass === */
 :root {
   --bg: #f2f2f7;
   --bg-grad: #f2f2f7;
@@ -2721,11 +2721,20 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
 
 
 /* Login password eye: stable iOS-style micro animation */
-.pass-toggle{
+.pass-wrap .pass-toggle{
+  top:0;
+  bottom:0;
+  margin:auto 0;
   -webkit-tap-highlight-color:transparent;
   touch-action:manipulation;
-  transform:translateY(-50%);
+  transform:none;
+  transform-origin:50% 50%;
   will-change:transform;
+  transition:background .15s ease,transform .14s cubic-bezier(.22,1,.36,1);
+}
+.pass-wrap .pass-toggle:active{
+  transform:scale(0.92) !important;
+  opacity:1 !important;
 }
 .pass-toggle svg{
   transform-origin:50% 50%;
@@ -3105,7 +3114,7 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
 
       <div class="card">
         <h3 id="updateCenterTitle" style="margin:0 0 8px;">تحديثات التطبيق</h3>
-        <div id="updateStatusLine" style="font-size:13px;color:var(--muted);margin-bottom:10px;">الإصدار الحالي: <b dir="ltr">1.9.54</b></div>
+        <div id="updateStatusLine" style="font-size:13px;color:var(--muted);margin-bottom:10px;">الإصدار الحالي: <b dir="ltr">1.9.55</b></div>
         <button id="manualCheckUpdateBtn" type="button" class="btn-soft" style="width:100%;">التحقق من التحديثات</button>
       </div>
       <div class="card">
@@ -7586,11 +7595,11 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
     appId: "1:350720582259:web:b038e888c4b85d4a3bc006"
   };
 
-  const APP_VERSION = '1.9.54';
+  const APP_VERSION = '1.9.55';
 
-  const APP_VERSION_CODE = 195401;
+  const APP_VERSION_CODE = 195501;
 
-  const APP_BUILD_ID = '20261231-1.9.54';
+  const APP_BUILD_ID = '20261231-1.9.55';
 
   const PENDING_CLOUD_SYNC_KEY = 'mosque_pending_cloud_sync_v1';
 
@@ -9392,9 +9401,9 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
 </script>
 <script>
 (function () {
-  const CURRENT_VERSION = '1.9.54';
-  const CURRENT_VERSION_CODE = 195401;
-  const CURRENT_BUILD_ID = '20261231-1.9.54';
+  const CURRENT_VERSION = '1.9.55';
+  const CURRENT_VERSION_CODE = 195501;
+  const CURRENT_BUILD_ID = '20261231-1.9.55';
 
   const ATTEMPT_KEY = 'mosque_upd_attempt_v1';
   const DISMISSED_KEY = 'mosque_upd_dismissed_v1';

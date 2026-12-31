@@ -1,27 +1,27 @@
 {
-  "version": "1.9.54",
-  "versionCode": 195401,
-  "minVersionCode": 195401,
-  "buildId": "20261231-1.9.54",
+  "version": "1.9.55",
+  "versionCode": 195501,
+  "minVersionCode": 195501,
+  "buildId": "20261231-1.9.55",
   "mandatory": true,
-  "notesAr": "1.9.54: إصلاح حركة عين إظهار كلمة المرور في شاشة الدخول",
-  "notesEn": "1.9.54: Fix login password eye animation",
-  "totalSize": 545686,
+  "notesAr": "1.9.55: إصلاح جذري لمشكلة هبوط أيقونة عين كلمة المرور في شاشة الدخول عند الضغط",
+  "notesEn": "1.9.55: Fix login password eye button vertical jump caused by button:active !important overriding translateY(-50%)",
+  "totalSize": 545921,
   "assets": {
     "index.html": {
-      "sha256": "81a0014e56a1e75140ffc63bfb2bc0d10f8bf592f2c6312962b86de8431e173d",
-      "size": 524681
+      "sha256": "5970585d03ee5b48ba1c2d57857ed6b2bde38fbf9a4e73d97b3a95a442e21b81",
+      "size": 524916
     },
     "manifest.json": {
-      "sha256": "d0801059fa02003d3a8f7342212e61adbd4c314e54ebd83b86d7b29fbc6ead8e",
+      "sha256": "9d8e1d642eb6820e4e1c9fb2a348718a1d89d85456eb550b6d45e45922d04521",
       "size": 1048
     },
     "cloud-config.json": {
-      "sha256": "1c688f69ffe1f59d7edc6349943e73cb541f120a67656ca9903414362503a538",
+      "sha256": "e74cbb33a8118c949c91e67f36f5eb74fa14da1762f602216e8aa0ad15f19fdf",
       "size": 342
     },
     "sw.js": {
-      "sha256": "62b666da6b6f6bb20bb5e53e601d1a68b6e9e067bf8ddd2faec1fb8958155499",
+      "sha256": "51b5151a48fa1d7c05721f8dd54ac3838c2ef27980458282a95e46e93e6fb524",
       "size": 19615
     }
   }
