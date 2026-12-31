@@ -1,27 +1,27 @@
 {
-  "version": "1.9.38",
-  "versionCode": 193900,
-  "minVersionCode": 193900,
-  "buildId": "20261230-1.9.38",
+  "version": "1.9.42",
+  "versionCode": 194300,
+  "minVersionCode": 194300,
+  "buildId": "20261231-1.9.42",
   "mandatory": true,
-  "notesAr": "1.9.38: منع المشرف من الحذف، وتخزين كل طالب وحلقة منفرداً",
-  "notesEn": "1.9.38: supervisors can no longer delete; students and halaqas stored per id",
-  "totalSize": 520577,
+  "notesAr": "1.9.42: إخفاء زر الإضافة العائم فوق قسم الاستيراد",
+  "notesEn": "1.9.42: hide the floating add button over the import section",
+  "totalSize": 526263,
   "assets": {
     "index.html": {
-      "sha256": "2c2283913ea7a33a46f787ccc97ad17a09b8d283f67c0fd76bc28673d4995691",
-      "size": 500319
+      "sha256": "42b65c66405a2bd97df60b690c3fe476fa877992fa095c3d77af7f6c6b3edad5",
+      "size": 506005
     },
     "manifest.json": {
-      "sha256": "1c94b474d3f5f5d9bb21f83e968b75a1b9a7a600cd55bf173a01654906438475",
+      "sha256": "229965658a518c9af8a016f3929ac5315fddb3707d891e3900f4305039ea0aea",
       "size": 1048
     },
     "cloud-config.json": {
-      "sha256": "364b16083d2b2ca6e2969be3b8454008965786c9f5a21cf8af0ebd0d92672716",
+      "sha256": "030cf864eae18e244d4764b196bcea9a19479aa2a12ea0ba1d1a8e2dd2e7bd89",
       "size": 342
     },
     "sw.js": {
-      "sha256": "bad77b8e1a6e9894f0ca81e1c234d05714fc994eb2a6f050e9f5c89373cdccdb",
+      "sha256": "7c0c9f2e8ac7875f06662471416d1edbea51b6773b35f9785abc994e2a356842",
       "size": 18868
     }
   }
