@@ -1,27 +1,27 @@
 {
-  "version": "1.9.42",
-  "versionCode": 194300,
-  "minVersionCode": 194300,
-  "buildId": "20261231-1.9.42",
+  "version": "1.9.49",
+  "versionCode": 195000,
+  "minVersionCode": 195000,
+  "buildId": "20261231-1.9.49",
   "mandatory": true,
-  "notesAr": "1.9.42: إخفاء زر الإضافة العائم فوق قسم الاستيراد",
-  "notesEn": "1.9.42: hide the floating add button over the import section",
-  "totalSize": 526263,
+  "notesAr": "1.9.49: حماية التسجيلات غير المرفوعة عند الخروج، وتمييز التاريخ عند التسجيل على يوم آخر",
+  "notesEn": "1.9.49: warn about unsent data on sign-out, highlight non-today date",
+  "totalSize": 532251,
   "assets": {
     "index.html": {
-      "sha256": "42b65c66405a2bd97df60b690c3fe476fa877992fa095c3d77af7f6c6b3edad5",
-      "size": 506005
+      "sha256": "e36ecc835f5709b38683a21f999657c43d9a9e38e3d830b1d452856ee2a9c15f",
+      "size": 511993
     },
     "manifest.json": {
-      "sha256": "229965658a518c9af8a016f3929ac5315fddb3707d891e3900f4305039ea0aea",
+      "sha256": "2a7f439e6596e8b8317a149836fd670af5ba14d9bbc629b50d304f7ab2fbf082",
       "size": 1048
     },
     "cloud-config.json": {
-      "sha256": "030cf864eae18e244d4764b196bcea9a19479aa2a12ea0ba1d1a8e2dd2e7bd89",
+      "sha256": "8f021c576432ae9b3c33bdfafdeba50de4e31b73bfe807887b190f92e5bcc275",
       "size": 342
     },
     "sw.js": {
-      "sha256": "7c0c9f2e8ac7875f06662471416d1edbea51b6773b35f9785abc994e2a356842",
+      "sha256": "47556a3e1ab9be9043932f8c13643174a0236aac7d00f7ff2d3207a9b94f5704",
       "size": 18868
     }
   }
