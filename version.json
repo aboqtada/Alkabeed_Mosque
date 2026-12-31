@@ -1,27 +1,27 @@
 {
-  "version": "1.9.56",
-  "versionCode": 195601,
-  "minVersionCode": 195601,
-  "buildId": "20261231-1.9.56",
+  "version": "1.9.58",
+  "versionCode": 195801,
+  "minVersionCode": 195801,
+  "buildId": "20261231-1.9.58",
   "mandatory": true,
-  "notesAr": "1.9.56: وضع زر جلب الآن بجانب رفع الآن لكل الحسابات وإزالة عبارة صلاحيات المزامنة",
-  "notesEn": "1.9.56: Place Pull now beside Push now for every account and remove the sync permission note",
-  "totalSize": 545159,
+  "notesAr": "1.9.58: نتيجة لكل صفحة مسمّعة، وتذكير بالصفحات التي بحاجة إعادة",
+  "notesEn": "1.9.58: Per-page recitation result and repeat reminder",
+  "totalSize": 550567,
   "assets": {
     "index.html": {
-      "sha256": "ee81046957a2201cabf3baa6e3e6325bf3dc7102ddc29f6b0a97f97f81fb754c",
-      "size": 524154
+      "sha256": "53611ef7e6aa5cbb0e876b08fc0f39a091b833530ccb148fb820abe4a4e013fe",
+      "size": 529562
     },
     "manifest.json": {
-      "sha256": "ceab055a65d33c2fdc178f4425372881cffa8a7ae3204249c94afc75fdf92a82",
+      "sha256": "804a13d99b0a16bf1dab1d33fc300dc393cdc1f9b1865a7a92f14d96d4dfde9f",
       "size": 1048
     },
     "cloud-config.json": {
-      "sha256": "406d4b09568c32acbab55c6f5039a5867fbc286d07499b2118d891b8c8dac0d4",
+      "sha256": "d2f100e03bfb236bde5307581ba155b2bf374582f9e3f4cec02b8366be5ca740",
       "size": 342
     },
     "sw.js": {
-      "sha256": "ec5b4dab8e037eb97f731c0d52de0ebe4acf08ba2920b05997a65832f041756a",
+      "sha256": "0a0ac2d97de8b40cb4d23f6793cb80391aeccb3c2f4fd26f3b210623b3309699",
       "size": 19615
     }
   }
