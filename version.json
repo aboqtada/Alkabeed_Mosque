@@ -4,13 +4,13 @@
   "minVersionCode": 195301,
   "buildId": "20261231-1.9.53",
   "mandatory": true,
-  "notesAr": "1.9.53: تحسين تجربة iPhone ومناطق الشاشة الآمنة مع الحفاظ على الألوان والترتيب",
-  "notesEn": "1.9.53: iPhone safe-area and native-feel refinements; preserved colors and layout order",
-  "totalSize": 543572,
+  "notesAr": "1.9.53: تحسين بصري شامل بأسلوب iOS 18 مع الحفاظ على الألوان والترتيب والوظائف",
+  "notesEn": "1.9.53: iOS 18 visual refinement, preserving palette, layout and functionality",
+  "totalSize": 544676,
   "assets": {
     "index.html": {
-      "sha256": "d3c090ce8ad03d27cfaf80364814b8f9006fb61eea0c5c6fd1bdac82ddf37d95",
-      "size": 522567
+      "sha256": "8e049ee8ec9c040376ba775053f785c807f61adb17c5ab9c4871f73b5ff2bf76",
+      "size": 523671
     },
     "manifest.json": {
       "sha256": "50f97450084e60ddcffe4a5f40df74e13c85b5e9569bf3132148a7c8fb66055f",

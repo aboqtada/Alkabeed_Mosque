@@ -2685,76 +2685,39 @@ button:active {
 @media (prefers-reduced-motion:reduce){#appView section[id^="tab-"]{animation:none;}}
 
 
-/* === v1.9.53: iPhone safe-area and native-feel refinement (no palette/layout reorder) === */
-html {
-  min-height: 100%;
-  min-height: 100dvh;
-  -webkit-text-size-adjust: 100%;
-  overscroll-behavior-y: contain;
+
+/* iOS 18 visual refinement — preserves the existing palette and component order */
+:root{--radius:18px;}
+html{-webkit-text-size-adjust:100%;overscroll-behavior-y:contain;}
+body{min-height:100dvh;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);}
+button,a,input,select,textarea{-webkit-appearance:none;appearance:none;}
+button{min-height:40px;border-radius:13px;transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease,transform .12s ease;}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid color-mix(in srgb,var(--primary) 30%,transparent);outline-offset:2px;}
+button:active{transform:scale(.975);}
+input[type="text"],input[type="url"],input[type="tel"],input[type="password"],input[type="date"],input[type="number"],select,textarea{min-height:44px;border-radius:13px;padding:10px 13px;box-shadow:inset 0 1px 2px rgba(15,36,28,.035);transition:border-color .18s ease,box-shadow .18s ease;}
+input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 13%,transparent);}
+.topbar{padding-top:calc(10px + env(safe-area-inset-top,0px));background:rgba(255,255,255,.88);-webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px);border-bottom-color:rgba(15,36,28,.09);box-shadow:0 1px 0 rgba(15,36,28,.025),0 5px 18px rgba(9,84,77,.045);}
+.brand-badge{border-radius:14px;box-shadow:0 3px 8px rgba(9,84,77,.16);}
+.card,.login-card{border-radius:19px;border-color:color-mix(in srgb,var(--border) 76%,white);box-shadow:0 2px 5px rgba(15,36,28,.025),0 8px 22px rgba(9,84,77,.045);}
+.card{padding:15px;}
+.login-card{padding:25px;}
+.bottom-nav{background:rgba(255,255,255,.9);-webkit-backdrop-filter:saturate(180%) blur(22px);backdrop-filter:saturate(180%) blur(22px);border-top-color:rgba(15,36,28,.10);box-shadow:0 -5px 24px rgba(9,84,77,.07);padding-bottom:calc(7px + env(safe-area-inset-bottom,0px));}
+.bottom-nav button{min-height:58px;border-radius:15px;transition:background-color .18s ease,color .18s ease,transform .12s ease;}
+.bottom-nav button.active .nav-icon-wrap{width:48px;height:30px;border-radius:12px;}
+.bottom-nav .nav-icon{width:21px;height:21px;}
+/* Native-feeling surfaces while retaining existing colors */
+[role="dialog"],.modal,.modal-content,.popup,.sheet{border-radius:22px;}
+hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
+::-webkit-scrollbar{width:5px;height:5px;}
+::-webkit-scrollbar-thumb{background:rgba(82,104,95,.24);border-radius:999px;}
+@media(max-width:600px){
+ .container{padding-inline:10px;}
+ .card{padding:13px;border-radius:17px;margin-bottom:9px;}
+ .topbar-inner{gap:7px;}
+ .brand h1{font-size:16px;letter-spacing:-.2px;}
+ .grid-2{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));}
 }
-body {
-  min-height: 100%;
-  min-height: 100dvh;
-  padding-top: env(safe-area-inset-top, 0px);
-  padding-bottom: env(safe-area-inset-bottom, 0px);
-  overscroll-behavior-x: none;
-  -webkit-touch-callout: none;
-}
-input, textarea, select {
-  font-size: max(16px, 1em);
-  scroll-margin-block: 96px;
-}
-button, [role="button"], .bottom-nav button {
-  -webkit-user-select: none;
-  user-select: none;
-  touch-action: manipulation;
-}
-.topbar {
-  top: 0;
-  padding-top: max(10px, env(safe-area-inset-top, 0px));
-}
-.bottom-nav {
-  inset-inline: max(0px, env(safe-area-inset-left, 0px)) max(0px, env(safe-area-inset-right, 0px));
-  bottom: 0;
-  padding-bottom: max(8px, env(safe-area-inset-bottom, 0px));
-}
-.bottom-nav-inner {
-  width: min(100%, 640px);
-  margin-inline: auto;
-}
-.modal-backdrop {
-  padding-top: max(16px, env(safe-area-inset-top, 0px));
-  padding-bottom: max(16px, env(safe-area-inset-bottom, 0px));
-  overscroll-behavior: contain;
-}
-.modal-card {
-  max-height: min(88dvh, 900px);
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  -webkit-overflow-scrolling: touch;
-}
-@media (max-width: 600px) {
-  .container {
-    padding-inline: 12px;
-    padding-bottom: calc(132px + env(safe-area-inset-bottom, 0px));
-  }
-  .topbar-inner { gap: 8px; }
-  .modal-backdrop { align-items: flex-end; }
-  .modal-card {
-    width: 100%;
-    max-width: 100%;
-    border-bottom-left-radius: max(16px, env(safe-area-inset-bottom, 0px));
-    border-bottom-right-radius: max(16px, env(safe-area-inset-bottom, 0px));
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    scroll-behavior: auto !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;}}
 
 </style>
 
