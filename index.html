@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#f4f9f8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com 'sha256-/+uEaB3zHsN7FYQjAzGhgJttLiAGrzxQHU1ILde/lSU=' 'sha256-/L380D2ZFgreFoUkyr608Z+3Nw4Y0is9eZsHLiA+GFc=' 'sha256-4zw054zAbpGGvr+iaSfc4Yd5w8Kv/a4C/U6oajBSIXU=' 'sha256-MnoAH43/sqbO0W3FwN9CHBIGy/Nvu7JDn3NETm3JNto=' 'sha256-9jIpQd+2jIaj3rpJsvnNut+Ps9O+8X3WgxrvcTTcoOo=' 'sha256-6NWrreAzDpB+Gh9IK2T0ZcddpkP5qE6CNG/E6zry4JQ=' 'sha256-dogvUJJyaXmc3//d3Tz9okdIgGztcWMsQei2AvuBkwU=' 'sha256-EMjDO15fSoLSKgcrmxrWOpgHnXmy2SShc88KcCIIThQ=' 'sha256-8hMQJsPWlLdEi+2rFbkl2RVjSWIOp78MGr3b+z4G7RE=' 'sha256-3zxEObuRV/gF+Ucc0NhaMGhasWsS7D2Fdi5J68Bzf2o='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://*.googleapis.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self';">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="app-version" content="1.9.49">
+<meta name="app-version" content="1.9.50">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="نظام إدارة المسجد">
@@ -2214,7 +2214,7 @@ html[data-theme="dark"] .quran-chip {
 }
 
 
-/* === v1.9.49: نقطة الاختيار بدل علامة الصح + ورقة iOS === */
+/* === v1.9.50: نقطة الاختيار بدل علامة الصح + ورقة iOS === */
 #appSelectCloseBtn.sheet-close,
 #hpCloseBtn.sheet-close,
 #dpCloseBtn.sheet-close{
@@ -2430,7 +2430,7 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
   }
   #appConfirmModal > .modal-card::before{display:none !important;content:none !important;}
 }
-/* === v1.9.49: آخر تسميع + الغياب المتكرر + متابعة الحفظ === */
+/* === v1.9.50: آخر تسميع + الغياب المتكرر + متابعة الحفظ === */
 .hifz-line{display:flex;width:100%;justify-content:space-between;align-items:center;gap:8px;margin:0 0 10px;padding:8px 12px;border:1px solid var(--border);border-radius:12px;background:var(--primary-soft);color:var(--text);font:inherit;font-size:12.5px;text-align:start;}
 .hifz-line b{color:var(--primary);}
 .hifz-line small{color:var(--muted);white-space:nowrap;font-weight:700;}
@@ -2467,6 +2467,165 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
 #appView table td:nth-child(2){white-space:nowrap;}
 #bulkAddCard.add-only .bulk-actions > :not(#bulkAddBtn){display:none !important;}
 #datePickerBtn.not-today{background:var(--gold-soft) !important;box-shadow:inset 0 0 0 2px var(--gold) !important;}
+
+/* === v1.9.50: Unified iOS 18 Design System & Visual Harmony Pass === */
+:root {
+  --bg: #f2f2f7;
+  --bg-grad: #f2f2f7;
+  --ios-sep: rgba(60, 60, 67, 0.14);
+  --ios-fill: rgba(118, 118, 128, 0.12);
+  --ios-fill-2: rgba(118, 118, 128, 0.08);
+  --ios-card-shadow: 0 1px 2px rgba(0, 0, 0, 0.03), 0 4px 14px rgba(0, 0, 0, 0.025);
+  --ios-glass-bg: rgba(242, 242, 247, 0.80);
+  --ios-tab-bg: rgba(255, 255, 255, 0.84);
+  --radius: 16px;
+}
+html[data-theme="dark"] {
+  --bg: #000000;
+  --bg-grad: #000000;
+  --card: #1c1c1e;
+  --ios-sep: rgba(235, 235, 245, 0.14);
+  --ios-fill: rgba(118, 118, 128, 0.24);
+  --ios-fill-2: rgba(118, 118, 128, 0.18);
+  --ios-card-shadow: none;
+  --ios-glass-bg: rgba(28, 28, 30, 0.82);
+  --ios-tab-bg: rgba(28, 28, 30, 0.86);
+}
+
+/* Harmonized grouped background */
+html, body {
+  background: var(--bg) !important;
+}
+
+/* Uniform iOS navigation bar */
+.topbar {
+  background: var(--ios-glass-bg) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(24px) !important;
+  backdrop-filter: saturate(180%) blur(24px) !important;
+  border-bottom: 0.5px solid var(--ios-sep) !important;
+  box-shadow: none !important;
+}
+
+/* Uniform iOS Inset Grouped cards */
+.card, .student-card, .attlog-card, .stat, .podium-item {
+  border-radius: 16px !important;
+  border: 0.5px solid var(--ios-sep) !important;
+  box-shadow: var(--ios-card-shadow) !important;
+}
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .student-card,
+html[data-theme="dark"] .attlog-card,
+html[data-theme="dark"] .stat,
+html[data-theme="dark"] .podium-item {
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Crisp tabular numbers everywhere */
+.stat b, .score-badge, .stepper span, .attlog-badge b,
+#honorBody td, .hp-item, .dp-day, .juz-tile b {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Unified pill/rounded controls matching HIG */
+#appView input[type="text"],
+#appView input[type="search"],
+#appView input[type="email"],
+#appView input[type="password"],
+#appView input[type="tel"],
+#appView input[type="url"],
+#appView input[type="number"],
+#appView textarea,
+.modal-card input[type="text"],
+.modal-card input[type="email"],
+.modal-card input[type="tel"],
+.modal-card textarea {
+  background: var(--ios-fill-2) !important;
+  border: 0.5px solid transparent !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+  min-height: 44px;
+}
+#appView input:focus,
+#appView textarea:focus,
+.modal-card input:focus,
+.modal-card textarea:focus {
+  border-color: var(--primary) !important;
+  background: var(--card) !important;
+  box-shadow: 0 0 0 3px var(--primary-soft) !important;
+}
+
+/* Harmonized iOS UISegmentedControl */
+.att-row, .wa-mode-row {
+  background: var(--ios-fill) !important;
+  border-radius: 10px !important;
+  padding: 2.5px !important;
+  gap: 2px !important;
+  box-shadow: none !important;
+}
+.att-row .att-btn, .wa-mode-row button {
+  border-radius: 8px !important;
+  min-height: 36px !important;
+  font-weight: 600 !important;
+}
+.att-row .att-btn[class*="active-"], .wa-mode-row button.active {
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.10), 0 0.5px 1px rgba(0, 0, 0, 0.06) !important;
+}
+
+/* Refined iOS UIStepper */
+.stepper {
+  background: var(--ios-fill-2) !important;
+  border: 0 !important;
+  border-radius: 10px !important;
+  padding: 2px !important;
+  box-shadow: none !important;
+}
+.stepper button {
+  background: var(--card) !important;
+  border-radius: 8px !important;
+  min-height: 32px !important;
+  height: 32px !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Floating frosted iOS Tab Bar */
+.bottom-nav {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+.bottom-nav-inner {
+  background: var(--ios-tab-bg) !important;
+  -webkit-backdrop-filter: saturate(190%) blur(26px) !important;
+  backdrop-filter: saturate(190%) blur(26px) !important;
+  border: 0.5px solid var(--ios-sep) !important;
+  border-radius: 999px !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.10) !important;
+}
+html[data-theme="dark"] .bottom-nav-inner {
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.55) !important;
+}
+
+/* Subtle active press feedback (iOS feel) */
+button {
+  transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.12s ease !important;
+}
+button:active {
+  transform: scale(0.965) !important;
+  opacity: 0.82 !important;
+}
+
+/* Clean hairline separators inside lists */
+#halaqasList > .row,
+#accountsList > .row,
+#studentsManageList > .row {
+  border-bottom: 0.5px solid var(--ios-sep) !important;
+}
+#halaqasList > .row:last-child,
+#accountsList > .row:last-child,
+#studentsManageList > .row:last-child {
+  border-bottom: 0 !important;
+}
+
 </style>
 
 
@@ -2826,7 +2985,7 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
 
       <div class="card">
         <h3 id="updateCenterTitle" style="margin:0 0 8px;">تحديثات التطبيق</h3>
-        <div id="updateStatusLine" style="font-size:13px;color:var(--muted);margin-bottom:10px;">الإصدار الحالي: <b dir="ltr">1.9.49</b></div>
+        <div id="updateStatusLine" style="font-size:13px;color:var(--muted);margin-bottom:10px;">الإصدار الحالي: <b dir="ltr">1.9.50</b></div>
         <button id="manualCheckUpdateBtn" type="button" class="btn-soft" style="width:100%;">التحقق من التحديثات</button>
       </div>
       <div class="card">
@@ -7307,11 +7466,11 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
     appId: "1:350720582259:web:b038e888c4b85d4a3bc006"
   };
 
-  const APP_VERSION = '1.9.49';
+  const APP_VERSION = '1.9.50';
 
-  const APP_VERSION_CODE = 195000;
+  const APP_VERSION_CODE = 195001;
 
-  const APP_BUILD_ID = '20261231-1.9.49';
+  const APP_BUILD_ID = '20261231-1.9.50';
 
   const PENDING_CLOUD_SYNC_KEY = 'mosque_pending_cloud_sync_v1';
 
@@ -9112,9 +9271,9 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
 </script>
 <script>
 (function () {
-  const CURRENT_VERSION = '1.9.49';
-  const CURRENT_VERSION_CODE = 195000;
-  const CURRENT_BUILD_ID = '20261231-1.9.49';
+  const CURRENT_VERSION = '1.9.50';
+  const CURRENT_VERSION_CODE = 195001;
+  const CURRENT_BUILD_ID = '20261231-1.9.50';
 
   const ATTEMPT_KEY = 'mosque_upd_attempt_v1';
   const DISMISSED_KEY = 'mosque_upd_dismissed_v1';

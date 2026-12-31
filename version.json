@@ -1,27 +1,27 @@
 {
-  "version": "1.9.49",
-  "versionCode": 195000,
-  "minVersionCode": 195000,
-  "buildId": "20261231-1.9.49",
+  "version": "1.9.50",
+  "versionCode": 195001,
+  "minVersionCode": 195001,
+  "buildId": "20261231-1.9.50",
   "mandatory": true,
-  "notesAr": "1.9.49: حماية التسجيلات غير المرفوعة عند الخروج، وتمييز التاريخ عند التسجيل على يوم آخر",
-  "notesEn": "1.9.49: warn about unsent data on sign-out, highlight non-today date",
-  "totalSize": 532251,
+  "notesAr": "1.9.50: تحسينات شاملة لواجهة iOS 18، وتوحيد الأبعاد والظلال والحقول الزجاجية وتناسق الوضع الليلي",
+  "notesEn": "1.9.50: comprehensive iOS 18 UI polish, unified dimensions, frosted surfaces, and dark mode harmony",
+  "totalSize": 536916,
   "assets": {
     "index.html": {
-      "sha256": "e36ecc835f5709b38683a21f999657c43d9a9e38e3d830b1d452856ee2a9c15f",
-      "size": 511993
+      "sha256": "5c4833efabf3958b0c77b81a66473e9b9deccc83e938a38741cf8936291d9349",
+      "size": 516658
     },
     "manifest.json": {
-      "sha256": "2a7f439e6596e8b8317a149836fd670af5ba14d9bbc629b50d304f7ab2fbf082",
+      "sha256": "d3724d40a1a6da04857af20001ea258a6bbc2abb696559cbc95ef5985444f83d",
       "size": 1048
     },
     "cloud-config.json": {
-      "sha256": "8f021c576432ae9b3c33bdfafdeba50de4e31b73bfe807887b190f92e5bcc275",
+      "sha256": "936365f366242d79ab58831c1472ebd061df11c8bb16c467587553fa6fd0e509",
       "size": 342
     },
     "sw.js": {
-      "sha256": "47556a3e1ab9be9043932f8c13643174a0236aac7d00f7ff2d3207a9b94f5704",
+      "sha256": "17833a60c01de5ae1d070103915d78baab1f0d820bd623f2269166c09d87915e",
       "size": 18868
     }
   }
