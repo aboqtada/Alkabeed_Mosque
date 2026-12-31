@@ -1,27 +1,27 @@
 {
-  "version": "1.9.55",
-  "versionCode": 195501,
-  "minVersionCode": 195501,
-  "buildId": "20261231-1.9.55",
+  "version": "1.9.56",
+  "versionCode": 195601,
+  "minVersionCode": 195601,
+  "buildId": "20261231-1.9.56",
   "mandatory": true,
-  "notesAr": "1.9.55: إصلاح جذري لمشكلة هبوط أيقونة عين كلمة المرور في شاشة الدخول عند الضغط",
-  "notesEn": "1.9.55: Fix login password eye button vertical jump caused by button:active !important overriding translateY(-50%)",
-  "totalSize": 545921,
+  "notesAr": "1.9.56: وضع زر جلب الآن بجانب رفع الآن لكل الحسابات وإزالة عبارة صلاحيات المزامنة",
+  "notesEn": "1.9.56: Place Pull now beside Push now for every account and remove the sync permission note",
+  "totalSize": 545159,
   "assets": {
     "index.html": {
-      "sha256": "5970585d03ee5b48ba1c2d57857ed6b2bde38fbf9a4e73d97b3a95a442e21b81",
-      "size": 524916
+      "sha256": "ee81046957a2201cabf3baa6e3e6325bf3dc7102ddc29f6b0a97f97f81fb754c",
+      "size": 524154
     },
     "manifest.json": {
-      "sha256": "9d8e1d642eb6820e4e1c9fb2a348718a1d89d85456eb550b6d45e45922d04521",
+      "sha256": "ceab055a65d33c2fdc178f4425372881cffa8a7ae3204249c94afc75fdf92a82",
       "size": 1048
     },
     "cloud-config.json": {
-      "sha256": "e74cbb33a8118c949c91e67f36f5eb74fa14da1762f602216e8aa0ad15f19fdf",
+      "sha256": "406d4b09568c32acbab55c6f5039a5867fbc286d07499b2118d891b8c8dac0d4",
       "size": 342
     },
     "sw.js": {
-      "sha256": "51b5151a48fa1d7c05721f8dd54ac3838c2ef27980458282a95e46e93e6fb524",
+      "sha256": "ec5b4dab8e037eb97f731c0d52de0ebe4acf08ba2920b05997a65832f041756a",
       "size": 19615
     }
   }

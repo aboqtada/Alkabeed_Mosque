@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#f4f9f8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com 'sha256-/+uEaB3zHsN7FYQjAzGhgJttLiAGrzxQHU1ILde/lSU=' 'sha256-/L380D2ZFgreFoUkyr608Z+3Nw4Y0is9eZsHLiA+GFc=' 'sha256-4zw054zAbpGGvr+iaSfc4Yd5w8Kv/a4C/U6oajBSIXU=' 'sha256-MnoAH43/sqbO0W3FwN9CHBIGy/Nvu7JDn3NETm3JNto=' 'sha256-9jIpQd+2jIaj3rpJsvnNut+Ps9O+8X3WgxrvcTTcoOo=' 'sha256-6NWrreAzDpB+Gh9IK2T0ZcddpkP5qE6CNG/E6zry4JQ=' 'sha256-jJIbtz+zf/hgoCfbD09TfyaqkArElrdi9V3/iIRsCaQ=' 'sha256-Nof0UCexXiPej/BRaIocJY5biaCeQKmlGzOKYvP2TDs=' 'sha256-8hMQJsPWlLdEi+2rFbkl2RVjSWIOp78MGr3b+z4G7RE=' 'sha256-3zxEObuRV/gF+Ucc0NhaMGhasWsS7D2Fdi5J68Bzf2o='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://*.googleapis.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com 'sha256-/+uEaB3zHsN7FYQjAzGhgJttLiAGrzxQHU1ILde/lSU=' 'sha256-7zGEw282O4hVYenBNLtmhRYRlUjeBMwOKtMCz8qWKpQ=' 'sha256-4zw054zAbpGGvr+iaSfc4Yd5w8Kv/a4C/U6oajBSIXU=' 'sha256-W9jLdJ7XjyCXzCzTNxUsIvkWCL+gMt86idZyJONwfnM=' 'sha256-9jIpQd+2jIaj3rpJsvnNut+Ps9O+8X3WgxrvcTTcoOo=' 'sha256-FVzSEEvojmsowKsGuj+T9Yb/kdeQe1fp41ZzeQQHZW8=' 'sha256-ej5ej75Cu+J2ObxBDBiS2W+ku8QNoYqeFX/2DFXfyI8=' 'sha256-YkEpyb9YbLtSfU7p/rzUtzAyWnG9QPqXW4+9mzRT5vk=' 'sha256-2Bcl6vwNy2JeQkHObLzs0BtHT7kj8LulIaztPSNZ3AQ=' 'sha256-3zxEObuRV/gF+Ucc0NhaMGhasWsS7D2Fdi5J68Bzf2o='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://*.googleapis.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self';">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="app-version" content="1.9.55">
+<meta name="app-version" content="1.9.56">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="نظام إدارة المسجد">
@@ -2214,7 +2214,7 @@ html[data-theme="dark"] .quran-chip {
 }
 
 
-/* === v1.9.55: نقطة الاختيار بدل علامة الصح + ورقة iOS === */
+/* === v1.9.56: نقطة الاختيار بدل علامة الصح + ورقة iOS === */
 #appSelectCloseBtn.sheet-close,
 #hpCloseBtn.sheet-close,
 #dpCloseBtn.sheet-close{
@@ -2430,7 +2430,7 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
   }
   #appConfirmModal > .modal-card::before{display:none !important;content:none !important;}
 }
-/* === v1.9.55: آخر تسميع + الغياب المتكرر + متابعة الحفظ === */
+/* === v1.9.56: آخر تسميع + الغياب المتكرر + متابعة الحفظ === */
 .hifz-line{display:flex;width:100%;justify-content:space-between;align-items:center;gap:8px;margin:0 0 10px;padding:8px 12px;border:1px solid var(--border);border-radius:12px;background:var(--primary-soft);color:var(--text);font:inherit;font-size:12.5px;text-align:start;}
 .hifz-line b{color:var(--primary);}
 .hifz-line small{color:var(--muted);white-space:nowrap;font-weight:700;}
@@ -2468,7 +2468,7 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
 #bulkAddCard.add-only .bulk-actions > :not(#bulkAddBtn){display:none !important;}
 #datePickerBtn.not-today{background:var(--gold-soft) !important;box-shadow:inset 0 0 0 2px var(--gold) !important;}
 
-/* === v1.9.55: Unified iOS 18 Design System & Visual Harmony Pass === */
+/* === v1.9.56: Unified iOS 18 Design System & Visual Harmony Pass === */
 :root {
   --bg: #f2f2f7;
   --bg-grad: #f2f2f7;
@@ -2645,6 +2645,11 @@ button:active {
 #appView .bulk-actions > label:not(.hidden), #appView .bulk-row > label:not(.hidden){display:flex;align-items:center;justify-content:center;text-align:center;}
 #appView .bulk-actions > *{margin-top:0 !important;}
 #appView #markAllPresentBtn, #appView #cloudSaveBtn, #appView #addHalaqaBtn, #appView #addAccBtn{margin-top:8px !important;}
+
+/* جلب الآن ورفع الآن صف واحد متساوي لكل الحسابات */
+#appView #cloudSyncActions{display:flex;flex-wrap:nowrap;gap:8px;margin-top:8px;align-items:stretch;width:100%;}
+#appView #cloudSyncActions > #cloudPullBtn,
+#appView #cloudSyncActions > #cloudPushBtn{flex:1 1 0;min-width:0;width:auto;margin-top:0 !important;}
 
 /* 2) أزرار صغيرة داخل السطور والترويسات */
 #appView .btn-sm, .modal-card .btn-sm{min-height:var(--ctl-s) !important;border-radius:var(--ctl-rs) !important;font-size:14px;}
@@ -2992,7 +2997,6 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
             </select>
           </div>
         </div>
-        <button type="button" class="btn-sm btn-soft" id="teacherPullBtn" style="width:100%; margin-top:8px;">جلب الآن</button>
       </div>
 
       <div class="card admin-only hidden">
@@ -3067,15 +3071,14 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
           <input type="checkbox" id="autoSyncToggle" checked>
           <span id="autoSyncLbl">المزامنة التلقائية (كل دقيقة)</span>
         </label>
-        <div class="row" style="display:flex; gap:8px; margin-top:8px;">
-          <button type="button" class="btn-sm btn-soft admin-only hidden" id="cloudPullBtn" style="flex:1; min-width:0;">جلب الآن</button>
-          <button type="button" class="btn-sm btn-soft" id="cloudPushBtn" style="flex:1; min-width:0;">رفع الآن</button>
+        <div class="row" id="cloudSyncActions">
+          <button type="button" class="btn-sm btn-soft" id="cloudPullBtn">جلب الآن</button>
+          <button type="button" class="btn-sm btn-soft" id="cloudPushBtn">رفع الآن</button>
         </div>
         <div class="row admin-only hidden" id="exportStudentsRow" style="gap:8px; margin-top:8px;">
           <button type="button" class="btn-sm" id="exportStudentsCsvBtn" style="flex:1; min-width:0;">تحميل Excel (CSV)</button>
           <button type="button" class="btn-sm" id="exportStudentsJsonBtn" style="flex:1; min-width:0;">تحميل JSON</button>
         </div>
-        <div style="font-size:11.5px;color:var(--muted);margin-top:6px;" id="cloudHelpNote">المدرس: رفع وجلب • المدير/مشرف: رفع وجلب + تصدير • إعدادات الربط لـ owner فقط</div>
       </div>
 
       <div class="card owner-only hidden" id="ownerSettingsCard" style="border-inline-start:4px solid var(--gold);">
@@ -3114,7 +3117,7 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
 
       <div class="card">
         <h3 id="updateCenterTitle" style="margin:0 0 8px;">تحديثات التطبيق</h3>
-        <div id="updateStatusLine" style="font-size:13px;color:var(--muted);margin-bottom:10px;">الإصدار الحالي: <b dir="ltr">1.9.55</b></div>
+        <div id="updateStatusLine" style="font-size:13px;color:var(--muted);margin-bottom:10px;">الإصدار الحالي: <b dir="ltr">1.9.56</b></div>
         <button id="manualCheckUpdateBtn" type="button" class="btn-soft" style="width:100%;">التحقق من التحديثات</button>
       </div>
       <div class="card">
@@ -4019,8 +4022,6 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
     if (tabAddBtn) tabAddBtn.classList.toggle('hidden', !canSt);
     const bulkCard = document.getElementById('bulkAddCard');
     if (bulkCard) bulkCard.classList.toggle('hidden', !canSt);
-    const pullBtn = document.getElementById('cloudPullBtn');
-    if (pullBtn) pullBtn.classList.toggle('hidden', !admin);
     const cfgCard = document.getElementById('cfgTitle')?.closest('.card');
     if (cfgCard) {
       // المدير يرى إعدادات النقاط والسعة فقط، دون إعدادات المالك
@@ -6448,10 +6449,7 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
     });
 
     pushBtn.addEventListener('click', () => { if (!session) return toast('سجّل الدخول أولاً'); cloudPush(true); });
-    pullBtn.addEventListener('click', () => { if (!isAdmin()) return toast('هذه الصلاحية لـ owner فقط'); cloudPull(true); });
-
-    const teacherPullBtn = document.getElementById('teacherPullBtn');
-    if (teacherPullBtn) teacherPullBtn.addEventListener('click', () => { if (!session) return toast('سجّل الدخول أولاً'); cloudPull(true); });
+    pullBtn.addEventListener('click', () => { if (!session) return toast('سجّل الدخول أولاً'); cloudPull(true); });
 
     document.getElementById('syncChip')?.addEventListener('click', () => { if (hasPendingLocal) cloudPush(true); else cloudPull(true); });
 
@@ -7395,7 +7393,6 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
     setTxt('cloudPullBtn', t('cloudPullBtn'));
     setTxt('autoSyncLbl', t('autoSyncLbl'));
     setTimeout(applyExtraLabels, 0);
-    setTxt('teacherPullBtn', t('cloudPullBtn'));
     setTxt('exportStudentsCsvBtn', t('exportStudentsCsv'));
     setTxt('exportStudentsJsonBtn', t('exportStudentsJson'));
     setTxt('cfgCapacityLbl', t('cfgCapacityLbl'));
@@ -7595,11 +7592,11 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
     appId: "1:350720582259:web:b038e888c4b85d4a3bc006"
   };
 
-  const APP_VERSION = '1.9.55';
+  const APP_VERSION = '1.9.56';
 
-  const APP_VERSION_CODE = 195501;
+  const APP_VERSION_CODE = 195601;
 
-  const APP_BUILD_ID = '20261231-1.9.55';
+  const APP_BUILD_ID = '20261231-1.9.56';
 
   const PENDING_CLOUD_SYNC_KEY = 'mosque_pending_cloud_sync_v1';
 
@@ -9401,9 +9398,9 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
 </script>
 <script>
 (function () {
-  const CURRENT_VERSION = '1.9.55';
-  const CURRENT_VERSION_CODE = 195501;
-  const CURRENT_BUILD_ID = '20261231-1.9.55';
+  const CURRENT_VERSION = '1.9.56';
+  const CURRENT_VERSION_CODE = 195601;
+  const CURRENT_BUILD_ID = '20261231-1.9.56';
 
   const ATTEMPT_KEY = 'mosque_upd_attempt_v1';
   const DISMISSED_KEY = 'mosque_upd_dismissed_v1';
@@ -10039,7 +10036,7 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
 // ترجمة شاملة: كل نص في الواجهة يتبع اللغة المختارة
 (function(){
 const D={},P=[];
-`حدد عدد الصفحات أولاً=Set page count first|نقل لحلقة=Move|إجمالي الحضور=Total present|إجمالي الغياب=Total absent|أيام مرصودة=Recorded days|غياب=Absent|تواريخ الحضور=Attendance dates|تواريخ الغياب=Absence dates|لا يوجد سجل غياب في هذه الفترة=No absences in this period|لا توجد حسابات أخرى مسجلة.=No other accounts yet.|المدرس: رفع وجلب • المدير/مشرف: رفع وجلب + تصدير • إعدادات الربط لـ owner فقط=Teacher: push & pull • Manager/supervisor: push, pull & export • Connection settings: owner only|هذه الإعدادات خاصة بحساب owner فقط ومفصولة عن إعدادات المشرفين والمدراء والمدرسين.=These settings are for the owner account only.|سجّل الدخول=Sign in|بوابة المشرف والكادر في مسجد الكسوة الكبير=Staff portal · Al-Kiswah Grand Mosque|مسجد الكسوة الكبير © 2026. جميع الحقوق محفوظة.=Al-Kiswah Grand Mosque © 2026. All rights reserved.|سجّل الدخول بحسابك=Sign in to your account|تسجيل الدخول=Sign in|البريد الإلكتروني=Email|كلمة المرور=Password|إظهار كلمة المرور=Show password|التحقق من البريد الإلكتروني مطلوب=Email verification required|تحققت الآن=I've verified|إعادة الإرسال=Resend|^أهلاً بك=Welcome|محفوظ=Saved|✅ محفوظ=✅ Saved|بحث بالاسم أو الرقم=Search by name or number|الكل=All|لم يُسجَّل=Unmarked|حاضر=Present|غائب=Absent|متأخر=Late|بعذر=Excused|حاضر اليوم=Present today|طلاب الحلقة=Circle students|لا يوجد طلاب في هذه الحلقة.=No students in this circle.|تحضير الباقين=Mark rest present|إرسال تقرير واتساب=Send WhatsApp report|لائحة الشرف=Honor board|اليوم المحدد=Selected day|آخر 7 أيام=Last 7 days|شهري=Monthly|التراكمي الكامل=All time|الطالب=Student|حضور=Attendance|هدوء=Behavior|تسميع=Recitation|تلاوة=Reading|مصحف=Mushaf|مشاركة=Participation|المجموع=Total|قائمة طلاب الحلقة=Circle students|اكتب اسم كل طالب في سطر...=One student name per line...|سجل الحضور والغياب=Attendance log|بحث باسم الطالب أو رقمه...=Search name or number...|توسيع / طي الكل=Expand / collapse all|الوضع النهاري=Light mode|الوضع الليلي=Dark mode|وضع العرض=Display mode|اسم الحلقة الجديدة=New circle name|اسم المستخدم=Username|كلمة مرور 24 خانة=24-character password|توليد=Generate|حفظ الإعدادات=Save settings|مفتاح/رمز اختياري (اتركه فارغاً)=Optional key (leave empty)|إعدادات المالك المستقلة (owner)=Owner settings|الاسم التعريفي للمالك=Owner display name|تنزيل نسخة أسبوعية على الجهاز=Weekly auto backup|مفعّل=Enabled|معطّل=Disabled|حفظ إعدادات المالك=Save owner settings|تحديثات التطبيق=App updates|الإصدار الحالي:=Current version:|^الإصدار:=Version:|التحقق من التحديثات=Check for updates|^أنت على أحدث إصدار=You're up to date|إضافة طالب=Add student|تعديل طالب=Edit student|الأستاذ=Teacher|الشرف=Honor|الطلاب=Students|السجل=Log|الإعدادات=Settings|الحساب=Account|معلومات الحساب=Account info|المستخدم:=User:|البريد الإلكتروني:=Email:|الصلاحية:=Role:|الحلقة الحالية:=Current circle:|إدارة الجلسة=Session|تسجيل الخروج=Sign out|سيتم طلب تأكيد قبل تسجيل الخروج من هذا الجهاز.=You'll be asked to confirm before signing out.|تأكيد تسجيل الخروج=Confirm sign out|هل أنت متأكد أنك تريد تسجيل الخروج من الحساب؟=Are you sure you want to sign out?|نعم، خروج=Yes, sign out|اسم الطالب=Student name|الرقم / الكود=Number / code|الحلقة=Circle|إلغاء=Cancel|حفظ=Save|حذف=Delete|إغلاق=Close|تم=Done|تأكيد=Confirm|اليوم=Today|اختيار=Select|اختيار الحلقة=Choose circle|اختيار التاريخ=Choose date|تأكيد الإجراء=Confirm action|نقل الطالب إلى حلقة أخرى=Move student|اختر الحلقة الجديدة=Choose new circle|تأكيد النقل=Confirm move|تقرير الحلقة الكامل=Circle report|تقرير طالب محدد=Student report|تقرير المشرف=Supervisor report|ترويسة التقرير (من كتابة المدرس)=Report header|اسم الأستاذ (اختياري)=Teacher name (optional)|مثال: أ. محمد=e.g. Mr. Mohammed|رقم واتساب (اختياري)=WhatsApp number (optional)|معاينة الرسالة (يمكنك التعديل قبل الإرسال)=Message preview (editable)|نسخ التقرير=Copy report|إرسال عبر واتساب=Send via WhatsApp|اختيار الصفحة والسورة=Choose page & surah|مسح الاختيار=Clear|اعتماد المدى=Apply range|تعديل الحساب=Edit account|الصلاحية=Role|مدرس=Teacher|مشرف=Supervisor|مدير=Manager|الحلقة المسندة=Assigned circle|إرسال رابط تغيير كلمة المرور=Send password reset link|حفظ التعديلات=Save changes|تحديث جديد متوفر=Update available|لاحقاً=Later|تحديث الآن=Update now|تحديث إلزامي=Required update|مسح الذاكرة المؤقتة وإعادة التحميل=Clear cache & reload|المتابعة مؤقتاً=Continue for now|المزامنة التلقائية (كل دقيقة)=Auto sync (every minute)|جلب الآن=Pull now|رفع الآن=Push now|تحميل Excel (CSV)=Download Excel (CSV)|تحميل JSON=Download JSON|إعدادات النقاط والسعة=Points & capacity|السعة القصوى=Max capacity|نقاط الهدوء=Behavior points|تنزيل نسخة تلقائية سابقة=Download an auto backup|تم الحفظ=Saved|تم حذف الطالب=Student deleted|اكتب اسم الطالب=Enter student name|تم تحديث الحساب=Account updated|تم حفظ الإعدادات=Settings saved|تمت المزامنة من السحابة=Synced from cloud|تعذر الجلب من السحابة=Cloud fetch failed|تم رفع البيانات إلى السحابة=Uploaded to cloud|فشل الرفع - البيانات محفوظة محلياً=Upload failed; saved on device|سجّل الدخول أولاً=Sign in first|تمت الاستعادة=Restored|ملف غير صالح=Invalid file|استعادة=Restore|استعادة نسخة=Restore backup|تمت إضافة الحلقة=Circle added|حذف حلقة=Delete circle|حذف طالب=Delete student|حذف حساب=Delete account|منح=Grant|رفض=Deny|منح صلاحية=Grant access|أدخل البريد الإلكتروني وكلمة المرور.=Enter email and password.|تعذر تسجيل الدخول=Sign-in failed|فشل الاتصال. تحقق من الإنترنت.=Connection failed. Check your internet.|محاولات كثيرة. حاول لاحقاً.=Too many attempts. Try later.`
+`حدد عدد الصفحات أولاً=Set page count first|نقل لحلقة=Move|إجمالي الحضور=Total present|إجمالي الغياب=Total absent|أيام مرصودة=Recorded days|غياب=Absent|تواريخ الحضور=Attendance dates|تواريخ الغياب=Absence dates|لا يوجد سجل غياب في هذه الفترة=No absences in this period|لا توجد حسابات أخرى مسجلة.=No other accounts yet.|هذه الإعدادات خاصة بحساب owner فقط ومفصولة عن إعدادات المشرفين والمدراء والمدرسين.=These settings are for the owner account only.|سجّل الدخول=Sign in|بوابة المشرف والكادر في مسجد الكسوة الكبير=Staff portal · Al-Kiswah Grand Mosque|مسجد الكسوة الكبير © 2026. جميع الحقوق محفوظة.=Al-Kiswah Grand Mosque © 2026. All rights reserved.|سجّل الدخول بحسابك=Sign in to your account|تسجيل الدخول=Sign in|البريد الإلكتروني=Email|كلمة المرور=Password|إظهار كلمة المرور=Show password|التحقق من البريد الإلكتروني مطلوب=Email verification required|تحققت الآن=I've verified|إعادة الإرسال=Resend|^أهلاً بك=Welcome|محفوظ=Saved|✅ محفوظ=✅ Saved|بحث بالاسم أو الرقم=Search by name or number|الكل=All|لم يُسجَّل=Unmarked|حاضر=Present|غائب=Absent|متأخر=Late|بعذر=Excused|حاضر اليوم=Present today|طلاب الحلقة=Circle students|لا يوجد طلاب في هذه الحلقة.=No students in this circle.|تحضير الباقين=Mark rest present|إرسال تقرير واتساب=Send WhatsApp report|لائحة الشرف=Honor board|اليوم المحدد=Selected day|آخر 7 أيام=Last 7 days|شهري=Monthly|التراكمي الكامل=All time|الطالب=Student|حضور=Attendance|هدوء=Behavior|تسميع=Recitation|تلاوة=Reading|مصحف=Mushaf|مشاركة=Participation|المجموع=Total|قائمة طلاب الحلقة=Circle students|اكتب اسم كل طالب في سطر...=One student name per line...|سجل الحضور والغياب=Attendance log|بحث باسم الطالب أو رقمه...=Search name or number...|توسيع / طي الكل=Expand / collapse all|الوضع النهاري=Light mode|الوضع الليلي=Dark mode|وضع العرض=Display mode|اسم الحلقة الجديدة=New circle name|اسم المستخدم=Username|كلمة مرور 24 خانة=24-character password|توليد=Generate|حفظ الإعدادات=Save settings|مفتاح/رمز اختياري (اتركه فارغاً)=Optional key (leave empty)|إعدادات المالك المستقلة (owner)=Owner settings|الاسم التعريفي للمالك=Owner display name|تنزيل نسخة أسبوعية على الجهاز=Weekly auto backup|مفعّل=Enabled|معطّل=Disabled|حفظ إعدادات المالك=Save owner settings|تحديثات التطبيق=App updates|الإصدار الحالي:=Current version:|^الإصدار:=Version:|التحقق من التحديثات=Check for updates|^أنت على أحدث إصدار=You're up to date|إضافة طالب=Add student|تعديل طالب=Edit student|الأستاذ=Teacher|الشرف=Honor|الطلاب=Students|السجل=Log|الإعدادات=Settings|الحساب=Account|معلومات الحساب=Account info|المستخدم:=User:|البريد الإلكتروني:=Email:|الصلاحية:=Role:|الحلقة الحالية:=Current circle:|إدارة الجلسة=Session|تسجيل الخروج=Sign out|سيتم طلب تأكيد قبل تسجيل الخروج من هذا الجهاز.=You'll be asked to confirm before signing out.|تأكيد تسجيل الخروج=Confirm sign out|هل أنت متأكد أنك تريد تسجيل الخروج من الحساب؟=Are you sure you want to sign out?|نعم، خروج=Yes, sign out|اسم الطالب=Student name|الرقم / الكود=Number / code|الحلقة=Circle|إلغاء=Cancel|حفظ=Save|حذف=Delete|إغلاق=Close|تم=Done|تأكيد=Confirm|اليوم=Today|اختيار=Select|اختيار الحلقة=Choose circle|اختيار التاريخ=Choose date|تأكيد الإجراء=Confirm action|نقل الطالب إلى حلقة أخرى=Move student|اختر الحلقة الجديدة=Choose new circle|تأكيد النقل=Confirm move|تقرير الحلقة الكامل=Circle report|تقرير طالب محدد=Student report|تقرير المشرف=Supervisor report|ترويسة التقرير (من كتابة المدرس)=Report header|اسم الأستاذ (اختياري)=Teacher name (optional)|مثال: أ. محمد=e.g. Mr. Mohammed|رقم واتساب (اختياري)=WhatsApp number (optional)|معاينة الرسالة (يمكنك التعديل قبل الإرسال)=Message preview (editable)|نسخ التقرير=Copy report|إرسال عبر واتساب=Send via WhatsApp|اختيار الصفحة والسورة=Choose page & surah|مسح الاختيار=Clear|اعتماد المدى=Apply range|تعديل الحساب=Edit account|الصلاحية=Role|مدرس=Teacher|مشرف=Supervisor|مدير=Manager|الحلقة المسندة=Assigned circle|إرسال رابط تغيير كلمة المرور=Send password reset link|حفظ التعديلات=Save changes|تحديث جديد متوفر=Update available|لاحقاً=Later|تحديث الآن=Update now|تحديث إلزامي=Required update|مسح الذاكرة المؤقتة وإعادة التحميل=Clear cache & reload|المتابعة مؤقتاً=Continue for now|المزامنة التلقائية (كل دقيقة)=Auto sync (every minute)|جلب الآن=Pull now|رفع الآن=Push now|تحميل Excel (CSV)=Download Excel (CSV)|تحميل JSON=Download JSON|إعدادات النقاط والسعة=Points & capacity|السعة القصوى=Max capacity|نقاط الهدوء=Behavior points|تنزيل نسخة تلقائية سابقة=Download an auto backup|تم الحفظ=Saved|تم حذف الطالب=Student deleted|اكتب اسم الطالب=Enter student name|تم تحديث الحساب=Account updated|تم حفظ الإعدادات=Settings saved|تمت المزامنة من السحابة=Synced from cloud|تعذر الجلب من السحابة=Cloud fetch failed|تم رفع البيانات إلى السحابة=Uploaded to cloud|فشل الرفع - البيانات محفوظة محلياً=Upload failed; saved on device|سجّل الدخول أولاً=Sign in first|تمت الاستعادة=Restored|ملف غير صالح=Invalid file|استعادة=Restore|استعادة نسخة=Restore backup|تمت إضافة الحلقة=Circle added|حذف حلقة=Delete circle|حذف طالب=Delete student|حذف حساب=Delete account|منح=Grant|رفض=Deny|منح صلاحية=Grant access|أدخل البريد الإلكتروني وكلمة المرور.=Enter email and password.|تعذر تسجيل الدخول=Sign-in failed|فشل الاتصال. تحقق من الإنترنت.=Connection failed. Check your internet.|محاولات كثيرة. حاول لاحقاً.=Too many attempts. Try later.`
 .split('|').forEach(l=>{const i=l.indexOf('=');let k=l.slice(0,i);if(k[0]==='^'){k=k.slice(1);P.push(k);}D[k]=l.slice(i+1);});
 const W={'الأحد':'Sunday','الإثنين':'Monday','الاثنين':'Monday','الثلاثاء':'Tuesday','الأربعاء':'Wednesday','الخميس':'Thursday','الجمعة':'Friday','السبت':'Saturday'};
 const M='كانون الثاني,شباط,آذار,نيسان,أيار,حزيران,تموز,آب,أيلول,تشرين الأول,تشرين الثاني,كانون الأول'.split(',');
