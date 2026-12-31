@@ -1,27 +1,27 @@
 {
-  "version": "1.9.65",
-  "versionCode": 196501,
-  "minVersionCode": 196501,
-  "buildId": "20261231-1.9.65",
+  "version": "1.9.68",
+  "versionCode": 196801,
+  "minVersionCode": 196801,
+  "buildId": "20261231-1.9.68",
   "mandatory": true,
-  "notesAr": "1.9.65: نافذة تعديل اسم الحلقة بهوية التطبيق بدل prompt النظام، تثبيت ارتفاع زر التسميع مع الأسماء الطويلة، وتقليل رسالة إعادة تنزيل قالب Excel",
-  "notesEn": "1.9.65: Custom in-app halaqa rename dialog instead of system prompt, fixed recite picker height for long surah names, and reduced Excel template re-download prompt",
-  "totalSize": 557323,
+  "notesAr": "1.9.68: سهم طي/فتح أوضح في الزاوية اليسرى لكل بطاقة طالب في تبويب الأستاذ مع أيقونة SVG متناسقة",
+  "notesEn": "1.9.68: Clearer left-corner expand/collapse chevron on each teacher-tab student card with SVG icon",
+  "totalSize": 562717,
   "assets": {
     "index.html": {
-      "sha256": "293690716b67817cd9654d1ed286b3b62eb8b5828e510a937e71cbf1af8e2589",
-      "size": 536318
+      "sha256": "6c874f6aa42cfdd38fc3e9db4dae9a982e06f4d2d06a63a0568661a6735000ac",
+      "size": 541712
     },
     "manifest.json": {
-      "sha256": "b8a0a5952f960cb2b53fb77d08343f1cac04dfb5310e7fe273625e9ba8ddc6d2",
+      "sha256": "3535760f350128dcaddf541b0df86e8df4684b317787296fa9e260918212f6e8",
       "size": 1048
     },
     "cloud-config.json": {
-      "sha256": "f1da54b31c9cc56b9058697893da073aed7d37f82997d2084568a09eda495fed",
+      "sha256": "4ad3cc5974dd57ed4089ebf60696a417e0291446ecbaafed802885947cd1308e",
       "size": 342
     },
     "sw.js": {
-      "sha256": "ce9bc07bbef3fba3c2c7e8da2a82f3814a871200ed8109ad0881174b0e49a408",
+      "sha256": "43a7c841b3c0203d857f4ba7143f2383fc5d3e512df51a8ad1253e204e57f745",
       "size": 19615
     }
   }
