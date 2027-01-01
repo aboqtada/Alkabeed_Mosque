@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#f4f9f8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com 'sha256-/+uEaB3zHsN7FYQjAzGhgJttLiAGrzxQHU1ILde/lSU=' 'sha256-fD0WayNaivkMDbyNe5u0v/FvHBpUqo+kT+1B862Vnbg=' 'sha256-uVJZp2j2+gVrFrQUBEv9aJe7Qsb3mD27i+xXm0n3gkA=' 'sha256-9JmQ23fBGnSWHo4YG0A9Ijzdtfl3Yh7BP9IMWR66cPk=' 'sha256-kVxRgtwnw6A1HRVrLJAJv6CcJj5XQTKPEzSGwM5nASg=' 'sha256-XFVCVLfR6xTb+y0a8Xsb0Htq1Hp9YEV54/w0UM0iJO4=' 'sha256-PtPktNA4Y8R8OZ08FJ8Liu20FAyIATZhvp30iMaPEEE=' 'sha256-hT66Uub54B85vi5Kc291FXoQIM2Os9W29A+sSiaEioE=' 'sha256-nuhoxIfUxdPm4YjYXSqw4yFPnNPN9AQO5+tndQNWzxA=' 'sha256-mV48UNX60zQn9cbM/6EKA8VN4d+vE24bdfmESne47RE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://*.googleapis.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com 'sha256-/+uEaB3zHsN7FYQjAzGhgJttLiAGrzxQHU1ILde/lSU=' 'sha256-fD0WayNaivkMDbyNe5u0v/FvHBpUqo+kT+1B862Vnbg=' 'sha256-8UY97cYTmzIT7sCj/PsXt2tToSQ7FzR8+3AE+vvHzFg=' 'sha256-9JmQ23fBGnSWHo4YG0A9Ijzdtfl3Yh7BP9IMWR66cPk=' 'sha256-kVxRgtwnw6A1HRVrLJAJv6CcJj5XQTKPEzSGwM5nASg=' 'sha256-XFVCVLfR6xTb+y0a8Xsb0Htq1Hp9YEV54/w0UM0iJO4=' 'sha256-FTRyAzBeItqxH1vrcETHvFFDJWZv0XCQrIBFGoXfhEw=' 'sha256-2T4amaPKFPCGP9JpKVGE7Py7XZMbGkaVlscwrcxdDkg=' 'sha256-nuhoxIfUxdPm4YjYXSqw4yFPnNPN9AQO5+tndQNWzxA=' 'sha256-mV48UNX60zQn9cbM/6EKA8VN4d+vE24bdfmESne47RE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://*.googleapis.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self';">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="app-version" content="1.9.80">
+<meta name="app-version" content="1.9.81">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="نظام إدارة المسجد">
@@ -2218,7 +2218,7 @@ html[data-theme="dark"] .quran-chip {
 }
 
 
-/* === v1.9.80: نقطة الاختيار بدل علامة الصح + ورقة iOS === */
+/* === v1.9.81: نقطة الاختيار بدل علامة الصح + ورقة iOS === */
 #appSelectCloseBtn.sheet-close,
 #hpCloseBtn.sheet-close,
 #dpCloseBtn.sheet-close{
@@ -2434,7 +2434,7 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
   }
   #appConfirmModal > .modal-card::before{display:none !important;content:none !important;}
 }
-/* === v1.9.80: آخر تسميع + الغياب المتكرر + متابعة الحفظ === */
+/* === v1.9.81: آخر تسميع + الغياب المتكرر + متابعة الحفظ === */
 .hifz-line{display:flex;width:100%;justify-content:space-between;align-items:center;gap:8px;margin:0 0 10px;padding:8px 12px;border:1px solid var(--border);border-radius:12px;background:var(--primary-soft);color:var(--text);font:inherit;font-size:12.5px;text-align:start;}
 .hifz-line b{color:var(--primary);}
 .hifz-line small{color:var(--muted);white-space:nowrap;font-weight:700;}
@@ -2472,7 +2472,7 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
 #bulkAddCard.add-only .bulk-actions > :not(#bulkAddBtn){display:none !important;}
 #datePickerBtn.not-today{background:var(--gold-soft) !important;box-shadow:inset 0 0 0 2px var(--gold) !important;}
 
-/* === v1.9.80: Unified iOS 18 Design System & Visual Harmony Pass === */
+/* === v1.9.81: Unified iOS 18 Design System & Visual Harmony Pass === */
 :root {
   --bg: #f2f2f7;
   --bg-grad: #f2f2f7;
@@ -2819,6 +2819,11 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
 .page-grid>*{min-width:0}
 .page-grid .recite-picker-btn{height:auto;max-height:none;padding-block:6px}
 .page-grid .recite-picker-btn span{white-space:normal;line-height:1.5}
+/* أزرار بطاقة الطالب: شكل وارتفاع واحد */
+#studentsManageList .stu-row{padding:12px 4px;border-bottom:1px solid var(--border);}
+#studentsManageList .stu-acts{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;margin-top:8px;}
+#studentsManageList .stu-row button{width:100% !important;min-width:0 !important;height:44px !important;min-height:44px !important;margin:0 !important;padding:0 4px !important;border-radius:12px !important;white-space:nowrap;display:flex;align-items:center;justify-content:center;}
+#studentsManageList .stu-row button[data-hifz]{margin-top:8px !important;}
 </style>
 
 
@@ -3186,7 +3191,7 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
 
       <div class="card">
         <h3 id="updateCenterTitle" style="margin:0 0 8px;">تحديثات التطبيق</h3>
-        <div id="updateStatusLine" style="font-size:13px;color:var(--muted);margin-bottom:10px;">الإصدار الحالي: <b dir="ltr">1.9.80</b></div>
+        <div id="updateStatusLine" style="font-size:13px;color:var(--muted);margin-bottom:10px;">الإصدار الحالي: <b dir="ltr">1.9.81</b></div>
         <button id="manualCheckUpdateBtn" type="button" class="btn-soft" style="width:100%;">التحقق من التحديثات</button>
       </div>
       <div class="card">
@@ -5674,17 +5679,17 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
       return;
     }
     box.innerHTML = list.map(s => `
-      <div class="row" style="justify-content:space-between; padding:9px 4px; border-bottom:1px solid var(--border);">
+      <div class="stu-row">
         <div>
           <div style="font-weight:800;" data-user>${esc(s.name)}</div>
           <div class="student-meta">${esc((db.halaqas.find(h => h.id === s.halaqaId) || {}).name || '')} • ${esc(t('codeLbl'))}: ${esc(s.code || '-')}${s.stopped ? ` • <b>${L('منقطع منذ', 'Stopped since')} ${esc(s.stopped)}</b>` : ''}</div>
           <div class="student-meta">📱 ${s.phone ? `${L('ولي الأمر', 'Guardian')}: <bdi dir="ltr">${esc(phoneShow(s.phone))}</bdi>` : L('لا يوجد رقم ولي أمر', 'No guardian number')}</div>
           <button type="button" class="btn-sm btn-soft no-print" style="margin-top:6px;" data-hifz="${esc(s.id)}">${L('الحفظ', 'Memorized')} ${hzPages(s.id).size} ${L('من', 'of')} 604</button>
         </div>
-        <div class="row no-print">
-          ${canTransferStudents() ? `<button type="button" class="btn-sm btn-soft" data-manage-act="transfer" data-sid="${esc(s.id)}">نقل لحلقة</button>` : ''}
+        <div class="stu-acts no-print">
+          ${canTransferStudents() ? `<button type="button" class="btn-sm btn-soft" data-manage-act="transfer" data-sid="${esc(s.id)}">${L('نقل', 'Move')}</button>` : ''}
           ${canEditStudents() ? `<button type="button" class="btn-sm" data-manage-act="edit" data-sid="${esc(s.id)}">${esc(t('editBtn'))}</button>` : ''}
-          ${canEditStudents() ? `<button type="button" class="btn-sm btn-soft" data-manage-act="stop" data-sid="${esc(s.id)}">${s.stopped ? L('استئناف', 'Resume') : L('إيقاف (منقطع)', 'Mark stopped')}</button>` : ''}
+          ${canEditStudents() ? `<button type="button" class="btn-sm btn-soft" data-manage-act="stop" data-sid="${esc(s.id)}">${s.stopped ? L('استئناف', 'Resume') : L('إيقاف', 'Stop')}</button>` : ''}
           ${canDeleteStudents() ? `<button type="button" class="btn-sm btn-danger" data-manage-act="del" data-sid="${esc(s.id)}">${esc(t('deleteBtn'))}</button>` : ''}
         </div>
       </div>
@@ -8197,11 +8202,11 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
     appId: "1:350720582259:web:b038e888c4b85d4a3bc006"
   };
 
-  const APP_VERSION = '1.9.80';
+  const APP_VERSION = '1.9.81';
 
-  const APP_VERSION_CODE = 198001;
+  const APP_VERSION_CODE = 198101;
 
-  const APP_BUILD_ID = '20270101-1.9.80';
+  const APP_BUILD_ID = '20270101-1.9.81';
 
   const PENDING_CLOUD_SYNC_KEY = 'mosque_pending_cloud_sync_v1';
 
@@ -10124,9 +10129,9 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
 </script>
 <script>
 (function () {
-  const CURRENT_VERSION = '1.9.80';
-  const CURRENT_VERSION_CODE = 198001;
-  const CURRENT_BUILD_ID = '20270101-1.9.80';
+  const CURRENT_VERSION = '1.9.81';
+  const CURRENT_VERSION_CODE = 198101;
+  const CURRENT_BUILD_ID = '20270101-1.9.81';
 
   const ATTEMPT_KEY = 'mosque_upd_attempt_v1';
   const DISMISSED_KEY = 'mosque_upd_dismissed_v1';
