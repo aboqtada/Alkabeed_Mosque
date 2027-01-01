@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#f4f9f8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com 'sha256-/+uEaB3zHsN7FYQjAzGhgJttLiAGrzxQHU1ILde/lSU=' 'sha256-/vJYleUv+mw6sHTLDiV8G0QEj7SOqciK6OggHbFqVF8=' 'sha256-ArtyDS6Yd3V6TLI8trG8XviYI1eLOpbUQzqUndt1VRg=' 'sha256-VqH4Fpe260ZvWAZUlu81PkqgYTXVHsamwtZd5Vuz7zo=' 'sha256-WPZvepOW8Rl0AIa8474vTWiQn/tmyxyx1HevDQ5gQWE=' 'sha256-XFVCVLfR6xTb+y0a8Xsb0Htq1Hp9YEV54/w0UM0iJO4=' 'sha256-oEnzdAs5AI5jKvmDSQfAWVmuhduXzFTBCXRdCO/sFiw=' 'sha256-Pbqq8DmBz2Y7mbud/AUSJnBS8r6cYDSlu38fJvAev9U=' 'sha256-nuhoxIfUxdPm4YjYXSqw4yFPnNPN9AQO5+tndQNWzxA=' 'sha256-mV48UNX60zQn9cbM/6EKA8VN4d+vE24bdfmESne47RE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://*.googleapis.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com 'sha256-/+uEaB3zHsN7FYQjAzGhgJttLiAGrzxQHU1ILde/lSU=' 'sha256-fD0WayNaivkMDbyNe5u0v/FvHBpUqo+kT+1B862Vnbg=' 'sha256-uVJZp2j2+gVrFrQUBEv9aJe7Qsb3mD27i+xXm0n3gkA=' 'sha256-9JmQ23fBGnSWHo4YG0A9Ijzdtfl3Yh7BP9IMWR66cPk=' 'sha256-kVxRgtwnw6A1HRVrLJAJv6CcJj5XQTKPEzSGwM5nASg=' 'sha256-XFVCVLfR6xTb+y0a8Xsb0Htq1Hp9YEV54/w0UM0iJO4=' 'sha256-PtPktNA4Y8R8OZ08FJ8Liu20FAyIATZhvp30iMaPEEE=' 'sha256-hT66Uub54B85vi5Kc291FXoQIM2Os9W29A+sSiaEioE=' 'sha256-nuhoxIfUxdPm4YjYXSqw4yFPnNPN9AQO5+tndQNWzxA=' 'sha256-mV48UNX60zQn9cbM/6EKA8VN4d+vE24bdfmESne47RE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://*.googleapis.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self';">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="app-version" content="1.9.77">
+<meta name="app-version" content="1.9.80">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="نظام إدارة المسجد">
@@ -2218,7 +2218,7 @@ html[data-theme="dark"] .quran-chip {
 }
 
 
-/* === v1.9.77: نقطة الاختيار بدل علامة الصح + ورقة iOS === */
+/* === v1.9.80: نقطة الاختيار بدل علامة الصح + ورقة iOS === */
 #appSelectCloseBtn.sheet-close,
 #hpCloseBtn.sheet-close,
 #dpCloseBtn.sheet-close{
@@ -2434,7 +2434,7 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
   }
   #appConfirmModal > .modal-card::before{display:none !important;content:none !important;}
 }
-/* === v1.9.77: آخر تسميع + الغياب المتكرر + متابعة الحفظ === */
+/* === v1.9.80: آخر تسميع + الغياب المتكرر + متابعة الحفظ === */
 .hifz-line{display:flex;width:100%;justify-content:space-between;align-items:center;gap:8px;margin:0 0 10px;padding:8px 12px;border:1px solid var(--border);border-radius:12px;background:var(--primary-soft);color:var(--text);font:inherit;font-size:12.5px;text-align:start;}
 .hifz-line b{color:var(--primary);}
 .hifz-line small{color:var(--muted);white-space:nowrap;font-weight:700;}
@@ -2472,7 +2472,7 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
 #bulkAddCard.add-only .bulk-actions > :not(#bulkAddBtn){display:none !important;}
 #datePickerBtn.not-today{background:var(--gold-soft) !important;box-shadow:inset 0 0 0 2px var(--gold) !important;}
 
-/* === v1.9.77: Unified iOS 18 Design System & Visual Harmony Pass === */
+/* === v1.9.80: Unified iOS 18 Design System & Visual Harmony Pass === */
 :root {
   --bg: #f2f2f7;
   --bg-grad: #f2f2f7;
@@ -2978,6 +2978,7 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
         <div id="studentsTopActions" class="student-top-actions no-print">
           <button id="studentsTabAddBtn" type="button" class="btn-sm btn-primary">+ إضافة طالب</button>
         </div>
+        <input type="search" id="allSearch" class="admin-only hidden" style="width:100%; margin:8px 0;">
         <div id="studentsManageList"></div>
       </div>
       <div class="card student-manage-only" id="bulkAddCard">
@@ -3185,7 +3186,7 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
 
       <div class="card">
         <h3 id="updateCenterTitle" style="margin:0 0 8px;">تحديثات التطبيق</h3>
-        <div id="updateStatusLine" style="font-size:13px;color:var(--muted);margin-bottom:10px;">الإصدار الحالي: <b dir="ltr">1.9.77</b></div>
+        <div id="updateStatusLine" style="font-size:13px;color:var(--muted);margin-bottom:10px;">الإصدار الحالي: <b dir="ltr">1.9.80</b></div>
         <button id="manualCheckUpdateBtn" type="button" class="btn-soft" style="width:100%;">التحقق من التحديثات</button>
       </div>
       <div class="card">
@@ -4049,7 +4050,7 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
       }
     }
     // تصفير مؤشرات المزامنة ليُجلب كل شيء من السحابة من جديد
-    if (raw) { removeStore('mosque_cloud_rev_v1'); removeStore('mosque_sync_base_v1'); }
+    if (raw) { removeStore('mosque_cloud_rev_v1'); removeStore('mosque_sync_base_v1'); syncBaseRaw = null; idb('readwrite', s => s.delete('syncBase')).catch(() => {}); }
     try {
       const good = readStore('mosque_db_last_good');
       if (good) {
@@ -4089,11 +4090,11 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
         return;
       }
       [PRIMARY_KEY, SESSION_KEY, LOGIN_QUEUE_KEY, CLOUD_REV_KEY, SYNC_BASE_KEY,
-       PENDING_CLOUD_SYNC_KEY, SCOPED_KEY, 'mosque_db_in_idb',
+       PENDING_CLOUD_SYNC_KEY, SCOPED_KEY, 'mosque_expired_v1', 'mosque_db_in_idb',
        'mosque_db_last_good', 'mosque_weekly_backup_file_v1',
        WEEKLY_BACKUP_LOCAL_KEY].forEach(k => { try { window.localStorage.removeItem(k); } catch (_) {} });
     } catch (_) {}
-    try { Object.keys(mem).forEach(k => delete mem[k]); unsaved.clear(); } catch (_) {}
+    try { Object.keys(mem).forEach(k => delete mem[k]); unsaved.clear(); syncBaseRaw = null; } catch (_) {}
     try { db = defaultDB(); } catch (_) {}
     try {
       const req = indexedDB.deleteDatabase('mosque');
@@ -4136,6 +4137,28 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
     if (msg) toast(msg);
   }
 
+
+  // انتهت جلسة Firebase: تظهر شاشة الدخول وتبقى البيانات التي لم تُرفع على الجهاز
+  const EXPIRED_KEY = 'mosque_expired_v1';
+  const hasUnsent = () => hasPendingLocal || readStore(PENDING_CLOUD_SYNC_KEY) === '1';
+
+  function expireSession() {
+    if (saveTimer) saveNow();
+    clearTimeout(pushTimer);
+    pushTimer = null;
+    const email = session.email || '';
+    writeStore(EXPIRED_KEY, email);
+    session = null;
+    removeStore(SESSION_KEY);
+    document.querySelectorAll('.modal-backdrop').forEach(el => el.classList.add('hidden'));
+    document.getElementById('appView').classList.add('hidden');
+    document.getElementById('loginView').classList.remove('hidden');
+    document.getElementById('loginUser').value = email;
+    document.getElementById('loginPass').value = '';
+    const err = document.getElementById('loginError');
+    err.textContent = L('انتهت الجلسة، سجّل الدخول من جديد. تسجيلاتك محفوظة على هذا الجهاز.', 'Your session ended, sign in again. Your records are kept on this device.');
+    err.classList.remove('hidden');
+  }
 
   function applyRoleConstraints() {
     const admin = isAdmin();
@@ -4297,15 +4320,18 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
   const isRedoPage = (r, x) => !!r.redo || (r.redoPages || []).includes(x);
   // عدد الصفحات المحتسبة: يُطرح وزن كل صفحة معادة (الأخيرة قد تكون نصف صفحة)
   // لا تُحتسب نقاط لصفحة لم تُحدَّد. سجلات ما قبل 2027 تبقى كما هي
+  const recDates = new WeakMap();
+  function recordDate(r) {
+    if (!recDates.has(r)) Object.keys(db.records).forEach(k => recDates.set(db.records[k], k.slice(0, 10)));
+    return recDates.get(r) || '';
+  }
   function countedRecite(r) {
-    const n = Math.max(0, Number(r.recite || 0));
-    // لا نربط ترحيل النقاط بتاريخ ثابت؛ السجلات القديمة بلا قائمة صفحات تبقى كما هي.
-    // عندما توجد قائمة صفحات صريحة، تُحتسب الصفحات المختارة فقط.
-    if (!Array.isArray(r.recitePages) && !r.recitePage) return n;
-    const chosen = Array.isArray(r.recitePages)
-      ? r.recitePages.filter(Boolean).length
-      : (r.recitePage ? 1 : 0);
-    return Math.min(n, chosen);
+    const n = Number(r.recite || 0);
+    const chosen = (r.recitePages || []).filter(Boolean).length || (r.recitePage ? 1 : 0);
+    if (n <= chosen) return n;
+    // سجلات ما قبل 2027 تُعرف من تاريخ السجل، لا من وقت آخر تعديل
+    const date = recordDate(r);
+    return date && date < '2027-01-01' ? n : chosen;
   }
 
   function passedRecite(r) {
@@ -4418,10 +4444,13 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
   }
 
 
+  // المنقطع يختفي من تاريخ انقطاعه فصاعداً، وتبقى أيامه السابقة
+  function inClass(s) { return !s.stopped || state.date < s.stopped; }
+
   function filteredStudents() {
     const q = searchKey(state.search);
     return db.students.filter(s => {
-      if (s.halaqaId !== state.activeHalaqa) return false;
+      if (s.halaqaId !== state.activeHalaqa || !inClass(s)) return false;
       const r = db.records[recKey(state.date, s.id)] || { status: 'none' };
       if (state.statusFilter !== 'all' && r.status !== state.statusFilter) return false;
       if (q && !searchKey(s.name).includes(q) && !searchKey(s.code || '').includes(q)) return false;
@@ -4438,7 +4467,7 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
     const hId = state.activeHalaqa;
     for (let i = 0; i < students.length; i++) {
       const s = students[i];
-      if (s.halaqaId !== hId) continue;
+      if (s.halaqaId !== hId || !inClass(s)) continue;
       count++;
       const r = records[datePrefix + s.id];
       if (r && (r.status === 'present' || r.status === 'late')) present++;
@@ -4603,7 +4632,7 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
     const box = document.getElementById('absentAlert');
     if (!box) return;
     const rows = [];
-    db.students.filter(s => s.halaqaId === state.activeHalaqa).forEach(s => {
+    db.students.filter(s => s.halaqaId === state.activeHalaqa && inClass(s)).forEach(s => {
       const past = hzHistory(s.id).filter(([d, r]) => d <= state.date && r.status !== 'none');
       let n = 0;
       while (n < past.length && past[n][1].status === 'absent') n++;
@@ -4846,7 +4875,7 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
     document.getElementById('honorTitle').textContent = `${t('honorTitle')}: ${curH ? curH.name : ''}`;
     const rLbl = state.honorRange === 'day' ? t('honorRangeDay') : state.honorRange === 'week' ? t('honorRangeWeek') : state.honorRange === 'month' ? t('honorRangeMonth') : t('honorRangeAll');
     document.getElementById('honorSub').textContent = `${t('honorSubPrefix')}${rLbl} (${state.date})`;
-    const students = db.students.filter(s => s.halaqaId === state.activeHalaqa);
+    const students = db.students.filter(s => s.halaqaId === state.activeHalaqa && inClass(s));
     const accMap = {};
     for (const s of students) {
       accMap[s.id] = { s, days: 0, quiet: 0, recite: 0, read: 0, mushaf: 0, seat: 0, total: 0, all: 0 };
@@ -4880,6 +4909,9 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
       return x;
     }).sort((a, b) => (b.total - a.total) || (b.days - a.days) || String(a.s.name || '').localeCompare(String(b.s.name || ''), 'ar'));
 
+    let rank = 0, prevTotal = null; // المتساوون بالنقاط لهم المرتبة نفسها
+    rows.forEach(x => { if (x.total !== prevTotal) { rank++; prevTotal = x.total; } x.rank = rank; });
+
     const top = rows.length ? rows[0].total : 0;
     const avg = rows.length ? Math.round((rows.reduce((a, x) => a + x.total, 0) / rows.length) * 10) / 10 : 0;
     document.getElementById('honorStats').innerHTML = `
@@ -4888,16 +4920,16 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
       <div class="stat"><b>${avg}</b><span>${esc(t('avgPoints'))}</span></div>
     `;
     const medals = [t('top1'), t('top2'), t('top3')];
-    document.getElementById('podiumBox').innerHTML = rows.slice(0, 3).map((x, i) => `
-      <div class="podium-item ${i === 0 ? 'first' : ''}">
-        <div style="font-weight:800;">${medals[i]}</div>
+    document.getElementById('podiumBox').innerHTML = rows.filter(x => x.rank <= 3 && x.total > 0).map(x => `
+      <div class="podium-item ${x.rank === 1 ? 'first' : ''}">
+        <div style="font-weight:800;">${medals[x.rank - 1]}</div>
         <div style="font-size:16px; margin:4px 0;" data-user>${esc(x.s.name)}</div>
         <div class="score-badge">${x.total} ${esc(t('ptsWord'))}</div>
       </div>
     `).join('');
-    document.getElementById('honorBody').innerHTML = rows.map((x, i) => `
+    document.getElementById('honorBody').innerHTML = rows.map(x => `
       <tr>
-        <td>${i + 1}</td><td data-user>${esc(x.s.name)}</td><td><b>${x.total}</b></td><td>${x.all}</td><td>${x.days}</td><td>${x.quiet}</td>
+        <td>${x.rank}</td><td data-user>${esc(x.s.name)}</td><td><b>${x.total}</b></td><td>${x.all}</td><td>${x.days}</td><td>${x.quiet}</td>
         <td>${x.recite}</td><td>${x.read}</td><td>${x.mushaf}</td><td>${x.seat}</td>
       </tr>
     `).join('') || `<tr><td colspan="10" style="text-align:center;">لا توجد بيانات</td></tr>`;
@@ -5006,7 +5038,7 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
 
   function updateSticky() {
     const h = currentHalaqa();
-    const cnt = db.students.filter(s => s.halaqaId === state.activeHalaqa).length;
+    const cnt = db.students.filter(s => s.halaqaId === state.activeHalaqa && inClass(s)).length;
     document.getElementById('stickySummary').textContent = `${h ? h.name : ''} • ${cnt} ${t('studentsShort')} • ${state.date}`;
   }
 
@@ -5118,6 +5150,7 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
       emailVerified: true
     };
     writeStore(SESSION_KEY, JSON.stringify(session));
+    removeStore(EXPIRED_KEY);
     recordLogin(found, found.email);
     enterApp();
     return true;
@@ -5610,18 +5643,31 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
       : L('لم يُختر شيء', 'Nothing selected');
   }
 
+  var showStopped = false;
   function renderStudentsManage() {
     const box = document.getElementById('studentsManageList');
     if (!box) return;
     const curH = currentHalaqa();
-    const list = db.students.filter(s => s.halaqaId === state.activeHalaqa);
+    const search = document.getElementById('allSearch');
+    search.placeholder = L('بحث عن طالب في كل الحلقات', 'Search all halaqas');
+    search.oninput = renderStudentsManage;
+    const q = isAdmin() ? searchKey(search.value) : '';
+    const stoppedCount = isAdmin() ? db.students.filter(s => s.stopped).length : 0;
+    if (!stoppedCount) showStopped = false;
+    const hit = s => searchKey(s.name).includes(q) || searchKey(s.code || '').includes(q);
+    const list = db.students.filter(s => showStopped ? s.stopped && (!q || hit(s)) : q ? hit(s) : s.halaqaId === state.activeHalaqa);
     document.getElementById('studentsTabTitle').textContent = `${t('studentsTitle')}: ${curH ? curH.name : ''}`;
     document.getElementById('studentsTabSub').textContent = `${t('studentsCountPrefix')}${list.length}`;
     const actions = document.getElementById('studentsTopActions');
     const oldBulkDelete = actions && actions.querySelector('[data-manage-act="delete-halaqa-students"]');
     if (oldBulkDelete) oldBulkDelete.remove();
-    if (actions && canDeleteStudents() && list.length) {
+    if (actions && canDeleteStudents() && list.length && !q && !showStopped) {
       actions.insertAdjacentHTML('beforeend', `<button type="button" class="btn-sm btn-danger student-bulk-delete-btn" data-manage-act="delete-halaqa-students">🗑️ حذف جميع الطلاب (${list.length})</button>`);
+    }
+    document.getElementById('stoppedFilterBtn')?.remove();
+    if (actions && stoppedCount) {
+      actions.insertAdjacentHTML('beforeend', `<button type="button" id="stoppedFilterBtn" class="btn-sm btn-soft">${showStopped ? L('عرض طلاب الحلقة', 'Show halaqa students') : `${L('المنقطعون', 'Stopped')} (${stoppedCount})`}</button>`);
+      document.getElementById('stoppedFilterBtn').onclick = () => { showStopped = !showStopped; renderStudentsManage(); };
     }
     if (!list.length) {
       box.innerHTML = `<div style="text-align:center; color:var(--muted); padding:12px;">لا يوجد طلاب في هذه الحلقة.</div>`;
@@ -5631,19 +5677,42 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
       <div class="row" style="justify-content:space-between; padding:9px 4px; border-bottom:1px solid var(--border);">
         <div>
           <div style="font-weight:800;" data-user>${esc(s.name)}</div>
-          <div class="student-meta">${esc(curH ? curH.name : '')} • ${esc(t('codeLbl'))}: ${esc(s.code || '-')}</div>
+          <div class="student-meta">${esc((db.halaqas.find(h => h.id === s.halaqaId) || {}).name || '')} • ${esc(t('codeLbl'))}: ${esc(s.code || '-')}${s.stopped ? ` • <b>${L('منقطع منذ', 'Stopped since')} ${esc(s.stopped)}</b>` : ''}</div>
           <div class="student-meta">📱 ${s.phone ? `${L('ولي الأمر', 'Guardian')}: <bdi dir="ltr">${esc(phoneShow(s.phone))}</bdi>` : L('لا يوجد رقم ولي أمر', 'No guardian number')}</div>
           <button type="button" class="btn-sm btn-soft no-print" style="margin-top:6px;" data-hifz="${esc(s.id)}">${L('الحفظ', 'Memorized')} ${hzPages(s.id).size} ${L('من', 'of')} 604</button>
         </div>
         <div class="row no-print">
           ${canTransferStudents() ? `<button type="button" class="btn-sm btn-soft" data-manage-act="transfer" data-sid="${esc(s.id)}">نقل لحلقة</button>` : ''}
           ${canEditStudents() ? `<button type="button" class="btn-sm" data-manage-act="edit" data-sid="${esc(s.id)}">${esc(t('editBtn'))}</button>` : ''}
+          ${canEditStudents() ? `<button type="button" class="btn-sm btn-soft" data-manage-act="stop" data-sid="${esc(s.id)}">${s.stopped ? L('استئناف', 'Resume') : L('إيقاف (منقطع)', 'Mark stopped')}</button>` : ''}
           ${canDeleteStudents() ? `<button type="button" class="btn-sm btn-danger" data-manage-act="del" data-sid="${esc(s.id)}">${esc(t('deleteBtn'))}</button>` : ''}
         </div>
       </div>
     `).join('');
   }
 
+
+  function setStopped(s, stop) {
+    if (!canEditStudents()) return;
+    s.stopped = stop ? todayStr() : '';
+    s.updatedAt = serverNow();
+    saveNow();
+    renderAll();
+    renderStudentsManage();
+    toast(stop ? L('أُوقف الطالب وسجلاته محفوظة', 'Student stopped, history kept') : L('عاد الطالب إلى التحضير', 'Student resumed'));
+  }
+
+  async function askDeleteStudent(target) {
+    const name = target.name || '';
+    if (!target.stopped && canEditStudents()) {
+      const stop = await appConfirm({ title: L('إيقاف بدل الحذف؟', 'Stop instead of deleting?'), message: L(`الحذف يمسح «${name}» وجميع سجلاته. الإيقاف يخفيه من التحضير ويحفظ تاريخه.`, `Deleting erases "${name}" and all records. Stopping hides them from attendance and keeps history.`), okText: L('إيقاف (منقطع)', 'Mark stopped'), cancelText: L('متابعة للحذف', 'Continue to delete') });
+      // قد تكون المزامنة بدّلت الكائن أثناء انتظار الرد
+      const cur = db.students.find(x => x.id === target.id);
+      if (stop) return cur && setStopped(cur, true);
+    }
+    const ok = await appConfirm({ title: L('حذف طالب', 'Delete student'), message: L(`هل أنت متأكد من حذف الطالب «${name}» وجميع سجلاته؟`, `Delete student "${name}" and all their records?`), okText: L('حذف', 'Delete'), cancelText: L('إلغاء', 'Cancel'), danger: true });
+    if (ok) deleteStudentById(target.id);
+  }
 
   function deleteStudentById(sid) {
     if (!canDeleteStudents()) return toast('حذف الطلاب متاح للمدير و owner فقط');
@@ -6227,11 +6296,22 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
     return { rec, rest: hashStr(stableStr(c)) };
   }
 
-  function loadSyncBase(url) {
-    try { const b = JSON.parse(readStore(SYNC_BASE_KEY) || 'null'); return b && b.v === 2 && b.url === url ? b : null; } catch (_) { return null; }
+  // مرجع المزامنة كبير، فيُحفظ في IndexedDB. localStorage احتياط فقط إن تعذرت
+  var syncBaseRaw = null;
+  function refreshSyncBase() {
+    return idb('readonly', s => s.get('syncBase')).then(v => { syncBaseRaw = readStore(SYNC_BASE_KEY) || v || null; }).catch(() => {});
   }
 
-  function saveSyncBase(url, sig) { writeStore(SYNC_BASE_KEY, JSON.stringify({ v: 2, url, rec: sig.rec, rest: sig.rest })); }
+  function loadSyncBase(url) {
+    try { const b = JSON.parse(syncBaseRaw || readStore(SYNC_BASE_KEY) || 'null'); return b && b.v === 2 && b.url === url ? b : null; } catch (_) { return null; }
+  }
+
+  function saveSyncBase(url, sig) {
+    const raw = syncBaseRaw = JSON.stringify({ v: 2, url, rec: sig.rec, rest: sig.rest });
+    idb('readwrite', s => s.put(raw, 'syncBase'))
+      .then(() => { delete mem[SYNC_BASE_KEY]; unsaved.delete(SYNC_BASE_KEY); window.localStorage.removeItem(SYNC_BASE_KEY); })
+      .catch(() => writeStore(SYNC_BASE_KEY, raw));
+  }
 
 
   function silentUrl(url) { return url + (url.indexOf('?') >= 0 ? '&' : '?') + 'print=silent'; }
@@ -6263,7 +6343,7 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
 
   // يجلب السجلات التي تغيّرت فقط منذ آخر مزامنة (مع هامش دقيقتين)
   async function pullChanges(url, cfg, last, rev) {
-    const q = url.replace(/\.json$/, '/log.json') + '?orderBy=%22%24key%22&startAt=%22' + (last - 120000) + '%22';
+    const q = url.replace(/\.json$/, '/log.json') + '?orderBy=%22%24key%22&startAt=%22' + (last + 1) + '%22'; // أرقام النسخ تصاعدية: ما قبل last مطبَّق
     const log = (await syncRequest(q, cfg)).body || {};
     const base = loadSyncBase(url);
     if (!base || !log[rev]) return false;
@@ -6332,6 +6412,7 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
 
 
   async function cloudPull(manual) {
+    await refreshSyncBase();
     if (!recordsReady) return null;
     const cfg = loadCloudCfg();
     const url = cloudEndpoint(cfg);
@@ -6477,7 +6558,8 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
     db.students = db.students.filter(x => sids.has(x.id));
     Object.keys(db.records).forEach(k => {
       const r = db.records[k];
-      if (sids.has(sidOf(k))) { if (!remote.partial && !(k in remote.records) && base && k in base.rec) delete db.records[k]; return; }
+      if (sids.has(sidOf(k))) { // محذوف من السيرفر: يُمسح فقط إذا لم يُعدَّل محلياً منذ آخر مزامنة
+        if (!remote.partial && !(k in remote.records) && base && base.rec[k] === packRec(r)) delete db.records[k]; return; }
       // حلقة لم تعد له: يُمسح المرفوع، ويبقى ما سجّله ولم يُرفع حتى لا يضيع
       if (base && r.updatedAt && base.rec[k] === packRec(r)) delete db.records[k];
     });
@@ -6518,7 +6600,13 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
         // المشرف: رفع الإضافات الجديدة فقط (يتوافق مع قواعد Firebase)
         // المدير/المالك: رفع الإضافات والتعديلات والحذف
         Object.keys(mine).forEach(id => {
-          if (rank < 3 && srv[id]) return;
+          if (rank < 3 && srv[id]) {
+            if (b !== 'students') return;
+            const added = ['lastName', 'guardian', 'grade', 'phone', 'memo'].filter(f => mine[id][f] && !srv[id][f]);
+            if (!added.length || !(Number(mine[id].updatedAt) > Number(srv[id].updatedAt || 0))) return;
+            added.concat('updatedAt').forEach(f => { patch['db/students/' + id + '/' + f] = mine[id][f]; });
+            return;
+          }
           diff('db/' + b + '/' + id, mine[id], srv[id]);
         });
         if (rank >= 3) Object.keys(srv).forEach(id => { if (!mine[id] && out._deleted[b][id]) patch['db/' + b + '/' + id] = null; });
@@ -6585,6 +6673,7 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
   }
 
   async function cloudPush(manual) {
+    await refreshSyncBase();
     if (!recordsReady) return false;
     if (applyingRemote) return false;
     const cfg = loadCloudCfg();
@@ -6971,12 +7060,7 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
         const cfg = loadCloudCfg();
         if (!cfg.enabled || !cloudEndpoint(cfg)) return;
         if (!user || !user.emailVerified) {
-          // Firebase انتهت جلسته/سُحب التحقق: لا نُبقِ واجهة الحساب مفتوحة شكلياً.
-          if (session && session.auth === 'firebase') {
-            forceLogout(!user
-              ? 'انتهت جلسة تسجيل الدخول؛ سجّل الدخول مجدداً'
-              : 'يلزم تأكيد البريد الإلكتروني مجدداً لتتمكن من المتابعة');
-          }
+          if (session && session.auth === 'firebase') return expireSession();
           if (!cfg.secret) setCloudStatus('السحابة: بانتظار تسجيل الدخول وتفعيل البريد', false);
           return;
         }
@@ -7171,7 +7255,9 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
       const cls = ['dp-day'];
       if (iso === today) cls.push('today');
       if (iso === _dpTemp) cls.push('selected');
-      cells.push(`<button type="button" class="${cls.join(' ')}" data-iso="${iso}">${d}</button>`);
+      const future = iso > today;
+      if (future) cls.push('muted');
+      cells.push(`<button type="button" class="${cls.join(' ')}" data-iso="${iso}"${future ? ' disabled' : ''}>${d}</button>`);
     }
     let nextD = 1;
     while (cells.length < 42) { // 6 أسطر دائماً حتى لا تتحرك الأسهم
@@ -7307,7 +7393,7 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
     const teacherName = document.getElementById('waTeacherInput').value.trim();
     const hLabel = teacherName ? `${hName} – ${teacherName}` : hName;
     const lines = buildWaHeaderLines();
-    const students = db.students.filter(s => s.halaqaId === state.activeHalaqa);
+    const students = db.students.filter(s => s.halaqaId === state.activeHalaqa && inClass(s));
 
     // تقرير الطالب وتقرير المشرف بنفس الصيغة تماماً
     if (waState.mode === 'single' || waState.mode === 'supervisor') {
@@ -8111,11 +8197,11 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
     appId: "1:350720582259:web:b038e888c4b85d4a3bc006"
   };
 
-  const APP_VERSION = '1.9.77';
+  const APP_VERSION = '1.9.80';
 
-  const APP_VERSION_CODE = 197701;
+  const APP_VERSION_CODE = 198001;
 
-  const APP_BUILD_ID = '20270101-1.9.77';
+  const APP_BUILD_ID = '20270101-1.9.80';
 
   const PENDING_CLOUD_SYNC_KEY = 'mosque_pending_cloud_sync_v1';
 
@@ -8404,6 +8490,16 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
         err.classList.remove('hidden');
         return;
       }
+      // حساب آخر بعد انتهاء جلسة: لا تُخلط بياناته ببيانات لم تُرفع
+      const prevEmail = readStore(EXPIRED_KEY);
+      if (prevEmail && prevEmail !== u.toLowerCase()) {
+        if (!hasUnsent()) { clearPrivateLocalData(); hasPendingLocal = false; }
+        else if (u.toLowerCase() !== ADMIN_EMAIL) {
+          err.textContent = L(`على هذا الجهاز تسجيلات لم تُرفع، سجّل الدخول أولاً بالحساب ${prevEmail}`, `This device has records not uploaded yet. Sign in first as ${prevEmail}`);
+          err.classList.remove('hidden');
+          return;
+        }
+      }
       try {
         const cred = await fbAuth.signInWithEmailAndPassword(u, p);
         const fbUser = cred.user;
@@ -8533,7 +8629,7 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
       return;
     }
     if (act === 'del') {
-      appConfirm({ title: 'حذف طالب', message: L('هل أنت متأكد من حذف الطالب «' + (targetStudent.name || '') + '» وجميع سجلاته؟', 'Delete student "' + (targetStudent.name || '') + '" and all their records?'), okText: 'حذف', cancelText: 'إلغاء', danger: true }).then(ok => { if (ok) deleteStudentById(sid); });
+      askDeleteStudent(targetStudent);
       return;
     }
     const r = getRec(state.date, sid);
@@ -8751,7 +8847,7 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
 
   // يسجّل من لم يُسجَّل فقط، فلا يمحو الغياب أو التأخر
   document.getElementById('markAllPresentBtn')?.addEventListener('click', () => {
-    const rest = db.students.filter(s => s.halaqaId === state.activeHalaqa && !['present', 'absent', 'late', 'excused'].includes((db.records[recKey(state.date, s.id)] || {}).status));
+    const rest = db.students.filter(s => s.halaqaId === state.activeHalaqa && inClass(s) && !['present', 'absent', 'late', 'excused'].includes((db.records[recKey(state.date, s.id)] || {}).status));
     if (!rest.length) return toast('لا يوجد طلاب دون تسجيل');
     appConfirm({ title: 'تحضير الباقين', message: L('تسجيل ' + rest.length + ' طالباً «حاضر» بتاريخ ' + state.date + '؟', 'Mark ' + rest.length + ' student(s) as Present on ' + state.date + '?'), okText: 'تأكيد التحضير', cancelText: 'إلغاء' }).then(ok => { if (!ok) return; rest.forEach(s => { const r = getRec(state.date, s.id); clearDeleted('records', recKey(state.date, s.id)); r.status = 'present'; r.updatedAt = nowTs(); }); saveNow(); renderTeacher(); toast('تم تحضير ' + rest.length); });
   });
@@ -8818,6 +8914,7 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
     const sid = btn.dataset.sid;
     const targetStudent = db.students.find(x => x.id === sid);
     if (!targetStudent || (!isAdmin() && targetStudent.halaqaId !== state.activeHalaqa)) return;
+    if (btn.dataset.manageAct === 'stop') return setStopped(targetStudent, !targetStudent.stopped);
     if (btn.dataset.manageAct === 'transfer') {
       openTransferStudentModal(targetStudent);
       return;
@@ -8829,14 +8926,16 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
     }
     if (btn.dataset.manageAct === 'del') {
       if (!canDeleteStudents()) return toast('حذف الطلاب متاح للمدير و owner فقط');
-      appConfirm({ title: 'حذف طالب', message: L('هل أنت متأكد من حذف الطالب «' + (targetStudent.name || '') + '» وجميع سجلاته؟', 'Delete student "' + (targetStudent.name || '') + '" and all their records?'), okText: 'حذف', cancelText: 'إلغاء', danger: true }).then(ok => { if (ok) deleteStudentById(sid); });
+      askDeleteStudent(targetStudent);
     }
   });
 
 
   document.getElementById('closeModalBtn').addEventListener('click', () => document.getElementById('studentModal').classList.add('hidden'));
 
-  document.getElementById('saveStudentBtn').addEventListener('click', () => {
+  let dupOk = '';
+  document.getElementById('saveStudentBtn').addEventListener('click', e => {
+    const saveBtn = e.currentTarget;
     const val = i => document.getElementById(i).value.trim();
     const first = val('stName'), lastName = val('stLast'), guardian = val('stGuardian'), grade = val('stGrade');
     if (!first) return toast('اكتب اسم الطالب');
@@ -8859,6 +8958,13 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
         : L('أدخل رقم واتساب ولي الأمر', 'Enter the guardian WhatsApp number'), 4000);
     }
     const memo = readMemoGrid().join(',');
+    const twin = !id && dupOk !== name && db.students.find(s => nameKey(s.name) === nameKey(name));
+    if (twin) {
+      const where = (db.halaqas.find(h => h.id === twin.halaqaId) || {}).name || '';
+      return appConfirm({ title: L('اسم مكرر', 'Duplicate name'), message: L(`يوجد طالب بالاسم «${twin.name}» في «${where}». هل تضيفه على أي حال؟`, '"' + twin.name + '" already exists in "' + where + '". Add anyway?') })
+        .then(ok => { if (ok) { dupOk = name; saveBtn.click(); } });
+    }
+    dupOk = '';
     if (id) {
       const s = db.students.find(x => x.id === id);
       if (!s || (!isAdmin() && s.halaqaId !== state.activeHalaqa)) return;
@@ -10018,9 +10124,9 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
 </script>
 <script>
 (function () {
-  const CURRENT_VERSION = '1.9.77';
-  const CURRENT_VERSION_CODE = 197701;
-  const CURRENT_BUILD_ID = '20270101-1.9.77';
+  const CURRENT_VERSION = '1.9.80';
+  const CURRENT_VERSION_CODE = 198001;
+  const CURRENT_BUILD_ID = '20270101-1.9.80';
 
   const ATTEMPT_KEY = 'mosque_upd_attempt_v1';
   const DISMISSED_KEY = 'mosque_upd_dismissed_v1';

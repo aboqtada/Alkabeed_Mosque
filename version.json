@@ -1,27 +1,27 @@
 {
-  "version": "1.9.77",
-  "versionCode": 197701,
-  "minVersionCode": 197701,
-  "buildId": "20270101-1.9.77",
+  "version": "1.9.80",
+  "versionCode": 198001,
+  "minVersionCode": 198001,
+  "buildId": "20270101-1.9.80",
   "mandatory": true,
-  "notesAr": "1.9.77: حصر زر أرشفة المعلومات بالمالك فقط وإخفاؤه عن جميع حسابات المدرسين",
-  "notesEn": "1.9.77: Restrict archive action to owner only and hide it from all teacher accounts",
-  "totalSize": 586938,
+  "notesAr": "1.9.80: إصلاح عدد الطلاب المنقطعين، الإيقاف بدل الحذف، فلتر المنقطعين",
+  "notesEn": "1.9.80: Stopped students excluded from counts, stop instead of delete, stopped filter",
+  "totalSize": 593599,
   "assets": {
     "index.html": {
-      "sha256": "c16cac5ddbc0ee7e2b70ca3aff60747f23d05c084d40371e6b428c0eda005dad",
-      "size": 565933
+      "sha256": "fc26b11062fa25c887448998d33b1ec8e82beb860a67707d2f2e7d3e1a285a21",
+      "size": 572594
     },
     "manifest.json": {
-      "sha256": "c84b7ebb6e25c56f3e344aa4ce0c452cda4fbabb16b87f1dae9744cb157b5a06",
+      "sha256": "9ec1395c7824bb7d78e3ed28cd1360559b2d5dbfca29d10ab2ff99d62316d390",
       "size": 1048
     },
     "cloud-config.json": {
-      "sha256": "fd5a012c10dd3d34f755f86d89b5f916fc5aee9517ee71fe2c7dbcd1392b08e7",
+      "sha256": "5c98669a2970c094fcee78948a16b637c6decdaf40da42a61bead1836ffb8fcc",
       "size": 342
     },
     "sw.js": {
-      "sha256": "5cc9ab760f810cbfb179cfc274566264bcb09569484830f18e51e9fb2d4bd980",
+      "sha256": "127f5cdbfc9d3fe612a5d8b0d020983c11605808d9df942cd2832cfec0027f9e",
       "size": 19615
     }
   }
