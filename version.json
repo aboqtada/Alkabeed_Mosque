@@ -1,27 +1,27 @@
 {
-  "version": "1.9.68",
-  "versionCode": 196801,
-  "minVersionCode": 196801,
-  "buildId": "20261231-1.9.68",
+  "version": "1.9.70",
+  "versionCode": 197001,
+  "minVersionCode": 197001,
+  "buildId": "20270101-1.9.70",
   "mandatory": true,
-  "notesAr": "1.9.68: سهم طي/فتح أوضح في الزاوية اليسرى لكل بطاقة طالب في تبويب الأستاذ مع أيقونة SVG متناسقة",
-  "notesEn": "1.9.68: Clearer left-corner expand/collapse chevron on each teacher-tab student card with SVG icon",
-  "totalSize": 562717,
+  "notesAr": "1.9.70: تحسين المزامنة: تنظيف سجل التغييرات، تصحيح وقت الجهاز، وتقليل استهلاك التخزين",
+  "notesEn": "1.9.70: Sync cleanup, server-time stamps, less storage use",
+  "totalSize": 576694,
   "assets": {
     "index.html": {
-      "sha256": "6c874f6aa42cfdd38fc3e9db4dae9a982e06f4d2d06a63a0568661a6735000ac",
-      "size": 541712
+      "sha256": "f41b00c55d39606cb2782b6ea4283d420372f1be0a2f1f680c166d0409297a32",
+      "size": 555689
     },
     "manifest.json": {
-      "sha256": "3535760f350128dcaddf541b0df86e8df4684b317787296fa9e260918212f6e8",
+      "sha256": "9943ccee49ff0bea0f6ddb6d401fc13d7708a5838c93ba61852a6e9adcc532d9",
       "size": 1048
     },
     "cloud-config.json": {
-      "sha256": "4ad3cc5974dd57ed4089ebf60696a417e0291446ecbaafed802885947cd1308e",
+      "sha256": "a59261dbe16edf6c515b6584ad93731353ede7f8f02f932999cb3357af4550fd",
       "size": 342
     },
     "sw.js": {
-      "sha256": "43a7c841b3c0203d857f4ba7143f2383fc5d3e512df51a8ad1253e204e57f745",
+      "sha256": "5cdb4a3b9df482e7729a595949d38e7988fe4db9626cd6b79cba396850ae17e8",
       "size": 19615
     }
   }
