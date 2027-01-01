@@ -1,27 +1,27 @@
 {
-  "version": "1.9.76",
-  "versionCode": 197601,
-  "minVersionCode": 197601,
-  "buildId": "20270101-1.9.76",
+  "version": "1.9.77",
+  "versionCode": 197701,
+  "minVersionCode": 197701,
+  "buildId": "20270101-1.9.77",
   "mandatory": true,
-  "notesAr": "1.9.76: إصلاح عدم استجابة زر حذف جميع طلاب الحلقة بعد نقله إلى صف الأزرار",
-  "notesEn": "1.9.76: Fix bulk-delete button click handler after moving it to the action row",
-  "totalSize": 586779,
+  "notesAr": "1.9.77: حصر زر أرشفة المعلومات بالمالك فقط وإخفاؤه عن جميع حسابات المدرسين",
+  "notesEn": "1.9.77: Restrict archive action to owner only and hide it from all teacher accounts",
+  "totalSize": 586938,
   "assets": {
     "index.html": {
-      "sha256": "d30e62938684874135e6c78d33839aaea65f3f4c6608fa8bf6a30ddb78b53629",
-      "size": 565774
+      "sha256": "c16cac5ddbc0ee7e2b70ca3aff60747f23d05c084d40371e6b428c0eda005dad",
+      "size": 565933
     },
     "manifest.json": {
-      "sha256": "f5c6960ee9796730a00dc841c985ccbbe3ec8b823784f79125598943c67a02ad",
+      "sha256": "c84b7ebb6e25c56f3e344aa4ce0c452cda4fbabb16b87f1dae9744cb157b5a06",
       "size": 1048
     },
     "cloud-config.json": {
-      "sha256": "6f739865aed4d86c96f34f956c2d1a0b27ee2403637bd2325e2811beefbff181",
+      "sha256": "fd5a012c10dd3d34f755f86d89b5f916fc5aee9517ee71fe2c7dbcd1392b08e7",
       "size": 342
     },
     "sw.js": {
-      "sha256": "0d68e1c941e19bf52b6f841b314f8952941ed00833df0cb264c5e1cc4b6cb462",
+      "sha256": "5cc9ab760f810cbfb179cfc274566264bcb09569484830f18e51e9fb2d4bd980",
       "size": 19615
     }
   }
