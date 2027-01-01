@@ -1,27 +1,27 @@
 {
-  "version": "1.9.70",
-  "versionCode": 197001,
-  "minVersionCode": 197001,
-  "buildId": "20270101-1.9.70",
+  "version": "1.9.71",
+  "versionCode": 197101,
+  "minVersionCode": 197101,
+  "buildId": "20270101-1.9.71",
   "mandatory": true,
-  "notesAr": "1.9.70: تحسين المزامنة: تنظيف سجل التغييرات، تصحيح وقت الجهاز، وتقليل استهلاك التخزين",
-  "notesEn": "1.9.70: Sync cleanup, server-time stamps, less storage use",
-  "totalSize": 576694,
+  "notesAr": "1.9.71: إصلاح التسميع: ترتيب الصفحات، شكل خانة التلاوة، والنقاط للصفحات المحددة فقط",
+  "notesEn": "1.9.71: Recitation fixes: page order, layout, points for chosen pages only",
+  "totalSize": 577546,
   "assets": {
     "index.html": {
-      "sha256": "f41b00c55d39606cb2782b6ea4283d420372f1be0a2f1f680c166d0409297a32",
-      "size": 555689
+      "sha256": "057d3b4e104fcb48e64fbbe1f29468bae8906949ec553d128464e240b5e2e92e",
+      "size": 556541
     },
     "manifest.json": {
-      "sha256": "9943ccee49ff0bea0f6ddb6d401fc13d7708a5838c93ba61852a6e9adcc532d9",
+      "sha256": "1c59c67544da04039cd5366905bce1761275bc35d20944346829bd3924112602",
       "size": 1048
     },
     "cloud-config.json": {
-      "sha256": "a59261dbe16edf6c515b6584ad93731353ede7f8f02f932999cb3357af4550fd",
+      "sha256": "77fb5ba8d6391b4c92fa52666111d67eeca1049ce11f97d8c40d4eb760c28ecd",
       "size": 342
     },
     "sw.js": {
-      "sha256": "5cdb4a3b9df482e7729a595949d38e7988fe4db9626cd6b79cba396850ae17e8",
+      "sha256": "61bb118f68acd0eec60a8cb1b9286a75c6d00a6ef2dfc05df745ac52abcd20c2",
       "size": 19615
     }
   }
