@@ -1,27 +1,27 @@
 {
-  "version": "1.9.75",
-  "versionCode": 197501,
-  "minVersionCode": 197501,
-  "buildId": "20270101-1.9.75",
+  "version": "1.9.76",
+  "versionCode": 197601,
+  "minVersionCode": 197601,
+  "buildId": "20270101-1.9.76",
   "mandatory": true,
-  "notesAr": "1.9.75: ترتيب زري إضافة الطالب والحذف الجماعي بجانب بعضهما بتصميم متناسق",
-  "notesEn": "1.9.75: Align add-student and bulk-delete actions side by side with consistent styling",
-  "totalSize": 586125,
+  "notesAr": "1.9.76: إصلاح عدم استجابة زر حذف جميع طلاب الحلقة بعد نقله إلى صف الأزرار",
+  "notesEn": "1.9.76: Fix bulk-delete button click handler after moving it to the action row",
+  "totalSize": 586779,
   "assets": {
     "index.html": {
-      "sha256": "bd40b29035a9c7282e335df384d308f2f1b66ebc8bd2bd33520ea1443dd02608",
-      "size": 565120
+      "sha256": "d30e62938684874135e6c78d33839aaea65f3f4c6608fa8bf6a30ddb78b53629",
+      "size": 565774
     },
     "manifest.json": {
-      "sha256": "87ad7915373c6421a9904ef652f151cd7664bc6f9163005813ec9ed7333bf3ad",
+      "sha256": "f5c6960ee9796730a00dc841c985ccbbe3ec8b823784f79125598943c67a02ad",
       "size": 1048
     },
     "cloud-config.json": {
-      "sha256": "9ff7ff642209f9ade1e813bd1c7edf23d11705077a9022365d7249f3e8fcab39",
+      "sha256": "6f739865aed4d86c96f34f956c2d1a0b27ee2403637bd2325e2811beefbff181",
       "size": 342
     },
     "sw.js": {
-      "sha256": "1b832f7bb45eeb7c95625231e49ac2daac36b4b0a846d4f63ccf1b7ef59d6bb4",
+      "sha256": "0d68e1c941e19bf52b6f841b314f8952941ed00833df0cb264c5e1cc4b6cb462",
       "size": 19615
     }
   }
