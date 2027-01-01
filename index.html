@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#f4f9f8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com 'sha256-/+uEaB3zHsN7FYQjAzGhgJttLiAGrzxQHU1ILde/lSU=' 'sha256-/vJYleUv+mw6sHTLDiV8G0QEj7SOqciK6OggHbFqVF8=' 'sha256-eIJNbY9f9UIxK2KE6wP0cqIqc9zfZAmHKfOemhWMlO0=' 'sha256-VqH4Fpe260ZvWAZUlu81PkqgYTXVHsamwtZd5Vuz7zo=' 'sha256-WPZvepOW8Rl0AIa8474vTWiQn/tmyxyx1HevDQ5gQWE=' 'sha256-XFVCVLfR6xTb+y0a8Xsb0Htq1Hp9YEV54/w0UM0iJO4=' 'sha256-tvHkbh5qzrPUNvpeMittvLoI7WogELrBr/Fvmg8bZaM=' 'sha256-bqGEm9Kcl7zJL9qPhejCzTNU0WQr7dSITxfzKUpWBwo=' 'sha256-nuhoxIfUxdPm4YjYXSqw4yFPnNPN9AQO5+tndQNWzxA=' 'sha256-mV48UNX60zQn9cbM/6EKA8VN4d+vE24bdfmESne47RE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://*.googleapis.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com 'sha256-/+uEaB3zHsN7FYQjAzGhgJttLiAGrzxQHU1ILde/lSU=' 'sha256-/vJYleUv+mw6sHTLDiV8G0QEj7SOqciK6OggHbFqVF8=' 'sha256-I7lBPIceQcAgFNCWcZQxykeK+i6SXekfa1OHQTM8soU=' 'sha256-VqH4Fpe260ZvWAZUlu81PkqgYTXVHsamwtZd5Vuz7zo=' 'sha256-WPZvepOW8Rl0AIa8474vTWiQn/tmyxyx1HevDQ5gQWE=' 'sha256-XFVCVLfR6xTb+y0a8Xsb0Htq1Hp9YEV54/w0UM0iJO4=' 'sha256-c8cwB+bcG0piT0tIznF8I0+8PPv8oUUMF5hHHLmeUV8=' 'sha256-BZmj5FvdajkrPaVSOix2Gjd6nXiw19KYIv81+k9TAn8=' 'sha256-nuhoxIfUxdPm4YjYXSqw4yFPnNPN9AQO5+tndQNWzxA=' 'sha256-mV48UNX60zQn9cbM/6EKA8VN4d+vE24bdfmESne47RE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://*.googleapis.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self';">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="app-version" content="1.9.74">
+<meta name="app-version" content="1.9.75">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="نظام إدارة المسجد">
@@ -2218,7 +2218,7 @@ html[data-theme="dark"] .quran-chip {
 }
 
 
-/* === v1.9.74: نقطة الاختيار بدل علامة الصح + ورقة iOS === */
+/* === v1.9.75: نقطة الاختيار بدل علامة الصح + ورقة iOS === */
 #appSelectCloseBtn.sheet-close,
 #hpCloseBtn.sheet-close,
 #dpCloseBtn.sheet-close{
@@ -2434,7 +2434,7 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
   }
   #appConfirmModal > .modal-card::before{display:none !important;content:none !important;}
 }
-/* === v1.9.74: آخر تسميع + الغياب المتكرر + متابعة الحفظ === */
+/* === v1.9.75: آخر تسميع + الغياب المتكرر + متابعة الحفظ === */
 .hifz-line{display:flex;width:100%;justify-content:space-between;align-items:center;gap:8px;margin:0 0 10px;padding:8px 12px;border:1px solid var(--border);border-radius:12px;background:var(--primary-soft);color:var(--text);font:inherit;font-size:12.5px;text-align:start;}
 .hifz-line b{color:var(--primary);}
 .hifz-line small{color:var(--muted);white-space:nowrap;font-weight:700;}
@@ -2472,7 +2472,7 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
 #bulkAddCard.add-only .bulk-actions > :not(#bulkAddBtn){display:none !important;}
 #datePickerBtn.not-today{background:var(--gold-soft) !important;box-shadow:inset 0 0 0 2px var(--gold) !important;}
 
-/* === v1.9.74: Unified iOS 18 Design System & Visual Harmony Pass === */
+/* === v1.9.75: Unified iOS 18 Design System & Visual Harmony Pass === */
 :root {
   --bg: #f2f2f7;
   --bg-grad: #f2f2f7;
@@ -2628,6 +2628,46 @@ button:active {
 #accountsList > .row:last-child,
 #studentsManageList > .row:last-child {
   border-bottom: 0 !important;
+}
+
+/* === أزرار إدارة الحلقة: إضافة الطالب والحذف الجماعي بجانب بعضهما === */
+#appView #studentsTopActions.student-top-actions{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+  width:100%;
+  margin:12px 0 14px;
+  align-items:stretch;
+}
+#appView #studentsTopActions > button{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  min-width:0;
+  min-height:48px !important;
+  height:48px;
+  margin:0 !important;
+  padding:0 8px;
+  border-radius:15px !important;
+  font-size:clamp(12px,3.5vw,15px);
+  font-weight:700;
+  line-height:1.2;
+  white-space:nowrap;
+}
+#appView #studentsTopActions > .student-bulk-delete-btn{
+  background:#fde8e8 !important;
+  color:#b42332 !important;
+  border:1px solid rgba(180,35,50,.08) !important;
+  box-shadow:none !important;
+}
+html[data-theme="dark"] #appView #studentsTopActions > .student-bulk-delete-btn{
+  background:#48272b !important;
+  color:#ffb7bd !important;
+}
+@media(max-width:360px){
+  #appView #studentsTopActions.student-top-actions{gap:7px;}
+  #appView #studentsTopActions > button{font-size:12px;padding:0 5px;}
 }
 
 /* === مقاسات iOS موحّدة: ارتفاعان فقط للأزرار، بنفس الأشكال والألوان === */
@@ -2934,6 +2974,8 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
             <h3 id="studentsTabTitle" style="margin:0;">قائمة طلاب الحلقة</h3>
             <small id="studentsTabSub" style="color:var(--muted);"></small>
           </div>
+        </div>
+        <div id="studentsTopActions" class="student-top-actions no-print">
           <button id="studentsTabAddBtn" type="button" class="btn-sm btn-primary">+ إضافة طالب</button>
         </div>
         <div id="studentsManageList"></div>
@@ -3143,7 +3185,7 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
 
       <div class="card">
         <h3 id="updateCenterTitle" style="margin:0 0 8px;">تحديثات التطبيق</h3>
-        <div id="updateStatusLine" style="font-size:13px;color:var(--muted);margin-bottom:10px;">الإصدار الحالي: <b dir="ltr">1.9.74</b></div>
+        <div id="updateStatusLine" style="font-size:13px;color:var(--muted);margin-bottom:10px;">الإصدار الحالي: <b dir="ltr">1.9.75</b></div>
         <button id="manualCheckUpdateBtn" type="button" class="btn-soft" style="width:100%;">التحقق من التحديثات</button>
       </div>
       <div class="card">
@@ -5573,15 +5615,17 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
     const list = db.students.filter(s => s.halaqaId === state.activeHalaqa);
     document.getElementById('studentsTabTitle').textContent = `${t('studentsTitle')}: ${curH ? curH.name : ''}`;
     document.getElementById('studentsTabSub').textContent = `${t('studentsCountPrefix')}${list.length}`;
-    const bulkDeleteAction = canDeleteStudents() && list.length
-      ? `<div class="row no-print" style="justify-content:flex-start;margin:0 0 10px;padding:0 2px;">
-          <button type="button" class="btn-sm btn-danger" data-manage-act="delete-halaqa-students">🗑️ حذف جميع طلاب الحلقة (${list.length})</button>
-        </div>` : '';
+    const actions = document.getElementById('studentsTopActions');
+    const oldBulkDelete = actions && actions.querySelector('[data-manage-act="delete-halaqa-students"]');
+    if (oldBulkDelete) oldBulkDelete.remove();
+    if (actions && canDeleteStudents() && list.length) {
+      actions.insertAdjacentHTML('beforeend', `<button type="button" class="btn-sm btn-danger student-bulk-delete-btn" data-manage-act="delete-halaqa-students">🗑️ حذف جميع الطلاب (${list.length})</button>`);
+    }
     if (!list.length) {
-      box.innerHTML = `${bulkDeleteAction}<div style="text-align:center; color:var(--muted); padding:12px;">لا يوجد طلاب في هذه الحلقة.</div>`;
+      box.innerHTML = `<div style="text-align:center; color:var(--muted); padding:12px;">لا يوجد طلاب في هذه الحلقة.</div>`;
       return;
     }
-    box.innerHTML = bulkDeleteAction + list.map(s => `
+    box.innerHTML = list.map(s => `
       <div class="row" style="justify-content:space-between; padding:9px 4px; border-bottom:1px solid var(--border);">
         <div>
           <div style="font-weight:800;" data-user>${esc(s.name)}</div>
@@ -8065,11 +8109,11 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
     appId: "1:350720582259:web:b038e888c4b85d4a3bc006"
   };
 
-  const APP_VERSION = '1.9.74';
+  const APP_VERSION = '1.9.75';
 
-  const APP_VERSION_CODE = 197401;
+  const APP_VERSION_CODE = 197501;
 
-  const APP_BUILD_ID = '20270101-1.9.74';
+  const APP_BUILD_ID = '20270101-1.9.75';
 
   const PENDING_CLOUD_SYNC_KEY = 'mosque_pending_cloud_sync_v1';
 
@@ -9959,9 +10003,9 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
 </script>
 <script>
 (function () {
-  const CURRENT_VERSION = '1.9.74';
-  const CURRENT_VERSION_CODE = 197401;
-  const CURRENT_BUILD_ID = '20270101-1.9.74';
+  const CURRENT_VERSION = '1.9.75';
+  const CURRENT_VERSION_CODE = 197501;
+  const CURRENT_BUILD_ID = '20270101-1.9.75';
 
   const ATTEMPT_KEY = 'mosque_upd_attempt_v1';
   const DISMISSED_KEY = 'mosque_upd_dismissed_v1';

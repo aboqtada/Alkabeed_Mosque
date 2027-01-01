@@ -1,27 +1,27 @@
 {
-  "version": "1.9.74",
-  "versionCode": 197401,
-  "minVersionCode": 197401,
-  "buildId": "20270101-1.9.74",
+  "version": "1.9.75",
+  "versionCode": 197501,
+  "minVersionCode": 197501,
+  "buildId": "20270101-1.9.75",
   "mandatory": true,
-  "notesAr": "1.9.74: إضافة حذف جماعي آمن لطلاب الحلقة للمدير والمالك",
-  "notesEn": "1.9.74: Safe bulk deletion of halaqa students for admin and owner",
-  "totalSize": 584756,
+  "notesAr": "1.9.75: ترتيب زري إضافة الطالب والحذف الجماعي بجانب بعضهما بتصميم متناسق",
+  "notesEn": "1.9.75: Align add-student and bulk-delete actions side by side with consistent styling",
+  "totalSize": 586125,
   "assets": {
     "index.html": {
-      "sha256": "d0a3f1c14d182b5b965d53ec00fffd067d00a802efa3d204d143e3105a1fc2c3",
-      "size": 563751
+      "sha256": "bd40b29035a9c7282e335df384d308f2f1b66ebc8bd2bd33520ea1443dd02608",
+      "size": 565120
     },
     "manifest.json": {
-      "sha256": "41fe66a516a4b4270728ec4b756aa5b6628e24b634d51ce14846f22e20f6d93d",
+      "sha256": "87ad7915373c6421a9904ef652f151cd7664bc6f9163005813ec9ed7333bf3ad",
       "size": 1048
     },
     "cloud-config.json": {
-      "sha256": "a889be38d1702f47c4efacf70ae03f0d841ac33698cf6130cf9ef3bcf2bc60a3",
+      "sha256": "9ff7ff642209f9ade1e813bd1c7edf23d11705077a9022365d7249f3e8fcab39",
       "size": 342
     },
     "sw.js": {
-      "sha256": "3c90d7ddebebf9fcb97f37391c43af717c721d441792da4836ce24cd942bf3f3",
+      "sha256": "1b832f7bb45eeb7c95625231e49ac2daac36b4b0a846d4f63ccf1b7ef59d6bb4",
       "size": 19615
     }
   }
