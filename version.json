@@ -1,27 +1,27 @@
 {
-  "version": "1.9.81",
-  "versionCode": 198101,
-  "minVersionCode": 198101,
-  "buildId": "20270101-1.9.81",
+  "version": "1.9.83",
+  "versionCode": 198301,
+  "minVersionCode": 198301,
+  "buildId": "20270101-1.9.83",
   "mandatory": true,
-  "notesAr": "1.9.81: توحيد شكل أزرار بطاقة الطالب",
-  "notesEn": "1.9.81: Uniform student card buttons",
-  "totalSize": 594135,
+  "notesAr": "1.9.83: زر المنقطعين بعرض كامل",
+  "notesEn": "1.9.83: Full-width stopped students button",
+  "totalSize": 594812,
   "assets": {
     "index.html": {
-      "sha256": "d449307b1382ff8027ff78243fc9fc0734f63dc1c8bed6f9952f89d16e59a41f",
-      "size": 573130
+      "sha256": "622d99f8e31bfbd13098d155a21bf8747fbd06611fd8895011fd348f2dfbf60f",
+      "size": 573807
     },
     "manifest.json": {
-      "sha256": "7169a3d3d06b2498165a209cb8df97937cd18e5defb0586f90b022a64f09b444",
+      "sha256": "87d2abcce8e2306eb9ee826c45a530e38b0be2753615381bf3da93941f6ffc95",
       "size": 1048
     },
     "cloud-config.json": {
-      "sha256": "ae55717570cc43940dc90dc7b8898f0240a63d487854878d2c00508dd7305209",
+      "sha256": "2503004b22da3894b1e28ed492ca2090f7ba010a6215198e0530b45950abb33b",
       "size": 342
     },
     "sw.js": {
-      "sha256": "bd10e140f3c7041c8e92f2c813e602b26fcf86cb34f51fe77dce61f73fd0e8fe",
+      "sha256": "6dfac0e74c22e59b5fa73e323135631ae7cf83c77dc9fea86f206e6da1608f1f",
       "size": 19615
     }
   }
