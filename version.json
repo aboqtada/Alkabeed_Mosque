@@ -1,27 +1,27 @@
 {
-  "version": "1.9.71",
-  "versionCode": 197101,
-  "minVersionCode": 197101,
-  "buildId": "20270101-1.9.71",
+  "version": "1.9.74",
+  "versionCode": 197401,
+  "minVersionCode": 197401,
+  "buildId": "20270101-1.9.74",
   "mandatory": true,
-  "notesAr": "1.9.71: إصلاح التسميع: ترتيب الصفحات، شكل خانة التلاوة، والنقاط للصفحات المحددة فقط",
-  "notesEn": "1.9.71: Recitation fixes: page order, layout, points for chosen pages only",
-  "totalSize": 577546,
+  "notesAr": "1.9.74: إضافة حذف جماعي آمن لطلاب الحلقة للمدير والمالك",
+  "notesEn": "1.9.74: Safe bulk deletion of halaqa students for admin and owner",
+  "totalSize": 584756,
   "assets": {
     "index.html": {
-      "sha256": "057d3b4e104fcb48e64fbbe1f29468bae8906949ec553d128464e240b5e2e92e",
-      "size": 556541
+      "sha256": "d0a3f1c14d182b5b965d53ec00fffd067d00a802efa3d204d143e3105a1fc2c3",
+      "size": 563751
     },
     "manifest.json": {
-      "sha256": "1c59c67544da04039cd5366905bce1761275bc35d20944346829bd3924112602",
+      "sha256": "41fe66a516a4b4270728ec4b756aa5b6628e24b634d51ce14846f22e20f6d93d",
       "size": 1048
     },
     "cloud-config.json": {
-      "sha256": "77fb5ba8d6391b4c92fa52666111d67eeca1049ce11f97d8c40d4eb760c28ecd",
+      "sha256": "a889be38d1702f47c4efacf70ae03f0d841ac33698cf6130cf9ef3bcf2bc60a3",
       "size": 342
     },
     "sw.js": {
-      "sha256": "61bb118f68acd0eec60a8cb1b9286a75c6d00a6ef2dfc05df745ac52abcd20c2",
+      "sha256": "3c90d7ddebebf9fcb97f37391c43af717c721d441792da4836ce24cd942bf3f3",
       "size": 19615
     }
   }
