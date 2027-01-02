@@ -1,27 +1,27 @@
 {
-  "version": "1.9.84",
-  "versionCode": 198401,
-  "minVersionCode": 198401,
-  "buildId": "20270102-1.9.84",
+  "version": "1.9.85",
+  "versionCode": 198501,
+  "minVersionCode": 198501,
+  "buildId": "20270102-1.9.85",
   "mandatory": true,
-  "notesAr": "1.9.84: إعادة منح صلاحية الدخول المفقودة من السحابة",
-  "notesEn": "1.9.84: Restore missing cloud access grants",
-  "totalSize": 595252,
+  "notesAr": "1.9.85: إصلاح رفض دخول الحسابات على جهاز جديد",
+  "notesEn": "1.9.85: Fix sign-in being refused on a new device",
+  "totalSize": 595458,
   "assets": {
     "index.html": {
-      "sha256": "c8445ce1d9dbd81f46841bc2ce4832c6933af5a21a5b08a92d3edb93dff02ba9",
-      "size": 574247
+      "sha256": "fe42144544b7dd7c522d03b51af0f05835688ef42b7a90363e9d4f94cfe377fe",
+      "size": 574453
     },
     "manifest.json": {
-      "sha256": "fefde9212a66cb6dee6c750669c236e6f24c373413da688b055352680744ae63",
+      "sha256": "ecf7693236541bbd60e1cf9b22fea38e9cfafd66a82be1860992983d0eb7ac06",
       "size": 1048
     },
     "cloud-config.json": {
-      "sha256": "2ea56dcc0c25bb8c61375a9b196cb15638d4df038f7c635fee80e3fd10ded4ae",
+      "sha256": "aacb57d0db53efa5a2d489f5c4dfe83f5125a43d00457a7866418e566884f3ad",
       "size": 342
     },
     "sw.js": {
-      "sha256": "e51a131a36dc2be39b0ea798ee597cc86029a2943a71b9646901e8f3f7ec66f6",
+      "sha256": "4094dff5e537ec72d2c27a1397b2b9d79adf0c557ced3c72965e3d61ccfcf7a2",
       "size": 19615
     }
   }
