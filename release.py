@@ -31,7 +31,7 @@ def write(f, s):
 import shutil, subprocess
 if not shutil.which('node'):
     print('تنبيه: لم يُشغَّل الفحص لأن Node غير مثبت')
-elif any([subprocess.run(['node', f]).returncode for f in ('check_login.js', 'check_report.js')]):
+elif any([subprocess.run(['node', f]).returncode for f in ('check_login.js', 'check_report.js', 'check_merge.js')]):
     sys.exit('فشل الفحص، لم يصدر الإصدار')
 
 args = [a for a in sys.argv[1:] if a != '--mandatory']

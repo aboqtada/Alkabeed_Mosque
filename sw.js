@@ -1,6 +1,6 @@
-const APP_VERSION = '1.9.93';
-const APP_VERSION_CODE = 199301;
-const APP_BUILD_ID = '20270102-1.9.93';
+const APP_VERSION = '1.9.97';
+const APP_VERSION_CODE = 199701;
+const APP_BUILD_ID = '20270102-1.9.97';
 
 const CACHE_PREFIX = 'mosque-attendance-';
 // مخزن ثابت: ملفات التطبيق لا تتغير إلا بكبسة "تحديث الآن"
@@ -389,7 +389,7 @@ self.addEventListener('fetch', (event) => {
 
 // حفظ الخطوط لتعمل دون إنترنت
 self.addEventListener('fetch', e => {
-  if (e.request.method !== 'GET' || !/^https:\/\/fonts\.(googleapis|gstatic)\.com\//.test(e.request.url)) return;
+  if (e.request.method !== 'GET' || !/^https:\/\/(fonts\.(googleapis|gstatic)\.com|www\.gstatic\.com\/firebasejs)\//.test(e.request.url)) return;
   e.respondWith(caches.open('mosque-fonts-v1').then(async c => {
     const hit = await c.match(e.request.url);
     if (hit) return hit;
@@ -401,4 +401,9 @@ self.addEventListener('fetch', e => {
       return new Response('', { status: 503 });
     }
   }));
+});
+
+// مكتبة Firebase تُخزَّن عند التفعيل لتعمل دون إنترنت من أول مرة
+self.addEventListener('activate', e => {
+  e.waitUntil(caches.open('mosque-fonts-v1').then(c => c.addAll(['app', 'auth'].map(n => `https://www.gstatic.com/firebasejs/10.14.1/firebase-${n}-compat.js`))).catch(() => {}));
 });

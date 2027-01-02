@@ -1,28 +1,28 @@
 {
-  "version": "1.9.93",
-  "versionCode": 199301,
-  "minVersionCode": 199301,
-  "buildId": "20270102-1.9.93",
+  "version": "1.9.97",
+  "versionCode": 199701,
+  "minVersionCode": 199701,
+  "buildId": "20270102-1.9.97",
   "mandatory": true,
-  "notesAr": "1.9.93: فحص آلي للنقاط وتقرير الواتساب",
-  "notesEn": "1.9.93: Automated checks for points and the WhatsApp report",
-  "totalSize": 598209,
+  "notesAr": "1.9.97: اسم الطالب بالخط الغامق في تقرير الواتساب",
+  "notesEn": "1.9.97: improvements and fixes",
+  "totalSize": 600731,
   "assets": {
     "index.html": {
-      "sha256": "8a24a0a0bf068b0e7bfb86ae77dc7bf1910ad430a6ad2928844270c3ac508fb0",
-      "size": 577204
+      "sha256": "af1d3bf43aaad645aa206cb599948b0a3c6655c4a0f16cc9e6abb78cf73674bf",
+      "size": 579359
     },
     "manifest.json": {
-      "sha256": "059eed222658a11357984d1f9be83915a5817b5024c3e432fbff942e7395feda",
+      "sha256": "9d27912287f1def2cdeab70218e8ca744f3541d663169a3d6b7136d570f94e0d",
       "size": 1048
     },
     "cloud-config.json": {
-      "sha256": "3e6a25ae662780eec45d2e0aa5e79dfc7d343d4c1149398f3ca28e8e6ae60216",
+      "sha256": "d8bf0ef0d07c10bf63eebedc0ed1deaa3239bf27696d7a215c28f619b117fd4f",
       "size": 342
     },
     "sw.js": {
-      "sha256": "2263235b9f94e526f4be1e7c08576f8a9f51c2a8e2e6e07a4c03f25d92b57323",
-      "size": 19615
+      "sha256": "28280470311859011810cd581653dc3fe63973807cb9d869a5a992c7f1e5920a",
+      "size": 19982
     }
   }
 }

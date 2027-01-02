@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#f4f9f8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com 'sha256-/+uEaB3zHsN7FYQjAzGhgJttLiAGrzxQHU1ILde/lSU=' 'sha256-KeVOpM89RoW1ED8APB2aL3QGpzaS1RkFyGJVfCbEZrE=' 'sha256-pYN5FoJ0aQjn43QVRcyq5cpO4O70ZLtHXF7eoqTjM6U=' 'sha256-GNGF0pV4ZXvdY87EI3nx5vpIbwrnS0udpF6/Ch+RqhI=' 'sha256-LvZK/WD1RMVGz4MNYQFgtR6v1tb/2abqAz1ZL1SB908=' 'sha256-XFVCVLfR6xTb+y0a8Xsb0Htq1Hp9YEV54/w0UM0iJO4=' 'sha256-igk+JM2rmrnlya6PDk0thYfLdNzwD42yuI6tUkvUk2A=' 'sha256-IwqTxzozOmTper+A1SZ7jrBGJXaWZnlXPYs1PpltvDo=' 'sha256-nuhoxIfUxdPm4YjYXSqw4yFPnNPN9AQO5+tndQNWzxA=' 'sha256-vr8+fn+aZ8nI0Ln+rQ2ggPgLKznrOtt5sqsFXFR0oQI='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://*.googleapis.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com 'sha256-/+uEaB3zHsN7FYQjAzGhgJttLiAGrzxQHU1ILde/lSU=' 'sha256-rjy5bZq/zF9yIuRZy0BIrsNVWxXSpl8Tu0Z20BfSJLA=' 'sha256-pYN5FoJ0aQjn43QVRcyq5cpO4O70ZLtHXF7eoqTjM6U=' 'sha256-HrJxvQSkCb6piCc/8H9+UV4Lkktk7bjBGyDCZTuT2QA=' 'sha256-Cv997Nvl4h6nf4/0nZkdgoPNIJluS/dbu2AJHp6yMHU=' 'sha256-XFVCVLfR6xTb+y0a8Xsb0Htq1Hp9YEV54/w0UM0iJO4=' 'sha256-aTICiV7GXEIKgiz0T9/UIYprjTeKGwJyMoBZlPcbiXs=' 'sha256-+YnLGPwDU7zHiCscBhJ++aHAEOHqqD9w7BPeV5skyH4=' 'sha256-nuhoxIfUxdPm4YjYXSqw4yFPnNPN9AQO5+tndQNWzxA=' 'sha256-vr8+fn+aZ8nI0Ln+rQ2ggPgLKznrOtt5sqsFXFR0oQI='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://*.googleapis.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self';">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="app-version" content="1.9.93">
+<meta name="app-version" content="1.9.97">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="نظام إدارة المسجد">
@@ -2218,7 +2218,7 @@ html[data-theme="dark"] .quran-chip {
 }
 
 
-/* === v1.9.93: نقطة الاختيار بدل علامة الصح + ورقة iOS === */
+/* === v1.9.97: نقطة الاختيار بدل علامة الصح + ورقة iOS === */
 #appSelectCloseBtn.sheet-close,
 #hpCloseBtn.sheet-close,
 #dpCloseBtn.sheet-close{
@@ -2434,7 +2434,7 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
   }
   #appConfirmModal > .modal-card::before{display:none !important;content:none !important;}
 }
-/* === v1.9.93: آخر تسميع + الغياب المتكرر + متابعة الحفظ === */
+/* === v1.9.97: آخر تسميع + الغياب المتكرر + متابعة الحفظ === */
 .hifz-line{display:flex;width:100%;justify-content:space-between;align-items:center;gap:8px;margin:0 0 10px;padding:8px 12px;border:1px solid var(--border);border-radius:12px;background:var(--primary-soft);color:var(--text);font:inherit;font-size:12.5px;text-align:start;}
 .hifz-line b{color:var(--primary);}
 .hifz-line small{color:var(--muted);white-space:nowrap;font-weight:700;}
@@ -2472,7 +2472,7 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
 #bulkAddCard.add-only .bulk-actions > :not(#bulkAddBtn){display:none !important;}
 #datePickerBtn.not-today{background:var(--gold-soft) !important;box-shadow:inset 0 0 0 2px var(--gold) !important;}
 
-/* === v1.9.93: Unified iOS 18 Design System & Visual Harmony Pass === */
+/* === v1.9.97: Unified iOS 18 Design System & Visual Harmony Pass === */
 :root {
   --bg: #f2f2f7;
   --bg-grad: #f2f2f7;
@@ -2826,6 +2826,10 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
 #tab-students .stu-row button[data-hifz]{margin-top:8px !important;}
 /* زر المنقطعين بعرض كامل مثل زر الحفظ */
 #studentsTopActions #stoppedFilterBtn{grid-column:1/-1 !important;flex:0 0 100% !important;width:100% !important;max-width:none !important;height:44px !important;min-height:44px !important;border-radius:12px !important;}
+/* === الأزرار المنفردة تملأ السطر === */
+#appView #studentsTopActions.student-top-actions{display:flex;flex-wrap:wrap;}
+#appView #studentsTopActions > button{flex:1 1 calc(50% - 5px);width:auto;}
+#cancelCloudBackupBtn{width:100%;}
 </style>
 
 
@@ -3199,7 +3203,7 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
 
       <div class="card">
         <h3 id="updateCenterTitle" style="margin:0 0 8px;">تحديثات التطبيق</h3>
-        <div id="updateStatusLine" style="font-size:13px;color:var(--muted);margin-bottom:10px;">الإصدار الحالي: <b dir="ltr">1.9.93</b></div>
+        <div id="updateStatusLine" style="font-size:13px;color:var(--muted);margin-bottom:10px;">الإصدار الحالي: <b dir="ltr">1.9.97</b></div>
         <button id="manualCheckUpdateBtn" type="button" class="btn-soft" style="width:100%;">التحقق من التحديثات</button>
       </div>
       <div class="card">
@@ -3673,8 +3677,7 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
 
   // IndexedDB: نسخة كاملة دائمة من البيانات، تحمي من امتلاء localStorage
   const IDB_FLAG = 'mosque_db_in_idb';
-  let recordsReady = true;
-  try { recordsReady = window.localStorage.getItem(IDB_FLAG) !== '1'; } catch (_) {}
+  let recordsReady = false;
 
   function idb(mode, run) {
     return new Promise((resolve, reject) => {
@@ -3690,18 +3693,42 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
     });
   }
 
+  // السجلات تُحفظ في IndexedDB مقسّمة بالأشهر، ويبقى في localStorage الشهران الأخيران وما عُدّل فقط
+  const monthSigs = new Map(), touched = new Set();
+  let idbOk = true;
+  const monthSig = o => { let n = 0, t = 0; for (const k in o) { n++; t += Number(o[k].updatedAt) || 0; } return n + ':' + t; };
+  function byMonth(records) {
+    const out = {};
+    for (const k in records) (out[k.slice(0, 7)] || (out[k.slice(0, 7)] = {}))[k] = records[k];
+    return out;
+  }
   function writeDb(v) {
-    mem[PRIMARY_KEY] = v;
-    if (recordsReady) idb('readwrite', s => s.put(v, 'db')).catch(() => {});
+    const data = typeof v === 'string' ? JSON.parse(v) : v;
+    const months = byMonth(data.records), cut = new Date(Date.now() - 35 * 864e5).toISOString().slice(0, 7);
+    if (recordsReady && idbOk) {
+      const puts = [], dels = [...monthSigs.keys()].filter(m => !months[m]);
+      for (const m in months) {
+        const sig = monthSig(months[m]), old = monthSigs.get(m);
+        if (old && old !== sig) touched.add(m);
+        if (old !== sig || m >= cut || touched.has(m)) { puts.push(m); monthSigs.set(m, sig); }
+      }
+      dels.forEach(m => monthSigs.delete(m));
+      idb('readwrite', s => {
+        puts.forEach(m => s.put(JSON.stringify(months[m]), 'r:' + m));
+        dels.forEach(m => s.delete('r:' + m));
+        return s.delete('db');
+      }).catch(() => { idbOk = false; writeDb(data); });
+    }
+    const hot = {};
+    for (const m in months) if (!idbOk || m >= cut || touched.has(m)) Object.assign(hot, months[m]);
+    const json = mem[PRIMARY_KEY] = JSON.stringify(Object.assign({}, data, { records: hot }));
     const ls = window.localStorage;
     try { ls.removeItem('mosque_db_last_good'); } catch (_) {}
-    try { ls.setItem(PRIMARY_KEY, v); if (recordsReady) ls.removeItem(IDB_FLAG); return true; } catch (_) {}
-    // امتلأ localStorage: يبقى فيه كل شيء عدا السجلات، والسجلات في IndexedDB
+    try { ls.setItem(PRIMARY_KEY, json); return true; } catch (_) {}
     try {
       ls.removeItem('mosque_weekly_backup_file_v1');
-      ls.setItem(PRIMARY_KEY, JSON.stringify(Object.assign(JSON.parse(v), { records: {} })));
-      ls.setItem(IDB_FLAG, '1');
-      return true;
+      ls.setItem(PRIMARY_KEY, JSON.stringify(Object.assign({}, data, { records: {} })));
+      if (idbOk) return true;
     } catch (_) {}
     setTimeout(() => { try { toast('تعذر الحفظ على الجهاز، ارفع البيانات للسحابة أو صدّر نسخة', 6000); } catch (_) {} }, 0);
     return false;
@@ -3732,8 +3759,7 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
   }
 
   function flushLocalDb() {
-    _cachedDbJson = JSON.stringify(db);
-    writeStore(PRIMARY_KEY, _cachedDbJson);
+    writeStore(PRIMARY_KEY, db);
     writeStore(PENDING_CLOUD_SYNC_KEY, '1');
   }
 
@@ -6380,7 +6406,7 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
         db._deleted.records[k] = e.d[k];
       });
     });
-    writeStore(PRIMARY_KEY, JSON.stringify(db));
+    writeStore(PRIMARY_KEY, db);
     saveSyncBase(url, base);
     writeStore(CLOUD_REV_KEY, String(rev));
     return true;
@@ -6512,7 +6538,7 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
         if (!db.halaqas.some(h => h.id === state.activeHalaqa)) {
           state.activeHalaqa = db.halaqas[0].id;
         }
-        writeStore(PRIMARY_KEY, JSON.stringify(db));
+        writeStore(PRIMARY_KEY, db);
         writeStore(CLOUD_REV_KEY, String(remoteRev || Date.now()));
         hasPendingLocal = false;
         if (session && syncSessionWithDb()) renderAll();
@@ -6793,7 +6819,7 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
         const body = (await fetchPayload(url, cfg, access)) || {};
         if (body.db) db = normalizeDb(mergeDbs(db, body.db, true));
         if (teacher && body.db) pruneToHalaqa(body.db, url);
-        writeStore(PRIMARY_KEY, JSON.stringify(db));
+        writeStore(PRIMARY_KEY, db);
         repaint = true;
         const prev = Number(body.updatedAt || 0);
         rev = Math.max(serverNow(), prev + 1);
@@ -6935,7 +6961,8 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
         for (const n of old) await syncRequest(base + '/' + n + '.json', cfg, { method: 'DELETE' });
         writeStore('mosque_prune_v1', todayStr());
       }
-      const due = createdAt - Number(meta.lastBackupAt || 0) >= DAY_MS;
+      const rev = String((await syncRequest(url.replace(/\.json$/, '/updatedAt.json'), cfg)).body || 0);
+      const due = createdAt - Number(meta.lastBackupAt || 0) >= DAY_MS && rev !== readStore('mosque_backup_rev_v1');
       const wantFile = access.rank >= 3 && loadOwnerPrefs().autoBackup && createdAt - Number(readStore(WEEKLY_BACKUP_LOCAL_KEY) || 0) >= WEEK_MS;
       if (!due && !wantFile) return;
       const data = (await syncRequest(url.replace(/\.json$/, '/db.json'), cfg)).body;
@@ -6949,6 +6976,7 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
         const name = new Date(createdAt).toISOString().slice(0, 19).replace(/:/g, '-');
         await syncRequest(base + '/' + name + '.json', cfg, { method: 'PUT', headers: json, body: JSON.stringify(payload) });
         await syncRequest(base + '/meta.json', cfg, { method: 'PUT', headers: json, body: JSON.stringify({ lastBackupAt: createdAt, file: name + '.json', createdBy: by }) });
+        writeStore('mosque_backup_rev_v1', rev);
       }
       if (wantFile && downloadWeeklyBackupFile(payload)) writeStore(WEEKLY_BACKUP_LOCAL_KEY, String(createdAt));
       setCloudStatus(L('السحابة متصلة • آخر نسخة احتياطية: ' + new Date(due ? createdAt : meta.lastBackupAt).toLocaleDateString('ar-SY'), 'Cloud connected. Last backup: ' + new Date(due ? createdAt : meta.lastBackupAt).toLocaleDateString('en-GB')), false);
@@ -7406,8 +7434,8 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
   function waResult(r) {
     if (!(countedRecite(r) > 0)) return '';
     const bad = (r.recitePages || []).filter(x => isRedoPage(r, x)).map(pageNo);
-    if (bad.length) return L(` — 🔁 إعادة: ${bad.join('، ')}`, ` — 🔁 Repeat: ${bad.join(', ')}`);
-    return r.redo ? L(' — 🔁 إعادة', ' — 🔁 Repeat') : '';
+    if (bad.length) return (passedRecite(r) > 0 ? ' ✅' : '') + L(` — 🔁 إعادة: ${bad.join('، ')}`, ` — 🔁 Repeat: ${bad.join(', ')}`);
+    return r.redo ? L(' — 🔁 إعادة', ' — 🔁 Repeat') : ' ✅';
   }
 
   // قالب واحد لبيانات الطالب في كل التقارير
@@ -7425,6 +7453,9 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
     return lines;
   }
 
+
+  // *الاسم* يظهر بالخط الغامق في واتساب
+  function waBold(name) { return `*${String(name).replace(/\*/g, '').trim()}*`; }
 
   function buildWaReportText() {
     const curH = currentHalaqa();
@@ -7448,7 +7479,7 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
         return lines.join('\n');
       }
       list.forEach((s, idx) => {
-        const title = single ? `👤 ${s.name}` : `👤 ${idx + 1}. ${s.name}`;
+        const title = single ? `👤 ${waBold(s.name)}` : `👤 ${idx + 1}. ${waBold(s.name)}`;
         lines.push(...waStudentLines(title, peekRec(state.date, s.id)));
         lines.push('');
       });
@@ -7468,7 +7499,7 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
       lines.push('• لا يوجد طلاب في هذه الحلقة حالياً.');
     } else {
       entries.forEach(({ s, r }, idx) => {
-        lines.push(...waStudentLines(`${idx + 1}. ${s.name}`, r));
+        lines.push(...waStudentLines(`${idx + 1}. ${waBold(s.name)}`, r));
         if (idx < entries.length - 1) lines.push('');
       });
 
@@ -7478,7 +7509,7 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
       lines.push('');
       lines.push('🏆 طلاب متميزون اليوم:');
       if (topStudents.length) {
-        topStudents.forEach(x => lines.push(`  • ${x.s.name}: ${x.pts} نقطة`));
+        topStudents.forEach(x => lines.push(`  • ${waBold(x.s.name)}: ${x.pts} نقطة`));
       } else {
         lines.push('  • لا يوجد');
       }
@@ -8236,11 +8267,11 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
     appId: "1:350720582259:web:b038e888c4b85d4a3bc006"
   };
 
-  const APP_VERSION = '1.9.93';
+  const APP_VERSION = '1.9.97';
 
-  const APP_VERSION_CODE = 199301;
+  const APP_VERSION_CODE = 199701;
 
-  const APP_BUILD_ID = '20270102-1.9.93';
+  const APP_BUILD_ID = '20270102-1.9.97';
 
   const PENDING_CLOUD_SYNC_KEY = 'mosque_pending_cloud_sync_v1';
 
@@ -10160,12 +10191,20 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
   (async function restoreFromIdb() {
     try {
       if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
-      if (!recordsReady) {
-        const saved = await idb('readonly', s => s.get('db'));
-        if (saved) db = normalizeDb(mergeDbs(db, JSON.parse(saved)));
+      try {
+        const keys = await idb('readonly', x => x.getAllKeys());
+        for (const key of keys.filter(k => k === 'db' || String(k).startsWith('r:'))) {
+          const val = JSON.parse(await idb('readonly', x => x.get(key)));
+          if (key !== 'db') monthSigs.set(key.slice(2), monthSig(val));
+          db = normalizeDb(mergeDbs(db, key === 'db' ? val : { records: val }));
+        }
+      } catch (err) {
+        // لا يوجد IndexedDB: نعمل من localStorage فقط
+        if (window.indexedDB) throw err;
+        idbOk = false;
       }
       recordsReady = true;
-      writeStore(PRIMARY_KEY, JSON.stringify(db));
+      writeStore(PRIMARY_KEY, db);
       if (session) { renderAll(); cloudPull(false); }
     } catch (_) {
       toast('تعذر تحميل السجلات المحلية، أعد فتح التطبيق', 6000);
@@ -10175,9 +10214,9 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
 </script>
 <script>
 (function () {
-  const CURRENT_VERSION = '1.9.93';
-  const CURRENT_VERSION_CODE = 199301;
-  const CURRENT_BUILD_ID = '20270102-1.9.93';
+  const CURRENT_VERSION = '1.9.97';
+  const CURRENT_VERSION_CODE = 199701;
+  const CURRENT_BUILD_ID = '20270102-1.9.97';
 
   const ATTEMPT_KEY = 'mosque_upd_attempt_v1';
   const DISMISSED_KEY = 'mosque_upd_dismissed_v1';
