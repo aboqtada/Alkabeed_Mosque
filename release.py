@@ -27,6 +27,13 @@ read = lambda f: open(f, encoding='utf-8', newline='').read()
 def write(f, s):
     open(f, 'w', encoding='utf-8', newline='').write(s)
 
+# فحص تسجيل الدخول قبل أي تعديل على الملفات (يحتاج Node)
+import shutil, subprocess
+if not shutil.which('node'):
+    print('تنبيه: لم يُشغَّل الفحص لأن Node غير مثبت')
+elif any([subprocess.run(['node', f]).returncode for f in ('check_login.js', 'check_report.js')]):
+    sys.exit('فشل الفحص، لم يصدر الإصدار')
+
 args = [a for a in sys.argv[1:] if a != '--mandatory']
 must = True  # كل الإصدارات إلزامية
 if len(sys.argv) == 1:  # تشغيل بدون أوامر (من الجوال): اسأل
@@ -65,6 +72,6 @@ write('version.json', json.dumps(d, ensure_ascii=False, indent=2))
 out = f"../mosque-app-v{new.replace('.', '_')}.zip"
 with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED) as z:
     extra = [x for x in ['icon-192.png', 'icon-512.png'] if os.path.exists(x)]
-    for f in FILES + ['release.py'] + extra:
+    for f in FILES + ['release.py', 'check_login.js', 'check_report.js'] + extra:
         z.write(f)
 print('جاهز:', new, out)

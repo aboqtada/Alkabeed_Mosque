@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#f4f9f8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com 'sha256-/+uEaB3zHsN7FYQjAzGhgJttLiAGrzxQHU1ILde/lSU=' 'sha256-fD0WayNaivkMDbyNe5u0v/FvHBpUqo+kT+1B862Vnbg=' 'sha256-O9cH0hdtCJ9raQtHZjbUZRkFYeC5s4Es8La8tbHbWdA=' 'sha256-d5E1QtMSqgzxQd8irJ7Ysb31Y7Wk7eq28sazjG9Lcm0=' 'sha256-kVxRgtwnw6A1HRVrLJAJv6CcJj5XQTKPEzSGwM5nASg=' 'sha256-XFVCVLfR6xTb+y0a8Xsb0Htq1Hp9YEV54/w0UM0iJO4=' 'sha256-ZlpDxfFrNumGhiNlwy+LmDtg2ipnWG0sbY4gaLlOboo=' 'sha256-1wEc63FxoLdsusAaNHvEv5BP5YKzR68X1zKb7QQNC2Q=' 'sha256-nuhoxIfUxdPm4YjYXSqw4yFPnNPN9AQO5+tndQNWzxA=' 'sha256-vr8+fn+aZ8nI0Ln+rQ2ggPgLKznrOtt5sqsFXFR0oQI='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://*.googleapis.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com 'sha256-/+uEaB3zHsN7FYQjAzGhgJttLiAGrzxQHU1ILde/lSU=' 'sha256-KeVOpM89RoW1ED8APB2aL3QGpzaS1RkFyGJVfCbEZrE=' 'sha256-pYN5FoJ0aQjn43QVRcyq5cpO4O70ZLtHXF7eoqTjM6U=' 'sha256-GNGF0pV4ZXvdY87EI3nx5vpIbwrnS0udpF6/Ch+RqhI=' 'sha256-LvZK/WD1RMVGz4MNYQFgtR6v1tb/2abqAz1ZL1SB908=' 'sha256-XFVCVLfR6xTb+y0a8Xsb0Htq1Hp9YEV54/w0UM0iJO4=' 'sha256-igk+JM2rmrnlya6PDk0thYfLdNzwD42yuI6tUkvUk2A=' 'sha256-IwqTxzozOmTper+A1SZ7jrBGJXaWZnlXPYs1PpltvDo=' 'sha256-nuhoxIfUxdPm4YjYXSqw4yFPnNPN9AQO5+tndQNWzxA=' 'sha256-vr8+fn+aZ8nI0Ln+rQ2ggPgLKznrOtt5sqsFXFR0oQI='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://*.googleapis.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self';">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="app-version" content="1.9.88">
+<meta name="app-version" content="1.9.93">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="نظام إدارة المسجد">
@@ -2218,7 +2218,7 @@ html[data-theme="dark"] .quran-chip {
 }
 
 
-/* === v1.9.88: نقطة الاختيار بدل علامة الصح + ورقة iOS === */
+/* === v1.9.93: نقطة الاختيار بدل علامة الصح + ورقة iOS === */
 #appSelectCloseBtn.sheet-close,
 #hpCloseBtn.sheet-close,
 #dpCloseBtn.sheet-close{
@@ -2434,7 +2434,7 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
   }
   #appConfirmModal > .modal-card::before{display:none !important;content:none !important;}
 }
-/* === v1.9.88: آخر تسميع + الغياب المتكرر + متابعة الحفظ === */
+/* === v1.9.93: آخر تسميع + الغياب المتكرر + متابعة الحفظ === */
 .hifz-line{display:flex;width:100%;justify-content:space-between;align-items:center;gap:8px;margin:0 0 10px;padding:8px 12px;border:1px solid var(--border);border-radius:12px;background:var(--primary-soft);color:var(--text);font:inherit;font-size:12.5px;text-align:start;}
 .hifz-line b{color:var(--primary);}
 .hifz-line small{color:var(--muted);white-space:nowrap;font-weight:700;}
@@ -2472,7 +2472,7 @@ html[data-theme="dark"] .quran-opt.active .q-mark{
 #bulkAddCard.add-only .bulk-actions > :not(#bulkAddBtn){display:none !important;}
 #datePickerBtn.not-today{background:var(--gold-soft) !important;box-shadow:inset 0 0 0 2px var(--gold) !important;}
 
-/* === v1.9.88: Unified iOS 18 Design System & Visual Harmony Pass === */
+/* === v1.9.93: Unified iOS 18 Design System & Visual Harmony Pass === */
 :root {
   --bg: #f2f2f7;
   --bg-grad: #f2f2f7;
@@ -3199,7 +3199,7 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
 
       <div class="card">
         <h3 id="updateCenterTitle" style="margin:0 0 8px;">تحديثات التطبيق</h3>
-        <div id="updateStatusLine" style="font-size:13px;color:var(--muted);margin-bottom:10px;">الإصدار الحالي: <b dir="ltr">1.9.88</b></div>
+        <div id="updateStatusLine" style="font-size:13px;color:var(--muted);margin-bottom:10px;">الإصدار الحالي: <b dir="ltr">1.9.93</b></div>
         <button id="manualCheckUpdateBtn" type="button" class="btn-soft" style="width:100%;">التحقق من التحديثات</button>
       </div>
       <div class="card">
@@ -3541,15 +3541,18 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
 <div id="toast" class="toast hidden"></div>
 
 <script>
+  function isPrimaryOwner(u) {
+    const email = String((u && u.email) || '').trim().toLowerCase();
+    const name = String((u && u.username) || '').trim().toLowerCase();
+    return email === ADMIN_EMAIL || (!email && (name === 'owner' || name === 'admin'));
+  }
+
   function ensureAdminEmailLink() {
     try {
-      const ownerAcc = db.users.find(x =>
-        String(x.username || '').trim().toLowerCase() === 'owner' ||
-        String(x.email || '').trim().toLowerCase() === ADMIN_EMAIL
-      ) || db.users.find(x => String(x.username || '').trim().toLowerCase() === 'admin');
-      if (ownerAcc) {
-        ownerAcc.email = ADMIN_EMAIL;
-        ownerAcc.role = 'owner';
+      const acc = db.users.find(x => String(x.email || '').trim().toLowerCase() === ADMIN_EMAIL) || db.users.find(isPrimaryOwner);
+      if (acc) {
+        acc.email = ADMIN_EMAIL;
+        acc.role = 'owner';
       }
     } catch (_) {}
   }
@@ -3561,17 +3564,12 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
     if (!email) return null;
     let found = db.users.find(x => String(x.email || '').trim().toLowerCase() === email);
     if (found) return found;
-    // Always map primary owner email strictly to owner account (never hijack another admin)
     if (email === ADMIN_EMAIL) {
-      found = db.users.find(x =>
-        String(x.username || '').trim().toLowerCase() === 'owner' ||
-        String(x.email || '').trim().toLowerCase() === ADMIN_EMAIL
-      ) || db.users.find(x => String(x.username || '').trim().toLowerCase() === 'admin');
-      if (found) {
-        found.email = ADMIN_EMAIL;
-        found.role = 'owner';
-      }
-      return found || null;
+      let name = 'owner';
+      for (let n = 2; db.users.some(x => String(x.username || '').toLowerCase() === name); n++) name = 'owner' + n;
+      found = { username: name, password: '', halaqaId: validHalaqaId(''), role: 'owner', email };
+      db.users.push(found);
+      return found;
     }
     // Match strictly by exact email (never by local-part) to prevent account takeover via external domains.
     return null;
@@ -3763,7 +3761,7 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
     const uname = String(u.username || '').trim().toLowerCase();
     const email = String(u.email || '').trim().toLowerCase();
     const adminEmail = String(typeof ADMIN_EMAIL !== 'undefined' ? ADMIN_EMAIL : '').trim().toLowerCase();
-    if (uname === 'owner' || (adminEmail && email === adminEmail)) return 'owner';
+    if ((uname === 'owner' && !email) || (adminEmail && email === adminEmail)) return 'owner';
     const r = String(u.role || '').toLowerCase();
     if (r === 'owner' || r === 'مالك') return 'owner';
     if (r === 'admin' || r === 'مدير') return 'admin';
@@ -5147,7 +5145,7 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
     if (!found) {
       try { await fbAuth.signOut(); } catch (_) {}
       const err = document.getElementById('loginError');
-      err.textContent = 'الحساب غير مرتبط بصلاحية في التطبيق.';
+      err.textContent = loginRefusalReason();
       err.classList.remove('hidden');
       return false;
     }
@@ -5936,7 +5934,7 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
     if (!target) return;
     const modal = document.getElementById('editAccountModal');
     if (!modal) return;
-    const isOwnerAcc = target.username === 'owner' || target.username === 'admin' || String(target.email || '').trim().toLowerCase() === ADMIN_EMAIL;
+    const isOwnerAcc = isPrimaryOwner(target);
     document.getElementById('editAccOrigUsername').value = target.username;
     const uInp = document.getElementById('editAccUser');
     uInp.value = target.username || '';
@@ -6437,6 +6435,19 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
   }
 
 
+  let lastPullError = null, lastPullOk = false;
+
+  function loginRefusalReason() {
+    const e = lastPullError, msg = String((e && e.message) || '');
+    if (navigator.onLine === false) return L('لا يوجد اتصال بالإنترنت. اتصل ثم حاول ثانية.', 'No internet connection. Connect and try again.');
+    if (msg === 'HTTP 401' || msg === 'HTTP 403') return L('هذا الحساب لم يُمنح صلاحية سحابية. اطلب من المالك فتح التطبيق ومنح الصلاحية ثم «رفع الآن».', 'This account has no cloud access yet. Ask the owner to grant it, then upload.');
+    if (/\u062d\u0644\u0642\u0629|halaqa/.test(msg)) return msg;
+    if (e) return L(`تعذر جلب البيانات. تأكد من الإنترنت وحاول ثانية. (${msg})`, `Could not load data. Check your connection and try again. (${msg})`);
+    if (hasPendingLocal || pushTimer !== null) return L('على هذا الجهاز تعديلات لم تُرفع بعد. سجّل بحساب المالك وارفعها أولاً.', 'This device has changes not uploaded yet. Sign in as owner and upload them first.');
+    if (lastPullOk) return L('الحساب غير موجود في قائمة الحسابات. اطلب من المدير إضافته.', 'This account is not in the accounts list. Ask an admin to add it.');
+    return L('تعذر التحقق من الحساب. حاول ثانية.', 'Could not verify the account. Try again.');
+  }
+
   async function cloudPull(manual) {
     await refreshSyncBase();
     if (!recordsReady) return null;
@@ -6463,6 +6474,7 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
       return null;
     }
     syncInFlight = true;
+    lastPullError = null; lastPullOk = false;
     syncMembers(cfg);
     try {
       setCloudStatus('السحابة: جاري الجلب...', false);
@@ -6513,6 +6525,7 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
       setCloudStatus('السحابة: متصلة ومحدثة', false);
       return true;
     } catch (err) {
+      lastPullError = err;
       logError('pull', err);
       setCloudStatus(L('السحابة: تعذر الاتصال (' + formatCloudErr(err) + ')', 'Cloud: could not connect (' + formatCloudErr(err) + ')'), true);
       if (manual) toast('تعذر الجلب من السحابة');
@@ -6520,6 +6533,7 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
     } finally {
       applyingRemote = false;
       syncInFlight = false;
+      lastPullOk = !lastPullError;
     }
   }
 
@@ -7392,10 +7406,8 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
   function waResult(r) {
     if (!(countedRecite(r) > 0)) return '';
     const bad = (r.recitePages || []).filter(x => isRedoPage(r, x)).map(pageNo);
-    const good = (r.recitePages || []).filter(x => !isRedoPage(r, x)).map(pageNo);
-    if (r.redo || (bad.length && !good.length && passedRecite(r) === 0)) return L(' — 🔁 إعادة', ' — 🔁 Repeat');
-    if (!bad.length) return L(' — ✅ سمعها', ' — ✅ Passed');
-    return L(` — ✅ سمع: ${good.join('، ') || passedRecite(r)} | 🔁 إعادة: ${bad.join('، ')}`, ` — ✅ Passed: ${good.join(', ') || passedRecite(r)} | 🔁 Repeat: ${bad.join(', ')}`);
+    if (bad.length) return L(` — 🔁 إعادة: ${bad.join('، ')}`, ` — 🔁 Repeat: ${bad.join(', ')}`);
+    return r.redo ? L(' — 🔁 إعادة', ' — 🔁 Repeat') : '';
   }
 
   // قالب واحد لبيانات الطالب في كل التقارير
@@ -7403,7 +7415,8 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
     const lines = [title, `  • 📌 الحالة: ${statusLabel(r.status)}`];
     if (!isAttLocked(r)) {
       lines.push(`  • 🤫 الهدوء بالحلقة: ${r.quiet ? 'نعم' : 'لا'}`);
-      lines.push(`  • 📖 التسميع: ${r.recite} صفحة${r.recitePage ? ' (' + r.recitePage + ')' : ''}${waResult(r)} | 📚 التلاوة: ${r.read} صفحة`);
+      lines.push(`  • 📖 التسميع: ${r.recite} صفحة${r.recitePage ? ' (' + r.recitePage + ')' : ''}${waResult(r)}`);
+      lines.push(`  • 📚 التلاوة: ${r.read} صفحة`);
       lines.push(`  • 📕 إحضار المصحف: ${r.mushaf ? 'نعم' : 'لا'}`);
       lines.push(`  • 🙋 المشاركة: ${r.seat ? 'نعم' : 'لا'}`);
       lines.push(`  • ⭐ النقاط: ${calcPoints(r)} نقطة`);
@@ -8223,11 +8236,11 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
     appId: "1:350720582259:web:b038e888c4b85d4a3bc006"
   };
 
-  const APP_VERSION = '1.9.88';
+  const APP_VERSION = '1.9.93';
 
-  const APP_VERSION_CODE = 198801;
+  const APP_VERSION_CODE = 199301;
 
-  const APP_BUILD_ID = '20270102-1.9.88';
+  const APP_BUILD_ID = '20270102-1.9.93';
 
   const PENDING_CLOUD_SYNC_KEY = 'mosque_pending_cloud_sync_v1';
 
@@ -9459,6 +9472,7 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
     const assignedHalaqaId = role === 'teacher' ? halaqaId : validHalaqaId(db.halaqas[0] && db.halaqas[0].id);
     if (!email || !email.includes('@') || /[#$\[\]\/\s]/.test(email)) return toast('أدخل بريداً إلكترونياً صالحاً');
     if (!username) return toast('أدخل اسم المستخدم');
+    if (/^(owner|admin)$/i.test(username)) return toast(L('الاسم owner و admin محجوزان، اختر اسماً آخر', 'The names owner and admin are reserved'));
     if (db.users.some(u => String(u.username || '').toLowerCase() === username.toLowerCase())) return toast('اسم المستخدم موجود');
     if (db.users.some(u => String(u.email || '').toLowerCase() === email)) return toast('هذا البريد مرتبط بحساب آخر');
 
@@ -9561,7 +9575,7 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
     const orig = document.getElementById('editAccOrigUsername')?.value || '';
     const target = db.users.find(x => x.username === orig);
     if (!target) return;
-    const isOwnerAcc = target.username === 'owner' || target.username === 'admin' || String(target.email || '').trim().toLowerCase() === ADMIN_EMAIL;
+    const isOwnerAcc = isPrimaryOwner(target);
     const nextUser = isOwnerAcc ? target.username : String(document.getElementById('editAccUser')?.value || '').trim();
     const nextEmail = isOwnerAcc ? ADMIN_EMAIL : String(document.getElementById('editAccEmail')?.value || '').trim().toLowerCase();
     const nextHalaqa = validHalaqaId(document.getElementById('editAccHalaqa')?.value);
@@ -9569,6 +9583,7 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
     const nextRole = isOwnerAcc ? 'admin' : (roleRaw === 'admin' ? 'admin' : (roleRaw === 'supervisor' ? 'supervisor' : 'teacher'));
 
     if (!nextUser) return toast('أدخل اسم المستخدم');
+    if (!isOwnerAcc && nextUser !== target.username && /^(owner|admin)$/i.test(nextUser)) return toast(L('الاسم owner و admin محجوزان، اختر اسماً آخر', 'The names owner and admin are reserved'));
     if (nextEmail && (!nextEmail.includes('@') || /[#$\[\]\/\s]/.test(nextEmail))) return toast('أدخل بريداً إلكترونياً صالحاً');
     if (db.users.some(u => u !== target && String(u.username || '').toLowerCase() === nextUser.toLowerCase())) {
       return toast('اسم المستخدم مستخدم لحساب آخر');
@@ -10160,9 +10175,9 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--border) 75%,white);}
 </script>
 <script>
 (function () {
-  const CURRENT_VERSION = '1.9.88';
-  const CURRENT_VERSION_CODE = 198801;
-  const CURRENT_BUILD_ID = '20270102-1.9.88';
+  const CURRENT_VERSION = '1.9.93';
+  const CURRENT_VERSION_CODE = 199301;
+  const CURRENT_BUILD_ID = '20270102-1.9.93';
 
   const ATTEMPT_KEY = 'mosque_upd_attempt_v1';
   const DISMISSED_KEY = 'mosque_upd_dismissed_v1';

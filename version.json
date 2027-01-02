@@ -1,27 +1,27 @@
 {
-  "version": "1.9.88",
-  "versionCode": 198801,
-  "minVersionCode": 198801,
-  "buildId": "20270102-1.9.88",
+  "version": "1.9.93",
+  "versionCode": 199301,
+  "minVersionCode": 199301,
+  "buildId": "20270102-1.9.93",
   "mandatory": true,
-  "notesAr": "1.9.88: تثبيت زر النسخ عند الضغط",
-  "notesEn": "1.9.88: Keep the copy button still when pressed",
-  "totalSize": 596792,
+  "notesAr": "1.9.93: فحص آلي للنقاط وتقرير الواتساب",
+  "notesEn": "1.9.93: Automated checks for points and the WhatsApp report",
+  "totalSize": 598209,
   "assets": {
     "index.html": {
-      "sha256": "ec9ba6d6c818918a22f903142e245db6e2b7a805958d4f7c2555d606c3194e6f",
-      "size": 575787
+      "sha256": "8a24a0a0bf068b0e7bfb86ae77dc7bf1910ad430a6ad2928844270c3ac508fb0",
+      "size": 577204
     },
     "manifest.json": {
-      "sha256": "b77f40f703e80925379b5b4784405e527cef19843e04d3fb23e514f825125a1f",
+      "sha256": "059eed222658a11357984d1f9be83915a5817b5024c3e432fbff942e7395feda",
       "size": 1048
     },
     "cloud-config.json": {
-      "sha256": "680e6d5fc6cfb74ceb46001f61b36b47a9371ed7671857531af9d3a001b2b9fa",
+      "sha256": "3e6a25ae662780eec45d2e0aa5e79dfc7d343d4c1149398f3ca28e8e6ae60216",
       "size": 342
     },
     "sw.js": {
-      "sha256": "e891aed93f80451d0b29056edb0427be35a76af0cf6312a791365353276d5ca3",
+      "sha256": "2263235b9f94e526f4be1e7c08576f8a9f51c2a8e2e6e07a4c03f25d92b57323",
       "size": 19615
     }
   }
