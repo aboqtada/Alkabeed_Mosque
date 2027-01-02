@@ -1,27 +1,27 @@
 {
-  "version": "1.9.83",
-  "versionCode": 198301,
-  "minVersionCode": 198301,
-  "buildId": "20270101-1.9.83",
+  "version": "1.9.84",
+  "versionCode": 198401,
+  "minVersionCode": 198401,
+  "buildId": "20270102-1.9.84",
   "mandatory": true,
-  "notesAr": "1.9.83: زر المنقطعين بعرض كامل",
-  "notesEn": "1.9.83: Full-width stopped students button",
-  "totalSize": 594812,
+  "notesAr": "1.9.84: إعادة منح صلاحية الدخول المفقودة من السحابة",
+  "notesEn": "1.9.84: Restore missing cloud access grants",
+  "totalSize": 595252,
   "assets": {
     "index.html": {
-      "sha256": "622d99f8e31bfbd13098d155a21bf8747fbd06611fd8895011fd348f2dfbf60f",
-      "size": 573807
+      "sha256": "c8445ce1d9dbd81f46841bc2ce4832c6933af5a21a5b08a92d3edb93dff02ba9",
+      "size": 574247
     },
     "manifest.json": {
-      "sha256": "87d2abcce8e2306eb9ee826c45a530e38b0be2753615381bf3da93941f6ffc95",
+      "sha256": "fefde9212a66cb6dee6c750669c236e6f24c373413da688b055352680744ae63",
       "size": 1048
     },
     "cloud-config.json": {
-      "sha256": "2503004b22da3894b1e28ed492ca2090f7ba010a6215198e0530b45950abb33b",
+      "sha256": "2ea56dcc0c25bb8c61375a9b196cb15638d4df038f7c635fee80e3fd10ded4ae",
       "size": 342
     },
     "sw.js": {
-      "sha256": "6dfac0e74c22e59b5fa73e323135631ae7cf83c77dc9fea86f206e6da1608f1f",
+      "sha256": "e51a131a36dc2be39b0ea798ee597cc86029a2943a71b9646901e8f3f7ec66f6",
       "size": 19615
     }
   }
