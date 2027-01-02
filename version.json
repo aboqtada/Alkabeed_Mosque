@@ -1,27 +1,27 @@
 {
-  "version": "1.9.97",
-  "versionCode": 199701,
-  "minVersionCode": 199701,
-  "buildId": "20270102-1.9.97",
+  "version": "1.9.98",
+  "versionCode": 199801,
+  "minVersionCode": 199801,
+  "buildId": "20270102-1.9.98",
   "mandatory": true,
-  "notesAr": "1.9.97: اسم الطالب بالخط الغامق في تقرير الواتساب",
-  "notesEn": "1.9.97: improvements and fixes",
-  "totalSize": 600731,
+  "notesAr": "1.9.98: إرفاق صورة مع تقرير الطالب المحدد",
+  "notesEn": "1.9.98: improvements and fixes",
+  "totalSize": 602693,
   "assets": {
     "index.html": {
-      "sha256": "af1d3bf43aaad645aa206cb599948b0a3c6655c4a0f16cc9e6abb78cf73674bf",
-      "size": 579359
+      "sha256": "d5e664ee9e49c7df29a0412696a0e3d52c90f15a5808a75d8e9c13f322166ff3",
+      "size": 581321
     },
     "manifest.json": {
-      "sha256": "9d27912287f1def2cdeab70218e8ca744f3541d663169a3d6b7136d570f94e0d",
+      "sha256": "ea899b40d091824e0b8924a61b27becfdacfa9e0c6260c4f64708deb48816d33",
       "size": 1048
     },
     "cloud-config.json": {
-      "sha256": "d8bf0ef0d07c10bf63eebedc0ed1deaa3239bf27696d7a215c28f619b117fd4f",
+      "sha256": "c2b8b9eed5d3fa7f9b0cf7a70c43c1c132ab9406d35acf12b2917a6f54d93fd4",
       "size": 342
     },
     "sw.js": {
-      "sha256": "28280470311859011810cd581653dc3fe63973807cb9d869a5a992c7f1e5920a",
+      "sha256": "d7b73cbd18fc3c94c3fe08b85ff6a8faa36e5ec2e0c62cc955b43cd69a286c38",
       "size": 19982
     }
   }
