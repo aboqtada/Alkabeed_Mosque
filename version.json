@@ -1,27 +1,27 @@
 {
-  "version": "1.9.85",
-  "versionCode": 198501,
-  "minVersionCode": 198501,
-  "buildId": "20270102-1.9.85",
+  "version": "1.9.86",
+  "versionCode": 198601,
+  "minVersionCode": 198601,
+  "buildId": "20270102-1.9.86",
   "mandatory": true,
-  "notesAr": "1.9.85: إصلاح رفض دخول الحسابات على جهاز جديد",
-  "notesEn": "1.9.85: Fix sign-in being refused on a new device",
-  "totalSize": 595458,
+  "notesAr": "1.9.86: زر نسخ داخل خانة كلمة المرور",
+  "notesEn": "1.9.86: Copy button in the password field",
+  "totalSize": 596807,
   "assets": {
     "index.html": {
-      "sha256": "fe42144544b7dd7c522d03b51af0f05835688ef42b7a90363e9d4f94cfe377fe",
-      "size": 574453
+      "sha256": "56cabedee53b91eaf789001e178575e1f7465f6e777ad1c086ce4ee7e825026f",
+      "size": 575802
     },
     "manifest.json": {
-      "sha256": "ecf7693236541bbd60e1cf9b22fea38e9cfafd66a82be1860992983d0eb7ac06",
+      "sha256": "83e8dcc522684f237846dfd797043d3e7d9b80c958e0437c363b477466c7ab11",
       "size": 1048
     },
     "cloud-config.json": {
-      "sha256": "aacb57d0db53efa5a2d489f5c4dfe83f5125a43d00457a7866418e566884f3ad",
+      "sha256": "87640a86f79065e6fa7c5677e5b0fb4bfeeb2e9a0b0d30a5fa1703b16a401922",
       "size": 342
     },
     "sw.js": {
-      "sha256": "4094dff5e537ec72d2c27a1397b2b9d79adf0c557ced3c72965e3d61ccfcf7a2",
+      "sha256": "8919e33cf26e369fc3464f9e2026cb1ca92ee7293e700a56833d273e38a35de6",
       "size": 19615
     }
   }
