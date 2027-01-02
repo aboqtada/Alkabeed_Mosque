@@ -1,27 +1,27 @@
 {
-  "version": "1.9.86",
-  "versionCode": 198601,
-  "minVersionCode": 198601,
-  "buildId": "20270102-1.9.86",
+  "version": "1.9.88",
+  "versionCode": 198801,
+  "minVersionCode": 198801,
+  "buildId": "20270102-1.9.88",
   "mandatory": true,
-  "notesAr": "1.9.86: زر نسخ داخل خانة كلمة المرور",
-  "notesEn": "1.9.86: Copy button in the password field",
-  "totalSize": 596807,
+  "notesAr": "1.9.88: تثبيت زر النسخ عند الضغط",
+  "notesEn": "1.9.88: Keep the copy button still when pressed",
+  "totalSize": 596792,
   "assets": {
     "index.html": {
-      "sha256": "56cabedee53b91eaf789001e178575e1f7465f6e777ad1c086ce4ee7e825026f",
-      "size": 575802
+      "sha256": "ec9ba6d6c818918a22f903142e245db6e2b7a805958d4f7c2555d606c3194e6f",
+      "size": 575787
     },
     "manifest.json": {
-      "sha256": "83e8dcc522684f237846dfd797043d3e7d9b80c958e0437c363b477466c7ab11",
+      "sha256": "b77f40f703e80925379b5b4784405e527cef19843e04d3fb23e514f825125a1f",
       "size": 1048
     },
     "cloud-config.json": {
-      "sha256": "87640a86f79065e6fa7c5677e5b0fb4bfeeb2e9a0b0d30a5fa1703b16a401922",
+      "sha256": "680e6d5fc6cfb74ceb46001f61b36b47a9371ed7671857531af9d3a001b2b9fa",
       "size": 342
     },
     "sw.js": {
-      "sha256": "8919e33cf26e369fc3464f9e2026cb1ca92ee7293e700a56833d273e38a35de6",
+      "sha256": "e891aed93f80451d0b29056edb0427be35a76af0cf6312a791365353276d5ca3",
       "size": 19615
     }
   }
